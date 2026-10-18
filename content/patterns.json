@@ -39977,7 +39977,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Anonymous Gift, 1946",
     "image": "assets/patterns/met-69815.jpg",
-    "thumbnail": "assets/patterns/met-69815.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-69815.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/LC-46_133_74_obverse.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/LC-46_133_74_obverse.jpg",
     "imageSha256": "27fbad7cd8fa96133dcf5090c03b7ef289ef947b9c2c34fe0730be1a9cd352a5",
@@ -40018,7 +40018,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "7bcae4b6b82542c5e244a37eedd128d7eb9d2eef6bbf9675fbf020250d07c844"
   },
   {
     "id": "met-cloud-002",
@@ -40050,7 +40051,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Anonymous Gift, 1946",
     "image": "assets/patterns/met-69815.jpg",
-    "thumbnail": "assets/patterns/met-69815.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-69815.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/LC-46_133_74_obverse.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/LC-46_133_74_obverse.jpg",
     "imageSha256": "27fbad7cd8fa96133dcf5090c03b7ef289ef947b9c2c34fe0730be1a9cd352a5",
@@ -40091,7 +40092,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "7bcae4b6b82542c5e244a37eedd128d7eb9d2eef6bbf9675fbf020250d07c844"
   },
   {
     "id": "met-cloud-003",
@@ -40123,7 +40125,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Anonymous Gift, 1946",
     "image": "assets/patterns/met-69803.jpg",
-    "thumbnail": "assets/patterns/met-69803.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-69803.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/LC-46_133_62_front.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/LC-46_133_62_front.jpg",
     "imageSha256": "40b802e5bc962e99d53aa81991fb51c89954840557486ee433c3e3b878b4b358",
@@ -40164,7 +40166,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "3c71e39e7185ad4ef3575d54d0968ca5406b44f9a7a29f51c26a0c6a1a57ad7f"
   },
   {
     "id": "met-cloud-004",
@@ -40196,7 +40199,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Anonymous Gift, 1946",
     "image": "assets/patterns/met-69803.jpg",
-    "thumbnail": "assets/patterns/met-69803.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-69803.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/LC-46_133_62_front.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/LC-46_133_62_front.jpg",
     "imageSha256": "40b802e5bc962e99d53aa81991fb51c89954840557486ee433c3e3b878b4b358",
@@ -40237,7 +40240,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "3c71e39e7185ad4ef3575d54d0968ca5406b44f9a7a29f51c26a0c6a1a57ad7f"
   },
   {
     "id": "met-cloud-005",
@@ -40269,7 +40273,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Purchase, Friends of Asian Art Gifts, in honor of James C. Y. Watt, 2011",
     "image": "assets/patterns/met-76609.jpg",
-    "thumbnail": "assets/patterns/met-76609.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-76609.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP-14297-001.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP-14297-001.jpg",
     "imageSha256": "683c20f25d431d775ac8f25b20f53c711344e4eb829075247748582c798f745b",
@@ -40310,7 +40314,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "4ab310fb76d5344152fb8af307ef8c16f73dc31e002c62030a8593bc78054efe"
   },
   {
     "id": "met-cloud-006",
@@ -40342,7 +40347,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Purchase, Friends of Asian Art Gifts, in honor of James C. Y. Watt, 2011",
     "image": "assets/patterns/met-76609.jpg",
-    "thumbnail": "assets/patterns/met-76609.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-76609.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP-14297-001.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP-14297-001.jpg",
     "imageSha256": "683c20f25d431d775ac8f25b20f53c711344e4eb829075247748582c798f745b",
@@ -40383,7 +40388,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "4ab310fb76d5344152fb8af307ef8c16f73dc31e002c62030a8593bc78054efe"
   },
   {
     "id": "met-cloud-007",
@@ -40415,7 +40421,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Purchase, Friends of Asian Art Gifts, in honor of James C. Y. Watt, 2011",
     "image": "assets/patterns/met-76616.jpg",
-    "thumbnail": "assets/patterns/met-76616.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-76616.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/2011_221_25_Strm1.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/2011_221_25_Strm1.jpg",
     "imageSha256": "39fbcbbab0c2d642bc45740cc25db7d43b753f41b1141ab29a60ce19e883d2b6",
@@ -40456,7 +40462,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "d1e350f993157c53e8618b6ad7fc1d3bf992ff9132ae943990a5d43172a35022"
   },
   {
     "id": "met-cloud-008",
@@ -40488,7 +40495,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Purchase, Friends of Asian Art Gifts, in honor of James C. Y. Watt, 2011",
     "image": "assets/patterns/met-76616.jpg",
-    "thumbnail": "assets/patterns/met-76616.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-76616.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/2011_221_25_Strm1.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/2011_221_25_Strm1.jpg",
     "imageSha256": "39fbcbbab0c2d642bc45740cc25db7d43b753f41b1141ab29a60ce19e883d2b6",
@@ -40529,7 +40536,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "d1e350f993157c53e8618b6ad7fc1d3bf992ff9132ae943990a5d43172a35022"
   },
   {
     "id": "met-cloud-009",
@@ -40561,7 +40569,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Purchase, Friends of Asian Art Gifts, in honor of James C. Y. Watt, 2011",
     "image": "assets/patterns/met-76619.jpg",
-    "thumbnail": "assets/patterns/met-76619.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-76619.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/2011_221_28_Strm1.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/2011_221_28_Strm1.jpg",
     "imageSha256": "0f775ebd9d95cdb20a1990f524d17ea390a077e99e335006f2bcf4b0b7100e9c",
@@ -40602,7 +40610,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "583f2ddecf6b13476864d4fe31d21c4eb19a5dd2dff57ae94c56e8e2e0712169"
   },
   {
     "id": "met-cloud-010",
@@ -40634,7 +40643,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Purchase, Friends of Asian Art Gifts, in honor of James C. Y. Watt, 2011",
     "image": "assets/patterns/met-76619.jpg",
-    "thumbnail": "assets/patterns/met-76619.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-76619.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/2011_221_28_Strm1.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/2011_221_28_Strm1.jpg",
     "imageSha256": "0f775ebd9d95cdb20a1990f524d17ea390a077e99e335006f2bcf4b0b7100e9c",
@@ -40675,7 +40684,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "583f2ddecf6b13476864d4fe31d21c4eb19a5dd2dff57ae94c56e8e2e0712169"
   },
   {
     "id": "met-cloud-011",
@@ -40707,7 +40717,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Purchase, Friends of Asian Art Gifts, in honor of James C. Y. Watt, 2011",
     "image": "assets/patterns/met-76623.jpg",
-    "thumbnail": "assets/patterns/met-76623.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-76623.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/2011_221_32_Strm1.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/2011_221_32_Strm1.jpg",
     "imageSha256": "86fecc153423a0a79d4477e0372889dd6e8daff824023b5cd094167050bd1162",
@@ -40748,7 +40758,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "6e8638c87b14f62b52553717e6e58512c54491802def9a4e9ca7f1a86b97fa67"
   },
   {
     "id": "met-cloud-012",
@@ -40780,7 +40791,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Purchase, Friends of Asian Art Gifts, in honor of James C. Y. Watt, 2011",
     "image": "assets/patterns/met-76623.jpg",
-    "thumbnail": "assets/patterns/met-76623.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-76623.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/2011_221_32_Strm1.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/2011_221_32_Strm1.jpg",
     "imageSha256": "86fecc153423a0a79d4477e0372889dd6e8daff824023b5cd094167050bd1162",
@@ -40821,7 +40832,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "6e8638c87b14f62b52553717e6e58512c54491802def9a4e9ca7f1a86b97fa67"
   },
   {
     "id": "met-cloud-013",
@@ -40853,7 +40865,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Purchase, Friends of Asian Art Gifts, in honor of James C. Y. Watt, 2011",
     "image": "assets/patterns/met-76625.jpg",
-    "thumbnail": "assets/patterns/met-76625.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-76625.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/2011_221_34_Strm1.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/2011_221_34_Strm1.jpg",
     "imageSha256": "4359f64f1406341e26587d5380a3f9eecd71a47af0e9cb9bd7033aa13bbb96dc",
@@ -40894,7 +40906,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "64de2497ad6d61b026580f234835932cc3ea6acebcd97bc2b3ed9f1cb2572c3e"
   },
   {
     "id": "met-cloud-014",
@@ -40926,7 +40939,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Purchase, Friends of Asian Art Gifts, in honor of James C. Y. Watt, 2011",
     "image": "assets/patterns/met-76625.jpg",
-    "thumbnail": "assets/patterns/met-76625.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-76625.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/2011_221_34_Strm1.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/2011_221_34_Strm1.jpg",
     "imageSha256": "4359f64f1406341e26587d5380a3f9eecd71a47af0e9cb9bd7033aa13bbb96dc",
@@ -40967,7 +40980,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "64de2497ad6d61b026580f234835932cc3ea6acebcd97bc2b3ed9f1cb2572c3e"
   },
   {
     "id": "met-cloud-015",
@@ -40999,7 +41013,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Gift of Florance Waterbury, 1967",
     "image": "assets/patterns/met-70458.jpg",
-    "thumbnail": "assets/patterns/met-70458.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-70458.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/187837.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/187837.jpg",
     "imageSha256": "4b76344a55138f080ee4b4a147aaeadeddf369a15a6599d156e3afcd387dc049",
@@ -41040,7 +41054,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "98ce572720809a4f67ab794b00cd34d17f483d7be0ed1e2b7a066b5fc490e245"
   },
   {
     "id": "met-cloud-016",
@@ -41072,7 +41087,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Gift of Florance Waterbury, 1967",
     "image": "assets/patterns/met-70458.jpg",
-    "thumbnail": "assets/patterns/met-70458.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-70458.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/187837.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/187837.jpg",
     "imageSha256": "4b76344a55138f080ee4b4a147aaeadeddf369a15a6599d156e3afcd387dc049",
@@ -41113,7 +41128,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "98ce572720809a4f67ab794b00cd34d17f483d7be0ed1e2b7a066b5fc490e245"
   },
   {
     "id": "met-cloud-017",
@@ -41145,7 +41161,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Gift of Robert Hatfield Ellsworth, in memory of Jean E. Mailey, 1994",
     "image": "assets/patterns/met-44121.jpg",
-    "thumbnail": "assets/patterns/met-44121.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-44121.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP254013.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP254013.jpg",
     "imageSha256": "b3fb80d08ce049bb40d944d6cd1908ab7a641636758ab4512ea10e3a855e335f",
@@ -41186,7 +41202,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "622623e7055cb32d76b49c177dfe698d10e68a201fa862a2cddb47c95306c956"
   },
   {
     "id": "met-cloud-018",
@@ -41218,7 +41235,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Gift of Robert Hatfield Ellsworth, in memory of Jean E. Mailey, 1994",
     "image": "assets/patterns/met-44121.jpg",
-    "thumbnail": "assets/patterns/met-44121.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-44121.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP254013.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP254013.jpg",
     "imageSha256": "b3fb80d08ce049bb40d944d6cd1908ab7a641636758ab4512ea10e3a855e335f",
@@ -41259,7 +41276,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "622623e7055cb32d76b49c177dfe698d10e68a201fa862a2cddb47c95306c956"
   },
   {
     "id": "met-cloud-019",
@@ -41291,7 +41309,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Bequest of William Christian Paul, 1929",
     "image": "assets/patterns/met-68577.jpg",
-    "thumbnail": "assets/patterns/met-68577.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-68577.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/SC196064.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/SC196064.jpg",
     "imageSha256": "bc382305d7680e2406cbde02ca038c31dceecc9100d3c05f00c54228dd7f373c",
@@ -41332,7 +41350,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "c3791322bb480da345af59fc0a215335c24cdaae210578bf76c655e216a810a8"
   },
   {
     "id": "met-cloud-020",
@@ -41364,7 +41383,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Bequest of William Christian Paul, 1929",
     "image": "assets/patterns/met-68577.jpg",
-    "thumbnail": "assets/patterns/met-68577.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-68577.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/SC196064.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/SC196064.jpg",
     "imageSha256": "bc382305d7680e2406cbde02ca038c31dceecc9100d3c05f00c54228dd7f373c",
@@ -41405,7 +41424,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "c3791322bb480da345af59fc0a215335c24cdaae210578bf76c655e216a810a8"
   },
   {
     "id": "met-cloud-021",
@@ -41437,7 +41457,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Bequest of William Christian Paul, 1929",
     "image": "assets/patterns/met-68861.jpg",
-    "thumbnail": "assets/patterns/met-68861.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-68861.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/79925.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/79925.jpg",
     "imageSha256": "f8fa88acc43b091608f97fe5270cc2d569882fdf30a251849cdb7be137f5a4d1",
@@ -41478,7 +41498,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "e876c7c8631342cb7c11279fd8569f88bf147d8f946a65bdca6492c8fef00b0b"
   },
   {
     "id": "met-cloud-022",
@@ -41510,7 +41531,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Bequest of William Christian Paul, 1929",
     "image": "assets/patterns/met-68861.jpg",
-    "thumbnail": "assets/patterns/met-68861.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-68861.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/79925.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/79925.jpg",
     "imageSha256": "f8fa88acc43b091608f97fe5270cc2d569882fdf30a251849cdb7be137f5a4d1",
@@ -41551,7 +41572,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "e876c7c8631342cb7c11279fd8569f88bf147d8f946a65bdca6492c8fef00b0b"
   },
   {
     "id": "met-cloud-023",
@@ -41583,7 +41605,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Bequest of William Christian Paul, 1929",
     "image": "assets/patterns/met-68892.jpg",
-    "thumbnail": "assets/patterns/met-68892.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-68892.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/30_75_914.JPG",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/30_75_914.JPG",
     "imageSha256": "6528b4bb4f0c4daf97e2091f26ce0e4d63679ae5371846b369fd1c693a7c7041",
@@ -41624,7 +41646,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "8681b358a6a3ec957199b8efabaa5c5b0d56ed164e2b66f9e91ccaffef8aa86e"
   },
   {
     "id": "met-cloud-024",
@@ -41656,7 +41679,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Bequest of William Christian Paul, 1929",
     "image": "assets/patterns/met-68892.jpg",
-    "thumbnail": "assets/patterns/met-68892.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-68892.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/30_75_914.JPG",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/30_75_914.JPG",
     "imageSha256": "6528b4bb4f0c4daf97e2091f26ce0e4d63679ae5371846b369fd1c693a7c7041",
@@ -41697,7 +41720,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "8681b358a6a3ec957199b8efabaa5c5b0d56ed164e2b66f9e91ccaffef8aa86e"
   },
   {
     "id": "met-cloud-025",
@@ -41729,7 +41753,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Gift of Edna Bahr, 1962",
     "image": "assets/patterns/met-65134.jpg",
-    "thumbnail": "assets/patterns/met-65134.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-65134.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/RT670.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/RT670.jpg",
     "imageSha256": "7f9071d8598be7a21e99888b95dee5356dc036581508a3aa7397f14d65c36a51",
@@ -41770,7 +41794,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "2778e80c7a08aeb7793d252733af0c2848d16850a9f84bac245ed58988eb862f"
   },
   {
     "id": "met-cloud-026",
@@ -41802,7 +41827,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Gift of Edna Bahr, 1962",
     "image": "assets/patterns/met-65134.jpg",
-    "thumbnail": "assets/patterns/met-65134.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-65134.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/RT670.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/RT670.jpg",
     "imageSha256": "7f9071d8598be7a21e99888b95dee5356dc036581508a3aa7397f14d65c36a51",
@@ -41843,7 +41868,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "2778e80c7a08aeb7793d252733af0c2848d16850a9f84bac245ed58988eb862f"
   },
   {
     "id": "met-cloud-027",
@@ -41875,7 +41901,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Rogers Fund, 1932",
     "image": "assets/patterns/met-62892.jpg",
-    "thumbnail": "assets/patterns/met-62892.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-62892.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP-32280-001.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP-32280-001.jpg",
     "imageSha256": "35097872c2cd34727dfe1b9ff9c7d12d69c650628912c56c592f43583cd23336",
@@ -41916,7 +41942,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "154b114420e63bd02008a9f3c8ab451e796d46e6226d7b59e05a371ec3bd0d7e"
   },
   {
     "id": "met-cloud-028",
@@ -41948,7 +41975,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Rogers Fund, 1932",
     "image": "assets/patterns/met-62892.jpg",
-    "thumbnail": "assets/patterns/met-62892.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-62892.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP-32280-001.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP-32280-001.jpg",
     "imageSha256": "35097872c2cd34727dfe1b9ff9c7d12d69c650628912c56c592f43583cd23336",
@@ -41989,7 +42016,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "154b114420e63bd02008a9f3c8ab451e796d46e6226d7b59e05a371ec3bd0d7e"
   },
   {
     "id": "met-cloud-029",
@@ -42021,7 +42049,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Rogers Fund, 1918",
     "image": "assets/patterns/met-68302.jpg",
-    "thumbnail": "assets/patterns/met-68302.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-68302.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP-14150-001.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP-14150-001.jpg",
     "imageSha256": "a66fb832e21720346082565fde2c70e34e8af732496a110ff482659914ca0cfa",
@@ -42062,7 +42090,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "6a626492668f8fb9b724dc8ac582e1f2f476f5435c6c2bdf5e9b0927c10cd349"
   },
   {
     "id": "met-cloud-030",
@@ -42094,7 +42123,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Rogers Fund, 1918",
     "image": "assets/patterns/met-68302.jpg",
-    "thumbnail": "assets/patterns/met-68302.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-68302.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP-14150-001.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP-14150-001.jpg",
     "imageSha256": "a66fb832e21720346082565fde2c70e34e8af732496a110ff482659914ca0cfa",
@@ -42135,7 +42164,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "6a626492668f8fb9b724dc8ac582e1f2f476f5435c6c2bdf5e9b0927c10cd349"
   },
   {
     "id": "met-cloud-031",
@@ -42167,7 +42197,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Gift of Rodman A. Heeren, 1960",
     "image": "assets/patterns/met-70290.jpg",
-    "thumbnail": "assets/patterns/met-70290.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-70290.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/171925.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/171925.jpg",
     "imageSha256": "32cb2426a0b0ee0b33a9cea0a4cfd9e90237bfbff654eb66a7e33b3e8222ff2b",
@@ -42208,7 +42238,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "2984ab73c61762168f05f4726b7b21a36c44bfc2891019e0a3a596f1759aeb04"
   },
   {
     "id": "met-cloud-032",
@@ -42240,7 +42271,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Gift of Rodman A. Heeren, 1960",
     "image": "assets/patterns/met-70290.jpg",
-    "thumbnail": "assets/patterns/met-70290.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-70290.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/171925.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/171925.jpg",
     "imageSha256": "32cb2426a0b0ee0b33a9cea0a4cfd9e90237bfbff654eb66a7e33b3e8222ff2b",
@@ -42281,7 +42312,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "2984ab73c61762168f05f4726b7b21a36c44bfc2891019e0a3a596f1759aeb04"
   },
   {
     "id": "met-cloud-033",
@@ -42313,7 +42345,7 @@
     "author": "馆方未列出具名作者",
     "credit": "From the Collection of A. W. Bahr, Purchase, Fletcher Fund, 1947",
     "image": "assets/patterns/met-44101.jpg",
-    "thumbnail": "assets/patterns/met-44101.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-44101.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/163456.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/163456.jpg",
     "imageSha256": "d23b9a46cb21d1916a99ccb3118ca016e4dbdfd58c40bc14805b6996746cb4d9",
@@ -42354,7 +42386,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "db5fe0bb842ad62b14b8248704578a31f89c418b8ca5793c86f1b2b8328aaf6d"
   },
   {
     "id": "met-cloud-034",
@@ -42386,7 +42419,7 @@
     "author": "馆方未列出具名作者",
     "credit": "From the Collection of A. W. Bahr, Purchase, Fletcher Fund, 1947",
     "image": "assets/patterns/met-44101.jpg",
-    "thumbnail": "assets/patterns/met-44101.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-44101.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/163456.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/163456.jpg",
     "imageSha256": "d23b9a46cb21d1916a99ccb3118ca016e4dbdfd58c40bc14805b6996746cb4d9",
@@ -42427,7 +42460,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "db5fe0bb842ad62b14b8248704578a31f89c418b8ca5793c86f1b2b8328aaf6d"
   },
   {
     "id": "met-cloud-035",
@@ -42459,7 +42493,7 @@
     "author": "馆方未列出具名作者",
     "credit": "From the Collection of A. W. Bahr, Purchase, Fletcher Fund, 1947",
     "image": "assets/patterns/met-39642.jpg",
-    "thumbnail": "assets/patterns/met-39642.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-39642.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/47_18_42.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/47_18_42.jpg",
     "imageSha256": "e4b05dfd84c581bbeee4271b77fc06fef0aa2c9a212a788bcc48fcce0e278e5a",
@@ -42500,7 +42534,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "735e1c4f4c98d8e5063c752978816efc80e3233c2f0016cbb75a1c5ab137e5e1"
   },
   {
     "id": "met-cloud-036",
@@ -42532,7 +42567,7 @@
     "author": "馆方未列出具名作者",
     "credit": "From the Collection of A. W. Bahr, Purchase, Fletcher Fund, 1947",
     "image": "assets/patterns/met-39642.jpg",
-    "thumbnail": "assets/patterns/met-39642.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-39642.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/47_18_42.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/47_18_42.jpg",
     "imageSha256": "e4b05dfd84c581bbeee4271b77fc06fef0aa2c9a212a788bcc48fcce0e278e5a",
@@ -42573,7 +42608,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "735e1c4f4c98d8e5063c752978816efc80e3233c2f0016cbb75a1c5ab137e5e1"
   },
   {
     "id": "met-cloud-037",
@@ -42605,7 +42641,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Gift of Edwin C. Vogel, 1967",
     "image": "assets/patterns/met-42416.jpg",
-    "thumbnail": "assets/patterns/met-42416.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-42416.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP323433.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP323433.jpg",
     "imageSha256": "91c29a463a7228b9391368102f1d2c1ba9ea3b3ff1121b2e1713c4b1470789ad",
@@ -42646,7 +42682,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "1a5639c02c019d62d50c44b1114352e983a1cf6dd884007f14a7062b2edafd19"
   },
   {
     "id": "met-cloud-038",
@@ -42678,7 +42715,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Gift of Edwin C. Vogel, 1967",
     "image": "assets/patterns/met-42416.jpg",
-    "thumbnail": "assets/patterns/met-42416.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-42416.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP323433.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP323433.jpg",
     "imageSha256": "91c29a463a7228b9391368102f1d2c1ba9ea3b3ff1121b2e1713c4b1470789ad",
@@ -42719,7 +42756,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "1a5639c02c019d62d50c44b1114352e983a1cf6dd884007f14a7062b2edafd19"
   },
   {
     "id": "met-cloud-039",
@@ -42751,7 +42789,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Gift of Edwin C. Vogel, 1967",
     "image": "assets/patterns/met-42247.jpg",
-    "thumbnail": "assets/patterns/met-42247.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-42247.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP-14605-170.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP-14605-170.jpg",
     "imageSha256": "48b6bfefbec32cd116b59fc9efb55b063fb9d15a1603ca172c96981fa28d4245",
@@ -42792,7 +42830,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "6d226413cee0e20f8b57ed7accd35853f9d0b16b4ffb615eb2056d5a010423a0"
   },
   {
     "id": "met-cloud-040",
@@ -42824,7 +42863,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Gift of Edwin C. Vogel, 1967",
     "image": "assets/patterns/met-42247.jpg",
-    "thumbnail": "assets/patterns/met-42247.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-42247.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP-14605-170.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP-14605-170.jpg",
     "imageSha256": "48b6bfefbec32cd116b59fc9efb55b063fb9d15a1603ca172c96981fa28d4245",
@@ -42865,7 +42904,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "6d226413cee0e20f8b57ed7accd35853f9d0b16b4ffb615eb2056d5a010423a0"
   },
   {
     "id": "met-cloud-041",
@@ -42897,7 +42937,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Rogers Fund, 1917",
     "image": "assets/patterns/met-48051.jpg",
-    "thumbnail": "assets/patterns/met-48051.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-48051.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/17_118_5ab_O1_sf.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/17_118_5ab_O1_sf.jpg",
     "imageSha256": "07f2d29bca103fcedc38ed0ad45930c029e8ef5c15a8767df3a0800b4a493657",
@@ -42938,7 +42978,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "5bfea42cfc4a6dd7289c4d29561da1672c36704f357a98fdd448d5c59f45a256"
   },
   {
     "id": "met-cloud-042",
@@ -42970,7 +43011,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Rogers Fund, 1917",
     "image": "assets/patterns/met-48051.jpg",
-    "thumbnail": "assets/patterns/met-48051.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-48051.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/17_118_5ab_O1_sf.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/17_118_5ab_O1_sf.jpg",
     "imageSha256": "07f2d29bca103fcedc38ed0ad45930c029e8ef5c15a8767df3a0800b4a493657",
@@ -43011,7 +43052,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "5bfea42cfc4a6dd7289c4d29561da1672c36704f357a98fdd448d5c59f45a256"
   },
   {
     "id": "met-cloud-043",
@@ -43043,7 +43085,7 @@
     "author": "馆方未列出具名作者",
     "credit": "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929",
     "image": "assets/patterns/met-51020.jpg",
-    "thumbnail": "assets/patterns/met-51020.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-51020.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP246474.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP246474.jpg",
     "imageSha256": "8d23cf47089fa948cf3a630bbb73c643a62e9aac65f45dc6d48ecebf1c244896",
@@ -43084,7 +43126,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "f4d39b5328e636dfa3d8140fc5d3491232e4055a63d2a4e1a35f4d765756e301"
   },
   {
     "id": "met-cloud-044",
@@ -43116,7 +43159,7 @@
     "author": "馆方未列出具名作者",
     "credit": "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929",
     "image": "assets/patterns/met-51020.jpg",
-    "thumbnail": "assets/patterns/met-51020.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-51020.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP246474.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP246474.jpg",
     "imageSha256": "8d23cf47089fa948cf3a630bbb73c643a62e9aac65f45dc6d48ecebf1c244896",
@@ -43157,7 +43200,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "f4d39b5328e636dfa3d8140fc5d3491232e4055a63d2a4e1a35f4d765756e301"
   },
   {
     "id": "met-cloud-045",
@@ -43189,7 +43233,7 @@
     "author": "馆方未列出具名作者",
     "credit": "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929",
     "image": "assets/patterns/met-46608.jpg",
-    "thumbnail": "assets/patterns/met-46608.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-46608.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/75955.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/75955.jpg",
     "imageSha256": "044bfc544a03684fb45afd05be3d9aeab9ee139e0019ec996903c1809e91e742",
@@ -43230,7 +43274,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "6076ace2b37715399eb5cff4d4a0cc37b3f3cc06810b7fb3ef6ef7d4ba6b1ece"
   },
   {
     "id": "met-cloud-046",
@@ -43262,7 +43307,7 @@
     "author": "馆方未列出具名作者",
     "credit": "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929",
     "image": "assets/patterns/met-46608.jpg",
-    "thumbnail": "assets/patterns/met-46608.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-46608.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/75955.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/75955.jpg",
     "imageSha256": "044bfc544a03684fb45afd05be3d9aeab9ee139e0019ec996903c1809e91e742",
@@ -43303,7 +43348,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "6076ace2b37715399eb5cff4d4a0cc37b3f3cc06810b7fb3ef6ef7d4ba6b1ece"
   },
   {
     "id": "met-cloud-047",
@@ -43335,7 +43381,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Purchase, Florence and Herbert Irving Gift, 1994",
     "image": "assets/patterns/met-36449.jpg",
-    "thumbnail": "assets/patterns/met-36449.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-36449.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP355715.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP355715.jpg",
     "imageSha256": "35c5eb49fe9bb099eaf2ed7e5b13bb97f7645d448f4e43fae37fd70a0b27efdb",
@@ -43376,7 +43422,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "1da27bd56d4254bee282aac57b67c700a8fd8dc7b5b1f1e414781326952c6dab"
   },
   {
     "id": "met-cloud-048",
@@ -43408,7 +43455,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Purchase, Florence and Herbert Irving Gift, 1994",
     "image": "assets/patterns/met-36449.jpg",
-    "thumbnail": "assets/patterns/met-36449.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-36449.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP355715.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DP355715.jpg",
     "imageSha256": "35c5eb49fe9bb099eaf2ed7e5b13bb97f7645d448f4e43fae37fd70a0b27efdb",
@@ -43449,7 +43496,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "1da27bd56d4254bee282aac57b67c700a8fd8dc7b5b1f1e414781326952c6dab"
   },
   {
     "id": "met-cloud-049",
@@ -43481,7 +43529,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Purchase, Mr. and Mrs. Oscar Tang Gift, 1986",
     "image": "assets/patterns/met-42367.jpg",
-    "thumbnail": "assets/patterns/met-42367.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-42367.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DT8314.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DT8314.jpg",
     "imageSha256": "be5eb3912cfee32d4ed37a5cd0337ca28fad6274bb5e485f67400015837b0c99",
@@ -43522,7 +43570,8 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "28e34740d3b3955203b59a3127ea187a3716b15a8afd1534a622492c88a62919"
   },
   {
     "id": "met-cloud-050",
@@ -43554,7 +43603,7 @@
     "author": "馆方未列出具名作者",
     "credit": "Purchase, Mr. and Mrs. Oscar Tang Gift, 1986",
     "image": "assets/patterns/met-42367.jpg",
-    "thumbnail": "assets/patterns/met-42367.jpg",
+    "thumbnail": "assets/patterns/thumbnails/met-42367.webp",
     "imageUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DT8314.jpg",
     "thumbnailUrl": "https://images.metmuseum.org/CRDImages/as/web-large/DT8314.jpg",
     "imageSha256": "be5eb3912cfee32d4ed37a5cd0337ca28fad6274bb5e485f67400015837b0c99",
@@ -43595,6 +43644,7 @@
       "expertReviewed": false,
       "sourceLicense": "Public Domain / Open Access",
       "method": "The Met Collection API isPublicDomain=true and official image URL verified; image decoded during browser acceptance."
-    }
+    },
+    "thumbnailSha256": "28e34740d3b3955203b59a3127ea187a3716b15a8afd1534a622492c88a62919"
   }
 ]

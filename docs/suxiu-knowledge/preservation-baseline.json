@@ -1,7 +1,7 @@
 {
   "baseCommit": "f290c5e6c110c57013f5ce741f87f8d62d160e35",
   "sha256": {
-    "index.html": "85df06602a90def28c5d4ed609e49c1959085d1467ee6963e2a772a1deb3bddb",
+    "index.html": "871d7fb59ab0832a48a66242286f6d4c7ab505b912a7d146b6f92032c82236aa",
     "style.css": "cd8cd6d3c8afa70b286b274beaf1224be18b2bbde7ea17bb89d195031188c250",
     "pages.css": "01eea19b083861cba7196d6a71d964d6c9d70e90d9a97bfb1d692762876383c2",
     "assets/ui.js": "322c7387ebbacf38533cafbdb65c571043451d90724a359cdd478c2affebccb6",
@@ -12,7 +12,7 @@
     "content/cultural-knowledge.json": "fb562c1426a559486a8e359edc98f1b1b6e6d0ed72e74832a6cd9910cd299d0f",
     "content/sources.json": "46fd1dfb078789d48606d4ce0e4b1978814f355b77056ab5be70048eb14df0bd",
     "content/patterns.json": "5a9f5ab2a3471d46a0822bfdd2c1a4fe35ff90fde18c00e85a732671e298c922",
-    "content/products.json": "516ef6df04954d2d2e4fc2c65a1e52ae9ea3329cf4e354484ede87a58d2733ae",
+    "content/products.json": "5bdfd2464b14965bf25e3a6b40e02a1a3e75ab917d90582e47fafd9db5e0a1c8",
     "assets/ar-experience.css": "5bd8b0fb0bb9d66f04e06363ad05ad69758b07dfe2bf5675e7767ba8b00a0a8a",
     "assets/ar-experience.html": "4de0cd0a9865c6ab5919e019c6cee2c5d6161f3870df8711a23cfc024b6a7539",
     "assets/ar-experience.js": "2dc05fdfe49727c03062b05d488cd4fc294df05d11ae9703ac4e815d1e75995e",
@@ -45,7 +45,9 @@
     ".css",
     ".js",
     ".json",
-    ".cjs"
+    ".cjs",
+    ".svg",
+    ".md"
   ],
   "authorizedARRevision": {
     "baseCommit": "7abab4c37a0712790e944a2c5bef3a509f6db038",
