@@ -1,0 +1,35 @@
+name: Internal Copyright Source Evidence
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/software-copyright/2026-precheck/**'
+      - '.github/workflows/copyright-evidence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    name: Run tests and package unchanged source evidence
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact commit
+        uses: actions/checkout@v6
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate original source snapshots and SHA-256 manifests
+        run: node docs/software-copyright/2026-precheck/generate-source-evidence.mjs
+      - name: Run existing project unit tests
+        run: npm test
+      - name: Validate complete site build
+        run: npm run build
+      - name: Store internal source snapshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lihuaji-four-apps-original-source-evidence
+          path: _copyright_evidence_2026/
+          if-no-files-found: error
+          retention-days: 30
