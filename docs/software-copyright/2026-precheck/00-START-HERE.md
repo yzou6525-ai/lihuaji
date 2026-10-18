@@ -38,6 +38,27 @@
 **本目录是 AI 辅助生成的内部技术审计资料。不得把这些文字冒充完全由人撰写的正式申请文档，也不得通过人工改写来掩盖其真实生成事实。**
 
 参考：
-- https://www.ssia.org.cn/page87?article_id=2588 （2026新版签章页对比）
+- https://www.ssia.org.cn/page59?article_id=2588 （2026新版签章页对比）
 - https://www.mofcom.gov.cn/wggjk/art/2003/art_8ec93505d99b48b392e52ac38278c34d.html （《计算机软件著作权登记办法》）
 - https://www.ccopyright.com.cn （正式办理入口）
+
+## 已落实的可复核交付（2026-10-19）
+
+- [四项原始源码快照生成脚本](generate-source-evidence.mjs)：在 GitHub Actions 实际运行，复制源文件原始字节、不重命名不修饰，通过 SHA-256 记录路径、行数、版本，并区分主体代码 / 共享集成 / 内容数据。明确**不包含**第三方 vendor 源码，也**不是**四份独立可运行安装包。
+- [CI 自动核验与证据打包](https://github.com/yzou6525-ai/lihuaji/actions/workflows/copyright-evidence.yml)：每次本目录更新时执行 `npm test`、`npm run build`，将四套源码快照作为 GitHub Actions 产物提供下载。详情以实际运行页显示的状态为准。
+- 500—1300 汉字长度范围内的四份**事实核查用内部功能描述底稿**：
+  [图像转稿](01-factual-function-description.md)、
+  [故事创作](02-factual-function-description.md)、
+  [针迹实验室](03-factual-function-description.md)、
+  [AR 分层](04-factual-function-description.md)。
+  **这些是 AI 辅助写出的技术底稿，不得直接用于签署“未使用 AI 撰写文档或申请材料”的现行承诺。**
+- [16 张已存在的历史浏览器验证截图索引](05-available-screenshots.md)；详列缺失的图像转稿专属截图、故事完整过程记录和 AR 真实设备验证。
+
+## 取得源码证据 ZIP
+
+1. 打开 [Internal Copyright Source Evidence](https://github.com/yzou6525-ai/lihuaji/actions/workflows/copyright-evidence.yml)。
+2. 选择最近一次绿色 Success 运行。
+3. 在运行页面的 Artifacts 下载 `lihuaji-four-apps-original-source-evidence`。
+4. ZIP 内包含四个候选的 `original/` 原始源码、`MANIFEST.json`、`FILE-INDEX.md`，及 `CROSS-MODULE-REFERENCES.json` 的跨模块重复引用表。
+
+该产物属于内部审计证据，不是官方交存的 60 页源程序；受 GitHub Actions 产物保留期限限制。
