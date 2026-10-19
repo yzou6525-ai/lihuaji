@@ -33,8 +33,7 @@ for(const target of arTargets.slice(0,4)){
   if(new Set(target.layers.map(layer=>layer.src)).size!==6)throw Error('Featured AR layers must use six distinct assets: '+target.id);
   const depths=target.layers.map(layer=>layer.depth);
   if(depths[0]!==0||depths.some((depth,index)=>index>0&&depth-depths[index-1]<.1))throw Error('Featured AR layers need clear depth spacing: '+target.id);
-  const offsets=target.layers.map(layer=>layer.explodeOffset);
-  if(offsets.some(offset=>!offset||!Number.isFinite(offset.x)||!Number.isFinite(offset.y))||new Set(offsets.map(offset=>`${offset.x},${offset.y}`)).size<5)throw Error('Featured AR layers need authored lateral separation: '+target.id);
+  if(target.layers.some(layer=>layer.explodeOffset&&(Math.abs(layer.explodeOffset.x)>1e-6||Math.abs(layer.explodeOffset.y)>1e-6)))throw Error('Featured AR layers must remain on one shared central axis: '+target.id);
   if(target.presentation?.reliefDepth!==0)throw Error('Featured AR depth must come from separate layers, not fake side extrusion: '+target.id);
 }
 if(!fs.existsSync('assets/ar-assets/targets.mind'))throw Error('AR target database missing');

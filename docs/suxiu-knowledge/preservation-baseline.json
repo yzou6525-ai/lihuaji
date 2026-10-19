@@ -14,16 +14,16 @@
     "content/patterns.json": "5a9f5ab2a3471d46a0822bfdd2c1a4fe35ff90fde18c00e85a732671e298c922",
     "content/products.json": "5bdfd2464b14965bf25e3a6b40e02a1a3e75ab917d90582e47fafd9db5e0a1c8",
     "assets/ar-experience.css": "5bd8b0fb0bb9d66f04e06363ad05ad69758b07dfe2bf5675e7767ba8b00a0a8a",
-    "assets/ar-experience.html": "003dfc38f46c8fd40498274a68e0b79fc45bf416e8f2a33240afe787d1436f32",
-    "assets/ar-experience.js": "d879a5f3e3e98484fc109f82f6220b1495ec659cc24b71a0c13421cfa531bc9e",
+    "assets/ar-experience.html": "2e4b035ab0acdd6f6e85e0032746cf13d362d0d8d1b24c3fe0daf1334a66136c",
+    "assets/ar-experience.js": "78baf5f5120ecb402e918fbb0b8e423cdaadf8e3623edfcbb6bfebb9c177489a",
     "assets/ar/CraftOverlay.js": "6c077328b82677f02c15d6fc903b0e12add7ca13b1b137dc9b20e68da5b534b0",
-    "assets/ar/LayeredPattern.js": "211caa8c788ad03eb0a521cc1d4c7489c775a3b8b0a530ddbdaf493054f93f68",
+    "assets/ar/LayeredPattern.js": "8b35123fc513082cc8de94f1e30b177025285b372875b34e58abb8a134dad479",
     "assets/ar/svg-layers.js": "96203d27732a6494019c9e9502bfd35f22d2998f94db4a3c1669cdf0331face5",
     "assets/ar/TrackingState.js": "ebdb64ad18b52b66d53ac2ad3e41944e705562625d62dfc8dd5f7d54630e420d",
     "assets/ar/Tween.js": "f67fbb2d40076fca57641d10755d0aaad5dad0f9647c21d38310322655802376",
     "assets/ar-assets/lotus.png": "f8b2ba36d553bae2c214073eca78ef0cf6da05a4b6c051aa84fad92ba0324e59",
     "assets/ar-assets/product.jpg": "ed21581df7847e310accabdea6613ba8fc46f3bbdb103418414b65e85ba02029",
-    "assets/ar-assets/targets.json": "3dfc9ab8767ceef9eac191b8351c3e396616fdeb86aed0978118b9a899b9fa18",
+    "assets/ar-assets/targets.json": "9c358497bbe74a087cb80f0164699643aff8b639adbfe65277ef76f1e7bb64ab",
     "assets/ar-assets/targets.mind": "2175ef5b25128e8afe1577c49073ed8c4735b71c1db56453003e5e96a2385e1b",
     "assets/ar-assets/markers/pear-blossom.png": "087815b801de68764102d8fa9338016fa6fbfd551ef8767289e1772d83bba8ce",
     "assets/ar-assets/layers/pear-blossom/layer_00_base.png": "53025246fd2fea42e1e26b6447d423b84256b061b68c79839b587749bf40c351",
@@ -112,28 +112,64 @@
     ]
   },
   "authorizedARLayeredRevision": {
-    "baseCommit": "b3a7f256c69bc527e7afdfd2a6b85b8c775a916c",
-    "reason": "User-requested six independently authored AR planes for the four supplied pattern examples, separated laterally and in depth for a visible exploded view; existing site layout and Santao AR retained.",
+    "baseCommit": "0f84df52e2e8ae4dd76fd63f166c20509c4c2652",
+    "reason": "User clarified six AR layers must remain aligned on one central axis and move only along it, without lateral spread or individual twist; retained fixed oblique preview for depth visibility.",
     "files": [
       {
         "file": "assets/ar-experience.html",
-        "previousSha256": "4de0cd0a9865c6ab5919e019c6cee2c5d6161f3870df8711a23cfc024b6a7539",
-        "sha256": "003dfc38f46c8fd40498274a68e0b79fc45bf416e8f2a33240afe787d1436f32"
+        "previousSha256": "003dfc38f46c8fd40498274a68e0b79fc45bf416e8f2a33240afe787d1436f32",
+        "sha256": "be579523f2c447d8cc95a8ea0637f8f3d3a0b86297bcf91814cab26813ed9103"
       },
       {
         "file": "assets/ar-experience.js",
-        "previousSha256": "fdceb55a5b80e4f948bdf0dcadd03c1abc64a53146fff6b1b10d23d4930d4c45",
-        "sha256": "d879a5f3e3e98484fc109f82f6220b1495ec659cc24b71a0c13421cfa531bc9e"
+        "previousSha256": "d879a5f3e3e98484fc109f82f6220b1495ec659cc24b71a0c13421cfa531bc9e",
+        "sha256": "5ff470c50c4d49995867dbcdeeedc1703e3f33af6951b77bcee0da3f51ef59e5"
       },
       {
         "file": "assets/ar/LayeredPattern.js",
-        "previousSha256": "ea81e8693bb099a50145c2eed9d7cb7b69f3b6957afcb04b4152911faf5abe38",
-        "sha256": "211caa8c788ad03eb0a521cc1d4c7489c775a3b8b0a530ddbdaf493054f93f68"
+        "previousSha256": "211caa8c788ad03eb0a521cc1d4c7489c775a3b8b0a530ddbdaf493054f93f68",
+        "sha256": "8b35123fc513082cc8de94f1e30b177025285b372875b34e58abb8a134dad479"
       },
       {
         "file": "assets/ar-assets/targets.json",
-        "previousSha256": "4c9e1e9db084321f9f85c03576abb9cddc9fb4cf92c24f016669993773e6a638",
-        "sha256": "3dfc9ab8767ceef9eac191b8351c3e396616fdeb86aed0978118b9a899b9fa18"
+        "previousSha256": "3dfc9ab8767ceef9eac191b8351c3e396616fdeb86aed0978118b9a899b9fa18",
+        "sha256": "9c358497bbe74a087cb80f0164699643aff8b639adbfe65277ef76f1e7bb64ab"
+      }
+    ]
+  },
+  "authorizedARTutorialRevision": {
+    "baseCommit": "0f84df52e2e8ae4dd76fd63f166c20509c4c2652",
+    "reason": "User supplied the AR tutorial video. Followed its separate-layer assets and recognition-triggered staggered animation workflow; kept the six motifs aligned on one axis and omitted the tutorial rotation example per the user’s explicit visual requirement.",
+    "files": [
+      {
+        "file": "assets/ar-experience.html",
+        "previousSha256": "003dfc38f46c8fd40498274a68e0b79fc45bf416e8f2a33240afe787d1436f32",
+        "sha256": "2e4b035ab0acdd6f6e85e0032746cf13d362d0d8d1b24c3fe0daf1334a66136c"
+      },
+      {
+        "file": "assets/ar-experience.js",
+        "previousSha256": "d879a5f3e3e98484fc109f82f6220b1495ec659cc24b71a0c13421cfa531bc9e",
+        "sha256": "78baf5f5120ecb402e918fbb0b8e423cdaadf8e3623edfcbb6bfebb9c177489a"
+      },
+      {
+        "file": "assets/ar/LayeredPattern.js",
+        "previousSha256": "211caa8c788ad03eb0a521cc1d4c7489c775a3b8b0a530ddbdaf493054f93f68",
+        "sha256": "8b35123fc513082cc8de94f1e30b177025285b372875b34e58abb8a134dad479"
+      },
+      {
+        "file": "assets/ar-assets/targets.json",
+        "previousSha256": "3dfc9ab8767ceef9eac191b8351c3e396616fdeb86aed0978118b9a899b9fa18",
+        "sha256": "9c358497bbe74a087cb80f0164699643aff8b639adbfe65277ef76f1e7bb64ab"
+      },
+      {
+        "file": "docs/ar-layered/README.md",
+        "previousSha256": "51a273d3680d7ca35e00a2c5b5a25d263254a52aefd73e36105a4b7e216142e7",
+        "sha256": "e6742657749e750adfd5050bedb10384ff1ced2a814e29165e2e4a37a17aebd7"
+      },
+      {
+        "file": "scripts/ar-acceptance.cjs",
+        "previousSha256": "bfd3491afc82f4f9a13e69c07062b0490981068539766c8968d8616bf80a1e6d",
+        "sha256": "dc83f235988688428de51dc61ec52fe5321db7432c4d0967276d214f7b776094"
       }
     ]
   }

@@ -29,56 +29,32 @@
       {
         "src": "ar-assets/layers/caisson-sui/layer_01_rear-frame.png",
         "name": "藻井后框",
-        "depth": 0,
-        "explodeOffset": {
-          "x": 0,
-          "y": -0.22
-        }
+        "depth": 0
       },
       {
         "src": "ar-assets/layers/caisson-sui/layer_02_outer-ornaments.png",
         "name": "外侧卷叶与角花",
-        "depth": 0.125,
-        "explodeOffset": {
-          "x": 0.205,
-          "y": -0.118
-        }
+        "depth": 0.125
       },
       {
         "src": "ar-assets/layers/caisson-sui/layer_03_main-petals.png",
         "name": "蓝红主瓣",
-        "depth": 0.25,
-        "explodeOffset": {
-          "x": 0.205,
-          "y": 0.118
-        }
+        "depth": 0.25
       },
       {
         "src": "ar-assets/layers/caisson-sui/layer_04_jade-interleaves.png",
         "name": "青绿间饰",
-        "depth": 0.375,
-        "explodeOffset": {
-          "x": 0,
-          "y": 0.22
-        }
+        "depth": 0.375
       },
       {
         "src": "ar-assets/layers/caisson-sui/layer_05_center-rays.png",
         "name": "中心放射花心",
-        "depth": 0.5,
-        "explodeOffset": {
-          "x": -0.205,
-          "y": 0.118
-        }
+        "depth": 0.5
       },
       {
         "src": "ar-assets/layers/caisson-sui/layer_06_pearl-crescents.png",
         "name": "珍珠弧饰",
-        "depth": 0.625,
-        "explodeOffset": {
-          "x": -0.205,
-          "y": -0.118
-        }
+        "depth": 0.625
       }
     ]
   },
@@ -112,56 +88,32 @@
       {
         "src": "ar-assets/layers/tuanshan-window-qing/layer_01_walnut-medallion.png",
         "name": "木色圆形底盘",
-        "depth": 0,
-        "explodeOffset": {
-          "x": 0,
-          "y": -0.22
-        }
+        "depth": 0
       },
       {
         "src": "ar-assets/layers/tuanshan-window-qing/layer_02_gem-rim.png",
         "name": "鎏金宝石边框",
-        "depth": 0.125,
-        "explodeOffset": {
-          "x": 0.205,
-          "y": -0.118
-        }
+        "depth": 0.125
       },
       {
         "src": "ar-assets/layers/tuanshan-window-qing/layer_03_clover-openings.png",
         "name": "四瓣窗芯框",
-        "depth": 0.25,
-        "explodeOffset": {
-          "x": 0.205,
-          "y": 0.118
-        }
+        "depth": 0.25
       },
       {
         "src": "ar-assets/layers/tuanshan-window-qing/layer_04_blue-rosette.png",
         "name": "蓝色四瓣团花",
-        "depth": 0.375,
-        "explodeOffset": {
-          "x": 0,
-          "y": 0.22
-        }
+        "depth": 0.375
       },
       {
         "src": "ar-assets/layers/tuanshan-window-qing/layer_05_ivory-blossoms.png",
         "name": "四方象牙白小花",
-        "depth": 0.5,
-        "explodeOffset": {
-          "x": -0.205,
-          "y": 0.118
-        }
+        "depth": 0.5
       },
       {
         "src": "ar-assets/layers/tuanshan-window-qing/layer_06_center-boss.png",
         "name": "中心花饰",
-        "depth": 0.625,
-        "explodeOffset": {
-          "x": -0.205,
-          "y": -0.118
-        }
+        "depth": 0.625
       }
     ]
   },
@@ -195,56 +147,32 @@
       {
         "src": "ar-assets/layers/haitang-window-ming/layer_01_jade-backplate.png",
         "name": "青绿海棠后层",
-        "depth": 0,
-        "explodeOffset": {
-          "x": 0,
-          "y": -0.22
-        }
+        "depth": 0
       },
       {
         "src": "ar-assets/layers/haitang-window-ming/layer_02_navy-frame.png",
         "name": "深蓝海棠内框",
-        "depth": 0.125,
-        "explodeOffset": {
-          "x": 0.205,
-          "y": -0.118
-        }
+        "depth": 0.125
       },
       {
         "src": "ar-assets/layers/haitang-window-ming/layer_03_turquoise-lobes.png",
         "name": "四向青绿花瓣",
-        "depth": 0.25,
-        "explodeOffset": {
-          "x": 0.205,
-          "y": 0.118
-        }
+        "depth": 0.25
       },
       {
         "src": "ar-assets/layers/haitang-window-ming/layer_04_blue-inner-petals.png",
         "name": "蓝色内瓣与细边",
-        "depth": 0.375,
-        "explodeOffset": {
-          "x": 0,
-          "y": 0.22
-        }
+        "depth": 0.375
       },
       {
         "src": "ar-assets/layers/haitang-window-ming/layer_05_coral-inlays.png",
         "name": "珊瑚色花芯饰片",
-        "depth": 0.5,
-        "explodeOffset": {
-          "x": -0.205,
-          "y": 0.118
-        }
+        "depth": 0.5
       },
       {
         "src": "ar-assets/layers/haitang-window-ming/layer_06_center-jewels.png",
         "name": "中心宝石与角饰",
-        "depth": 0.625,
-        "explodeOffset": {
-          "x": -0.205,
-          "y": -0.118
-        }
+        "depth": 0.625
       }
     ]
   },
@@ -278,56 +206,32 @@
       {
         "src": "ar-assets/layers/pipa-ornament-tang/layer_01_scalloped-ground.png",
         "name": "团花深色底层",
-        "depth": 0,
-        "explodeOffset": {
-          "x": 0,
-          "y": -0.22
-        }
+        "depth": 0
       },
       {
         "src": "ar-assets/layers/pipa-ornament-tang/layer_02_gold-quatrefoil.png",
         "name": "金色四向外框",
-        "depth": 0.125,
-        "explodeOffset": {
-          "x": 0.205,
-          "y": -0.118
-        }
+        "depth": 0.125
       },
       {
         "src": "ar-assets/layers/pipa-ornament-tang/layer_03_jade-petals.png",
         "name": "青绿主瓣",
-        "depth": 0.25,
-        "explodeOffset": {
-          "x": 0.205,
-          "y": 0.118
-        }
+        "depth": 0.25
       },
       {
         "src": "ar-assets/layers/pipa-ornament-tang/layer_04_dark-petals.png",
         "name": "深色套瓣",
-        "depth": 0.375,
-        "explodeOffset": {
-          "x": 0,
-          "y": 0.22
-        }
+        "depth": 0.375
       },
       {
         "src": "ar-assets/layers/pipa-ornament-tang/layer_05_filigree-heart.png",
         "name": "中心花饰与金线",
-        "depth": 0.5,
-        "explodeOffset": {
-          "x": -0.205,
-          "y": 0.118
-        }
+        "depth": 0.5
       },
       {
         "src": "ar-assets/layers/pipa-ornament-tang/layer_06_corner-rosettes.png",
         "name": "四角团花与宝石",
-        "depth": 0.625,
-        "explodeOffset": {
-          "x": -0.205,
-          "y": -0.118
-        }
+        "depth": 0.625
       }
     ]
   },

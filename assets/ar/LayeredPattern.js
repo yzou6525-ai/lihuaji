@@ -34,8 +34,7 @@ export class LayeredPattern {
         const mask=document.createElement('canvas');mask.width=dimensions[0];mask.height=dimensions[1];
         const ctx=mask.getContext('2d',{willReadFrequently:true});ctx.drawImage(texture.image,0,0);
         let pixels=null;try{const rgba=ctx.getImageData(0,0,...dimensions).data;pixels=new Uint8Array(dimensions[0]*dimensions[1]);for(let p=0;p<pixels.length;p++)pixels[p]=rgba[p*4+3];}catch{}
-        const authoredOffset=definition.explodeOffset||{};
-        this.entries.push({mesh,definition,index,depth:Number.isFinite(definition.depth)?definition.depth:index*.012,offset:{x:Number.isFinite(authoredOffset.x)?authoredOffset.x:0,y:Number.isFinite(authoredOffset.y)?authoredOffset.y:0},mask:{pixels,width:dimensions[0],height:dimensions[1]}});
+        this.entries.push({mesh,definition,index,depth:Number.isFinite(definition.depth)?definition.depth:index*.012,mask:{pixels,width:dimensions[0],height:dimensions[1]}});
         this.group.add(mesh);
       }catch(error){texture?.dispose();if(generation===this.generation&&!this.disposed)this.onWarning('部分图层未能加载：'+(definition.name||'未命名图层'));}
     }
@@ -51,38 +50,36 @@ export class LayeredPattern {
     if(!this.entries.length||this.disposed)return;
     this.stopTweens();this.expanded=true;this.effects?.setExpanded(true);this.selected=-1;this.state='playing';this.playCount++;
     this.entries.forEach((entry,i)=>{
-      const {mesh,offset}=entry,target=entry.depth*this.amount,spreadX=offset.x*this.amount,spreadY=offset.y*this.amount;
-      mesh.position.set(0,0,0);mesh.rotation.z=0;mesh.scale.setScalar(i? .93:1);mesh.material.opacity=i?.2:1;
+      const {mesh}=entry,target=entry.depth*this.amount;
+      mesh.position.set(0,0,0);mesh.rotation.set(0,0,0);mesh.scale.setScalar(i? .93:1);mesh.material.opacity=i?.2:1;
       if(!i){
-        if(this.presentation.animateMain){mesh.position.set(-spreadX*.45,-spreadY*.45,target-.075);mesh.scale.setScalar(.88);mesh.material.opacity=.28;this.tweens.push(animate(0,1,this.reducedMotion?0:880,(_,t)=>{const eased=easeOutBack(t);mesh.position.set(-spreadX*.45+spreadX*eased,-spreadY*.45+spreadY*eased,target-.075*(1-eased));mesh.scale.setScalar(.88+.12*t);mesh.material.opacity=.28+.72*Math.min(1,t*1.65);},()=>{mesh.position.set(spreadX,spreadY,target);mesh.scale.setScalar(1);mesh.material.opacity=1;},0,{manual:true,start:now}));}
-        else mesh.position.set(spreadX,spreadY,target);
+        if(this.presentation.animateMain){mesh.position.z=target-.075;mesh.scale.setScalar(.88);mesh.material.opacity=.28;this.tweens.push(animate(0,1,this.reducedMotion?0:880,(_,t)=>{const eased=easeOutBack(t);mesh.position.z=target-.075*(1-eased);mesh.scale.setScalar(.88+.12*t);mesh.material.opacity=.28+.72*Math.min(1,t*1.65);},()=>{mesh.position.set(0,0,target);mesh.scale.setScalar(1);mesh.material.opacity=1;},0,{manual:true,start:now}));}
+        else mesh.position.z=target;
         return;
       }
-      const twist=(i%2?1:-1)*(1+(i%3)*.35)*Math.PI/180;
       this.tweens.push(animate(0,1,this.reducedMotion?0:680,(_,t)=>{
-        const eased=easeOutBack(t);mesh.position.set(spreadX*eased,spreadY*eased,target*eased);
+        mesh.position.z=target*easeOutBack(t);
         mesh.scale.setScalar(t<.7?.93+.105*(1-(1-t/.7)**3):1.035-.035*((t-.7)/.3));
-        mesh.rotation.z=twist*Math.sin(Math.PI*t);mesh.material.opacity=.2+.8*Math.min(1,t*1.8);
-      },()=>{mesh.position.set(spreadX,spreadY,target);mesh.scale.setScalar(1);mesh.rotation.z=0;mesh.material.opacity=1;},this.reducedMotion?0:i*125,{manual:true,start:now}));
+        mesh.material.opacity=.2+.8*Math.min(1,t*1.8);
+      },()=>{mesh.position.set(0,0,target);mesh.scale.setScalar(1);mesh.rotation.set(0,0,0);mesh.material.opacity=1;},this.reducedMotion?0:i*125,{manual:true,start:now}));
     });
     this.update(now);
   }
   collapse(now=performance.now()){
     this.stopTweens();this.expanded=false;this.effects?.setExpanded(false);this.selected=-1;this.state='collapsing';
     this.entries.forEach(({mesh})=>{
-      const position=mesh.position.clone(),scale=mesh.scale.x,opacity=mesh.material.opacity,rotation=mesh.rotation.z;
-      this.tweens.push(animate(0,1,this.reducedMotion?0:320,t=>{mesh.position.copy(position).multiplyScalar(1-t);mesh.scale.setScalar(scale+(1-scale)*t);mesh.rotation.z=rotation*(1-t);mesh.material.opacity=opacity+(1-opacity)*t;},()=>{mesh.position.set(0,0,0);},0,{manual:true,start:now,easing:easeInOutCubic}));
+      const z=mesh.position.z,scale=mesh.scale.x,opacity=mesh.material.opacity;
+      this.tweens.push(animate(0,1,this.reducedMotion?0:320,t=>{mesh.position.set(0,0,z*(1-t));mesh.scale.setScalar(scale+(1-scale)*t);mesh.rotation.set(0,0,0);mesh.material.opacity=opacity+(1-opacity)*t;},()=>{mesh.position.set(0,0,0);},0,{manual:true,start:now,easing:easeInOutCubic}));
     });this.update(now);
   }
   setExplodeAmount(value){this.amount=Math.min(3,Math.max(0,Number(value)||0));if(this.expanded)this.transitionSelection();}
   transitionSelection(){
     this.stopTweens();const now=performance.now();
-    this.entries.forEach(({mesh,depth,offset},i)=>{
-      const position=mesh.position.clone(),opacity=mesh.material.opacity;
-      const spread=this.expanded,offsetX=spread?offset.x*this.amount:0,offsetY=spread?offset.y*this.amount:0;
-      const targetZ=(spread?depth*this.amount:0)+(i===this.selected?.018:0),alpha=this.selected<0||this.selected===i?1:.15;
-      mesh.scale.setScalar(1);mesh.rotation.z=0;
-      this.tweens.push(animate(0,1,this.reducedMotion?0:250,t=>{mesh.position.set(position.x+(offsetX-position.x)*t,position.y+(offsetY-position.y)*t,position.z+(targetZ-position.z)*t);mesh.material.opacity=opacity+(alpha-opacity)*t;},()=>{mesh.position.set(offsetX,offsetY,targetZ);mesh.material.opacity=alpha;},0,{manual:true,start:now}));
+    this.entries.forEach(({mesh,depth},i)=>{
+      const z=mesh.position.z,opacity=mesh.material.opacity;
+      const targetZ=(this.expanded?depth*this.amount:0)+(i===this.selected?.018:0),alpha=this.selected<0||this.selected===i?1:.15;
+      mesh.scale.setScalar(1);mesh.rotation.set(0,0,0);
+      this.tweens.push(animate(0,1,this.reducedMotion?0:250,t=>{mesh.position.set(0,0,z+(targetZ-z)*t);mesh.material.opacity=opacity+(alpha-opacity)*t;},()=>{mesh.position.set(0,0,targetZ);mesh.material.opacity=alpha;},0,{manual:true,start:now}));
     });
   }
   highlightLayer(index){if(!this.entries[index])return;this.selected=index;this.transitionSelection();}
