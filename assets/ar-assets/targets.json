@@ -1,5 +1,49 @@
 [
   {
+    "id": "caisson-sui",
+    "name": "隋 · 莫高窟第401窟藻井",
+    "image": "ar-assets/markers/caisson-sui.png",
+    "widthMeters": 0.16,
+    "lesson": null,
+    "credit": "素材来源：用户提供并确认可用于本项目；AI辅助清理并重绘为 AR 主纹。题名沿用参考图注释，历史归属未独立考证。",
+    "assetProcessing": {"method": "ai-assisted redraw and cleanup from user-provided screenshot; not pixel-exact extraction", "removed": ["screenshot labels", "watermark", "black surround", "inset photo"], "captionStatus": "transcribed from supplied image; historical attribution not independently verified"},
+    "presentation": {"ornament": true, "reliefDepth": 0.018, "reliefSteps": 6, "animateMain": true, "haloSeed": 11},
+    "layers": [{"src": "ar-assets/examples/caisson-sui.png", "name": "藻井主纹浮雕", "depth": 0}]
+  },
+  {
+    "id": "tuanshan-window-qing",
+    "name": "清 · 团山民居木雕窗格",
+    "image": "ar-assets/markers/tuanshan-window-qing.png",
+    "widthMeters": 0.16,
+    "lesson": null,
+    "credit": "素材来源：用户提供并确认可用于本项目；AI辅助清理并重绘为 AR 主纹。题名沿用参考图注释，历史归属未独立考证。",
+    "assetProcessing": {"method": "ai-assisted redraw and cleanup from user-provided screenshot; not pixel-exact extraction", "removed": ["screenshot labels", "watermark", "black surround", "inset photo"], "captionStatus": "transcribed from supplied image; historical attribution not independently verified"},
+    "presentation": {"ornament": true, "reliefDepth": 0.022, "reliefSteps": 7, "animateMain": true, "haloSeed": 23},
+    "layers": [{"src": "ar-assets/examples/tuanshan-window-qing.png", "name": "窗格团花浮雕", "depth": 0}]
+  },
+  {
+    "id": "haitang-window-ming",
+    "name": "明 · 拙政园海棠纹漏窗",
+    "image": "ar-assets/markers/haitang-window-ming.png",
+    "widthMeters": 0.16,
+    "lesson": null,
+    "credit": "素材来源：用户提供并确认可用于本项目；AI辅助清理并重绘为 AR 主纹。题名沿用参考图注释，历史归属未独立考证。",
+    "assetProcessing": {"method": "ai-assisted redraw and cleanup from user-provided screenshot; not pixel-exact extraction", "removed": ["screenshot labels", "watermark", "black surround", "inset photo"], "captionStatus": "transcribed from supplied image; historical attribution not independently verified"},
+    "presentation": {"ornament": true, "reliefDepth": 0.02, "reliefSteps": 7, "animateMain": true, "haloSeed": 37},
+    "layers": [{"src": "ar-assets/examples/haitang-window-ming.png", "name": "海棠窗纹浮雕", "depth": 0}]
+  },
+  {
+    "id": "pipa-ornament-tang",
+    "name": "唐 · 紫檀木画槽琵琶纹样",
+    "image": "ar-assets/markers/pipa-ornament-tang.png",
+    "widthMeters": 0.16,
+    "lesson": null,
+    "credit": "素材来源：用户提供并确认可用于本项目；AI辅助清理并重绘为 AR 主纹。题名沿用参考图注释，历史归属未独立考证。",
+    "assetProcessing": {"method": "ai-assisted redraw and cleanup from user-provided screenshot; not pixel-exact extraction", "removed": ["screenshot labels", "watermark", "black surround", "inset photo"], "captionStatus": "transcribed from supplied image; historical attribution not independently verified"},
+    "presentation": {"ornament": true, "reliefDepth": 0.024, "reliefSteps": 8, "animateMain": true, "haloSeed": 53},
+    "layers": [{"src": "ar-assets/examples/pipa-ornament-tang.png", "name": "琵琶团花浮雕", "depth": 0}]
+  },
+  {
     "id": "embroidered-eye-mask",
     "name": "苏绣眼罩礼盒",
     "image": "ar-assets/product.jpg",
@@ -20,17 +64,20 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   {
-    "id": "pear-blossom", "name": "梨花 · 一枝春", "image": "ar-assets/markers/pear-blossom.png",
-    "widthMeters": 0.16, "lesson": null,
+    "id": "pear-blossom",
+    "name": "梨花 · 一枝春",
+    "image": "ar-assets/markers/pear-blossom.png",
+    "widthMeters": 0.16,
+    "lesson": null,
     "credit": "梨花季 · AI辅助原创数字构图，非馆藏图像或真实绣品扫描；散套针工艺说明链接项目官方来源核验知识库。",
-    "craftExperiences": [{"id":"santao-pear-petal","layerIndex":4,"knowledgeId":"stitch-santao","hotspot":{"u":0.3564453125,"v":0.67578125,"radius":0.055},"transform":{"x":-0.1435546875,"y":0.17578125,"z":0.006,"scale":0.00155,"rotationZ":1.6964600329}}],
+    "craftExperiences": [{"id": "santao-pear-petal", "layerIndex": 4, "knowledgeId": "stitch-santao", "hotspot": {"u": 0.3564453125, "v": 0.67578125, "radius": 0.055}, "transform": {"x": -0.1435546875, "y": 0.17578125, "z": 0.006, "scale": 0.00155, "rotationZ": 1.6964600329}}],
     "layers": [
-      {"src":"ar-assets/layers/pear-blossom/layer_00_base.png","name":"底稿","depth":0},
-      {"src":"ar-assets/layers/pear-blossom/layer_01_branch.png","name":"枝干","depth":0.03},
-      {"src":"ar-assets/layers/pear-blossom/layer_02_leaf.png","name":"叶片","depth":0.06},
-      {"src":"ar-assets/layers/pear-blossom/layer_03_petals_back.png","name":"后层花瓣","depth":0.09},
-      {"src":"ar-assets/layers/pear-blossom/layer_04_petals_front.png","name":"前层花瓣","depth":0.12},
-      {"src":"ar-assets/layers/pear-blossom/layer_05_stamen.png","name":"花蕊","depth":0.15}
+      {"src": "ar-assets/layers/pear-blossom/layer_00_base.png", "name": "底稿", "depth": 0},
+      {"src": "ar-assets/layers/pear-blossom/layer_01_branch.png", "name": "枝干", "depth": 0.03},
+      {"src": "ar-assets/layers/pear-blossom/layer_02_leaf.png", "name": "叶片", "depth": 0.06},
+      {"src": "ar-assets/layers/pear-blossom/layer_03_petals_back.png", "name": "后层花瓣", "depth": 0.09},
+      {"src": "ar-assets/layers/pear-blossom/layer_04_petals_front.png", "name": "前层花瓣", "depth": 0.12},
+      {"src": "ar-assets/layers/pear-blossom/layer_05_stamen.png", "name": "花蕊", "depth": 0.15}
     ]
   }
 ]

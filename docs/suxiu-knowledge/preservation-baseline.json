@@ -15,16 +15,16 @@
     "content/products.json": "5bdfd2464b14965bf25e3a6b40e02a1a3e75ab917d90582e47fafd9db5e0a1c8",
     "assets/ar-experience.css": "5bd8b0fb0bb9d66f04e06363ad05ad69758b07dfe2bf5675e7767ba8b00a0a8a",
     "assets/ar-experience.html": "4de0cd0a9865c6ab5919e019c6cee2c5d6161f3870df8711a23cfc024b6a7539",
-    "assets/ar-experience.js": "2dc05fdfe49727c03062b05d488cd4fc294df05d11ae9703ac4e815d1e75995e",
+    "assets/ar-experience.js": "fdceb55a5b80e4f948bdf0dcadd03c1abc64a53146fff6b1b10d23d4930d4c45",
     "assets/ar/CraftOverlay.js": "6c077328b82677f02c15d6fc903b0e12add7ca13b1b137dc9b20e68da5b534b0",
-    "assets/ar/LayeredPattern.js": "146a91ac1ae05f05c485653aa6b7e69f3cc23c0130b89ba75162be62a0832038",
+    "assets/ar/LayeredPattern.js": "ea81e8693bb099a50145c2eed9d7cb7b69f3b6957afcb04b4152911faf5abe38",
     "assets/ar/svg-layers.js": "96203d27732a6494019c9e9502bfd35f22d2998f94db4a3c1669cdf0331face5",
     "assets/ar/TrackingState.js": "ebdb64ad18b52b66d53ac2ad3e41944e705562625d62dfc8dd5f7d54630e420d",
     "assets/ar/Tween.js": "f67fbb2d40076fca57641d10755d0aaad5dad0f9647c21d38310322655802376",
     "assets/ar-assets/lotus.png": "f8b2ba36d553bae2c214073eca78ef0cf6da05a4b6c051aa84fad92ba0324e59",
     "assets/ar-assets/product.jpg": "ed21581df7847e310accabdea6613ba8fc46f3bbdb103418414b65e85ba02029",
-    "assets/ar-assets/targets.json": "f7e8ba023694728b1d2e9f74ad6ec2153bb235a694e056d27346ea9facfb9ba4",
-    "assets/ar-assets/targets.mind": "4f1d11dcc9d3b07dbe66092f7e94e4ab2b04595eba0310b898f621ab3875c1b8",
+    "assets/ar-assets/targets.json": "4c9e1e9db084321f9f85c03576abb9cddc9fb4cf92c24f016669993773e6a638",
+    "assets/ar-assets/targets.mind": "2175ef5b25128e8afe1577c49073ed8c4735b71c1db56453003e5e96a2385e1b",
     "assets/ar-assets/markers/pear-blossom.png": "087815b801de68764102d8fa9338016fa6fbfd551ef8767289e1772d83bba8ce",
     "assets/ar-assets/layers/pear-blossom/layer_00_base.png": "53025246fd2fea42e1e26b6447d423b84256b061b68c79839b587749bf40c351",
     "assets/ar-assets/layers/pear-blossom/layer_00_base.svg": "42c0637888b22f5e0a7d20166993b68efa9a480437a7fc5ca4a8495eaddb2420",
@@ -82,6 +82,32 @@
         "file": "assets/ar-assets/targets.json",
         "previousSha256": "764fb02670f9691ca3f4dff4d0e4b77735cc7863735be4d73f691a619e3c784b",
         "sha256": "f7e8ba023694728b1d2e9f74ad6ec2153bb235a694e056d27346ea9facfb9ba4"
+      }
+    ]
+  },
+  "authorizedARFollowupRevision": {
+    "baseCommit": "998b523",
+    "reason": "Add four user-authorized single-pattern AR examples while keeping the existing layout and Santao pear experience.",
+    "files": [
+      {
+        "file": "assets/ar-experience.js",
+        "previousSha256": "2dc05fdfe49727c03062b05d488cd4fc294df05d11ae9703ac4e815d1e75995e",
+        "sha256": "fdceb55a5b80e4f948bdf0dcadd03c1abc64a53146fff6b1b10d23d4930d4c45"
+      },
+      {
+        "file": "assets/ar/LayeredPattern.js",
+        "previousSha256": "146a91ac1ae05f05c485653aa6b7e69f3cc23c0130b89ba75162be62a0832038",
+        "sha256": "ea81e8693bb099a50145c2eed9d7cb7b69f3b6957afcb04b4152911faf5abe38"
+      },
+      {
+        "file": "assets/ar-assets/targets.json",
+        "previousSha256": "f7e8ba023694728b1d2e9f74ad6ec2153bb235a694e056d27346ea9facfb9ba4",
+        "sha256": "4c9e1e9db084321f9f85c03576abb9cddc9fb4cf92c24f016669993773e6a638"
+      },
+      {
+        "file": "assets/ar-assets/targets.mind",
+        "previousSha256": "4f1d11dcc9d3b07dbe66092f7e94e4ab2b04595eba0310b898f621ab3875c1b8",
+        "sha256": "2175ef5b25128e8afe1577c49073ed8c4735b71c1db56453003e5e96a2385e1b"
       }
     ]
   }

@@ -10,8 +10,8 @@ async function main(){
  const response=await fetch('./ar-assets/targets.json');if(!response.ok)throw Error('纹样目录暂未加载，请刷新重试。');
  const targets=await response.json();if(!targets.length)throw Error('没有可用的纹样。');
  const baseTargetCount=targets.length;let customIndex=-1;
- const requested=new URLSearchParams(location.search).get('target');
- let targetIndex=requested===null?Math.max(0,targets.findIndex(t=>t.id==='pear-blossom')):Math.min(targets.length-1,Math.max(0,Math.floor(Number(requested)||0)));
+ const requested=new URLSearchParams(location.search).get('target'),ornamentIndex=Math.max(0,targets.findIndex(t=>t.id==='caisson-sui'));
+ let targetIndex=requested===null?ornamentIndex:Math.min(targets.length-1,Math.max(0,Math.floor(Number(requested)||0)));
  let stream=null,controller=null,alive=true,epoch=0,mode='preview',found=false,consent=false,xrSession=null,hitSource=null,referenceSpace=null;
  let layered=null,visualIndex=-1,visualEpoch=0,pendingVisual=-1,view='appreciate',collapseDeadline=0,inputWidth=800,inputHeight=600,busy=false,drag=null;
  let santao=null,santaoEpoch=0,santaoLoading=false,lastSantao=null,stitchData=null;
@@ -70,7 +70,7 @@ async function main(){
  function showCraft(index){if(eligible()&&layered.entries[index]===petalEntry())overlay.showSantao(startSantao);else overlay.show(layered.entries[index]);}
  function visibility(){if(document.hidden)santao?.pause();}document.addEventListener('visibilitychange',visibility);
  function status(text,detected=found){$('#hint').textContent=text;post({type:'status',mode,detected,targetIndex,text});}
- function metadata(index){const data=targets[index];$('#pattern-title').textContent=data.name;$('#target').value=String(index);$('#marker').src=data.image;$('#marker').alt=data.name+'识别卡';$('#marker-download').href=data.image;$('#marker-download').download=data.id+'-识别卡'+(data.image.endsWith('.jpg')?'.jpg':'.png');$('#credit').textContent=data.credit||'';}
+ function metadata(index){const data=targets[index];$('#pattern-title').textContent=data.name;$('#target').value=String(index);$('#marker').src=data.image;$('#marker').alt=data.name+'识别卡';$('#marker-download').href=data.image;$('#marker-download').download=data.id+'-识别卡.'+(data.image.match(/\.(\w+)$/)?.[1]||'png');$('#credit').textContent=data.credit||'';}
  function updateToggle(){$('#toggle-layers').textContent=layered?.expanded?'收拢':'展开';}
  function showLayers(){const list=$('#layer-list');list.replaceChildren();for(const [i,entry] of (layered?.entries||[]).entries()){const b=document.createElement('button');b.textContent=entry.definition.name||'图层';b.dataset.layer=String(i);b.setAttribute('aria-pressed','false');b.onclick=()=>{if(santao||santaoLoading)return;setView('craft');selectLayer(i);};list.append(b);}list.hidden=view==='appreciate';}
  function selectLayer(index){if(!layered||santao||santaoLoading)return;if(index<0){layered.clearHighlight();overlay.hide();}else{layered.highlightLayer(index);showCraft(index);}document.querySelectorAll('[data-layer]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.layer)===index)));}
@@ -102,7 +102,7 @@ async function main(){
  function closeInput(){exitSantao();epoch++;collapseDeadline=0;delete document.body.dataset.matched;tracking.reset();controller?.stopProcessVideo();controller?.dispose();controller?.worker?.terminate();controller=null;stream?.getTracks().forEach(t=>t.stop());stream=null;$('#camera').pause();$('#camera').srcObject=null;$('#camera').style.display='none';found=false;}
  function preview({open=true}={}){
    if(xrSession){xrSession.end();return;}closeInput();mode='preview';anchor.matrixAutoUpdate=true;anchor.position.set(0,0,0);anchor.quaternion.identity();anchor.scale.setScalar(1);anchor.visible=true;content.rotation.set(-.2,view==='appreciate'?-.22:-.55,0);camera.position.set(0,0,2.15);camera.quaternion.identity();camera.fov=40;camera.near=.01;camera.far=100;camera.updateProjectionMatrix();resize();
-   if(open)layered?.playExplosion();updateToggle();$('#badge').textContent='3D 预览 · 摄像头未开启';status(layered?'拖动旋转，欣赏梨花逐层浮起；也可用示例图片验证识别。':'拖动旋转绣品。针线动作用于示意，真实针法请查看教学资料。',false);
+   if(open)layered?.playExplosion();updateToggle();$('#badge').textContent='3D 预览 · 摄像头未开启';status(layered?'拖动旋转，欣赏纹样浮雕与金色光点；也可用示例图片验证识别。':'拖动旋转绣品。针线动作用于示意，真实针法请查看教学资料。',false);
  }
  async function setupController(width,height,input,current=epoch){
    const {Controller}=await import('./vendor/mindar/mindar-image.prod.js');if(!alive||current!==epoch)return null;
@@ -110,7 +110,7 @@ async function main(){
    const ctl=new Controller({inputWidth:width,inputHeight:height,warmupTolerance:3,missTolerance:2,maxTrack:1,onUpdate:data=>{
      if(current!==epoch||data.type!=='updateMatrix'||!targets[data.targetIndex])return;
      const detected=data.worldMatrix!==null;
-     const displayedIndex=targetIndex===customIndex&&data.targetIndex===2?customIndex:data.targetIndex;
+     const displayedIndex=targetIndex===customIndex&&data.targetIndex===ornamentIndex?customIndex:data.targetIndex;
      if(detected){if(tracking.target!==displayedIndex&&visualIndex!==displayedIndex&&pendingVisual!==displayedIndex){if(layered)layered.group.visible=false;legacy.visible=false;}
        anchor.matrix.fromArray(data.worldMatrix).multiply(postMatrices[data.targetIndex]);anchor.visible=true;content.rotation.set(0,0,0);targetIndex=displayedIndex;}
      tracking.observe(displayedIndex,detected,performance.now());
@@ -158,9 +158,9 @@ async function main(){
  async function importGenerated(data){
    const png=s=>typeof s==='string'&&s.length<2500000&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(s);
    if(!data||!Array.isArray(data.layers)||data.layers.length!==5||!data.layers.every(l=>png(l.src))||!png(data.artworkImage))throw Error('作品图层数据无效');
-   preview({open:false});const definition={id:'my-story',name:String(data.name||'我的故事纹样').slice(0,70),image:targets[2].image,trackingIndex:2,widthMeters:.16,artworkImage:data.artworkImage,credit:'此作品使用梨花识别卡作为定位载体，不是对生成图案本身的识别。五层为当代构图示意，真实工艺资料待补充。',layers:data.layers.map((l,i)=>({name:String(l.name).slice(0,30),src:l.src,depth:i*.035}))};
+   preview({open:false});const definition={id:'my-story',name:String(data.name||'我的故事纹样').slice(0,70),image:targets[ornamentIndex].image,trackingIndex:ornamentIndex,widthMeters:.16,artworkImage:data.artworkImage,credit:'此作品使用本页识别卡作为定位载体，不是对生成图案本身的识别。五层为当代构图示意，真实工艺资料待补充。',layers:data.layers.map((l,i)=>({name:String(l.name).slice(0,30),src:l.src,depth:i*.035}))};
    if(customIndex<0){customIndex=targets.length;targets.push(definition);const o=document.createElement('option');o.value=customIndex;o.textContent='我的故事纹样';$('#target').append(o);}else targets[customIndex]=definition;
-   await loadVisual(customIndex,true);if(!alive)return;preview({open:false});status('我的作品已进入绣境。扫描时请使用下方的梨花识别卡。',false);document.body.dataset.custom='1';post({type:'generated-ready'});
+   await loadVisual(customIndex,true);if(!alive)return;preview({open:false});status('我的作品已进入绣境。扫描时请使用下方显示的识别卡。',false);document.body.dataset.custom='1';post({type:'generated-ready'});
  }
  function message(e){if(e.origin!==location.origin||e.source!==parent||e.data?.scope!=='lihua-ar-host')return;if(e.data.type==='consent'){consent=e.data.value===true;if(!consent&&(mode==='scan'||mode==='plane'||stream||xrSession))preview();}if(e.data.type==='generated-pattern')guard(()=>importGenerated(e.data.pattern))();if(e.data.type==='stop')destroy();}window.addEventListener('message',message);
  async function plane(){
@@ -180,6 +180,6 @@ async function main(){
  renderer.domElement.addEventListener('webglcontextlost',e=>{if(!alive)return;e.preventDefault();closeInput();status('图形资源已暂停。请刷新页面恢复；也可下载识别卡稍后体验。',false);});
  await loadVisual(targetIndex,true);preview({open:false});setBusy(false);$('#stop').disabled=false;document.body.dataset.ready='1';post({type:'ready'});
  // Read-only local diagnostics never expose camera frames or user records.
- window.lihuaARDiagnostics=()=>({mode,targetId:targets[visualIndex]?.id,view,targetIndex,visualIndex,santao:santao?.diagnostics()||lastSantao,santaoLoading,hotspot:(()=>{if(!eligible())return null;const v=hotspot.getWorldPosition(new THREE.Vector3()).project(camera),r=renderer.domElement.getBoundingClientRect();return {x:r.left+(v.x+1)*r.width/2,y:r.top+(1-v.y)*r.height/2,uv:craftDefinition().hotspot};})(),visualSnapshot:layered?{selected:layered.selected,expanded:layered.expanded,amount:layered.amount,layers:layered.entries.map(({mesh})=>({visible:mesh.visible,opacity:mesh.material.opacity,position:mesh.position.toArray(),scale:mesh.scale.toArray(),rotation:mesh.rotation.toArray()}))}:null,anchorMatrix:anchor.matrix.toArray(),projection:camera.projectionMatrix.toArray(),tracking:tracking.state,found,layerCount:layered?.entries.length||0,playCount:layered?.playCount||0,layerState:layered?.state,z:layered?.entries.map(e=>e.mesh.position.z)||[],opacity:layered?.entries.map(e=>e.mesh.material.opacity)||[],rotation:content.rotation.toArray().slice(0,3),selected:layered?.selected??-1,resources:{...renderer.info.memory},pixelRatio:renderer.getPixelRatio(),cameraActive:!!stream?.active,alive});
+ window.lihuaARDiagnostics=()=>({mode,targetId:targets[visualIndex]?.id,view,targetIndex,visualIndex,santao:santao?.diagnostics()||lastSantao,santaoLoading,presentation:layered?{ornament:Boolean(layered.presentation.ornament),reliefDepth:Number(layered.presentation.reliefDepth)||0,orbitPoints:layered.effects?.orbitGeometry.attributes.position.count||0}:null,hotspot:(()=>{if(!eligible())return null;const v=hotspot.getWorldPosition(new THREE.Vector3()).project(camera),r=renderer.domElement.getBoundingClientRect();return {x:r.left+(v.x+1)*r.width/2,y:r.top+(1-v.y)*r.height/2,uv:craftDefinition().hotspot};})(),visualSnapshot:layered?{selected:layered.selected,expanded:layered.expanded,amount:layered.amount,layers:layered.entries.map(({mesh})=>({visible:mesh.visible,opacity:mesh.material.opacity,position:mesh.position.toArray(),scale:mesh.scale.toArray(),rotation:mesh.rotation.toArray()}))}:null,anchorMatrix:anchor.matrix.toArray(),projection:camera.projectionMatrix.toArray(),tracking:tracking.state,found,layerCount:layered?.entries.length||0,playCount:layered?.playCount||0,layerState:layered?.state,z:layered?.entries.map(e=>e.mesh.position.z)||[],opacity:layered?.entries.map(e=>e.mesh.material.opacity)||[],rotation:content.rotation.toArray().slice(0,3),selected:layered?.selected??-1,resources:{...renderer.info.memory},pixelRatio:renderer.getPixelRatio(),cameraActive:!!stream?.active,alive});
 }
 main().catch(error=>{document.body.dataset.ready='error';$('#hint').textContent='3D 体验暂未启动。请在支持 WebGL 的系统浏览器中重新打开。';$('#fatal').hidden=false;$('#fatal').textContent=error.message;post({type:'error',message:error.message});});
