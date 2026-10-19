@@ -28,6 +28,15 @@ for(const target of arTargets){
   const dimensions=(target.layers||[]).map(layer=>{const bytes=fs.readFileSync('assets/'+layer.src);if(bytes.subarray(0,8).toString('hex')!=='89504e470d0a1a0a')throw Error('AR layer must be PNG');return [bytes.readUInt32BE(16),bytes.readUInt32BE(20)].join('x');});
   if(new Set(dimensions).size>1)throw Error('AR layers must share a canvas size');
 }
+for(const target of arTargets.slice(0,4)){
+  if(target.layers?.length!==6)throw Error('Featured AR ornaments must have six independent image layers: '+target.id);
+  if(new Set(target.layers.map(layer=>layer.src)).size!==6)throw Error('Featured AR layers must use six distinct assets: '+target.id);
+  const depths=target.layers.map(layer=>layer.depth);
+  if(depths[0]!==0||depths.some((depth,index)=>index>0&&depth-depths[index-1]<.1))throw Error('Featured AR layers need clear depth spacing: '+target.id);
+  const offsets=target.layers.map(layer=>layer.explodeOffset);
+  if(offsets.some(offset=>!offset||!Number.isFinite(offset.x)||!Number.isFinite(offset.y))||new Set(offsets.map(offset=>`${offset.x},${offset.y}`)).size<5)throw Error('Featured AR layers need authored lateral separation: '+target.id);
+  if(target.presentation?.reliefDepth!==0)throw Error('Featured AR depth must come from separate layers, not fake side extrusion: '+target.id);
+}
 if(!fs.existsSync('assets/ar-assets/targets.mind'))throw Error('AR target database missing');
 if(!site.name||!site.title||!site.intro)throw Error('site.json missing text');
 if(new Set(patterns.map(p=>p.id)).size!==patterns.length)throw Error('Duplicate pattern IDs');
