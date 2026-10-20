@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "originalPatterns": 1088,
+  "metMuseumReferences": 43,
+  "addedMuseumReferences": 450,
+  "worldMuseumReferences": 493,
+  "totalCatalogRecords": 1581,
+  "addedByRegion": {
+    "东亚邻邦": 50,
+    "东南亚": 50,
+    "南亚": 50,
+    "中亚": 50,
+    "波斯与西亚": 50,
+    "埃及与地中海": 50,
+    "欧洲": 50,
+    "非洲": 50,
+    "美洲": 50
+  },
+  "editorialNote": "数字代表原有纹样记录与馆藏原作参考的统一检索总条数，不等于1581件均为单独提取的历史纹样图"
+}
