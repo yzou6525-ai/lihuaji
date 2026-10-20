@@ -104,3 +104,35 @@
 .atlas-crop-actions button:disabled{opacity:.4;cursor:not-allowed}
 .atlas-crop-note{font-size:11px;line-height:1.7;color:#7C857D;margin:12px 0 0}
 @media(max-width:680px){.atlas-crop-head,.atlas-crop-foot{padding:14px}.atlas-crop-stage{padding:8px}.atlas-crop-samples button span{writing-mode:vertical-rl;letter-spacing:.5px}.atlas-crop-samples{min-height:115px}.atlas-crop-samples button{min-height:115px}}
+
+/* Painter-first discovery, editorial style taxonomy and cultural routes. */
+.atlas-directory{margin:4px 0 25px}
+.atlas-directory:empty{display:none}
+.atlas-directory-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;border-bottom:1px solid #D9DED2;padding:20px 1px 16px;margin-bottom:18px}
+.atlas-directory-heading h2{font:500 clamp(25px,4vw,36px)/1.4 var(--serif,Georgia,serif);color:#2E5143;letter-spacing:2px;margin:4px 0}
+.atlas-directory-heading p{font-size:12px;line-height:1.85;color:#708077;max-width:790px;margin:4px 0}
+.atlas-directory-heading>span{font:14px Georgia,serif;color:#5C786B;white-space:nowrap}
+.atlas-artist-directory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.atlas-artist-entry{padding:0;overflow:hidden;border:1px solid #DDE1D5;border-radius:9px;background:#FCFBF5;text-align:left;min-width:0;box-shadow:0 5px 19px #233D3110;transition:transform .16s ease,border-color .16s ease}
+.atlas-artist-entry:hover,.atlas-style-entry:hover{transform:translateY(-3px);border-color:#7A9A87;box-shadow:0 12px 25px #233D3115}
+.atlas-artist-entry img{width:100%;height:190px;display:block;object-fit:contain;background:#EFEDE6}
+.atlas-artist-entry-info{padding:17px;display:flex;flex-direction:column;min-height:145px;gap:5px}
+.atlas-artist-entry-info b{font:500 20px/1.3 var(--serif,Georgia,serif);color:#385A49}
+.atlas-artist-entry-info small{font-size:11px;line-height:1.5;color:#78867B;overflow-wrap:anywhere}
+.atlas-artist-entry-info strong{margin-top:auto;padding-top:8px;color:#436B53;font-size:12px;font-weight:500}
+.atlas-back{background:none;border:0;color:#4C795F;padding:9px 0;font-size:12px;text-align:left}
+.atlas-style-directory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.atlas-style-entry{min-width:0;display:flex;flex-direction:column;gap:7px;background:#FCFBF6;border:1px solid #DFE0D6;border-radius:8px;padding:13px;text-align:left;transition:transform .16s ease,border-color .16s ease}
+.atlas-style-entry .atlas-swatches{height:51px;margin-bottom:6px}
+.atlas-style-entry b{font:500 15px/1.5 var(--serif,Georgia,serif);color:#3D5A48}
+.atlas-style-entry small{font-size:11px;line-height:1.6;color:#879187}
+.atlas-style-entry>span{color:#64836F;font-size:11px;margin-top:auto}
+.atlas-style-entry[hidden]{display:none}
+.atlas-culture-directory{display:flex;flex-wrap:wrap;gap:8px}
+.atlas-culture-directory button{padding:11px 15px;min-height:45px;background:#F2F5EE;border:1px solid #C6D5C6;border-radius:6px;color:#476D57;font-size:12px}
+.atlas-suggest{display:flex;align-items:center;flex-wrap:wrap;gap:4px;color:#526A56;font-size:11px;line-height:1.6;background:#F2F3E9;padding:8px 11px;border-radius:5px}
+.atlas-suggest button{font-size:11px;padding:0;border:0;color:#3F765A;background:none;text-decoration:underline}
+.atlas-suggest small{display:block;flex:1 1 100%;color:#879086}
+@media(max-width:1020px){.atlas-artist-directory{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas-style-directory{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.atlas-artist-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.atlas-artist-entry img{height:142px}.atlas-artist-entry-info{padding:11px;min-height:155px}.atlas-artist-entry-info b{font-size:16px}.atlas-style-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.atlas-directory-heading{align-items:start;flex-direction:column}.atlas-style-entry{padding:10px}.atlas-style-entry b{font-size:13px}}
+@media(max-width:360px){.atlas-artist-directory{grid-template-columns:1fr}.atlas-style-directory{grid-template-columns:1fr}}

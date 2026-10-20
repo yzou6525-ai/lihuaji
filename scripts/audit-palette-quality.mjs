@@ -70,4 +70,4 @@ const report={date:'2026-10-20',method:'sRGB to CIE Lab; screened by symmetric n
 const output=path.join(root,'docs/color-atlas/palette-quality-review.json');
 fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({count:report.count,exact:exact.length,similar:near.length,weak:lowSpread.length,originalStyles:originalStyles.length,report:output}));
-if(originalStyles.length!==24||!indexed.every(x=>x.points.length===6))process.exitCode=1;
+if(originalStyles.length<69||!indexed.every(x=>x.points.length===6))process.exitCode=1;
