@@ -36,6 +36,7 @@ function appendMessage(chat,role,text,citations=[]){
 }
 export async function mountEmbroideryEncyclopedia(root,{initialQuery='',officialRenderer,practiceRenderer,isCurrent=()=>true,onOpenAR=()=>{location.hash='#ar'}}={}){
  let alive=true,abort=null,listening=null,speaking=false,archive=null,endpoint='',searchRevision=0,conversation=[];
+ if(!document.querySelector('link[data-encyclopedia-css]')){const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./embroidery-encyclopedia.css',import.meta.url).href;link.dataset.encyclopediaCss='';document.head.append(link);}
  const status=message=>{const el=root.querySelector('#embroider-state');if(el)el.textContent=message;};
  const stopVoice=()=>{try{speechSynthesis.cancel();}catch{}try{listening?.abort();}catch{}root.querySelector('.embroider-persona')?.setAttribute('data-speaking','false');speaking=false};
  root.innerHTML=`<div class="encyclopedia-root">
@@ -71,6 +72,7 @@ export async function mountEmbroideryEncyclopedia(root,{initialQuery='',official
   catch{root.querySelector('#knowledge-list').textContent='知识档案载入失败，请刷新重试。';return()=>{alive=false};}
  }
  if(!alive||!isCurrent())return()=>{alive=false};
+ const exact=archive.records.find(row=>row.id===q);if(exact){q=exact.title;search.value=q;}
  root.querySelector('#embroidery-knowledge-count').textContent=archive.records.length+' 条有出处的知识记录';
  tabArea.innerHTML=TOPICS.map(t=>'<button type="button" data-encyclopedia-topic="'+esc(t.id)+'" aria-pressed="'+String(t.id==='all')+'">'+esc(t.label)+'</button>').join('');
  const setTopic=code=>{topic=code;tabArea.querySelectorAll('[data-encyclopedia-topic]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.encyclopediaTopic===topic)));recalc()};
