@@ -7,6 +7,8 @@ const safeLink=url=>/^https:\/\//.test(String(url||''))?url:'';
 const styleOf=s=>s.styleFamily||(s.source==='artist-open-access'?(s.artist==='Claude Monet'?'印象派 · 馆藏作品':s.artist==='Vincent van Gogh'?'后印象派 · 馆藏作品':''): '');
 const painterDisplay=s=>s.artistLabel||({'Claude Monet':'克劳德·莫奈','Vincent van Gogh':'文森特·梵高'})[s.artist]||s.artist;
 const editorialGroups={'中国传统':'中国','东亚邻邦':'日本','南亚织绣':'印度','波斯与西亚':'伊朗','埃及与地中海':'埃及','东南亚织绣':'印度尼西亚','欧洲与其他传统':'意大利','中亚与丝路':'伊朗','藏地与喜马拉雅':'中国'};
+const artistRegionMap={'中国':'中国传统','日本':'东亚邻邦','韩国':'东亚邻邦','印度':'南亚织绣','伊朗':'波斯与西亚','土耳其':'波斯与西亚','埃及':'埃及与地中海','意大利':'欧洲与其他传统','英国':'欧洲与其他传统','法国':'欧洲与其他传统','德国':'欧洲与其他传统','荷兰':'欧洲与其他传统','西班牙':'欧洲与其他传统','奥地利':'欧洲与其他传统','美国':'欧洲与其他传统','印度尼西亚':'东南亚织绣'};
+
 function atlasDirectories(schemes){
  const actual=schemes.filter(x=>x.source==='artist-open-access'&&x.artwork);
  const people=[...new Map(actual.map(x=>[x.artist,x])).entries()].map(([key])=>{
@@ -42,7 +44,7 @@ function schemeCard(s){
    (picture?'<figure class="atlas-work-figure"><img class="atlas-work-img" src="./'+escapeHTML(picture)+'" loading="lazy" alt="'+escapeHTML(work.title)+' · 馆藏数字图像"><figcaption>原作数字图像 · 用于颜色参考，并非颜料实测</figcaption></figure>':'')+
    '<div class="atlas-scheme-inner"><small>'+escapeHTML(sourceName(s.source))+'</small><h3>'+escapeHTML(s.name)+'</h3>'+
    (s.artist||s.region||s.styleFamily?'<div class="atlas-context">'+escapeHTML([s.artist,s.region,s.styleFamily,s.artwork?.date].filter(Boolean).join(' · '))+'</div>':'')+
-   (s.source==='world-pattern'&&editorialGroups[s.region]?'<p class="atlas-suggest"><span>文化设计延伸</span> · <button type="button" data-culture-pick="'+escapeHTML(editorialGroups[s.region])+'">浏览相关地区艺术风格 ↗</button><small>基于地区的当代设计灵感，不代表这件文物与某流派存在历史关联</small></p>':'')+
+   (s.source==='world-pattern'&&editorialGroups[s.region]?'<p class="atlas-suggest"><span>文化设计延伸</span> · <button type="button" data-culture-pick="'+escapeHTML(editorialGroups[s.region])+'">浏览相关地区艺术风格 ↗</button>'+(s.relatedArtistNames?.length?'<button type="button" data-culture-artist="'+escapeHTML(s.relatedArtistNames[0])+'">浏览关联地区画家 ↗</button>':'')+'<small>馆藏作品、画家与艺术风格之间仅作地区层级的当代设计联想；不代表历史作者或流派归属</small></p>':'')+
    (s.source==='art-style-original'&&s.referenceUrl?'<div class="atlas-context">文化语境：'+escapeHTML(s.culturalContext||'跨文化')+' · '+escapeHTML(s.era||'跨时期')+'</div>':'')+
    swatchBar(s.colors)+
    '<div class="atlas-hex-row">'+s.colors.map(h=>'<button type="button" data-copy="'+escapeHTML(h)+'" title="复制此色">'+escapeHTML(h)+'</button>').join('')+'</div>'+
@@ -141,7 +143,7 @@ export async function mountColorAtlas(root,{isCurrent=()=>true}={}){
    '<div class="atlas-style-directory">'+directories.categories.map(p=>'<button type="button" class="atlas-style-entry" data-style-pick="'+escapeHTML(p.key)+'">'+swatchBar(p.first.colors)+'<b>'+escapeHTML(p.key)+'</b><small>'+escapeHTML([p.first.culturalContext||p.first.cultureLabel,p.first.era].filter(Boolean).join(' · '))+'</small><span>'+p.count+' 套配色 →</span></button>').join('')+'</div>';
   }else if(state.mode==='schemes'&&state.view==='artist'&&state.artist){
    const p=directories.people.find(p=>p.key===state.artist);
-   directory.innerHTML=p?'<div class="atlas-directory-heading atlas-artist-detail"><div><button type="button" class="atlas-back" data-back-artists>← 返回全部画家</button><span class="atlas-kicker">ARTIST / VERIFIED MUSEUM WORKS</span><h2>'+escapeHTML(p.display)+'</h2><p>'+escapeHTML([p.key,p.country,p.era,p.style].filter(Boolean).join(' · '))+' · '+p.count+' 件作品</p></div></div>':'';
+   directory.innerHTML=p?'<div class="atlas-directory-heading atlas-artist-detail"><div><button type="button" class="atlas-back" data-back-artists>← 返回全部画家</button><span class="atlas-kicker">ARTIST / VERIFIED MUSEUM WORKS</span><h2>'+escapeHTML(p.display)+'</h2><p>'+escapeHTML([p.key,p.country,p.era,p.style].filter(Boolean).join(' · '))+' · '+p.count+' 件作品</p>'+(artistRegionMap[p.country]?'<button type="button" class="atlas-back" data-artist-region="'+escapeHTML(artistRegionMap[p.country])+'">探索相近文化地区馆藏纹样 →</button>':'')+'</div></div>':'';
   }else{directory.replaceChildren();}
   if(state.mode==='schemes'&&state.view==='world'&&state.source==='world'&&!state.region&&!state.query){
    const groups=[...new Set(worldSchemes.filter(x=>x.source==='world-pattern').map(s=>s.region))];
@@ -176,6 +178,14 @@ export async function mountColorAtlas(root,{isCurrent=()=>true}={}){
   if(pick){state.view='style';state.source='style';state.style=pick.dataset.stylePick;state.query='';state.artist='';state.country='';state.region='';querySelector('#atlas-source').value='style';querySelector('#atlas-style').value=state.style;querySelector('#atlas-artist').value='';querySelector('#atlas-country').value='';querySelector('#atlas-region').value='';querySelector('#atlas-query').value='';reset();return;}
   const reg=e.target.closest('[data-region-pick]');
   if(reg){state.view='world';state.source='world';state.region=reg.dataset.regionPick;querySelector('#atlas-source').value='world';querySelector('#atlas-region').value=state.region;reset();return;}
+  const shared=e.target.closest('[data-culture-artist]');
+  if(shared){
+   const person=directories.people.find(p=>p.key===shared.dataset.cultureArtist);
+   if(person){state.view='artist';state.source='artist';state.artist=person.key;state.region='';state.country='';state.style='';state.query='';querySelector('#atlas-source').value='artist';querySelector('#atlas-artist').value=person.key;querySelector('#atlas-region').value='';querySelector('#atlas-country').value='';querySelector('#atlas-style').value='';querySelector('#atlas-query').value='';reset();}
+   return;
+  }
+  const artistRegion=e.target.closest('[data-artist-region]');
+  if(artistRegion){state.view='world';state.source='world';state.artist='';state.region=artistRegion.dataset.artistRegion;state.query='';state.country='';state.style='';querySelector('#atlas-source').value='world';querySelector('#atlas-region').value=state.region;querySelector('#atlas-artist').value='';querySelector('#atlas-query').value='';querySelector('#atlas-country').value='';querySelector('#atlas-style').value='';reset();return;}
   const cul=e.target.closest('[data-culture-pick]');
   if(cul){state.view='style';state.source='style';state.region='';state.artist='';state.style='';state.country='';state.query='';querySelector('#atlas-source').value='style';querySelector('#atlas-region').value='';querySelector('#atlas-artist').value='';querySelector('#atlas-country').value='';querySelector('#atlas-style').value='';querySelector('#atlas-query').value='';reset();const group=cul.dataset.culturePick;querySelector('#atlas-directory').querySelectorAll('[data-style-pick]').forEach(btn=>{const p=directories.categories.find(x=>x.key===btn.dataset.stylePick);btn.hidden=!(p?.first.culturalContext||'').includes(group)});return;}
 
