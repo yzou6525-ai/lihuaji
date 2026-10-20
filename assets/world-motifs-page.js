@@ -41,6 +41,10 @@ export async function mountWorldMotifs(root,existing=[],{isCurrent=()=>true,fetc
  try{const v=await loadWorldMotifCatalog(fetcher);report=validateWorldMotifs(v,existing);data=report.rows;}
  catch(e){root.textContent='世界馆藏补充资料尚未完成加载。原有纹样库不受影响。';return()=>{}}
  if(!isCurrent())return()=>{};
+ if(!document.querySelector('link[data-world-motif-style]')){
+  const style=document.createElement('link');style.rel='stylesheet';style.href=new URL('./world-motifs.css',import.meta.url).href;
+  style.dataset.worldMotifStyle='';document.head.append(style);
+ }
  root.innerHTML=`<section class="world-motifs" aria-label="世界装饰纹样馆藏增补"><header class="world-motif-heading"><div>
   <span class="world-motif-eyebrow">GLOBAL MOTIF ARCHIVE / THE MET OPEN ACCESS</span>
   <h2>世界纹样 · 馆藏增补</h2>
