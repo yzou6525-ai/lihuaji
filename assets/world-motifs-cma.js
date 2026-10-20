@@ -34,3 +34,28 @@ export async function loadCmaWorldMotifs(fetcher=fetch){
  if(!response.ok)throw Error('第二批全球馆藏数据尚未生成');
  return response.json();
 }
+
+/** Follow-on official museum accessions: independently verify 540 records before displaying. */
+export function validateCmaExpansionWorldMotifs(data,existing=[]){
+ const quota={'东亚邻邦':70,'东南亚':0,'南亚':70,'中亚':0,'波斯与西亚':95,'埃及与地中海':70,'欧洲':95,'非洲':70,'美洲':70};
+ if(data?.version!==1||data?.batch!=='world-motifs-cma-expansion-20261020'||!Array.isArray(data.records)||data.records.length!==540)throw Error('世界纹样扩充馆藏数量或批次不匹配');
+ const keys=new Set(existing.flatMap(x=>[x.id,x.sourceUrl,x.sourceApiUrl,x.accession,x.sourcePlatform==='CMA'&&String(x.museumObjectId)].filter(Boolean).map(String)));
+ const own=new Set(),counts=Object.fromEntries(Object.keys(quota).map(k=>[k,0]));
+ for(const r of data.records){
+  if(!Number.isSafeInteger(r.museumObjectId)||r.id!=='worldmotif-cma-'+r.museumObjectId||r.sourcePlatform!=='CMA'||r.source!=='The Cleveland Museum of Art')throw Error('扩充馆藏编号或机构异常');
+  if(!r.accession||r.sourceUrl!=='https://clevelandart.org/art/'+r.accession||r.sourceApiUrl!=='https://openaccess-api.clevelandart.org/api/artworks/'+r.museumObjectId)throw Error('扩充馆藏官方链接无效');
+  if(r.licenseUrl!=='https://www.clevelandart.org/open-access'||r.imagePolicy!=='on-demand-official-api-cc0-only'||r.imageStatus!=='awaiting-live-api-check'||r.license?.includes('CC0')!==true)throw Error('扩充馆藏开放许可标注无效');
+  if(r.meaningStatus!=='unverified'||r.review?.expertReviewed!==false||r.review?.historicalOriginCertified!==false||!r.semanticScope?.includes('不推定吉祥'))throw Error('不能推断文化象征');
+  if(!Object.hasOwn(quota,r.region)||!r.title||!r.originalTitle||!r.culture||!r.date||!r.description||!Array.isArray(r.tags)||!r.tags.length)throw Error('扩充馆藏文化字段不全');
+  if(r.image||r.thumbnail||r.downloadUrl)throw Error('未经在线核验禁止嵌入馆藏图片');
+  for(const key of [r.id,r.sourceUrl,r.sourceApiUrl,r.accession,String(r.museumObjectId)]){if(own.has(key)||keys.has(key))throw Error('重复馆藏来源 '+r.id);own.add(key);}
+  counts[r.region]++;
+ }
+ for(const [region,n] of Object.entries(quota))if(counts[region]!==n||data.counts?.[region]!==n)throw Error('扩充地区馆藏数量不匹配：'+region);
+ return {rows:data.records,regions:counts};
+}
+export async function loadCmaExpansionWorldMotifs(fetcher=fetch){
+ const response=await fetcher(new URL('../content/world-motifs-cma-expansion.json',import.meta.url));
+ if(!response.ok)throw Error('新增世界馆藏来源暂不可用');
+ return response.json();
+}
