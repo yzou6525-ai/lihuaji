@@ -19,6 +19,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 from PIL import Image, ImageOps
+from world_artist_expansion import expand_cma_artists, CANDIDATES
+from world_style_expansion import expand_styles, BASE as GLOBAL_STYLE_BASES
 
 ROOT=Path(__file__).resolve().parents[1]
 PATTERNS=ROOT/'content/patterns.json'
@@ -369,7 +371,29 @@ def main():
     cultural,audit=audit_and_cultural()
     artist,errors=artist_works()
     styles=style_schemes()
-    schemes=artist+cultural+styles
+    previous={s['id']:s for s in read_json(OUTPUT).get('schemes',[])} if OUTPUT.exists() else {}
+    expanded_artists,discovery_errors=expand_cma_artists(
+        get_json,get_image,save_verified_image,image_colors,ROOT,
+        already_ids={str(s.get('artwork',{}).get('workId')) for s in artist})
+    # Transient official API outages must not delete previously verified images.
+    expanded_ids={s['id'] for s in expanded_artists}
+    for row in previous.values():
+        if not str(row.get('id','')).startswith('artist-cma-expanded-') or row['id'] in expanded_ids:
+            continue
+        art=row.get('artwork') or {}
+        local=str(art.get('imagePath') or '')
+        path=ROOT/local
+        if (re.fullmatch(r'assets/color-atlas/artworks/cma-expanded-[0-9]+[.]webp',local)
+            and path.is_file()
+            and art.get('license')=='CC0'
+            and art.get('imageSha256')==hashlib.sha256(path.read_bytes()).hexdigest()):
+            expanded_artists.append(row)
+    expanded_artists.sort(key=lambda s:(s['artist'],s['id']))
+    new_styles=expand_styles(len(styles))
+    # Preserve every existing numeric palette index. New additions are appended.
+    schemes=artist+cultural+styles+expanded_artists+new_styles
+    artist_all=artist+expanded_artists
+    styles_all=styles+new_styles
     allids=[x['id'] for x in schemes]
     assert len(allids)==len(set(allids))
     assert all(len(x['colors'])==6 for x in schemes)
@@ -382,9 +406,9 @@ def main():
                 'license':scheme['license'],'schemeId':scheme['id'],'region':scheme.get('region',''),
                 'country':scheme.get('country',''),'artist':scheme.get('artist','')})
     result={'version':'2026-10-20','notice':'世界文化馆藏和艺术家方案来自逐件确认公有领域或 CC0 的图像；配色由梨花季算法提取。艺术风格提案是原创搭配，不是画家作品的原色证据。屏幕RGB不等于真实绣线色号。',
-        'stats':{'schemeCount':len(schemes),'culturalSchemes':len(cultural),'artistSchemes':len(artist),'originalStyleSchemes':len(styles),
+        'stats':{'schemeCount':len(schemes),'culturalSchemes':len(cultural),'artistSchemes':len(artist_all),'originalStyleSchemes':len(styles_all),'artistCount':len({s['artist'] for s in artist_all}),
            'colorEntries':len(colors),'uniqueHex':len({x['hex'] for x in colors})},
-        'artistAcquisition':{'attemptedMetIds':MET_IDS,'attemptedAicIds':AIC_IDS,'attemptedCmaMonet':CMA_MONET_ACCESSIONS,'skipped':errors},
+        'artistAcquisition':{'attemptedMetIds':MET_IDS,'attemptedAicIds':AIC_IDS,'attemptedCmaMonet':CMA_MONET_ACCESSIONS,'cmaDiscoveryCandidates':len(CANDIDATES),'newVerifiedArtistWorks':len(expanded_artists),'skipped':errors+discovery_errors},
         'auditSummary':audit,
         'sources':[{'name':'The Met Open Access','url':'https://www.metmuseum.org/about-the-met/policies-and-documents/open-access'},
                    {'name':'Art Institute of Chicago API','url':'https://api.artic.edu/docs/'},
@@ -398,7 +422,11 @@ def main():
     print('WORLD-ATLAS',json.dumps(result['stats'],ensure_ascii=False))
     if len(cultural)<80:
         raise RuntimeError('Too few verified new cultural artwork palettes: '+str(len(cultural)))
-    if len(styles)!=24:
+    if len(styles)!=24 or len(new_styles)!=len(GLOBAL_STYLE_BASES):
         raise RuntimeError('Style palette count mismatch')
+    if len({s['artist'] for s in artist_all})<12:
+        raise RuntimeError('Too few individually verified real painters for worldwide artist index')
+    if len({s.get('country') for s in artist_all if s.get('country')})<5:
+        raise RuntimeError('Insufficient national variety for worldwide artist index')
 if __name__=='__main__':
     main()
