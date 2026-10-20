@@ -96,7 +96,7 @@ export async function mountColorAtlas(root,{isCurrent=()=>true}={}){
  const styleNames=[...new Set(schemes.map(styleOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
  const artistNames=[...new Set(worldSchemes.filter(x=>x.source==='artist-open-access'&&x.artist).map(x=>x.artist))].sort();
  const regionSelect=regionNames.map(n=>'<option value="'+escapeHTML(n)+'">'+escapeHTML(n)+'</option>').join('');
- const artistSelect=artistNames.map(n=>'<option value="'+escapeHTML(n)+'">'+escapeHTML(n)+'</option>').join('');
+ const artistSelect=artistNames.map(n=>{const sample=worldSchemes.find(s=>s.artist===n);return '<option value="'+escapeHTML(n)+'">'+escapeHTML(painterDisplay(sample)+' / '+n)+'</option>';}).join('');
  const countrySelect=countryNames.map(n=>'<option value="'+escapeHTML(n)+'">'+escapeHTML(n==='China'?'中国（馆方记录：China）':n)+'</option>').join('');
  const styleSelect=styleNames.map(n=>'<option value="'+escapeHTML(n)+'">'+escapeHTML(n)+'</option>').join('');
  const uniqueHex=new Set(colors.map(c=>c.hex.toUpperCase())).size;
@@ -133,7 +133,7 @@ export async function mountColorAtlas(root,{isCurrent=()=>true}={}){
    const people=directories.people.filter(p=>(!state.country||state.country===p.country)&&(!state.style||state.style===p.style));
    directory.innerHTML='<div class="atlas-directory-heading"><div><span class="atlas-kicker">PAINTERS / OPEN ACCESS WORKS</span><h2>画家作品</h2><p>先选择画家，再进入此人的真实馆藏原作及六色配色。仅显示已核验许可、作者和原图的作品。</p></div><span>'+people.length+' 位画家</span></div>'+
     '<div class="atlas-artist-directory">'+people.map(p=>'<button type="button" class="atlas-artist-entry" data-artist-pick="'+escapeHTML(p.key)+'"><img src="./'+escapeHTML(p.image)+'" alt="'+escapeHTML(p.display)+'代表开放馆藏作品" loading="lazy"><span class="atlas-artist-entry-info"><b>'+escapeHTML(p.display)+'</b><small>'+escapeHTML(p.key)+'</small><small>'+escapeHTML([p.country,p.era,p.style].filter(Boolean).join(' · '))+'</small><strong>'+p.count+' 件馆藏作品 →</strong></span></button>').join('')+'</div>';
-   querySelector('#atlas-results').textContent='已收录 '+world.stats.artistSchemes+' 套真实画作配色。请选择上方画家姓名，进入对应作品。';
+   querySelector('#atlas-results').textContent='当前找到 '+world.stats.artistSchemes+' 套真实画作配色。请选择上方画家姓名，进入对应作品。';
    querySelector('#atlas-cards').replaceChildren();querySelector('#atlas-more').replaceChildren();return;
   }
   if(state.mode==='schemes'&&state.view==='style'&&state.source==='style'&&!state.style&&!state.query){
