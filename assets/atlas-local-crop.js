@@ -29,11 +29,14 @@ function regionColors(data){
  return select.slice(0,6).map(c=>c.hex);
 }
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+const cropLookups=new WeakMap();
 export function attachLocalCrop(root,findScheme){
+ if(cropLookups.has(root)){cropLookups.set(root,findScheme);return;}
+ cropLookups.set(root,findScheme);
  root.addEventListener('click',e=>{
   const b=e.target.closest('button[data-crop]');
   if(!b||!root.contains(b))return;
-  const scheme=findScheme(b.dataset.crop);
+  const scheme=cropLookups.get(root)?.(b.dataset.crop);
   const image=scheme?.artwork?.imagePath;
   if(!image||!/^assets\/[\w./-]+$/.test(image)||image.includes('..'))return;
   openCrop(root,scheme,image);
