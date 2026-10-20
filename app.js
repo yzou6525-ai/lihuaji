@@ -4,7 +4,7 @@ import {icon,primaryNav,routeIcons,activeSection} from './assets/ui.js';
 import {homeMarkup,stitchArchive,palette as brandPalette} from './assets/exhibition.js';
 import {getStorySession,recordAction,exportSession} from './assets/story-session.js';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const asset=p=>'./assets/'+p, main=$('#main');let site,patterns,products,cleanup=()=>{},epoch=0;let worldLibraryRows=[],libraryItems=[];const worldImageCache=new Map();let worldMotifVerifier=null;const catalogData=new Map(),catalogLoads=new Map(),storeKey='lihuaji.pages.progress.v1';let progress={days:[],best:0};try{progress={...progress,...JSON.parse(localStorage.getItem(storeKey)||'{}')}}catch{}
+const asset=p=>'./assets/'+p, main=$('#main');let site,patterns,products,cleanup=()=>{},epoch=0;let worldLibraryRows=[],libraryItems=[];const worldImageCache=new Map();let worldMotifVerifier=null,worldCmaVerifier=null,worldAicVerifier=null;const catalogData=new Map(),catalogLoads=new Map(),storeKey='lihuaji.pages.progress.v1';let progress={days:[],best:0};try{progress={...progress,...JSON.parse(localStorage.getItem(storeKey)||'{}')}}catch{}
 function loadCatalog(name){if(catalogData.has(name))return Promise.resolve(catalogData.get(name));let pending=catalogLoads.get(name);if(!pending){pending=fetch(`./content/${name}.json?v=perf-v10`).then(r=>{if(!r.ok)throw Error('目录加载失败，请刷新重试');return r.json()}).then(data=>{catalogData.set(name,data);if(name==='site')site=data;if(name==='patterns')patterns=data;if(name==='products')products=data;return data}).catch(error=>{catalogLoads.delete(name);throw error});catalogLoads.set(name,pending)}return pending}
 function save(){try{localStorage.setItem(storeKey,JSON.stringify(progress))}catch{toast('浏览器未允许本地保存，本次仍可继续体验。')}}
 function toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),4500)}
@@ -13,7 +13,7 @@ function download(name,content,type='text/plain'){const u=URL.createObjectURL(ne
 const title=(a,b='')=>`<div class="page-title"><div><h1>${esc(a)}</h1><p class="sub">${esc(b)}</p></div></div>`;
 function image(p,src,alt){return `<img src="${esc(src)}" alt="${esc(alt)}" width="320" height="320" loading="lazy" decoding="async">`}
 const patternCard=p=>`<button class="card card-image" data-pattern="${esc(p.id)}">${p.isWorldMotif?(worldImageCache.get(p.id)?.ok?`<img src="${esc(worldImageCache.get(p.id).image)}" alt="${esc(p.title)} · 官方核验公有领域馆藏原作" width="320" height="320" loading="lazy" decoding="async">`:'<span class="world-safe-thumbnail" style="display:grid;place-items:center;min-height:170px;aspect-ratio:1;background:#f6f3eb;color:#66706a;text-align:center;padding:1em">馆藏图片核验中</span>'):image(p,p.thumbnail,p.title)}<div class="card-body"><h3>${esc(p.title)}</h3><p class="sub">${esc(p.region)} · ${p.isWorldMotif?'馆藏原作 · '+esc(p.sourcePlatform):p.collection==='basic'?'简易':'复杂参考'}</p></div></button>`;
-async function loadWorldPreview(p){if(worldImageCache.has(p.id))return worldImageCache.get(p.id);try{const response=await fetch(p.sourceApiUrl);if(!response.ok)throw Error('馆方暂时不可用');const api=await response.json();let verified=worldMotifVerifier?.verifyMetPatternImage(p,api)||{ok:false};worldImageCache.set(p.id,verified);return verified;}catch{return {ok:false,reason:'馆方图像核验暂不可用'}}}
+async function loadWorldPreview(p){if(worldImageCache.has(p.id))return worldImageCache.get(p.id);try{const response=await fetch(p.sourceApiUrl);if(!response.ok)throw Error('馆方暂时不可用');const api=await response.json();let verified=(p.sourcePlatform==='CMA'?worldCmaVerifier?.verifyCmaPatternImage(p,api):p.sourcePlatform==='AIC'?worldAicVerifier?.verifyAicPatternImage(p,api):worldMotifVerifier?.verifyMetPatternImage(p,api))||{ok:false};worldImageCache.set(p.id,verified);return verified;}catch{return {ok:false,reason:'馆方图像核验暂不可用'}}}
 function fillWorldPreviews(root){let observer;const pending=new Set();const hydrate=async box=>{const btn=box.closest('[data-pattern]');const p=libraryItems.find(x=>x.id===btn?.dataset.pattern);if(!p?.isWorldMotif||pending.has(p.id))return;pending.add(p.id);const proof=await loadWorldPreview(p);if(!document.contains(box))return;if(proof.ok){const img=document.createElement('img');img.src=proof.image;img.alt=p.title+' · 官方核验公有领域馆藏原作';img.width=320;img.height=320;img.loading='lazy';img.decoding='async';img.onerror=()=>{img.replaceWith(box)};box.replaceWith(img)}else box.textContent='暂未核验到开放馆藏图片';};const placeholders=[...root.querySelectorAll('.world-safe-thumbnail')];if('IntersectionObserver'in window){observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){observer.unobserve(e.target);void hydrate(e.target)}},{rootMargin:'100px'});placeholders.forEach(x=>observer.observe(x));}else placeholders.slice(0,12).forEach(x=>void hydrate(x));return()=>observer?.disconnect()}
 
 const productCard=p=>`<a class="card card-image link" href="#product/${encodeURIComponent(p.id)}">${image(p,asset(p.thumbnail_path||p.image_path),p.title)}<div class="card-body"><h3>${esc(p.title)}</h3><p class="sub">${esc(p.category)} · ${p.variants.length}种规格参考</p></div></a>`;
@@ -72,16 +72,27 @@ function library(){
  for(const [id,key] of [['pattern-search','q'],['pattern-kind','kind'],['pattern-region','region']])$('#'+id).oninput=e=>{libraryState[key]=e.target.value;libraryState.page=1;render()};
  render();
  const worldEpoch=epoch;
- void import('./assets/world-motifs-page.js').then(async m=>{
-  const data=await m.loadWorldMotifCatalog();const report=m.validateWorldMotifs(data,patterns);
+ void Promise.all([
+  import('./assets/world-motifs-page.js').then(async m=>({module:m,data:await m.loadWorldMotifCatalog()})),
+  import('./assets/world-motifs-cma.js').then(async m=>({module:m,data:await m.loadCmaWorldMotifs()})),
+  import('./assets/world-motifs-aic.js').then(async m=>({module:m,data:await m.loadAicWorldMotifs()}))
+ ]).then(([met,cma,aic])=>{
   if(worldEpoch!==epoch)return;
-  worldMotifVerifier=m;
-  worldLibraryRows=report.rows.map(p=>({...p,isWorldMotif:true,collection:'archive'}));
+  const fromMet=met.module.validateWorldMotifs(met.data,patterns).rows;
+  const fromCma=cma.module.validateCmaWorldMotifs(cma.data,[...patterns,...fromMet]).rows;
+  const fromAic=aic.module.validateAicWorldMotifs(aic.data,[...patterns,...fromMet,...fromCma]).rows;
+  const counted=Object.fromEntries(['东亚邻邦','东南亚','南亚','中亚','波斯与西亚','埃及与地中海','欧洲','非洲','美洲'].map(region=>[region,[...fromCma,...fromAic].filter(x=>x.region===region).length]));
+  if(Object.values(counted).some(count=>count!==50))throw Error('每个文化地区需要50件馆方可溯源馆藏');
+  worldMotifVerifier=met.module;worldCmaVerifier=cma.module;worldAicVerifier=aic.module;
+  worldLibraryRows=[...fromMet,...fromCma,...fromAic].map(p=>({...p,isWorldMotif:true,collection:'archive'}));
   libraryItems=[...patterns,...worldLibraryRows];
-  const select=$('#pattern-region');const selected=select.value;
+  const select=$('#pattern-region');if(!select)return;const selected=select.value;
   select.innerHTML='<option value="">全部地区</option>'+[...new Set(libraryItems.map(x=>x.region))].map(x=>`<option>${esc(x)}</option>`).join('');
-  select.value=selected;render();
- }).catch(error=>{console.warn('世界馆藏附加数据暂不可用，原库仍可检索',error)});
+  select.value=selected;
+  const kind=$('#pattern-kind option[value="archive"]');if(kind)kind.textContent='复杂'+(archiveCount+worldLibraryRows.length)+'份';
+  render();
+ }).catch(error=>{console.warn('全球馆藏数据需要重新核验，原始1088条资料不受影响',error)});
+
  cleanup=()=>{observer?.disconnect();previewCleanup()};
 }
 
