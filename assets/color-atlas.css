@@ -1,6 +1,6 @@
 /* 东方色谱 2026 — scoped to page only. Original brand UI stays unchanged. */
 .atlas-root{color:var(--ink);padding-bottom:70px}
-.atlas-hero{position:relative;overflow:hidden;background:#F4F0E7;border:1px solid #DED8C9;padding:44px 36px 34px;margin:0 0 20px}
+.atlas-hero{position:relative;display:block;height:auto;min-height:0;overflow:hidden;background:#F4F0E7;border:1px solid #DED8C9;padding:44px 36px 34px;margin:0 0 20px}
 .atlas-hero:after{content:"";position:absolute;right:-5%;top:-35%;height:390px;width:390px;border:58px solid #D7E1D080;border-radius:50%;pointer-events:none}
 .atlas-kicker{font:11px/1.6 Georgia,serif;letter-spacing:3px;color:#657C6D}
 .atlas-hero h1{font-family:var(--serif,Georgia,serif);font-size:clamp(35px,5vw,62px);font-weight:500;margin:14px 0 6px;letter-spacing:5px}
