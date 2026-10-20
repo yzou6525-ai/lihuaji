@@ -136,7 +136,7 @@ def audit_and_cultural():
             source=met_snapshot.get(str(p.get('museumObjectId'))) or {}
             if not (source.get('isPublicDomain') is True
                     and source.get('objectURL')==p.get('sourceUrl')
-                    and source.get('primaryImageSmall')==p.get('imageUrl')):
+                    and (source.get('primaryImageSmall') or source.get('primaryImage'))==p.get('imageUrl')):
                 right=None
         img=safe_local_image(p)
         group=str(p.get('region') or '未标明文化地区')
