@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const module=import('../assets/library-filter-model.js');
+const filterModule=import('../assets/library-filter-model.js');
 test('Cultural regions unify explicit legacy aliases but preserve culturally ambiguous categories',async()=>{
- const {canonicalRegion,REGION_GROUPS}=await module;
+ const {canonicalRegion,REGION_GROUPS}=await filterModule;
  const groups=REGION_GROUPS.flatMap(x=>x.regions);
  assert.equal(groups.filter(x=>!['藏地与喜马拉雅','其他文化与待细分'].includes(x)).length,10);
  assert.equal(new Set(groups).size,groups.length);
@@ -13,7 +13,7 @@ test('Cultural regions unify explicit legacy aliases but preserve culturally amb
  assert.equal(canonicalRegion({region:''}),'其他文化与待细分');
 });
 test('Independent basics, legacy simpler patterns, compound patterns and museum originals are separate style filters',async()=>{
- const {matchesMotifStyle,filteredMotifs,STYLE_GROUPS}=await module;
+ const {matchesMotifStyle,filteredMotifs,STYLE_GROUPS}=await filterModule;
  const basic={id:'b',title:'莲花',region:'中国传统',collection:'basic',isBasicElement:true,motifClass:'花卉枝叶果实'};
  const traditional={id:'t',title:'几何团花',region:'南亚织绣',collection:'basic',tags:['几何与团花']};
  const compound={id:'c',title:'卷草花边',region:'欧洲与其他传统',collection:'archive'};
@@ -34,7 +34,7 @@ test('Independent basics, legacy simpler patterns, compound patterns and museum 
  assert.equal(filteredMotifs(all,{}).length,all.length);
 });
 test('Region grouping and style matching never write into or reclassify original museum record fields',async()=>{
- const {canonicalRegion,filteredMotifs}=await module;
+ const {canonicalRegion,filteredMotifs}=await filterModule;
  const source=Object.freeze({id:'test',region:'南亚织绣',title:'Lotus',culture:'India',collection:'archive',isWorldMotif:true});
  assert.equal(canonicalRegion(source),'南亚');
  assert.equal(filteredMotifs([source],{region:'南亚',style:'museum'}).length,1);
