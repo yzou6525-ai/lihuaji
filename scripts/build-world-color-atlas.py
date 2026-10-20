@@ -311,7 +311,7 @@ def artist_works():
                 continue
             art=entry.get('artwork') or {}
             local=art.get('imagePath','')
-            if not isinstance(local,str) or not re.fullmatch(r'assets/color-atlas/artworks/[A-Za-z0-9_.-]+\\.webp',local):
+            if not isinstance(local,str) or not re.fullmatch(r'assets/color-atlas/artworks/[A-Za-z0-9_.-]+\.webp',local):
                 continue
             image=ROOT/local
             if (not image.is_file() or
