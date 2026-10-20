@@ -1,0 +1,51 @@
+name: Build World Art Color Atlas
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-world-color-atlas.yml'
+      - 'scripts/build-world-color-atlas.py'
+permissions:
+  contents: write
+jobs:
+  world-colors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Pillow for image-only color extraction
+        run: python -m pip install 'Pillow>=10,<12'
+      - name: Audit all original catalog works and generate provenanced palettes
+        run: python scripts/build-world-color-atlas.py
+      - name: Verify generated data is internally consistent
+        run: |
+          python - <<'PY'
+          import json,pathlib,re
+          j=json.loads(pathlib.Path('content/color-atlas-world.json').read_text())
+          a=json.loads(pathlib.Path('docs/color-atlas/world-source-audit.json').read_text())
+          assert a['totalCatalogRecords']==1088,a['totalCatalogRecords']
+          assert j['stats']['culturalSchemes']>=80,j['stats']
+          assert j['stats']['originalStyleSchemes']==24,j['stats']
+          assert len(j['schemes'])==j['stats']['schemeCount']
+          assert len({s['id'] for s in j['schemes']})==len(j['schemes'])
+          assert all(len(s['colors'])==6 and all(re.fullmatch('#[0-9A-F]{6}',h) for h in s['colors']) for s in j['schemes'])
+          assert all(s.get('artwork',{}).get('license') for s in j['schemes'] if s['source'] in ('world-pattern','artist-open-access'))
+          print('World color audit VERIFIED:',j['stats'])
+          PY
+      - name: Run existing project regression checks
+        run: |
+          npm test
+          npm run build
+      - name: Store verified palette data and optimized open artwork previews
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/color-atlas-world.json assets/world-palette-presets.js docs/color-atlas/world-source-audit.json assets/color-atlas/artworks/
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish audited world-art palette atlas and CC0 artwork source previews"
+            git push
+          fi
