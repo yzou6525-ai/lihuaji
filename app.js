@@ -171,7 +171,7 @@ async function create(id){const storySession=id==='story'?getStorySession():null
 function shuffle(rows){const a=[...rows];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 async function game(){
  const gameEpoch=epoch;
- const {mountMotifJourney}=await import('./assets/motif-game-page.js?v=20261021-stage1');
+ const {mountMotifJourney}=await import('./assets/motif-game-page.js?v=20261021-arcade-map2');
  if(gameEpoch!==epoch)return;
  let archivePromise=null;
  const getArchive=()=>{

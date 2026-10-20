@@ -12,6 +12,7 @@ test('Ascending adventure map preserves exactly five chapters and all 40 unique 
  assert(result.indexOf('data-game-level="40"')<result.indexOf('data-game-level="1"'),'High level chapters should be at top of vertical view');
  assert(result.includes('第1章 / 0 / 8'));
  assert(result.includes('第5章 / 0 / 8'));
+ assert(result.indexOf('第5章，纹样宗师')<result.indexOf('第1章，初识花叶'),'Chapter name and number must stay aligned when the map climbs upward');
  assert.equal((result.match(/selected frontier/g)||[]).length,1);
  assert.equal((result.match(/disabled\s+aria-label=/g)||[]).length,39);
  assert(result.includes('现在挑战'));
