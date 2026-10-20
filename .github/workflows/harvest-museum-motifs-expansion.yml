@@ -1,0 +1,36 @@
+name: Harvest 550 Museum Motif References
+on:
+  push:
+    branches: [feature/expand-world-motif-library-over-2100-20261020]
+    paths:
+      - 'scripts/harvest-cma-world-motifs-expansion.mjs'
+      - '.github/workflows/harvest-museum-motifs-expansion.yml'
+permissions:
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch official museum image-rights-linked accessions and reject prior duplicates
+        run: node scripts/harvest-cma-world-motifs-expansion.mjs
+      - name: Validate extension file and quota sum before commit
+        run: |
+          node --input-type=module -e "import fs from 'node:fs';const x=JSON.parse(fs.readFileSync('content/world-motifs-cma-expansion.json'));if(x.records.length!==550||Object.values(x.counts).reduce((a,b)=>a+b,0)!==550||new Set(x.records.map(y=>y.sourceUrl)).size!==550)process.exit(1);console.log(x.counts)"
+      - name: Commit archival content on feature branch only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add content/world-motifs-cma-expansion.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Add 550 official CC0 museum motif references beyond 2000 total'
+            git fetch origin feature/expand-world-motif-library-over-2100-20261020
+            git rebase origin/feature/expand-world-motif-library-over-2100-20261020
+            git push origin HEAD:feature/expand-world-motif-library-over-2100-20261020
+          fi
