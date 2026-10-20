@@ -56,6 +56,7 @@ fs.mkdirSync(dir,{recursive:true});
   await page.locator('#pattern-search').fill('莲花');await page.locator('#pattern-region').selectOption('');
   assert((await page.locator('#pattern-count').innerText()).includes('找到'));
   checks.push('Legacy 1088-item search is preserved alongside newly indexed world records');
+  await page.locator('#pattern-search').fill('');
   await page.setViewportSize({width:390,height:844});
   await page.goto(local.base+'#library',{waitUntil:'domcontentloaded'});
   await page.locator('#pattern-search').waitFor();
