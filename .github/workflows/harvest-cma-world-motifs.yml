@@ -33,5 +33,7 @@ jobs:
           git add content/world-motifs-cma.json content/world-motifs-aic.json
           if ! git diff --cached --quiet; then
             git commit -m 'Import 450 image-rights-checked global museum accession references'
+            git fetch origin feature/merge-world-motifs-into-original-library
+            git rebase origin/feature/merge-world-motifs-into-original-library
             git push origin HEAD:feature/merge-world-motifs-into-original-library
           fi
