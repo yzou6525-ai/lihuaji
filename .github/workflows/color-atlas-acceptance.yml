@@ -1,0 +1,32 @@
+name: Color Atlas Browser Acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/color-atlas-acceptance.yml'
+      - 'scripts/color-atlas-acceptance.cjs'
+permissions:
+  contents: read
+jobs:
+  browser-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install temporary browser automation dependency
+        run: npm install --no-save playwright@1.56.1
+      - name: Check Chrome on the GitHub runner
+        run: google-chrome --version
+      - name: Real browser palette filtering and story handoff
+        run: node scripts/color-atlas-acceptance.cjs
+      - name: Upload actual browser test screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: color-atlas-browser-verification
+          path: docs/color-atlas/validation/
+          if-no-files-found: warn
+          retention-days: 30
