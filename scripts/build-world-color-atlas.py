@@ -87,7 +87,7 @@ def image_colors(file):
     return [h(c) for c in chosen] if len(chosen)==6 else []
 
 def safe_local_image(p):
-    image=p.get('thumbnail') or p.get('image')
+    # Curated Met cloud items have a WebP preview in a subfolder. Extract\n    # from the original licensed JPG, not the reduced preview.\n    image=p.get('image') if p.get('batch')=='met-cloud-curated-v1' else (p.get('thumbnail') or p.get('image'))
     if isinstance(image,str) and image.startswith('./'):
         image=image[2:]
     if not isinstance(image,str) or image.startswith('/') or not re.fullmatch(r'assets/patterns/[a-zA-Z0-9_.-]+\.(?:jpg|jpeg|png|webp)',image):
