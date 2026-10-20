@@ -15,6 +15,7 @@ on:
       - 'scripts/build-world-color-atlas.py'
 permissions:
   contents: write
+  actions: write
 jobs:
   world-colors:
     runs-on: ubuntu-latest
@@ -61,6 +62,7 @@ jobs:
           npm run build
           npm run audit:palettes
       - name: Store verified palette data and optimized open artwork previews
+        id: publication
         if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
@@ -69,4 +71,12 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Publish audited world-art palette atlas and CC0 artwork source previews"
             git push
+            echo "data_changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "data_changed=false" >> "$GITHUB_OUTPUT"
           fi
+      - name: Deploy generated atlas (bot commits do not trigger push workflows)
+        if: github.event_name != 'pull_request' && steps.publication.outputs.data_changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
