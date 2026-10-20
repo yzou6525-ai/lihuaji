@@ -18,7 +18,19 @@ try{
  assert.equal(await page.locator('.mg-level').count(),40);
  assert.equal(await page.locator('.mg-chapter').count(),5);
  assert.equal(await page.locator('.mg-level:disabled').count(),39);
- assert((await page.locator('#motif-game-start').innerText()).includes('进入关卡'));
+ assert.equal(await page.locator('.mg-landscape').count(),5,'Original rising story-world has five landscaped chapters');
+ assert.equal(await page.locator('.mg-route-ink').count(),5,'Every chapter connects level nodes along a winding visible trail');
+ assert.equal(await page.locator('.mg-route-node').count(),40,'All 40 playable/locked circular map stages appear');
+ const mapView=page.locator('.mg-map-scroll');
+ assert(await mapView.evaluate(el=>el.scrollHeight>el.clientHeight*2),'Real scrollable ascent should span five scenic sections');
+ const activeNode=page.locator('[data-game-level="1"]');
+ assert(await activeNode.evaluate(el=>{const a=el.getBoundingClientRect(),b=el.closest('.mg-map-scroll').getBoundingClientRect();return a.width>=50&&a.top>=b.top-5&&a.bottom<=b.bottom+12}),'Current playable stage must be visible on first load, not stranded outside scroll');
+ const playCTA=page.locator('#motif-game-start');
+ assert((await playCTA.innerText()).includes('开始挑战'));
+ assert(await playCTA.evaluate(el=>el.getBoundingClientRect().height>=76),'Primary challenge action must be as prominent as a game button');
+ assert(await page.locator('.mg-mission-card').isVisible());
+
+ assert((await page.locator('#motif-game-start').innerText()).includes('开始挑战'));
  await page.screenshot({path:path.join(dir,'01-game-map-desktop.png'),fullPage:true});
  checks.push('40 sequential levels in five chapters, first level only unlocked, original jade/ivory game map');
  await page.locator('#motif-game-start').click();
@@ -73,6 +85,13 @@ try{
  await page.setViewportSize({width:390,height:844});
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'390px page overflow');
  await page.screenshot({path:path.join(dir,'05-game-mobile.png'),fullPage:true});
+ await page.locator('[data-game-mode="journey"]').click();
+ assert.equal(await page.locator('.mg-route-node').count(),40,'Mobile still offers full 40 stages');
+ assert(await page.locator('#motif-game-start').evaluate(el=>el.getBoundingClientRect().height>=70),'Mobile CTA must stay large');
+ const mobileMap=page.locator('.mg-map-scroll');assert(await mobileMap.evaluate(el=>el.scrollWidth<=el.clientWidth+2),'Mobile vertical map cannot scroll sideways');
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'390px journey layout must not horizontally overflow');
+ await page.screenshot({path:path.join(dir,'06-game-map-mobile.png'),fullPage:true});
+ checks.push('Arcade climbing level road, glowing frontier, big CTA and mobile stage map are visible without overflow');
  checks.push('390px mobile game map is responsive without horizontal overflow');
  assert.deepEqual(errors,[]);
  console.log(JSON.stringify({ok:true,checks,errors},null,2));
