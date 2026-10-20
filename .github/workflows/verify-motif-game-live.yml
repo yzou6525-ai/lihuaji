@@ -1,0 +1,20 @@
+name: Verify Live Motif Journey V2
+on:
+  push:
+    branches: [verify/live-motif-game-v2-20261021]
+    paths:
+      - 'scripts/verify-motif-game-live.cjs'
+      - '.github/workflows/verify-motif-game-live.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: node scripts/verify-motif-game-live.cjs
