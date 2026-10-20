@@ -18,7 +18,8 @@ function schemeCard(s){
  const origin=safeLink(s.sourceUrl);
  return '<article class="atlas-scheme">'+
    (picture?'<img class="atlas-work-img" src="./'+escapeHTML(picture)+'" loading="lazy" alt="'+escapeHTML(work.title)+'馆藏开放图像">':'')+
-   '<div class="atlas-scheme-inner"><small>'+escapeHTML(sourceName(s.source))+'</small><h3>'+escapeHTML(s.name)+'</h3>'+
+   '<div class="atlas-scheme-inner"><small>'+escapeHTML(sourceName(s.source))+'</small><h3>'+escapeHTML(s.name)+'</h3>'+ 
+ (s.artist||s.region||s.styleFamily?'<div class="atlas-context">'+escapeHTML([s.artist,s.region,s.styleFamily,s.artwork?.date].filter(Boolean).join(' · '))+'</div>':'')+
    swatchBar(s.colors)+
    '<div class="atlas-hex-row">'+s.colors.map(h=>'<button type="button" data-copy="'+escapeHTML(h)+'" title="复制此色">'+escapeHTML(h)+'</button>').join('')+'</div>'+
    '<p>'+escapeHTML(s.description||'数字屏幕设计参考，不等于实物丝线色号。')+'</p>'+
@@ -33,7 +34,7 @@ function colorCard(c){
  '<small>'+escapeHTML(sourceName(c.source))+'</small></div></article>';
 }
 function saveScheme(s){
- const record={name:s.name,colors:s.colors,source:s.source,sourceUrl:s.sourceUrl,
+ const record={name:s.name,colors:s.colors,source:s.source,sourceUrl:s.sourceUrl,region:s.region||null,artist:s.artist||null,styleFamily:s.styleFamily||null,
   notice:'数字参考色谱；若来自馆藏则仅为本项目对 CC0 图像的计算取色，非博物馆官方色卡；屏幕色不等于真实丝线色。'};
  const blob=new Blob([JSON.stringify(record,null,2)],{type:'application/json'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');
@@ -61,15 +62,18 @@ export async function mountColorAtlas(root,{isCurrent=()=>true}={}){
  if(editingPalettes.length!==schemes.length||world.stats.schemeCount!==worldSchemes.length)throw Error('色库与纹样引擎的选项编号不一致');
  const statusSource= '<p>馆藏方案来自经确认 CC0 或 Public Domain 的开放图像；颜色由梨花季计算取样，<b>不是馆方官方色卡</b>。莫兰迪式等艺术风格组合是本站原创搭配，<b>不是画家具体作品的提取色</b>。开源传统色及 Radix 标准色遵循 MIT 许可；屏幕颜色不等于实物绣线色号。</p>';
  root.innerHTML='<div class="atlas-root">'+
-  '<header class="atlas-hero"><span class="atlas-kicker">LIHUAJI / COLOUR ATLAS</span><h1>东方色谱</h1><p>从传统色、现代设计色阶与馆藏开放图像中寻找一场颜色的相遇。</p>'+
-  '<div class="atlas-counts"><div><b>'+uniqueHex+'</b><span>种不同 HEX</span></div><div><b>'+schemes.length+'</b><span>套六色搭配</span></div><div><b>'+museumSchemes.length+'</b><span>套馆藏取色</span></div></div></header>'+
-  '<aside class="atlas-provenance">'+statusSource+'</aside>'+
+  '<header class="atlas-hero"><span class="atlas-kicker">LIHUAJI / WORLD ART COLOUR ARCHIVE</span><h1>东方色谱</h1><p>从东方传统色出发，走进世界文化纹样、莫奈与梵高的开放馆藏作品，以及莫兰迪式原创低饱和配色。真实作品都有可追溯的来源。</p>'+
+  '<div class="atlas-counts"><div><b>'+uniqueHex+'</b><span>种不同 HEX</span></div><div><b>'+schemes.length+'</b><span>套六色搭配</span></div><div><b>'+world.stats.artistSchemes+'</b><span>套艺术家作品取色</span></div></div></header>'+
+  '<aside class="atlas-provenance">'+statusSource+'</aside>'+ 
+ '<div class="atlas-shortcuts" role="group" aria-label="世界配色快速查看"><button type="button" data-jump="artist">画家作品 · '+world.stats.artistSchemes+'</button><button type="button" data-jump="style">莫兰迪与艺术风格 · '+world.stats.originalStyleSchemes+'</button><button type="button" data-jump="world">世界文化纹样 · '+world.stats.culturalSchemes+'</button></div>'+
   '<div class="atlas-controls"><div class="atlas-mode"><button type="button" data-mode="schemes" aria-pressed="true">多色搭配</button><button type="button" data-mode="colors" aria-pressed="false">单色检索</button></div>'+
   '<label>搜索色名、色系、作品<input type="search" id="atlas-query" placeholder="梨花、胭脂、jade、花鸟…"></label>'+
-  '<label>资料来源<select id="atlas-source"><option value="all">全部来源</option><option value="museum">馆藏开放图像</option><option value="design">Radix 现代设计色</option><option value="chinese">中华传统色</option><option value="brand">梨花季原有色</option></select></label></div>'+
+  '<label>资料来源<select id="atlas-source"><option value="all">全部来源</option><option value="artist">艺术家开放作品</option><option value="style">莫兰迪与原创风格</option><option value="world">世界文化纹样</option><option value="museum">全部开放馆藏</option><option value="design">Radix 现代设计色</option><option value="chinese">中华传统色</option><option value="brand">梨花季原有色</option></select></label>'+ 
+ '<label>文化地区<select id="atlas-region"><option value="">全部文化地区</option>'+regionSelect+'</select></label>'+ 
+ '<label>画家<select id="atlas-artist"><option value="">全部画家</option>'+artistSelect+'</select></label></div>'+
   '<p class="atlas-results" id="atlas-results" role="status"></p><div id="atlas-cards" class="atlas-scheme-grid"></div><div id="atlas-more"></div>'+
   '<footer class="atlas-footer"><h2>取色与许可说明</h2>'+statusSource+
-  '<p><a href="https://www.clevelandart.org/open-access" target="_blank" rel="noopener noreferrer">克利夫兰艺术博物馆开放数据</a> · <a href="https://github.com/radix-ui/colors" target="_blank" rel="noopener noreferrer">Radix Colors</a> · <a href="https://github.com/zerosoul/chinese-colors" target="_blank" rel="noopener noreferrer">中华传统色社区</a> · <a href="https://github.com/yzou6525-ai/lihuaji/blob/main/docs/color-atlas/SOURCES.md" target="_blank" rel="noopener noreferrer">详细来源记录</a></p></footer></div>';
+  '<p><a href="https://www.clevelandart.org/open-access" target="_blank" rel="noopener noreferrer">克利夫兰艺术博物馆开放数据</a> · <a href="https://github.com/radix-ui/colors" target="_blank" rel="noopener noreferrer">Radix Colors</a> · <a href="https://github.com/zerosoul/chinese-colors" target="_blank" rel="noopener noreferrer">中华传统色社区</a> · <a href="https://github.com/yzou6525-ai/lihuaji/blob/main/docs/color-atlas/WORLD-SOURCES.md" target="_blank" rel="noopener noreferrer">世界艺术来源审计</a> · <a href="https://github.com/yzou6525-ai/lihuaji/blob/main/docs/color-atlas/SOURCES.md" target="_blank" rel="noopener noreferrer">原有开源色库许可</a></p></footer></div>';
  const querySelector=s=>root.querySelector(s);
  const state={mode:'schemes',query:'',source:'all',page:1};
  const sourceMatch=x=>state.source==='all'||state.source==='museum'&&x.source==='museum-derivative'||state.source==='chinese'&&x.source==='chinese-colors'||state.source==='brand'&&x.source==='brand'||state.source==='design'&&['radix-derived','radix-colors'].includes(x.source);
