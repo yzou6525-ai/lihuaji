@@ -1,0 +1,46 @@
+name: Motif Journey V2 Browser Acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app.js'
+      - 'assets/motif-game-*'
+      - 'scripts/motif-game*'
+      - 'package.json'
+      - '.github/workflows/motif-game-acceptance.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'app.js'
+      - 'assets/motif-game-*'
+      - 'scripts/motif-game*'
+      - 'package.json'
+      - '.github/workflows/motif-game-acceptance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  game:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chrome browser driver
+        run: npm install --no-save playwright@1.56.1
+      - name: Validate original catalogue and all game rules
+        run: |
+          npm test
+          npm run build
+      - name: Play real campaign and free challenges in headless Chrome
+        run: node scripts/motif-game-acceptance.cjs
+      - name: Preserve chapter, preview, results, SVG and mobile screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: motif-game-v2-stage1-acceptance
+          path: docs/game-v2/validation/
+          retention-days: 30
+          if-no-files-found: warn

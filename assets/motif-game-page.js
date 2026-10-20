@@ -1,0 +1,235 @@
+import {REGION_GROUPS,STYLE_GROUPS,canonicalRegion,matchesMotifStyle} from './library-filter-model.js';
+import {GAME_SAVE_KEY,CHAPTERS,LEVELS,FREE_PAIR_CHOICES,freeSettings,shuffleRows,makeDeck,normalizePlayable,filterPlayable,emptySave,sanitizeSave,recordWin,gradeRound} from './motif-game-engine.js';
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtTime=seconds=>{const n=Math.max(0,Math.ceil(seconds));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')};
+const capName=name=>String(name||'').slice(0,42);
+const DEFAULT_FREE={region:'',style:'element',keyword:'',pairs:3};
+function readSave(){try{return sanitizeSave(JSON.parse(localStorage.getItem(GAME_SAVE_KEY)||'null'))}catch{return emptySave()}}
+function saveProgress(save){try{localStorage.setItem(GAME_SAVE_KEY,JSON.stringify(save))}catch{}}
+function loadImage(src,timeout=9000){return new Promise(resolve=>{const image=new Image();let done=false;const finish=ok=>{if(done)return;done=true;clearTimeout(t);image.onload=null;image.onerror=null;resolve(ok)};const t=setTimeout(()=>finish(false),timeout);image.onload=()=>finish(image.naturalWidth>0);image.onerror=()=>finish(false);image.src=src;if(image.complete)finish(image.naturalWidth>0)})}
+export function mountMotifJourney(root,{patterns=[],loadBasic=async()=>[],loadMuseum=async()=>[],verifyMuseum=async()=>({ok:false}),onLegacyScore=()=>{},isCurrent=()=>true}={}){
+ const link=document.createElement('link');if(!document.querySelector('link[data-motif-game]')){link.rel='stylesheet';link.href='./assets/motif-game.css?v=20261021';link.dataset.motifGame='';document.head.append(link)}
+ let disposed=false,save=readSave(),nativeRows=normalizePlayable(patterns),museumRows=[],museumLoading=false,mode='journey',selectedLevel=Math.min(save.unlocked,40),free={...DEFAULT_FREE},round=null,interval=0,delay=0,secondsLeft=0,lastTick=0,selectedTheme='';
+ const live=()=>!disposed&&isCurrent();
+ const q=s=>root.querySelector(s);
+ const qa=s=>[...root.querySelectorAll(s)];
+ const tickStop=()=>{clearInterval(interval);interval=0};
+ const delayStop=()=>{clearTimeout(delay);delay=0};
+ const clearRound=()=>{tickStop();delayStop();round=null};
+ const notify=(message,warning=false)=>{const el=q('#motif-game-message');if(el){el.textContent=message;el.classList.toggle('warning',warning)}};
+ const rowsAll=()=>[...nativeRows,...museumRows];
+ const countFilter=filter=>filterPlayable(rowsAll(),filter).length;
+ const styleOptions=()=>STYLE_GROUPS.map(group=>{
+  const entries=group.styles.map(s=>({name:s.label,value:s.value,count:countFilter({style:s.value})})).filter(x=>x.count>0);
+  return entries.length?'<optgroup label="'+esc(group.label)+'">'+entries.map(s=>'<option value="'+esc(s.value)+'">'+esc(s.name)+' · '+s.count+'</option>').join('')+'</optgroup>':'';
+ }).join('');
+ const regionOptions=()=>{
+  const counts=new Map();for(const item of rowsAll())counts.set(canonicalRegion(item),(counts.get(canonicalRegion(item))||0)+1);
+  const used=new Set();
+  let output='';
+  for(const g of REGION_GROUPS){const options=g.regions.filter(r=>counts.has(r));if(!options.length)continue;
+   output+='<optgroup label="'+esc(g.label)+'">'+options.map(r=>{used.add(r);return '<option value="'+esc(r)+'">'+esc(r)+' · '+counts.get(r)+'</option>'}).join('')+'</optgroup>';
+  }
+  for(const [r,n] of counts)if(!used.has(r))output+='<option value="'+esc(r)+'">'+esc(r)+' · '+n+'</option>';
+  return output;
+ };
+ const saveCount=()=>Object.keys(save.levels).filter(k=>save.levels[k].stars>0).length;
+ const starsDisplay=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+ function lobby(){
+  if(!live())return;clearRound();root.innerHTML=`<section class="motif-game" id="motif-game-home">
+   <div class="mg-hero"><span class="mg-eyebrow">PEAR BLOSSOM · MEMORY QUEST</span><h1>纹样奇遇记</h1><p>祥云配对挑战 · 在花叶与纹饰之间，练习记忆，也发现传统图案的美。</p>
+     <div class="mg-stats"><span><strong>${saveCount()} / 40</strong> 已通关</span><span><strong>${save.unlocked}</strong> 当前解锁</span><span><strong>${Math.max(0,...Object.values(save.levels).map(x=>x.score))}</strong> 单关最高分</span></div></div>
+   <div class="mg-modes" role="tablist" aria-label="选择游戏玩法"><button type="button" role="tab" data-game-mode="journey" aria-selected="${mode==='journey'}">云绣之旅 · 40关</button><button type="button" role="tab" data-game-mode="free" aria-selected="${mode==='free'}">自由挑战 · 自选纹样</button></div>
+   <div id="motif-game-setup"></div><p id="motif-game-message" class="mg-message" role="status" aria-live="polite"></p>
+   <p class="mg-note">使用图库中可辨认的本地纹样与独立SVG；馆藏原作必须由官方接口实时核验开放权限。成绩仅保存于当前浏览器。积分道具与好友挑战将在后续阶段开发。</p>
+  </section>`;
+  qa('[data-game-mode]').forEach(btn=>btn.onclick=()=>{mode=btn.dataset.gameMode;lobby()});
+  setupPanel();
+ }
+ function setupPanel(){
+  if(!live())return;
+  const panel=q('#motif-game-setup');if(!panel)return;
+  if(mode==='journey'){
+   const chapters=CHAPTERS.map((chapter,i)=>{
+    const stages=LEVELS.slice(i*8,(i+1)*8).map(l=>{
+     const locked=l.number>save.unlocked,stars=save.levels[l.number]?.stars||0;
+     return `<button type="button" class="mg-level ${selectedLevel===l.number?'selected':''}" data-game-level="${l.number}" ${locked?'disabled':''} aria-pressed="${selectedLevel===l.number}" title="${esc(l.title)}"><span class="mg-level-num">${locked?'🔒':String(l.number).padStart(2,'0')}</span><small>${stars?starsDisplay(stars):locked?'未解锁':'待挑战'}</small></button>`;
+    }).join('');
+    return `<section class="mg-chapter"><div class="mg-chapter-intro"><span>CHAPTER ${String(i+1).padStart(2,'0')}</span><h2>${esc(chapter.name)}</h2><p>${esc(chapter.subtitle)} · ${chapter.pairs}对图案</p></div><div class="mg-levels">${stages}</div></section>`;
+   }).join('');
+   const stage=LEVELS[selectedLevel-1]||LEVELS[0];
+   panel.innerHTML=`<div class="mg-section-heading"><h2>云绣之旅</h2><p>完成当前关卡即可解锁下一关；每关依据准确率与剩余时间评定一至三星。</p></div><div class="mg-chapters">${chapters}</div><div class="mg-start-bar"><div><span class="mg-eyebrow">即将挑战</span><strong>第${stage.number}关 · ${esc(stage.title)}</strong><small>${stage.pairs}对图案 / 记忆${stage.previewSeconds}秒 / 挑战${stage.timeSeconds}秒</small></div><button type="button" id="motif-game-start" class="primary">进入关卡 →</button></div>`;
+   qa('[data-game-level]').forEach(btn=>btn.onclick=()=>{selectedLevel=Number(btn.dataset.gameLevel);setupPanel()});
+  }else{
+   const options=FREE_PAIR_CHOICES.map(n=>'<option value="'+n+'" '+(n===Number(free.pairs)?'selected':'')+'>'+n+'对 · '+n*2+'张牌</option>').join('');
+   panel.innerHTML=`<div class="mg-section-heading"><h2>自由纹样挑战</h2><p>与「祥云纹样库」共用文化地区和风格分类，按自己喜欢的图案出题。</p></div><div class="mg-free-fields">
+      <label>文化地区<select id="motif-game-region"><option value="">全部文化地区</option>${regionOptions()}</select></label>
+      <label>纹样风格<select id="motif-game-style"><option value="">全部纹样风格</option>${styleOptions()}</select></label>
+      <label>搜索题材或名称<input id="motif-game-query" value="${esc(free.keyword)}" placeholder="莲花、鱼纹、云纹…" type="search"></label>
+      <label>图案数量<select id="motif-game-pairs">${options}</select></label></div>
+      <div class="mg-free-summary" id="motif-game-selection-info" role="status"></div>
+      <div class="mg-start-bar"><div><span class="mg-eyebrow">FREE PLAY</span><strong>自选图案，开启记忆挑战</strong><small>自由练习记分，不影响主线解锁</small></div><button type="button" id="motif-game-start" class="primary">开始自由挑战 →</button></div>`;
+   q('#motif-game-region').value=free.region;
+   q('#motif-game-style').value=free.style;
+   for(const [id,key] of [['motif-game-region','region'],['motif-game-style','style'],['motif-game-query','keyword'],['motif-game-pairs','pairs']]){
+    q('#'+id).oninput=e=>{free[key]=e.target.value;showSelectionInfo()};
+   }
+   showSelectionInfo();
+  }
+  q('#motif-game-start').onclick=()=>void start();
+ }
+ function showSelectionInfo(){
+  const element=q('#motif-game-selection-info');if(!element)return;
+  const n=countFilter(free),pairs=Number(free.pairs);
+  const local=filterPlayable(nativeRows,free).length;
+  const museum=filterPlayable(museumRows,free).length;
+  element.textContent=`筛选记录 ${n} 件（本地纹样 ${local} 件，待核验馆藏 ${museum} 件） · 本局需要 ${pairs} 种不同图案`;
+  const btn=q('#motif-game-start');if(btn)btn.disabled=n<pairs;
+ }
+ async function refreshCatalog(){
+  let elements=[];
+  try{elements=await loadBasic()}catch(e){console.warn('独立SVG纹样暂未加载',e)}
+  if(!live())return;
+  nativeRows=normalizePlayable(patterns,elements);
+  setupPanel();
+  museumLoading=true;
+  try{const found=await loadMuseum();if(!live())return;museumRows=(Array.isArray(found)?found:[]).filter(x=>x.isWorldMotif===true&&typeof x.sourceApiUrl==='string')}
+  catch(e){if(live())notify('馆藏接口暂不可用，仍可使用本地图录和独立SVG闯关。',true)}
+  finally{museumLoading=false;if(live()&&mode==='free')setupPanel()}
+ }
+ async function prepareRows(level,opts){
+  const eligible=filterPlayable(nativeRows,opts);
+  const remoteCandidates=filterPlayable(museumRows,opts);
+  // Prefer independently drawn SVGs at the early levels and more complex imagery later.
+  const local=shuffleRows(eligible);
+  const candidates=shuffleRows(remoteCandidates);
+  const verified=[];
+  // Museum originals are usable only after the official API confirms public-domain
+  // rights; never rely on a saved stale image URL or a text-only catalog record.
+  const wantMuseum=(opts.style==='museum'||(opts.style!=='element'&&level.chapter>=2))?Math.min(level.pairs,2):0;
+  if((local.length<level.pairs||wantMuseum>0)&&candidates.length){
+   for(let start=0;start<Math.min(candidates.length,48)&&(verified.length<Math.max(level.pairs-local.length,wantMuseum));start+=6){
+    const batch=candidates.slice(start,start+6);
+    const checks=await Promise.all(batch.map(async(row)=>{
+     try{const proof=await verifyMuseum(row);return proof?.ok&&/^https:\/\//.test(proof.image||'')?{...row,gameImage:proof.image,gameSource:'馆方实时核验开放图像'}:null}catch{return null}
+    }));
+    verified.push(...checks.filter(Boolean));
+    if(!live())throw Error('已离开当前页面');
+   }
+  }
+  // Visible progression matters: campaign stages intentionally include at least
+  // one independent new SVG when the style matches; later chapters also prefer
+  // up to two live-licensed world museum motifs. Fill remaining slots from
+  // the original 1088 verified local patterns, never with a missing-image card.
+  const svg=shuffleRows(local.filter(row=>row.isBasicElement));
+  const originals=shuffleRows(local.filter(row=>!row.isBasicElement));
+  const preferred=level.number?[
+   ...svg.slice(0,1),
+   ...(level.chapter>=2?shuffleRows(verified).slice(0,2):[]),
+   ...originals,
+   ...svg.slice(1),
+   ...verified
+  ]:shuffleRows([...verified,...local]);
+  const picked=[],visited=new Set();
+  for(const row of preferred){
+   if(picked.length>=level.pairs)break;
+   if(visited.has(row.id))continue;
+   visited.add(row.id);
+   if(!await loadImage(row.gameImage,8000))continue;
+   picked.push(row);
+   if(!live())throw Error('已离开当前页面');
+  }
+  if(picked.length<level.pairs)throw Error(`当前筛选仅有${picked.length}张已成功加载的可用图片，需要${level.pairs}张。请选择其他地区、风格或较少的配对数量。`);
+  return picked;
+ }
+ async function start(){
+  if(!live())return;
+  const level=mode==='journey'?LEVELS[selectedLevel-1]:freeSettings(free.pairs);
+  if(!level||level.number>save.unlocked)return;
+  const options=mode==='free'?{...free}:{region:'',style:level.style||'',keyword:''};
+  clearRound();
+  root.innerHTML=`<section class="motif-game mg-loading" id="motif-game-loading"><span class="mg-eyebrow">纹样奇遇记 · 备牌中</span><h2>正在挑选本关纹样…</h2><p>加载清晰图案并核验馆藏使用许可。记忆倒计时将在图片全部准备好后开始。</p><div class="mg-spinner" aria-hidden="true"></div><p id="motif-game-message" role="status"></p><button id="motif-game-cancel">返回选关</button></section>`;
+  q('#motif-game-cancel').onclick=()=>{clearRound();lobby()};
+  try{
+   const selected=await prepareRows(level,options);
+   if(!live()||!q('#motif-game-loading'))return;
+   begin(level,makeDeck(selected,level.pairs),options);
+  }catch(e){if(live()&&q('#motif-game-loading')){q('#motif-game-message').textContent=e.message;q('#motif-game-message').className='mg-message warning'}}
+ }
+ function begin(level,deck,options){
+  clearRound();round={level,deck,options,phase:'memory',opened:[],matched:new Set(),moves:0,misses:0,paused:false,remaining:level.previewSeconds,elapsed:0,token:0};
+  root.innerHTML=`<section class="motif-game mg-playing" id="motif-game-playing">
+   <div class="mg-play-top"><div><span class="mg-eyebrow">MEMORY QUEST · ${level.number?'LEVEL '+String(level.number).padStart(2,'0'):'FREE PLAY'}</span><h2>${esc(level.number?'第'+level.number+'关 · '+level.title:level.title)}</h2><p>${level.pairs}对纹样 · 先记位置，再依次翻牌</p></div><button id="motif-game-exit" type="button">返回关卡</button></div>
+   <div class="mg-play-stats"><div><span>关卡阶段</span><strong id="motif-game-phase">记忆预览</strong></div><div><span>剩余时间</span><strong id="motif-game-clock">00:00</strong></div><div><span>配对进度</span><strong id="motif-game-progress">0/${level.pairs}</strong></div><div><span>翻牌次数</span><strong id="motif-game-moves">0</strong></div></div>
+   <p id="motif-game-status" role="status" aria-live="polite">所有纹样正面展示，请记住它们的位置。</p>
+   <div id="motif-game-board" class="mg-board" style="--mg-columns:${level.pairs<=3?3:level.pairs<=8?4:5}">${deck.map((item,i)=>`<button type="button" class="mg-card face-up" data-game-card="${i}" aria-label="第${i+1}张：${esc(item.title)}"><span class="mg-card-back" aria-hidden="true"><span class="mg-back-symbol">梨</span></span><span class="mg-card-front"><img src="${esc(item.gameImage)}" alt="" width="160" height="160"><span>${esc(capName(item.title))}</span></span></button>`).join('')}</div>
+   <div class="mg-play-actions"><button type="button" id="motif-game-pause">暂停</button><button class="primary" type="button" id="motif-game-skip">记好了，开始配对</button></div>
+   <p class="mg-note" id="motif-game-provenance">图库图片在本机读取，涉及馆藏的图像均经过实时授权核验。遇到网络或图片加载问题可重新选关。</p>
+  </section>`;
+  q('#motif-game-exit').onclick=()=>lobby();
+  q('#motif-game-skip').onclick=()=>{if(round?.phase==='memory'&&!round.paused)activate()};
+  q('#motif-game-pause').onclick=()=>togglePause();
+  qa('[data-game-card]').forEach(btn=>btn.onclick=()=>flip(Number(btn.dataset.gameCard)));
+  beginClock(level.previewSeconds);
+ }
+ function displayClock(){if(!round)return;const r=round;q('#motif-game-clock').textContent=fmtTime(r.remaining);q('#motif-game-phase').textContent=r.paused?'已暂停':r.phase==='memory'?'记忆预览':r.phase==='play'?'正在配对':'已完成';q('#motif-game-progress').textContent=r.matched.size/2+'/'+r.level.pairs;q('#motif-game-moves').textContent=String(r.moves)}
+ function beginClock(seconds){
+  if(!round)return;tickStop();secondsLeft=seconds;round.remaining=seconds;lastTick=performance.now();displayClock();
+  interval=setInterval(()=>{
+   if(!live()||!round){tickStop();return}
+   const now=performance.now();
+   if(round.paused){lastTick=now;return}
+   const elapsed=(now-lastTick)/1000;lastTick=now;
+   secondsLeft=Math.max(0,secondsLeft-elapsed);
+   round.remaining=secondsLeft;
+   displayClock();
+   if(secondsLeft<=0){if(round.phase==='memory')activate();else if(round.phase==='play')finish(false)}
+  },100);
+ }
+ function activate(){if(!round||round.phase!=='memory')return;round.phase='play';round.opened=[];qa('[data-game-card]').forEach(card=>{card.classList.remove('face-up');card.setAttribute('aria-label','第'+(Number(card.dataset.gameCard)+1)+'张，背面朝上')});q('#motif-game-skip').hidden=true;q('#motif-game-status').textContent='正式挑战开始！翻开两张相同的纹样完成配对。';beginClock(round.level.timeSeconds)}
+ function flip(i){
+  const r=round;if(!r||r.phase!=='play'||r.paused||r.opened.length>=2||r.matched.has(i)||r.opened.includes(i))return;
+  const el=q('[data-game-card="'+i+'"]');if(!el)return;r.opened.push(i);el.classList.add('face-up');el.setAttribute('aria-label','第'+(i+1)+'张：'+r.deck[i].title);
+  if(r.opened.length!==2)return;
+  r.moves++;const [a,b]=r.opened;const match=r.deck[a].id===r.deck[b].id;
+  if(match){r.matched.add(a);r.matched.add(b);r.opened=[];for(const index of [a,b]){const card=q('[data-game-card="'+index+'"]');card.classList.add('matched');card.disabled=true}
+   q('#motif-game-status').textContent='配对成功，继续寻找下一组纹样！';
+   if(r.matched.size===r.deck.length){finish(true);return}
+  }else{r.misses++;const token=++r.token;q('#motif-game-status').textContent='还不是同一种纹样，再看一眼。';
+   delay=setTimeout(()=>{if(!round||round!==r||r.token!==token||r.paused)return;for(const index of [a,b]){const card=q('[data-game-card="'+index+'"]');card?.classList.remove('face-up');card?.setAttribute('aria-label','第'+(index+1)+'张，背面朝上')}r.opened=[];delay=0},820);
+  }
+  displayClock();
+ }
+ function togglePause(){
+  if(!round||!['memory','play'].includes(round.phase))return;
+  round.paused=!round.paused;
+  const btn=q('#motif-game-pause');if(btn)btn.textContent=round.paused?'继续挑战':'暂停';
+  const board=q('#motif-game-board');if(board){board.classList.toggle('is-paused',round.paused);board.inert=round.paused}
+  if(round.paused){const r=round;if(delay){delayStop();r.opened.forEach(i=>{q('[data-game-card="'+i+'"]')?.classList.remove('face-up')});r.opened=[]}}
+  q('#motif-game-status').textContent=round.paused?'已暂停。继续挑战后计时恢复。':round.phase==='memory'?'继续记忆纹样的位置。':'继续翻牌配对。';
+  displayClock();
+ }
+ function onVisibility(){if(document.hidden&&round&&!round.paused&&['memory','play'].includes(round.phase))togglePause()}
+ function finish(won){
+  const r=round;if(!r)return;tickStop();delayStop();r.phase='finished';const elapsedSeconds=Math.max(0,Math.round(r.level.timeSeconds-r.remaining));
+  const result=won?gradeRound(r.level,{moves:r.moves,misses:r.misses,remaining:r.remaining}):null;
+  if(won){
+   save=recordWin(save,r.level,{...result,moves:r.moves,elapsedSeconds});
+   saveProgress(save);onLegacyScore(result.score);
+  }
+  root.innerHTML=`<section class="motif-game mg-result" id="motif-game-result"><span class="mg-eyebrow">PEAR BLOSSOM · ${won?'CHALLENGE COMPLETE':'TIME UP'}</span><h1>${won?'一针一纹，挑战成功':'时间到了，再试一次'}</h1>
+   <div class="mg-result-stars" aria-label="${won?result.stars+'星':'未通关'}">${won?starsDisplay(result.stars):'☆☆☆'}</div>
+   <p>${won?'你已经记住这组纹样的位置。':'练习不影响已取得的关卡成绩。'}</p>
+   <div class="mg-result-numbers"><div><span>战绩分</span><strong>${won?result.score:0}</strong></div><div><span>完成配对</span><strong>${r.matched.size/2}/${r.level.pairs}</strong></div><div><span>翻牌次数</span><strong>${r.moves}</strong></div><div><span>耗时</span><strong>${fmtTime(elapsedSeconds)}</strong></div></div>
+   ${won&&r.level.number&&r.level.number<40?'<p class="mg-unlock">第'+(r.level.number+1)+'关 '+(save.unlocked>=r.level.number+1?'已解锁':'待解锁')+'</p>':''}
+   <div class="mg-result-actions"><button type="button" id="motif-game-retry">再试一次</button>${won&&r.level.number&&r.level.number<40?'<button type="button" id="motif-game-next" class="primary">下一关 →</button>':''}<button type="button" id="motif-game-back">返回关卡地图</button></div>
+   <p class="mg-note">本阶段为单机记忆闯关，战绩保存在浏览器本机；积分、道具、好友分享后续开发。</p>
+  </section>`;
+  q('#motif-game-retry').onclick=()=>{mode=r.level.number?'journey':'free';if(r.level.number)selectedLevel=r.level.number;void start()};
+  q('#motif-game-back').onclick=()=>lobby();
+  q('#motif-game-next')?.addEventListener('click',()=>{mode='journey';selectedLevel=Math.min(40,r.level.number+1);void start()});
+ }
+ document.addEventListener('visibilitychange',onVisibility);
+ lobby();void refreshCatalog();
+ return ()=>{disposed=true;clearRound();document.removeEventListener('visibilitychange',onVisibility)};
+}
