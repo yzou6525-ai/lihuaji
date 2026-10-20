@@ -45,3 +45,23 @@ npm run build
 ```
 
 画家源可能随接口访问状态变化。页面和自动测试以**实际下载成功并生成的素材**为准，不承诺每件候选作品都已入库。不得将某个作品被搜索到、甚至画家作品处于公共领域，误读为“馆方图像已明确开放使用”。
+
+## 2026-10-20 追加开发：逐件大都会云纹、局部取色与色彩质量审计
+
+- **大都会25件原始作品**：现有50条“met-cloud-curated-v1”云纹观察索引不是50幅独立作品。使用 `museumObjectId` 按25件作品去重，并逐件对照 `docs/cloud-library/met-api-snapshot.json` 的 `isPublicDomain=true`、原始馆藏URL和 `primaryImageSmall/primaryImage`。再用 `imageSha256/thumbnailSha256` 校验本地 `assets/patterns/met-{id}.jpg`；不通过的不取色。构建输出才是**实际新增计数**，不可用预计25冒充已成功入库。
+- **本机局部取色**：在真实开放馆藏原作卡上点击“框选局部取色”，按触屏或鼠标拖拽选区；原生 Canvas 在本机直接读取选区原始 RGB 图像像素（不是从旧六色卡插值）。选区至少12×12像素，单调区域不能提取六种不同颜色时提示扩大区域。局部色卡 JSON 保留馆藏原始出处、许可证和归一化选区坐标；可用于故事纹样。**原版六色及其固定编号不会被覆盖。** 会话配色只保存到浏览器 `sessionStorage`，仅本次浏览会话有效；并不是图像官方色卡、馆藏确认过的取样范围或丝线编号。
+- **国家及艺术风格**：国家选项只显示实际带 `country` 字段的开放原作，缺失则标为未注明而非自动猜测。与原有文化地区、画家筛选分开。莫奈/梵高带明确的印象派/后印象派编辑分类，原创配色用“灵感（原创）”命名，不视为大师原作实测色。
+- **色谱质量**：`npm run audit:palettes` 输出 `docs/color-atlas/palette-quality-review.json`，以 sRGB→CIE Lab 色差、六色一对一最优匹配检测精确重复、视觉近似、低对比候选及24套原创艺术风格。**算法不等于设计师审美评审**；不自动删除不同馆藏作品的配色与版权溯源，最终淘汰、替换和排序要人工验收后进行。
+- **API 离线容错**：新构建请求莫奈/梵高官方数据失败时，仅复用仓库里过去实际通过许可核验、在磁盘可读取且 SHA-256 完全匹配的作品记录，避免临时网络超时删掉既有合法来源；不使用臆造图片、标题或色值。
+
+### 开源与权威工具选型（评估参考，不等于打包引入）
+
+- [Cropper.js](https://github.com/fengyuanchen/cropperjs) — MIT；成熟交互式裁图器。本项目目前未引入依赖，采用轻量原生 Canvas 选区以保持 GitHub Pages 离线部署简洁。
+- [Color Thief](https://github.com/lokesh/color-thief) — MIT；包含六色提取与局部 region 功能。本项目并未拷贝其代码，采用现有 Pillow 全图提取以及独立的浏览器量化取样。
+- [Color.js](https://github.com/color-js/color.js) — 开源色彩空间与色差工具；可作为后续人工色差标定候选。本轮质量报告通过项目本身已有的 CIE Lab 转换实现，避免新增 CDN。
+- [The Met Collection API](https://metmuseum.github.io/) — 按作品 `isPublicDomain`、版权和官方图像来源判定，并且注意2026年对搜索 API 的升级（旧 /v1/search 已弃用）；本项目按对象 ID 调用 /v1/objects/[objectID]。
+- [Art Institute of Chicago API](https://api.artic.edu/docs/) — 以 `is_public_domain` 与 `image_id` 为依据，官方 IIIF 只用于明确允许的馆藏图像。
+
+### 人工验收要点
+
+先测试“莫奈→框选局部→导出JSON→应用故事”，再检查“世界纹样→文化地区”“有馆方国家字段→国家筛选”“原创莫兰迪→艺术流派”，最后查看质量审计的低区分度与近似方案，逐个判断色序、冷暖平衡、丝线应用可读性；不把自动质量评分当人工结论。
