@@ -16,6 +16,7 @@ try{
   const r=b.getBoundingClientRect(),n=a.getBoundingClientRect(),v=s.getBoundingClientRect();
   return{cta:b.innerText,buttonHeight:r.height,buttonWidth:r.width,buttonBg:getComputedStyle(b).backgroundImage,mapScrollable:s.scrollHeight>s.clientHeight,currentNodeVisible:n.top>=v.top-7&&n.bottom<=v.bottom+12,sceneTop:[...document.querySelectorAll('.mg-landscape')][0]?.getAttribute('aria-label')};
  });
+ console.log('LIVE_ARCADE_INITIAL_MISSION',JSON.stringify(mission));
  assert(mission.cta.includes('开始挑战'));
  assert(mission.buttonHeight>=76&&mission.buttonWidth>200);
  assert(mission.buttonBg.includes('gradient'));
