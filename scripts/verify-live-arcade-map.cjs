@@ -14,7 +14,7 @@ try{
  const mission=await page.evaluate(()=>{
   const b=document.querySelector('#motif-game-start'),a=document.querySelector('.mg-route-node.selected'),s=document.querySelector('.mg-map-scroll');
   const r=b.getBoundingClientRect(),n=a.getBoundingClientRect(),v=s.getBoundingClientRect();
-  return{cta:b.innerText,buttonHeight:r.height,buttonWidth:r.width,buttonBg:getComputedStyle(b).backgroundImage,mapScrollable:s.scrollHeight>s.clientHeight,currentNodeVisible:n.top>=v.top-7&&n.bottom<=v.bottom+12,sceneTop:[...document.querySelectorAll('.mg-landscape')][0]?.getAttribute('aria-label')};
+  return{cta:b.innerText,buttonHeight:r.height,buttonWidth:r.width,buttonBg:getComputedStyle(b).backgroundImage,mapScrollable:s.scrollHeight>s.clientHeight,currentNodeVisible:n.top>=v.top-7&&n.bottom<=v.bottom+12,sceneTop:[...document.querySelectorAll('.mg-landscape')][0]?.getAttribute('aria-label'),viewportTop:v.top,viewportBottom:v.bottom,nodeTop:n.top,nodeBottom:n.bottom,scrollTop:s.scrollTop,scrollMax:s.scrollHeight-s.clientHeight,mapHeight:s.clientHeight,nodeParent:a.offsetParent?.className,chapter:a.closest('.mg-landscape')?.getAttribute('aria-label')};
  });
  console.log('LIVE_ARCADE_INITIAL_MISSION',JSON.stringify(mission));
  assert(mission.cta.includes('开始挑战'));
