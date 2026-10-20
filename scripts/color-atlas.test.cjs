@@ -68,7 +68,9 @@ test('Worldwide art catalog is faithfully audited and historical provenance neve
  assert.equal(audit.totalCatalogRecords,1088);
  assert.equal(Object.values(audit.statuses).reduce((a,b)=>a+b,0),1088);
  assert.ok(world.stats.culturalSchemes>=80,world.stats);
- assert.equal(world.stats.originalStyleSchemes,24);
+ assert.ok(world.stats.originalStyleSchemes>=65,'Worldwide original style coverage should extend beyond the original Morandi group');
+ assert.ok(world.stats.artistCount>=12,'Painter coverage must include at least 12 verified names');
+ assert.ok(new Set(world.schemes.filter(x=>x.source==='artist-open-access').map(x=>x.country)).size>=5,'Artists must span at least five national/cultural contexts');
  assert.equal(world.stats.schemeCount,world.schemes.length);
  assert.equal(world.stats.colorEntries,world.colors.length);
  assert.equal(new Set(world.schemes.map(x=>x.id)).size,world.schemes.length);
