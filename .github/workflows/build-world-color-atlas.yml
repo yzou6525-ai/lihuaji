@@ -1,6 +1,11 @@
 name: Build World Art Color Atlas
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-world-color-atlas.yml'
+      - 'scripts/build-world-color-atlas.py'
   push:
     branches: [main]
     paths:
@@ -47,6 +52,7 @@ jobs:
           npm run build
           npm run audit:palettes
       - name: Store verified palette data and optimized open artwork previews
+        if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
