@@ -29,7 +29,7 @@ fs.mkdirSync(output,{recursive:true});
       titleBottom:title.getBoundingClientRect().bottom,introBottom:intro.getBoundingClientRect().bottom,countsBottom:counts.getBoundingClientRect().bottom,
       introduction:intro.textContent.trim(),overflow:getComputedStyle(hero).overflow};
    });
-   assert(bounds.introduction.includes('从东方传统色出发，走进世界文化纹样'),label+' intro text is missing: '+JSON.stringify(bounds));
+   assert(bounds.introduction.includes('从东方传统色走向世界：按画家姓名进入开放馆藏原作'),label+' intro text is missing: '+JSON.stringify(bounds));
    assert(bounds.display==='block',label+' reused fixed-height global header layout: '+JSON.stringify(bounds));
    assert(bounds.containerHeight>175,label+' banner is too short: '+JSON.stringify(bounds));
    assert(bounds.titleBottom<bounds.bottom-8 && bounds.introBottom<bounds.bottom-8 && bounds.countsBottom<=bounds.bottom-10,label+' intro or statistics is visually clipped: '+JSON.stringify(bounds));
