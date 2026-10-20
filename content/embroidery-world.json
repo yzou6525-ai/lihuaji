@@ -1288,16 +1288,16 @@
       "facts": [
         {
           "text": "2018年列入联合国教科文组织人类非物质文化遗产代表作名录。",
-          "sourceUrl": "https://ich.unesco.org/en/RL/palestinian-thobe-traditional-palestinian-dress-01397"
+          "sourceUrl": "https://ich.unesco.org/en/RL/chakan-embroidery-art-in-the-republic-of-tajikistan-01397"
         },
         {
           "text": "教科文组织资料提及女性家庭传承和 ustod-shogird 师徒制。",
-          "sourceUrl": "https://ich.unesco.org/en/RL/palestinian-thobe-traditional-palestinian-dress-01397"
+          "sourceUrl": "https://ich.unesco.org/en/RL/chakan-embroidery-art-in-the-republic-of-tajikistan-01397"
         }
       ],
       "source": {
         "title": "UNESCO Intangible Cultural Heritage",
-        "url": "https://ich.unesco.org/en/RL/palestinian-thobe-traditional-palestinian-dress-01397"
+        "url": "https://ich.unesco.org/en/RL/chakan-embroidery-art-in-the-republic-of-tajikistan-01397"
       },
       "keywords": [
         "Chakan",
@@ -1503,7 +1503,14 @@
       ],
       "reviewStatus": "source-paraphrased-not-expert-reviewed",
       "copyright": "original-short-summary-no-rehosted-media",
-      "verified": true
+      "verified": true,
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "1997.216a, b",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "Regional embroidery school not stated by museum; do not label Su embroidery."
+      }
     },
     {
       "id": "world-met-ming-guanyin",
@@ -1534,7 +1541,14 @@
       ],
       "reviewStatus": "source-paraphrased-not-expert-reviewed",
       "copyright": "original-short-summary-no-rehosted-media",
-      "verified": true
+      "verified": true,
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "27.176.1",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "Regional embroidery school not stated by museum; do not label Su embroidery."
+      }
     },
     {
       "id": "world-met-shou",
@@ -1566,7 +1580,14 @@
       ],
       "reviewStatus": "source-paraphrased-not-expert-reviewed",
       "copyright": "original-short-summary-no-rehosted-media",
-      "verified": true
+      "verified": true,
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "36.75.2",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "Regional embroidery school not stated by museum; do not label Su embroidery."
+      }
     },
     {
       "id": "world-met-chinoiserie",
@@ -1599,7 +1620,14 @@
       ],
       "reviewStatus": "source-paraphrased-not-expert-reviewed",
       "copyright": "original-short-summary-no-rehosted-media",
-      "verified": true
+      "verified": true,
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "42.99",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "Culture China; site of embroidery noted as Macau or Europe."
+      }
     },
     {
       "id": "world-met-coverlet",
@@ -1632,7 +1660,14 @@
       ],
       "reviewStatus": "source-paraphrased-not-expert-reviewed",
       "copyright": "original-short-summary-no-rehosted-media",
-      "verified": true
+      "verified": true,
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "1975.208d",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "Made in China for European market; not a named regional Chinese embroidery school."
+      }
     },
     {
       "id": "world-met-textile",
@@ -1663,7 +1698,14 @@
       ],
       "reviewStatus": "source-paraphrased-not-expert-reviewed",
       "copyright": "original-short-summary-no-rehosted-media",
-      "verified": true
+      "verified": true,
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "20.148.131",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "Regional embroidery school not stated by museum; do not label Su embroidery."
+      }
     }
   ]
 }
