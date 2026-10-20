@@ -117,10 +117,24 @@ export function mountMotifJourney(root,{patterns=[],loadBasic=async()=>[],loadMu
     if(!live())throw Error('已离开当前页面');
    }
   }
-  const valid=shuffleRows([...verified,...local]);
-  const picked=[];
-  for(const row of valid){
+  // Visible progression matters: campaign stages intentionally include at least
+  // one independent new SVG when the style matches; later chapters also prefer
+  // up to two live-licensed world museum motifs. Fill remaining slots from
+  // the original 1088 verified local patterns, never with a missing-image card.
+  const svg=shuffleRows(local.filter(row=>row.isBasicElement));
+  const originals=shuffleRows(local.filter(row=>!row.isBasicElement));
+  const preferred=level.number?[
+   ...svg.slice(0,1),
+   ...(level.chapter>=2?shuffleRows(verified).slice(0,2):[]),
+   ...originals,
+   ...svg.slice(1),
+   ...verified
+  ]:shuffleRows([...verified,...local]);
+  const picked=[],visited=new Set();
+  for(const row of preferred){
    if(picked.length>=level.pairs)break;
+   if(visited.has(row.id))continue;
+   visited.add(row.id);
    if(!await loadImage(row.gameImage,8000))continue;
    picked.push(row);
    if(!live())throw Error('已离开当前页面');
