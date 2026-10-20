@@ -1,7 +1,7 @@
 import {lessons,knowledge,retrieve} from './assets/knowledge.js';
 import {categories as suxiuCategories,scopes as suxiuScopes} from './assets/suxiu-knowledge-store.js';
 import {icon,primaryNav,routeIcons,activeSection} from './assets/ui.js';
-import {homeMarkup,stitchArchive,palette as brandPalette} from './assets/exhibition.js';
+import {homeMarkup,stitchArchive,palette as brandPalette} from './assets/exhibition.js?v=library-visibility-20261020';
 import {getStorySession,recordAction,exportSession} from './assets/story-session.js';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const asset=p=>'./assets/'+p, main=$('#main');let site,patterns,products,cleanup=()=>{},epoch=0;let worldLibraryRows=[],libraryItems=[];const worldImageCache=new Map();let worldMotifVerifier=null,worldCmaVerifier=null,worldAicVerifier=null;const catalogData=new Map(),catalogLoads=new Map(),storeKey='lihuaji.pages.progress.v1';let progress={days:[],best:0};try{progress={...progress,...JSON.parse(localStorage.getItem(storeKey)||'{}')}}catch{}
