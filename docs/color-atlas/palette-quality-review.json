@@ -2,12 +2,23 @@
   "date": "2026-10-20",
   "method": "sRGB to CIE Lab; screened by symmetric nearest-neighbor and verified by optimal one-to-one CIE Delta E 1976; screen-based not psychophysical expert review",
   "bounds": "Only identical or similar visual signatures are reported; no museum record or existing palette is deleted automatically.",
-  "count": 950,
+  "count": 1059,
   "exactDuplicatePairs": 0,
-  "nearDuplicatePairs": 7418,
-  "weakSeparationCandidates": 111,
+  "nearDuplicatePairs": 9242,
+  "weakSeparationCandidates": 118,
   "exactDuplicates": [],
   "nearDuplicateReviewQueue": [
+    {
+      "idA": "artist-cma-expanded-107161",
+      "nameA": "老卢卡斯·克拉纳赫 · Adam and Eve in Paradise",
+      "idB": "artist-cma-expanded-140441",
+      "nameB": "沈周 · Distant View of Tiger Hill from the Canal Mo",
+      "sources": [
+        "artist-open-access",
+        "artist-open-access"
+      ],
+      "distance": 2
+    },
     {
       "idA": "world-CMA-1919-750",
       "nameA": "花卉 · 织物 · 馆藏取色",
@@ -49,6 +60,17 @@
       "sources": [
         "world-pattern",
         "world-pattern"
+      ],
+      "distance": 2.7
+    },
+    {
+      "idA": "artist-cma-expanded-129221",
+      "nameA": "亨利·德·图卢兹-洛特雷克 · The Laundress",
+      "idB": "artist-cma-expanded-140452",
+      "nameB": "沈周 · The Thousand Acres of Clouds, from Twelve Vi",
+      "sources": [
+        "artist-open-access",
+        "artist-open-access"
       ],
       "distance": 2.7
     },
@@ -174,6 +196,17 @@
       "distance": 3
     },
     {
+      "idA": "artist-cma-expanded-105105",
+      "nameA": "詹姆斯·惠斯勒 · The Garden",
+      "idB": "artist-cma-expanded-152544",
+      "nameB": "喜多川歌麿 · Act VII from the series The Storehouse of Lo",
+      "sources": [
+        "artist-open-access",
+        "artist-open-access"
+      ],
+      "distance": 3
+    },
+    {
       "idA": "radix-mauve-1",
       "nameA": "烟紫灰 · 雅韵",
       "idB": "radix-mauve-3",
@@ -284,6 +317,28 @@
       "distance": 3.2
     },
     {
+      "idA": "world-MET-42247",
+      "nameA": "康熙旋涡云 A · 馆藏取色",
+      "idB": "artist-cma-expanded-106088",
+      "nameB": "温斯洛·霍默 · Early Morning After a Storm at Sea",
+      "sources": [
+        "world-pattern",
+        "artist-open-access"
+      ],
+      "distance": 3.2
+    },
+    {
+      "idA": "artist-cma-expanded-108501",
+      "nameA": "阿尔布雷希特·丢勒 · Melencolia I",
+      "idB": "artist-cma-expanded-140441",
+      "nameB": "沈周 · Distant View of Tiger Hill from the Canal Mo",
+      "sources": [
+        "artist-open-access",
+        "artist-open-access"
+      ],
+      "distance": 3.2
+    },
+    {
       "idA": "radix-jade-0",
       "nameA": "玉绿 · 晨光",
       "idB": "radix-mint-0",
@@ -357,6 +412,17 @@
       "sources": [
         "world-pattern",
         "world-pattern"
+      ],
+      "distance": 3.4
+    },
+    {
+      "idA": "artist-cma-expanded-152506",
+      "nameA": "葛饰北斋 · Poem by Minamoto no Muneyuki from the series",
+      "idB": "artist-cma-expanded-140441",
+      "nameB": "沈周 · Distant View of Tiger Hill from the Canal Mo",
+      "sources": [
+        "artist-open-access",
+        "artist-open-access"
       ],
       "distance": 3.4
     },
@@ -493,6 +559,28 @@
       "distance": 3.7
     },
     {
+      "idA": "artist-cma-expanded-108501",
+      "nameA": "阿尔布雷希特·丢勒 · Melencolia I",
+      "idB": "artist-cma-expanded-107161",
+      "nameB": "老卢卡斯·克拉纳赫 · Adam and Eve in Paradise",
+      "sources": [
+        "artist-open-access",
+        "artist-open-access"
+      ],
+      "distance": 3.7
+    },
+    {
+      "idA": "world-CMA-1916-1305",
+      "nameA": "黑地中心团花坐榻罩 · 馆藏取色",
+      "idB": "artist-cma-expanded-108501",
+      "nameB": "阿尔布雷希特·丢勒 · Melencolia I",
+      "sources": [
+        "world-pattern",
+        "artist-open-access"
+      ],
+      "distance": 3.8
+    },
+    {
       "idA": "world-CMA-1920-1141",
       "nameA": "鸟纹 · 边饰 · 织物 · 馆藏取色",
       "idB": "world-CMA-1936-221",
@@ -511,6 +599,28 @@
       "sources": [
         "world-pattern",
         "world-pattern"
+      ],
+      "distance": 3.8
+    },
+    {
+      "idA": "artist-cma-expanded-123964",
+      "nameA": "阿尔布雷希特·丢勒 · Adam and Eve",
+      "idB": "artist-cma-expanded-133655",
+      "nameB": "弗朗西斯科·戈雅 · When Day Breaks We Will Be Off, Plate 71",
+      "sources": [
+        "artist-open-access",
+        "artist-open-access"
+      ],
+      "distance": 3.8
+    },
+    {
+      "idA": "artist-cma-expanded-136154",
+      "nameA": "爱德华·蒙克 · Evening, Melancholy I",
+      "idB": "artist-cma-expanded-126086",
+      "nameB": "歌川广重 · Driving Rain at Shōno, from Fifty-Three Stat",
+      "sources": [
+        "artist-open-access",
+        "artist-open-access"
       ],
       "distance": 3.8
     },
@@ -555,6 +665,17 @@
       "sources": [
         "world-pattern",
         "world-pattern"
+      ],
+      "distance": 3.9
+    },
+    {
+      "idA": "world-CMA-1938-256",
+      "nameA": "黑白几何边框绣垫 · 馆藏取色",
+      "idB": "artist-cma-expanded-95253",
+      "nameB": "约翰·康斯特布尔 · Hampstead Heath, Looking Toward Harrow",
+      "sources": [
+        "world-pattern",
+        "artist-open-access"
       ],
       "distance": 3.9
     },
@@ -654,6 +775,28 @@
       "sources": [
         "world-pattern",
         "world-pattern"
+      ],
+      "distance": 4
+    },
+    {
+      "idA": "world-CMA-1929-136",
+      "nameA": "边饰与织锦 · 馆藏取色",
+      "idB": "artist-cma-expanded-105105",
+      "nameB": "詹姆斯·惠斯勒 · The Garden",
+      "sources": [
+        "world-pattern",
+        "artist-open-access"
+      ],
+      "distance": 4
+    },
+    {
+      "idA": "world-CMA-1933-95",
+      "nameA": "白地花卉丝披肩 · 馆藏取色",
+      "idB": "artist-cma-expanded-121188",
+      "nameB": "皮埃尔-奥古斯特·雷诺阿 · Romaine Lacaux",
+      "sources": [
+        "world-pattern",
+        "artist-open-access"
       ],
       "distance": 4
     },
@@ -790,6 +933,17 @@
       "distance": 4.2
     },
     {
+      "idA": "world-CMA-1915-622",
+      "nameA": "龙纹海水朝袍 · 馆藏取色",
+      "idB": "artist-cma-expanded-107161",
+      "nameB": "老卢卡斯·克拉纳赫 · Adam and Eve in Paradise",
+      "sources": [
+        "world-pattern",
+        "artist-open-access"
+      ],
+      "distance": 4.2
+    },
+    {
       "idA": "world-CMA-1916-1266",
       "nameA": "白地横列小花刺绣 · 馆藏取色",
       "idB": "world-CMA-1924-1043",
@@ -834,6 +988,50 @@
       "distance": 4.2
     },
     {
+      "idA": "artist-cma-expanded-123964",
+      "nameA": "阿尔布雷希特·丢勒 · Adam and Eve",
+      "idB": "artist-cma-expanded-106987",
+      "nameB": "约翰内斯·维米尔 · Young Woman at a Window",
+      "sources": [
+        "artist-open-access",
+        "artist-open-access"
+      ],
+      "distance": 4.2
+    },
+    {
+      "idA": "artist-cma-expanded-123964",
+      "nameA": "阿尔布雷希特·丢勒 · Adam and Eve",
+      "idB": "artist-cma-expanded-95253",
+      "nameB": "约翰·康斯特布尔 · Hampstead Heath, Looking Toward Harrow",
+      "sources": [
+        "artist-open-access",
+        "artist-open-access"
+      ],
+      "distance": 4.2
+    },
+    {
+      "idA": "artist-cma-expanded-133655",
+      "nameA": "弗朗西斯科·戈雅 · When Day Breaks We Will Be Off, Plate 71",
+      "idB": "artist-cma-expanded-95253",
+      "nameB": "约翰·康斯特布尔 · Hampstead Heath, Looking Toward Harrow",
+      "sources": [
+        "artist-open-access",
+        "artist-open-access"
+      ],
+      "distance": 4.2
+    },
+    {
+      "idA": "artist-cma-expanded-111052",
+      "nameA": "扬·范·霍延 · Landscape with a Cottage and Figures",
+      "idB": "artist-cma-expanded-140452",
+      "nameB": "沈周 · The Thousand Acres of Clouds, from Twelve Vi",
+      "sources": [
+        "artist-open-access",
+        "artist-open-access"
+      ],
+      "distance": 4.2
+    },
+    {
       "idA": "radix-pink-1",
       "nameA": "桃粉 · 雅韵",
       "idB": "radix-pink-2",
@@ -863,6 +1061,17 @@
       "sources": [
         "radix-derived",
         "radix-derived"
+      ],
+      "distance": 4.3
+    },
+    {
+      "idA": "world-CMA-1916-14",
+      "nameA": "边饰与织锦 · 馆藏取色",
+      "idB": "artist-cma-expanded-159727",
+      "nameB": "文徵明 · Old Trees by a Wintry Brook",
+      "sources": [
+        "world-pattern",
+        "artist-open-access"
       ],
       "distance": 4.3
     },
@@ -918,6 +1127,28 @@
       "sources": [
         "world-pattern",
         "world-pattern"
+      ],
+      "distance": 4.3
+    },
+    {
+      "idA": "world-CMA-1936-222",
+      "nameA": "花草藤蔓 · 馆藏取色",
+      "idB": "artist-cma-expanded-106088",
+      "nameB": "温斯洛·霍默 · Early Morning After a Storm at Sea",
+      "sources": [
+        "world-pattern",
+        "artist-open-access"
+      ],
+      "distance": 4.3
+    },
+    {
+      "idA": "artist-cma-expanded-129221",
+      "nameA": "亨利·德·图卢兹-洛特雷克 · The Laundress",
+      "idB": "artist-cma-expanded-111052",
+      "nameB": "扬·范·霍延 · Landscape with a Cottage and Figures",
+      "sources": [
+        "artist-open-access",
+        "artist-open-access"
       ],
       "distance": 4.3
     },
@@ -1054,6 +1285,17 @@
       "distance": 4.4
     },
     {
+      "idA": "world-CMA-1930-458",
+      "nameA": "动物 · 馆藏取色",
+      "idB": "artist-cma-expanded-129221",
+      "nameB": "亨利·德·图卢兹-洛特雷克 · The Laundress",
+      "sources": [
+        "world-pattern",
+        "artist-open-access"
+      ],
+      "distance": 4.4
+    },
+    {
       "idA": "world-CMA-1933-317",
       "nameA": "花卉 · 边饰 · 馆藏取色",
       "idB": "world-CMA-1933-95",
@@ -1076,260 +1318,26 @@
       "distance": 4.4
     },
     {
-      "idA": "radix-sand-1",
-      "nameA": "沙灰 · 雅韵",
-      "idB": "radix-sand-2",
-      "nameB": "沙灰 · 层染",
-      "sources": [
-        "radix-derived",
-        "radix-derived"
-      ],
-      "distance": 4.5
-    },
-    {
-      "idA": "radix-tomato-1",
-      "nameA": "番茄红 · 雅韵",
-      "idB": "radix-tomato-2",
-      "nameB": "番茄红 · 层染",
-      "sources": [
-        "radix-derived",
-        "radix-derived"
-      ],
-      "distance": 4.5
-    },
-    {
-      "idA": "radix-mint-1",
-      "nameA": "薄荷 · 雅韵",
-      "idB": "radix-mint-3",
-      "nameB": "薄荷 · 点睛",
-      "sources": [
-        "radix-derived",
-        "radix-derived"
-      ],
-      "distance": 4.5
-    },
-    {
-      "idA": "world-CMA-1919-750",
-      "nameA": "花卉 · 织物 · 馆藏取色",
-      "idB": "world-CMA-1933-344",
-      "nameB": "藤蔓 · 花卉 · 鸟纹 · 馆藏取色",
+      "idA": "world-CMA-1967-9",
+      "nameA": "蓝地花叶袈裟 · 馆藏取色",
+      "idB": "artist-cma-expanded-133655",
+      "nameB": "弗朗西斯科·戈雅 · When Day Breaks We Will Be Off, Plate 71",
       "sources": [
         "world-pattern",
-        "world-pattern"
+        "artist-open-access"
       ],
-      "distance": 4.5
-    },
-    {
-      "idA": "world-CMA-1919-782",
-      "nameA": "花卉 · 织物 · 馆藏取色",
-      "idB": "world-CMA-1939-453",
-      "nameB": "动物 · 人物 · 边饰 · 馆藏取色",
-      "sources": [
-        "world-pattern",
-        "world-pattern"
-      ],
-      "distance": 4.5
-    },
-    {
-      "idA": "world-CMA-1920-1142",
-      "nameA": "树木 · 鸟纹 · 动物 · 馆藏取色",
-      "idB": "world-CMA-1933-315",
-      "nameB": "鸟纹 · 动物 · 边饰 · 馆藏取色",
-      "sources": [
-        "world-pattern",
-        "world-pattern"
-      ],
-      "distance": 4.5
-    },
-    {
-      "idA": "world-CMA-1920-1143",
-      "nameA": "龙纹 · 织物 · 馆藏取色",
-      "idB": "world-CMA-1936-730",
-      "nameB": "圆形中心花叶白绣手帕 · 馆藏取色",
-      "sources": [
-        "world-pattern",
-        "world-pattern"
-      ],
-      "distance": 4.5
-    },
-    {
-      "idA": "world-CMA-1920-1267",
-      "nameA": "藤蔓 · 花卉 · 几何纹 · 馆藏取色",
-      "idB": "world-CMA-1920-825",
-      "nameB": "动物 · 边饰 · 织物 · 馆藏取色",
-      "sources": [
-        "world-pattern",
-        "world-pattern"
-      ],
-      "distance": 4.5
-    },
-    {
-      "idA": "world-CMA-1920-1271",
-      "nameA": "动物 · 人物 · 馆藏取色",
-      "idB": "world-CMA-1921-85",
-      "nameB": "鸟纹 · 边饰 · 馆藏取色",
-      "sources": [
-        "world-pattern",
-        "world-pattern"
-      ],
-      "distance": 4.5
-    },
-    {
-      "idA": "world-CMA-1925-479",
-      "nameA": "深色卷枝肩布 · 馆藏取色",
-      "idB": "world-CMA-1927-58",
-      "nameB": "织锦 · 馆藏取色",
-      "sources": [
-        "world-pattern",
-        "world-pattern"
-      ],
-      "distance": 4.5
-    },
-    {
-      "idA": "world-CMA-1933-344",
-      "nameA": "藤蔓 · 花卉 · 鸟纹 · 馆藏取色",
-      "idB": "world-CMA-1933-95",
-      "nameB": "白地花卉丝披肩 · 馆藏取色",
-      "sources": [
-        "world-pattern",
-        "world-pattern"
-      ],
-      "distance": 4.5
-    },
-    {
-      "idA": "world-CMA-1955-12",
-      "nameA": "浅地花鸟枝蔓裙布 · 馆藏取色",
-      "idB": "world-CMA-1966-132",
-      "nameB": "地毯 · 织物 · 馆藏取色",
-      "sources": [
-        "world-pattern",
-        "world-pattern"
-      ],
-      "distance": 4.5
-    },
-    {
-      "idA": "world-CMA-1968-229",
-      "nameA": "织物 · 馆藏取色",
-      "idB": "world-CMA-2000-5",
-      "nameB": "人物 · 织物 · 馆藏取色",
-      "sources": [
-        "world-pattern",
-        "world-pattern"
-      ],
-      "distance": 4.5
-    },
-    {
-      "idA": "radix-red-1",
-      "nameA": "赤红 · 雅韵",
-      "idB": "radix-red-2",
-      "nameB": "赤红 · 层染",
-      "sources": [
-        "radix-derived",
-        "radix-derived"
-      ],
-      "distance": 4.6
-    },
-    {
-      "idA": "artist-cma-monet-1953-155",
-      "nameA": "莫奈 · Spring Flowers",
-      "idB": "world-CMA-1933-317",
-      "nameB": "花卉 · 边饰 · 馆藏取色",
-      "sources": [
-        "artist-open-access",
-        "world-pattern"
-      ],
-      "distance": 4.6
-    },
-    {
-      "idA": "world-CMA-1915-654",
-      "nameA": "织物 · 馆藏取色",
-      "idB": "world-CMA-1977-14",
-      "nameB": "藤蔓 · 鸟纹 · 织物 · 馆藏取色",
-      "sources": [
-        "world-pattern",
-        "world-pattern"
-      ],
-      "distance": 4.6
-    },
-    {
-      "idA": "world-CMA-1916-1266",
-      "nameA": "白地横列小花刺绣 · 馆藏取色",
-      "idB": "world-CMA-1956-678",
-      "nameB": "浅地扇形花卉毛巾边饰 · 馆藏取色",
-      "sources": [
-        "world-pattern",
-        "world-pattern"
-      ],
-      "distance": 4.6
-    },
-    {
-      "idA": "world-CMA-1916-1330",
-      "nameA": "鸟纹补子 · 馆藏取色",
-      "idB": "world-CMA-1925-479",
-      "nameB": "深色卷枝肩布 · 馆藏取色",
-      "sources": [
-        "world-pattern",
-        "world-pattern"
-      ],
-      "distance": 4.6
-    },
-    {
-      "idA": "world-CMA-1916-1339",
-      "nameA": "袍服 · 馆藏取色",
-      "idB": "world-CMA-1952-15",
-      "nameB": "团形纹 · 织物 · 馆藏取色",
-      "sources": [
-        "world-pattern",
-        "world-pattern"
-      ],
-      "distance": 4.6
-    },
-    {
-      "idA": "world-CMA-1916-1339",
-      "nameA": "袍服 · 馆藏取色",
-      "idB": "world-CMA-1982-73",
-      "nameB": "拱形人物故事挂幅 · 馆藏取色",
-      "sources": [
-        "world-pattern",
-        "world-pattern"
-      ],
-      "distance": 4.6
-    },
-    {
-      "idA": "world-CMA-1916-1474",
-      "nameA": "边饰与织锦 · 馆藏取色",
-      "idB": "world-CMA-1950-541",
-      "nameB": "坐姿人物圆形纹饰 · 馆藏取色",
-      "sources": [
-        "world-pattern",
-        "world-pattern"
-      ],
-      "distance": 4.6
-    },
-    {
-      "idA": "world-CMA-1919-750",
-      "nameA": "花卉 · 织物 · 馆藏取色",
-      "idB": "world-CMA-1936-223",
-      "nameB": "藤蔓 · 织物 · 馆藏取色",
-      "sources": [
-        "world-pattern",
-        "world-pattern"
-      ],
-      "distance": 4.6
-    },
-    {
-      "idA": "world-CMA-1919-753",
-      "nameA": "花卉 · 织物 · 馆藏取色",
-      "idB": "world-CMA-1920-1159",
-      "nameB": "藤蔓 · 狮纹 · 动物 · 馆藏取色",
-      "sources": [
-        "world-pattern",
-        "world-pattern"
-      ],
-      "distance": 4.6
+      "distance": 4.4
     }
   ],
   "weakSeparationReviewQueue": [
+    {
+      "id": "artist-cma-expanded-111395",
+      "name": "巴勃罗·毕加索 · Salomé",
+      "source": "artist-open-access",
+      "min": 1.4,
+      "mean": 8.5,
+      "lightness": 20.6
+    },
     {
       "id": "world-CMA-1927-57",
       "name": "花卉 · 织物 · 馆藏取色",
@@ -1507,6 +1515,14 @@
       "lightness": 30.6
     },
     {
+      "id": "artist-cma-expanded-151078",
+      "name": "尾形光琳 · Plum Tree",
+      "source": "artist-open-access",
+      "min": 5.1,
+      "mean": 16,
+      "lightness": 32.7
+    },
+    {
       "id": "world-CMA-1916-1256",
       "name": "彩色连枝花叶刺绣罩 · 馆藏取色",
       "source": "world-pattern",
@@ -1553,6 +1569,22 @@
       "min": 3.8,
       "mean": 16.6,
       "lightness": 31.9
+    },
+    {
+      "id": "artist-cma-expanded-128392",
+      "name": "卡米耶·毕沙罗 · Edge of the Woods Near L'Hermitage, Pontoise",
+      "source": "artist-open-access",
+      "min": 6.5,
+      "mean": 16.7,
+      "lightness": 34.5
+    },
+    {
+      "id": "artist-cma-expanded-125104",
+      "name": "埃德加·德加 · Frieze of Dancers",
+      "source": "artist-open-access",
+      "min": 8.9,
+      "mean": 16.7,
+      "lightness": 31.6
     },
     {
       "id": "world-CMA-1920-761",
@@ -1609,6 +1641,14 @@
       "min": 6,
       "mean": 17.3,
       "lightness": 20.5
+    },
+    {
+      "id": "artist-cma-expanded-111052",
+      "name": "扬·范·霍延 · Landscape with a Cottage and Figures",
+      "source": "artist-open-access",
+      "min": 5.3,
+      "mean": 17.4,
+      "lightness": 35.1
     },
     {
       "id": "world-CMA-1925-522",
@@ -1673,6 +1713,14 @@
       "min": 5.5,
       "mean": 17.8,
       "lightness": 28.8
+    },
+    {
+      "id": "artist-cma-expanded-141549",
+      "name": "迭戈·委拉斯开兹 · Portrait of the Jester Calabazas",
+      "source": "artist-open-access",
+      "min": 4.6,
+      "mean": 17.8,
+      "lightness": 34.5
     },
     {
       "id": "world-CMA-1916-1474",
@@ -1761,6 +1809,14 @@
       "min": 3.9,
       "mean": 18.3,
       "lightness": 31.9
+    },
+    {
+      "id": "artist-cma-expanded-123490",
+      "name": "弗朗西斯科·戈雅 · Portrait of Don Juan Antonio Cuervo",
+      "source": "artist-open-access",
+      "min": 8.8,
+      "mean": 18.3,
+      "lightness": 37.9
     },
     {
       "id": "world-CMA-1918-209",
@@ -2434,6 +2490,411 @@
       "min": 13,
       "mean": 29.1,
       "lightness": 45.3,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-25",
+      "name": "宋画 · 溪山青岚",
+      "style": "水墨山水（原创）",
+      "min": 13.5,
+      "mean": 31.1,
+      "lightness": 60.1,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-26",
+      "name": "唐彩 · 石窟云霞",
+      "style": "东方壁画（原创）",
+      "min": 15.7,
+      "mean": 38.4,
+      "lightness": 43.8,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-27",
+      "name": "明式 · 青花白瓷",
+      "style": "陶瓷与釉色（原创）",
+      "min": 15,
+      "mean": 38.5,
+      "lightness": 65.3,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-28",
+      "name": "清织 · 缂丝霞光",
+      "style": "织锦纹样（原创）",
+      "min": 20.4,
+      "mean": 36.2,
+      "lightness": 50.4,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-29",
+      "name": "江户 · 海天木版",
+      "style": "浮世绘（原创）",
+      "min": 18.6,
+      "mean": 47.7,
+      "lightness": 62.8,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-30",
+      "name": "琳派 · 金箔秋草",
+      "style": "琳派（原创）",
+      "min": 18.5,
+      "mean": 41.5,
+      "lightness": 57.5,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-31",
+      "name": "和风 · 侘寂苔庭",
+      "style": "日式自然（原创）",
+      "min": 13.2,
+      "mean": 27.6,
+      "lightness": 56.2,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-32",
+      "name": "朝鲜民画 · 朱青",
+      "style": "民画（原创）",
+      "min": 17.9,
+      "mean": 44.8,
+      "lightness": 52.1,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-33",
+      "name": "丹青纹彩 · 丹青",
+      "style": "建筑彩绘（原创）",
+      "min": 23.4,
+      "mean": 51,
+      "lightness": 49.7,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-34",
+      "name": "莫卧儿 · 绢本花苑",
+      "style": "宫廷细密画（原创）",
+      "min": 21.3,
+      "mean": 41.6,
+      "lightness": 53.1,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-35",
+      "name": "拉杰普特 · 日落宫殿",
+      "style": "印度宫廷画（原创）",
+      "min": 22.8,
+      "mean": 48.8,
+      "lightness": 47.9,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-36",
+      "name": "卡拉姆卡里 · 天然染",
+      "style": "纺织印染（原创）",
+      "min": 12.3,
+      "mean": 36.7,
+      "lightness": 49.6,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-37",
+      "name": "萨法维 · 宝石细密",
+      "style": "波斯细密画（原创）",
+      "min": 18.2,
+      "mean": 49.5,
+      "lightness": 53.9,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-38",
+      "name": "伊斯法罕 · 蓝釉星穹",
+      "style": "伊斯兰装饰（原创）",
+      "min": 17.8,
+      "mean": 44.3,
+      "lightness": 57.6,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-39",
+      "name": "伊兹尼克 · 蓝红陶绘",
+      "style": "伊斯兰陶瓷（原创）",
+      "min": 18.2,
+      "mean": 48.2,
+      "lightness": 56.1,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-40",
+      "name": "奥斯曼 · 丝绒石榴",
+      "style": "织锦纹样（原创）",
+      "min": 16.7,
+      "mean": 46.5,
+      "lightness": 51.2,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-41",
+      "name": "摩洛哥 · 泽利吉",
+      "style": "几何镶嵌（原创）",
+      "min": 14.7,
+      "mean": 44,
+      "lightness": 56.8,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-42",
+      "name": "阿拉伯 · 马赛克花窗",
+      "style": "几何镶嵌（原创）",
+      "min": 14.1,
+      "mean": 37.4,
+      "lightness": 51.6,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-43",
+      "name": "肯特织纹 · 赤金绿",
+      "style": "西非织物（原创）",
+      "min": 24.1,
+      "mean": 58.4,
+      "lightness": 55.5,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-44",
+      "name": "阿丁克拉 · 靛土记号",
+      "style": "西非纹样（原创）",
+      "min": 11.5,
+      "mean": 37.7,
+      "lightness": 56.1,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-45",
+      "name": "约鲁巴 · 阿迪雷靛染",
+      "style": "西非染织（原创）",
+      "min": 15.8,
+      "mean": 38.4,
+      "lightness": 61.6,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-46",
+      "name": "埃塞俄比亚 · 抄本红金",
+      "style": "非洲手抄本（原创）",
+      "min": 22.5,
+      "mean": 44.8,
+      "lightness": 47,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-47",
+      "name": "埃及 · 沙壁蓝金",
+      "style": "古代壁画（原创）",
+      "min": 18.7,
+      "mean": 40.3,
+      "lightness": 45.1,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-48",
+      "name": "拜占庭 · 金石圣像",
+      "style": "宗教镶嵌（原创）",
+      "min": 16.1,
+      "mean": 39.6,
+      "lightness": 45.1,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-49",
+      "name": "古希腊 · 黑绘陶纹",
+      "style": "古典陶绘（原创）",
+      "min": 17.4,
+      "mean": 33.4,
+      "lightness": 60,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-50",
+      "name": "文艺复兴 · 壁画肌理",
+      "style": "文艺复兴（原创）",
+      "min": 13.5,
+      "mean": 30.6,
+      "lightness": 45.8,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-51",
+      "name": "巴洛克 · 暮金明暗",
+      "style": "巴洛克（原创）",
+      "min": 8.3,
+      "mean": 40.1,
+      "lightness": 57.4,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-52",
+      "name": "洛可可 · 粉壁花间",
+      "style": "洛可可（原创）",
+      "min": 13.8,
+      "mean": 27.9,
+      "lightness": 29.7,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-53",
+      "name": "荷兰画派 · 金褐窗光",
+      "style": "荷兰黄金时代（原创）",
+      "min": 8.6,
+      "mean": 33.2,
+      "lightness": 51.6,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-54",
+      "name": "浪漫主义 · 苍云光晕",
+      "style": "浪漫主义（原创）",
+      "min": 12.9,
+      "mean": 33.5,
+      "lightness": 56.8,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-55",
+      "name": "工艺美术 · 蔓藤织印",
+      "style": "工艺美术运动（原创）",
+      "min": 13.9,
+      "mean": 33.7,
+      "lightness": 49.2,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-56",
+      "name": "新艺术 · 鸢尾曲线",
+      "style": "新艺术运动（原创）",
+      "min": 15.2,
+      "mean": 34,
+      "lightness": 39,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-57",
+      "name": "分离派 · 金叶几何",
+      "style": "维也纳分离派（原创）",
+      "min": 16.2,
+      "mean": 36.9,
+      "lightness": 60.4,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-58",
+      "name": "包豪斯 · 原色构成",
+      "style": "包豪斯（原创）",
+      "min": 24.2,
+      "mean": 59.9,
+      "lightness": 69.2,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-59",
+      "name": "风格派 · 几何秩序",
+      "style": "风格派（原创）",
+      "min": 10.1,
+      "mean": 67.9,
+      "lightness": 77.4,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-60",
+      "name": "构成主义 · 斜切红黑",
+      "style": "构成主义（原创）",
+      "min": 16.8,
+      "mean": 52,
+      "lightness": 64.5,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-61",
+      "name": "装饰艺术 · 镶金孔雀",
+      "style": "装饰艺术（原创）",
+      "min": 20.4,
+      "mean": 45.4,
+      "lightness": 71.5,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-62",
+      "name": "塔拉韦拉 · 蓝黄陶片",
+      "style": "拉美陶艺（原创）",
+      "min": 16.8,
+      "mean": 50.4,
+      "lightness": 54.6,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-63",
+      "name": "奥托米 · 绚彩花鸟",
+      "style": "拉美刺绣（原创）",
+      "min": 12.4,
+      "mean": 49.3,
+      "lightness": 44.1,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-64",
+      "name": "安第斯 · 山脉织毯",
+      "style": "南美纺织（原创）",
+      "min": 15.9,
+      "mean": 44,
+      "lightness": 37.6,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-65",
+      "name": "爪哇 · 蜡染蓝棕",
+      "style": "东南亚蜡染（原创）",
+      "min": 12.7,
+      "mean": 35.3,
+      "lightness": 54.1,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-66",
+      "name": "东湖版画 · 民俗朱黄",
+      "style": "东南亚版画（原创）",
+      "min": 22.2,
+      "mean": 47.5,
+      "lightness": 47.1,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-67",
+      "name": "高棉 · 寺宇暖砂",
+      "style": "东南亚艺术（原创）",
+      "min": 14.1,
+      "mean": 29.6,
+      "lightness": 37.9,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-68",
+      "name": "班加隆 · 五彩瓷绘",
+      "style": "东南亚陶绘（原创）",
+      "min": 23.4,
+      "mean": 50.3,
+      "lightness": 49.4,
+      "reviewState": "algorithm-reviewed; manual designer review still required"
+    },
+    {
+      "id": "style-original-69",
+      "name": "现代北欧 · 雪松留白",
+      "style": "北欧现代设计（原创）",
+      "min": 11.5,
+      "mean": 24.6,
+      "lightness": 47.9,
       "reviewState": "algorithm-reviewed; manual designer review still required"
     }
   ],

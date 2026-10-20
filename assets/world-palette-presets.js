@@ -8712,5 +8712,1313 @@ export const worldPalettes = [
    "#C6AB91"
   ],
   "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "阿尔布雷希特·丢勒 · Melencolia I",
+  "colors": [
+   "#E9E7E5",
+   "#7B7770",
+   "#9F9B92",
+   "#57544D",
+   "#C1BCB2",
+   "#3A3732"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "阿尔布雷希特·丢勒 · Adam and Eve",
+  "colors": [
+   "#D6C9B7",
+   "#585149",
+   "#A49A8C",
+   "#3D3832",
+   "#786F65",
+   "#8D8277"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "卡米耶·毕沙罗 · Edge of the Woods Near L'Hermitage, Pontoise",
+  "colors": [
+   "#485F3C",
+   "#677D5E",
+   "#233D2E",
+   "#7B9176",
+   "#566C4E",
+   "#31513A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "卡米耶·毕沙罗 · The Lock at Pontoise",
+  "colors": [
+   "#7D94A5",
+   "#607159",
+   "#C6C9C8",
+   "#344234",
+   "#A9ADAE",
+   "#80857F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "迭戈·委拉斯开兹 · Figures",
+  "colors": [
+   "#EFEDE3",
+   "#50463D",
+   "#968771",
+   "#6C665A",
+   "#302D2B",
+   "#AE9B82"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "迭戈·委拉斯开兹 · Portrait of the Jester Calabazas",
+  "colors": [
+   "#635742",
+   "#3C3526",
+   "#161614",
+   "#504636",
+   "#2B251C",
+   "#706049"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "董其昌 · Mt. Qingbian",
+  "colors": [
+   "#E8D8C4",
+   "#D3BDA5",
+   "#B09F95",
+   "#8A7A74",
+   "#9E8D85",
+   "#766764"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "埃德加·德加 · Frieze of Dancers",
+  "colors": [
+   "#715E49",
+   "#413628",
+   "#868478",
+   "#5E4B2E",
+   "#6E6E62",
+   "#57554A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "埃德加·德加 · Paul Lafond and Alphonse Cherfils Examining ",
+  "colors": [
+   "#211A0A",
+   "#584020",
+   "#7B663A",
+   "#06080C",
+   "#362E19",
+   "#6A5630"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "爱德华·蒙克 · Evening, Melancholy I",
+  "colors": [
+   "#5C5149",
+   "#B6A68C",
+   "#363134",
+   "#7C7A6C",
+   "#FCF8E8",
+   "#E5D7BE"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "爱德华·蒙克 · Woman with Red Hair and Green Eyes (The Sin)",
+  "colors": [
+   "#E4CFB7",
+   "#B25F2D",
+   "#C38351",
+   "#D5A472",
+   "#DCBDA0",
+   "#BD713A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "弗朗西斯科·戈雅 · Portrait of Don Juan Antonio Cuervo",
+  "colors": [
+   "#1E1F1C",
+   "#3B3A36",
+   "#665F51",
+   "#0A0A08",
+   "#514A40",
+   "#382D20"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "弗朗西斯科·戈雅 · When Day Breaks We Will Be Off, Plate 71",
+  "colors": [
+   "#D0CDC6",
+   "#35332E",
+   "#757268",
+   "#9E9B90",
+   "#59574E",
+   "#8A877D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "古斯塔夫·克里姆特 · Hermine Gallia",
+  "colors": [
+   "#BA8A5D",
+   "#D4A575",
+   "#E7DDCE",
+   "#DABD9E",
+   "#F2EBE1",
+   "#A87C53"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "亨利·德·图卢兹-洛特雷克 · The Laundress",
+  "colors": [
+   "#CFC7BE",
+   "#8A8479",
+   "#A9A196",
+   "#6F695F",
+   "#E3DCD5",
+   "#BBB5AA"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "亨利·德·图卢兹-洛特雷克 · May Belfort",
+  "colors": [
+   "#9C7D78",
+   "#5F7469",
+   "#634D44",
+   "#AC9591",
+   "#44655B",
+   "#896A61"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "J. M. W. 特纳 · The Burning of the Houses of Lords and Commo",
+  "colors": [
+   "#9B6937",
+   "#6C6047",
+   "#C29853",
+   "#877B5F",
+   "#A99D76",
+   "#442913"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "J. M. W. 特纳 · Flüelen, from the Lake of Lucerne",
+  "colors": [
+   "#F4E2B7",
+   "#D3B68D",
+   "#C29651",
+   "#9F7244",
+   "#A79983",
+   "#FBF6E6"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "詹姆斯·惠斯勒 · The Garden",
+  "colors": [
+   "#D1D1CA",
+   "#958E7C",
+   "#BEB8A6",
+   "#766F5E",
+   "#565042",
+   "#A8A291"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "詹姆斯·惠斯勒 · Japanese Woman Painting a Fan (recto); Stand",
+  "colors": [
+   "#E5DEC8",
+   "#897654",
+   "#B2A588",
+   "#5E5445",
+   "#938663",
+   "#746850"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "扬·范·霍延 · Landscape with a Cottage and Figures",
+  "colors": [
+   "#E8DED1",
+   "#C8BEB1",
+   "#A59D92",
+   "#868077",
+   "#DACFC2",
+   "#958E84"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "扬·范·霍延 · View of Emmerich",
+  "colors": [
+   "#B8B9B1",
+   "#B29E81",
+   "#7F6E54",
+   "#63513A",
+   "#423123",
+   "#978468"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "约翰内斯·维米尔 · Young Woman at a Window",
+  "colors": [
+   "#DFCBB2",
+   "#35312E",
+   "#92887A",
+   "#57514A",
+   "#726B61",
+   "#C5B5A1"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "约翰·康斯特布尔 · Branch Hill Pond, Hampstead",
+  "colors": [
+   "#868075",
+   "#241F17",
+   "#473C32",
+   "#685F54",
+   "#B0A492",
+   "#737069"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "约翰·康斯特布尔 · Hampstead Heath, Looking Toward Harrow",
+  "colors": [
+   "#4F4A3F",
+   "#8B857B",
+   "#2C2E2B",
+   "#6F695F",
+   "#BFBBAA",
+   "#A6A093"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "约翰·辛格·萨金特 · The Patio",
+  "colors": [
+   "#C1A27F",
+   "#805F43",
+   "#9C8167",
+   "#DFC9AA",
+   "#533F32",
+   "#F8F3E2"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "约翰·辛格·萨金特 · Portrait of Lisa Colt Curtis",
+  "colors": [
+   "#736142",
+   "#A29176",
+   "#252315",
+   "#473926",
+   "#8B7D65",
+   "#564A34"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "何塞·瓜达卢佩·波萨达 · The Skeleton of the Buses",
+  "colors": [
+   "#B9A989",
+   "#5B5446",
+   "#8C816A",
+   "#CFC1A2",
+   "#716956",
+   "#9F9378"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "葛饰北斋 · South Wind, Clear Sky, from Thirty-Six Views",
+  "colors": [
+   "#C19682",
+   "#D5CFC0",
+   "#779099",
+   "#435464",
+   "#A0AAA7",
+   "#6F6B69"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "葛饰北斋 · Poem by Minamoto no Muneyuki from the series",
+  "colors": [
+   "#A69B8E",
+   "#CFBEA9",
+   "#4E423D",
+   "#897D71",
+   "#E9E0D4",
+   "#605D5A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "喜多川歌麿 · The Flirtatious Type, from Ten Types in the ",
+  "colors": [
+   "#DBC4A7",
+   "#BB8A74",
+   "#F8EEE4",
+   "#907A64",
+   "#3B3430",
+   "#B6A486"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "喜多川歌麿 · Act VII from the series The Storehouse of Lo",
+  "colors": [
+   "#C5B7A3",
+   "#DBD7CD",
+   "#96907C",
+   "#786E5D",
+   "#46463B",
+   "#AEA28F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "老卢卡斯·克拉纳赫 · Adam and Eve in Paradise",
+  "colors": [
+   "#EEE9DB",
+   "#A19D92",
+   "#C4C0B4",
+   "#413E36",
+   "#838075",
+   "#646057"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "老卢卡斯·克拉纳赫 · Hunting near Hartenfels Castle",
+  "colors": [
+   "#6E7471",
+   "#72713A",
+   "#43422C",
+   "#988B6B",
+   "#222022",
+   "#B4C0BF"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "玛丽·卡萨特 · After the Bath",
+  "colors": [
+   "#E8E8E6",
+   "#699148",
+   "#9F9277",
+   "#CE883D",
+   "#CAC4A9",
+   "#75553D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "玛丽·卡萨特 · In the Omnibus",
+  "colors": [
+   "#E4E0CC",
+   "#C3B09A",
+   "#AB8C6A",
+   "#5D635E",
+   "#8B8377",
+   "#AA9F89"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "尾形光琳 · Square Dish with Design of Plovers over Wave",
+  "colors": [
+   "#9A9B98",
+   "#2D2D2D",
+   "#C1B291",
+   "#6E6556",
+   "#53493E",
+   "#857863"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "尾形光琳 · Plum Tree",
+  "colors": [
+   "#958260",
+   "#615542",
+   "#BEA77A",
+   "#78694F",
+   "#AA946C",
+   "#83765A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "巴勃罗·毕加索 · The Frugal Meal",
+  "colors": [
+   "#F6DDB9",
+   "#B3A085",
+   "#D3BA9A",
+   "#968771",
+   "#4D4539",
+   "#7A6D5B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "巴勃罗·毕加索 · Salomé",
+  "colors": [
+   "#E8D5BE",
+   "#B8A690",
+   "#D5C2AA",
+   "#F0DFCB",
+   "#DFCBB3",
+   "#E4D1BA"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "保罗·塞尚 · The Brook",
+  "colors": [
+   "#355A52",
+   "#A18D69",
+   "#658473",
+   "#6F614B",
+   "#29352F",
+   "#534536"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "保罗·塞尚 · Mount Sainte-Victoire",
+  "colors": [
+   "#629EC1",
+   "#D49970",
+   "#546663",
+   "#5C868F",
+   "#B9795D",
+   "#969882"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "保罗·高更 · The Large Tree",
+  "colors": [
+   "#727161",
+   "#704128",
+   "#3F4026",
+   "#B6A080",
+   "#1F1B18",
+   "#968267"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "保罗·高更 · In the Waves (Dans les Vagues)",
+  "colors": [
+   "#144E32",
+   "#773318",
+   "#A39670",
+   "#80785D",
+   "#4F7258",
+   "#87A585"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "皮埃尔-奥古斯特·雷诺阿 · Romaine Lacaux",
+  "colors": [
+   "#898A86",
+   "#6B6C65",
+   "#C2C3BE",
+   "#47463E",
+   "#322A21",
+   "#150F0C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "皮埃尔-奥古斯特·雷诺阿 · Laundress and Her Child (Aline and Pierre)",
+  "colors": [
+   "#CFA284",
+   "#D2CBC0",
+   "#A88263",
+   "#A76142",
+   "#999C82",
+   "#7D695A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "伦勃朗 · A Young Man with a Chain",
+  "colors": [
+   "#22211C",
+   "#9C856D",
+   "#72614C",
+   "#443A2B",
+   "#090907",
+   "#171714"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "伦勃朗 · Portrait of a Woman",
+  "colors": [
+   "#525152",
+   "#191404",
+   "#B4A08C",
+   "#8E755F",
+   "#49341F",
+   "#C5B7A6"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "沈周 · Distant View of Tiger Hill from the Canal Mo",
+  "colors": [
+   "#ECE3D9",
+   "#C7BEB1",
+   "#A69F94",
+   "#807B72",
+   "#625E57",
+   "#413E39"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "沈周 · The Thousand Acres of Clouds, from Twelve Vi",
+  "colors": [
+   "#D3CABC",
+   "#F2E8DA",
+   "#9F998E",
+   "#6E6A61",
+   "#BFB7AB",
+   "#858077"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "石涛 · Reminiscences of Qinhuai River",
+  "colors": [
+   "#E7DCCB",
+   "#C6AC8D",
+   "#7A7563",
+   "#AA8E70",
+   "#5C584A",
+   "#D9C09E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "石涛 · Reminiscences of Qinhuai River",
+  "colors": [
+   "#C7BFA7",
+   "#E4D4BF",
+   "#A49E89",
+   "#7D7765",
+   "#5E5A4C",
+   "#C5AA8C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "歌川广重 · Driving Rain at Shōno, from Fifty-Three Stat",
+  "colors": [
+   "#DEC9AA",
+   "#8C8374",
+   "#5F564C",
+   "#B9AB93",
+   "#F5ECDB",
+   "#383434"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "歌川广重 · The Moon-Viewing Promontory, from One Hundre",
+  "colors": [
+   "#7C9C6E",
+   "#8B7365",
+   "#D9C8B4",
+   "#61514B",
+   "#F1EADF",
+   "#B99580"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "歌川国芳 · Splendid View at Futamigaura Bay",
+  "colors": [
+   "#39322E",
+   "#CEBA9E",
+   "#62615B",
+   "#8C998C",
+   "#F4EFE6",
+   "#854B3F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "歌川国芳 · Ōmori, from the series Famous Places in the ",
+  "colors": [
+   "#C2B5A3",
+   "#59443C",
+   "#0A2546",
+   "#D5CFC5",
+   "#6A848D",
+   "#8B9C9B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "文徵明 · Playing the Qin in a Secluded Valley",
+  "colors": [
+   "#D0C1A2",
+   "#A18E6F",
+   "#EAE8D6",
+   "#786E59",
+   "#B7A481",
+   "#C3B291"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "文徵明 · Old Trees by a Wintry Brook",
+  "colors": [
+   "#D3C8B5",
+   "#EFE6CE",
+   "#AFA08E",
+   "#877B6C",
+   "#686054",
+   "#BFB3A1"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "威廉·布莱克 · The Holy Family (Christ in the Lap of Truth)",
+  "colors": [
+   "#EFD9AD",
+   "#F1F0EA",
+   "#D5BA8F",
+   "#AF996E",
+   "#93825E",
+   "#C6AA7D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "威廉·布莱克 · St. Matthew",
+  "colors": [
+   "#775E3B",
+   "#29221B",
+   "#9B7C50",
+   "#5B4427",
+   "#4D331C",
+   "#8D6A42"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "威廉·莫里斯 · Strawberry Thief",
+  "colors": [
+   "#1C384C",
+   "#A6A9A4",
+   "#575E56",
+   "#A78C72",
+   "#7B8277",
+   "#6C3F3F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "威廉·莫里斯 · Winged Fortune",
+  "colors": [
+   "#8F6854",
+   "#98AB94",
+   "#BB9375",
+   "#5F4F48",
+   "#AB795D",
+   "#8B8B8B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "温斯洛·霍默 · Early Morning After a Storm at Sea",
+  "colors": [
+   "#84817F",
+   "#C2BFBA",
+   "#191818",
+   "#3D413F",
+   "#59605E",
+   "#A3A4A1"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "温斯洛·霍默 · The Brierwood Pipe",
+  "colors": [
+   "#604735",
+   "#A4BFBC",
+   "#93422C",
+   "#333029",
+   "#7C624B",
+   "#9E8B72"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "宋画 · 溪山青岚",
+  "colors": [
+   "#E6E5DB",
+   "#B7C7BC",
+   "#7D9E91",
+   "#4E7772",
+   "#344D4A",
+   "#BCA98A"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "唐彩 · 石窟云霞",
+  "colors": [
+   "#D9B97F",
+   "#AE684C",
+   "#C78550",
+   "#8F9B8C",
+   "#4F7182",
+   "#EFE0BD"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "明式 · 青花白瓷",
+  "colors": [
+   "#F4EFE2",
+   "#BECFD1",
+   "#7E9DAA",
+   "#476B8C",
+   "#244769",
+   "#C7B692"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "清织 · 缂丝霞光",
+  "colors": [
+   "#EDDAC2",
+   "#D69E8E",
+   "#AF6571",
+   "#A982A0",
+   "#668477",
+   "#4B5B63"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "江户 · 海天木版",
+  "colors": [
+   "#EBDCB9",
+   "#B2CED0",
+   "#6A9AA7",
+   "#386782",
+   "#263D5C",
+   "#C56E4D"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "琳派 · 金箔秋草",
+  "colors": [
+   "#EEDBB0",
+   "#D6B767",
+   "#A8853A",
+   "#67816F",
+   "#314D47",
+   "#B36C58"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "和风 · 侘寂苔庭",
+  "colors": [
+   "#E1DDD0",
+   "#BDB9A9",
+   "#8D9986",
+   "#657365",
+   "#494C46",
+   "#B19678"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "朝鲜民画 · 朱青",
+  "colors": [
+   "#F1E4C5",
+   "#D7B481",
+   "#B86D59",
+   "#426B7B",
+   "#3B665A",
+   "#6B5371"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "丹青纹彩 · 丹青",
+  "colors": [
+   "#E8D7A7",
+   "#D5A552",
+   "#BE554B",
+   "#358184",
+   "#365A73",
+   "#6B7853"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "莫卧儿 · 绢本花苑",
+  "colors": [
+   "#F5E5CF",
+   "#D5AC78",
+   "#AC705D",
+   "#638C75",
+   "#415C83",
+   "#D29A9E"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "拉杰普特 · 日落宫殿",
+  "colors": [
+   "#E8C184",
+   "#DB8256",
+   "#B84E52",
+   "#8B516B",
+   "#476988",
+   "#EEE1C3"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "卡拉姆卡里 · 天然染",
+  "colors": [
+   "#E6D0A9",
+   "#B68A57",
+   "#A85543",
+   "#654B51",
+   "#536D5D",
+   "#CBAE86"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "萨法维 · 宝石细密",
+  "colors": [
+   "#E6C984",
+   "#B38F42",
+   "#5A8290",
+   "#2F5B78",
+   "#9C5562",
+   "#EFE3CF"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "伊斯法罕 · 蓝釉星穹",
+  "colors": [
+   "#F0E4D2",
+   "#B6D4CA",
+   "#77B4C1",
+   "#327C9F",
+   "#245278",
+   "#D2AF6A"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "伊兹尼克 · 蓝红陶绘",
+  "colors": [
+   "#EFE5D7",
+   "#B7CBD0",
+   "#5A91A8",
+   "#2C567C",
+   "#BD5A4A",
+   "#6B8E63"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "奥斯曼 · 丝绒石榴",
+  "colors": [
+   "#E8D9B2",
+   "#C69C56",
+   "#B34E57",
+   "#7E4864",
+   "#355B57",
+   "#E6B9A3"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "摩洛哥 · 泽利吉",
+  "colors": [
+   "#F1E5CD",
+   "#D0C09D",
+   "#A87D5C",
+   "#377C83",
+   "#2D566B",
+   "#C26D4F"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "阿拉伯 · 马赛克花窗",
+  "colors": [
+   "#E9DEC9",
+   "#D6BB87",
+   "#AB8558",
+   "#709C94",
+   "#467D87",
+   "#3D5C68"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "肯特织纹 · 赤金绿",
+  "colors": [
+   "#F4D77B",
+   "#D5A32E",
+   "#AA513F",
+   "#366756",
+   "#265474",
+   "#ECE1B9"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "阿丁克拉 · 靛土记号",
+  "colors": [
+   "#E9DAC6",
+   "#BEA78D",
+   "#8C6954",
+   "#49585D",
+   "#2E4E62",
+   "#BF7E59"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "约鲁巴 · 阿迪雷靛染",
+  "colors": [
+   "#E3E7DA",
+   "#B9C6CC",
+   "#839EBC",
+   "#526F94",
+   "#29476A",
+   "#D5C39A"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "埃塞俄比亚 · 抄本红金",
+  "colors": [
+   "#E9D6AF",
+   "#CEAD5F",
+   "#B45F43",
+   "#7E514A",
+   "#406C68",
+   "#6C7890"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "埃及 · 沙壁蓝金",
+  "colors": [
+   "#E8D29E",
+   "#C6A464",
+   "#AD7852",
+   "#6B9A9D",
+   "#2C728A",
+   "#655D4D"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "拜占庭 · 金石圣像",
+  "colors": [
+   "#EAD7A3",
+   "#C9A350",
+   "#A37B43",
+   "#805B5A",
+   "#4E6476",
+   "#D6C3AC"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "古希腊 · 黑绘陶纹",
+  "colors": [
+   "#DAB889",
+   "#BA845E",
+   "#8F523D",
+   "#4A3935",
+   "#E5D4BC",
+   "#917D68"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "文艺复兴 · 壁画肌理",
+  "colors": [
+   "#EBD9BB",
+   "#C7B397",
+   "#B88365",
+   "#9B6C60",
+   "#738878",
+   "#53656C"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "巴洛克 · 暮金明暗",
+  "colors": [
+   "#E1C48B",
+   "#AC814B",
+   "#784B34",
+   "#3E4249",
+   "#263946",
+   "#C8A47C"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "洛可可 · 粉壁花间",
+  "colors": [
+   "#F4E7D8",
+   "#DABAB9",
+   "#BFA2BD",
+   "#A8BFC0",
+   "#819D98",
+   "#D9BA81"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "荷兰画派 · 金褐窗光",
+  "colors": [
+   "#D5B585",
+   "#AF8358",
+   "#795943",
+   "#41494A",
+   "#273C41",
+   "#9B8F76"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "浪漫主义 · 苍云光晕",
+  "colors": [
+   "#E5D9C1",
+   "#AEBCC1",
+   "#82959F",
+   "#596779",
+   "#394958",
+   "#BCA07B"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "工艺美术 · 蔓藤织印",
+  "colors": [
+   "#DFD5B8",
+   "#9EAF8B",
+   "#667D5E",
+   "#426657",
+   "#A66850",
+   "#4D5757"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "新艺术 · 鸢尾曲线",
+  "colors": [
+   "#E9E1C8",
+   "#B4C5AC",
+   "#73978C",
+   "#637B92",
+   "#A889AB",
+   "#C5A071"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "分离派 · 金叶几何",
+  "colors": [
+   "#F1E3BF",
+   "#D9BD72",
+   "#AE914B",
+   "#6A775F",
+   "#354B4A",
+   "#B58D6C"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "包豪斯 · 原色构成",
+  "colors": [
+   "#F0E9D5",
+   "#D5BA4E",
+   "#B74A43",
+   "#355E92",
+   "#24394E",
+   "#8B938B"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "风格派 · 几何秩序",
+  "colors": [
+   "#F6F3E9",
+   "#E3D8C8",
+   "#CC4438",
+   "#2F6695",
+   "#E2B431",
+   "#252E36"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "构成主义 · 斜切红黑",
+  "colors": [
+   "#E4DDD0",
+   "#BC4C3D",
+   "#922F33",
+   "#303A41",
+   "#596A6A",
+   "#D8AE68"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "装饰艺术 · 镶金孔雀",
+  "colors": [
+   "#172F35",
+   "#285D62",
+   "#68958B",
+   "#C5A968",
+   "#F0DFBB",
+   "#915D50"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "塔拉韦拉 · 蓝黄陶片",
+  "colors": [
+   "#EEE1C5",
+   "#E0B860",
+   "#D37B4A",
+   "#487F96",
+   "#2C5775",
+   "#9B7961"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "奥托米 · 绚彩花鸟",
+  "colors": [
+   "#F7E7CC",
+   "#D59F6C",
+   "#CE5964",
+   "#668D72",
+   "#4D75A3",
+   "#C1A15C"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "安第斯 · 山脉织毯",
+  "colors": [
+   "#E2C69D",
+   "#A26B4A",
+   "#B34D4F",
+   "#4C6E65",
+   "#497485",
+   "#D3AE65"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "爪哇 · 蜡染蓝棕",
+  "colors": [
+   "#E5D6B8",
+   "#B79E75",
+   "#98764D",
+   "#625A52",
+   "#506C7C",
+   "#2F505A"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "东湖版画 · 民俗朱黄",
+  "colors": [
+   "#F0E6C6",
+   "#DDC062",
+   "#B9644D",
+   "#437871",
+   "#456D88",
+   "#C8A788"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "高棉 · 寺宇暖砂",
+  "colors": [
+   "#E3C9A4",
+   "#C69E6E",
+   "#9A744C",
+   "#786650",
+   "#4E7A70",
+   "#B87559"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "班加隆 · 五彩瓷绘",
+  "colors": [
+   "#F1E4CD",
+   "#DBBE71",
+   "#B95C50",
+   "#5D8B76",
+   "#396B8A",
+   "#705B78"
+  ],
+  "source": "Original editorial art-inspired palette"
+ },
+ {
+  "name": "现代北欧 · 雪松留白",
+  "colors": [
+   "#F0EEE5",
+   "#C8D2CC",
+   "#9DAFA3",
+   "#77968F",
+   "#5A7178",
+   "#BDAB96"
+  ],
+  "source": "Original editorial art-inspired palette"
  }
 ];
