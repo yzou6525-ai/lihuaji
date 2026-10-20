@@ -1,0 +1,34 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+const ui=import('../assets/motif-arcade-map.js');
+const engine=import('../assets/motif-game-engine.js');
+const escapeHtml=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+test('Ascending adventure map preserves exactly five chapters and all 40 unique click targets',async()=>{
+ const {renderVerticalJourney}=await ui,{LEVELS,CHAPTERS,emptySave}=await engine;
+ const result=renderVerticalJourney({chapters:CHAPTERS,levels:LEVELS,progress:emptySave(),selectedLevel:1,escapeHtml});
+ assert.equal((result.match(/class="mg-chapter mg-landscape /g)||[]).length,5);
+ assert.equal((result.match(/data-game-level="/g)||[]).length,40);
+ assert.equal((result.match(/class="mg-level mg-route-node /g)||[]).length,40);
+ assert.equal((result.match(/class="mg-route-ink"/g)||[]).length,5);
+ assert(result.indexOf('data-game-level="40"')<result.indexOf('data-game-level="1"'),'High level chapters should be at top of vertical view');
+ assert(result.includes('第1章 / 0 / 8'));
+ assert(result.includes('第5章 / 0 / 8'));
+ assert.equal((result.match(/selected frontier/g)||[]).length,1);
+ assert.equal((result.match(/disabled aria-label=/g)||[]).length,39);
+ assert(result.includes('现在挑战'));
+});
+test('Selected mission is a large genuine start control; saved stars rehydrate map decorations',async()=>{
+ const {renderVerticalJourney,currentMission}=await ui,{LEVELS,CHAPTERS,emptySave}=await engine;
+ const state=emptySave();state.levels[1]={stars:3,score:900,seconds:28,moves:3};state.unlocked=2;
+ const html=renderVerticalJourney({chapters:CHAPTERS,levels:LEVELS,progress:state,selectedLevel:2,escapeHtml});
+ assert(html.includes('data-game-level="2"'));
+ assert(html.includes('mg-route-node available selected frontier'));
+ assert(html.includes('mg-route-node completed'));
+ assert(html.includes('★★★'));
+ const mission=currentMission(LEVELS[1],state,escapeHtml);
+ assert(mission.includes('id="motif-game-start"'));
+ assert(mission.includes('mg-big-play'));
+ assert(mission.includes('▶ &nbsp;开始挑战'));
+ assert(mission.includes('记忆'));
+ assert(mission.includes('挑战'));
+ assert(!mission.includes('积分兑换'),'Stage 2 items cannot masquerade as active features');
+});
