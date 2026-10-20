@@ -20,6 +20,20 @@ fs.mkdirSync(output,{recursive:true});
   const unique=Number(total.split('\n')[0].replace(/[^0-9]/g,''));
   assert(unique>=300,total);
   checks.push('Palette page presents >300 different HEX values and 228 six-color compositions');
+  async function assertIntroFullyVisible(label){
+   const bounds=await page.evaluate(()=>{
+    const hero=document.querySelector('.atlas-hero'),intro=hero.querySelector('p'),counts=hero.querySelector('.atlas-counts'),title=hero.querySelector('h1'),heroRect=hero.getBoundingClientRect();
+    return {display:getComputedStyle(hero).display,containerHeight:heroRect.height,bottom:heroRect.bottom,
+      titleBottom:title.getBoundingClientRect().bottom,introBottom:intro.getBoundingClientRect().bottom,countsBottom:counts.getBoundingClientRect().bottom,
+      introduction:intro.textContent.trim(),overflow:getComputedStyle(hero).overflow};
+   });
+   assert(bounds.introduction.includes('从传统色、现代设计色阶与馆藏开放图像'),label+' intro text is missing: '+JSON.stringify(bounds));
+   assert(bounds.display==='block',label+' reused fixed-height global header layout: '+JSON.stringify(bounds));
+   assert(bounds.containerHeight>175,label+' banner is too short: '+JSON.stringify(bounds));
+   assert(bounds.titleBottom<bounds.bottom-8 && bounds.introBottom<bounds.bottom-8 && bounds.countsBottom<=bounds.bottom-10,label+' intro or statistics is visually clipped: '+JSON.stringify(bounds));
+   checks.push(label+' introduction heading, full description and statistics fit within visible banner');
+  }
+  await assertIntroFullyVisible('Desktop 1280px');
   await page.screenshot({path:path.join(output,'01-atlas-desktop.png'),fullPage:true});
   await page.locator('#atlas-source').selectOption('museum');
   assert.match(await page.locator('#atlas-results').innerText(),/找到 100 套/);
@@ -61,6 +75,7 @@ fs.mkdirSync(output,{recursive:true});
   await page.goto(base+'#palette');
   await page.locator('.atlas-scheme').first().waitFor();
   await page.setViewportSize({width:390,height:844});
+  await assertIntroFullyVisible('Mobile 390px');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Unexpected mobile horizontal overflow');
   await page.screenshot({path:path.join(output,'03-atlas-mobile.png'),fullPage:true});
   checks.push('390px browser viewport has no horizontal overflow');
