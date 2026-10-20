@@ -5,11 +5,11 @@ test('Original 1088 assets are preserved; global archive is a nonduplicating new
  assert.equal(baseline.length,1088);
  const {validateWorldMotifs}=await modulePromise;
  const {rows,duplicates}=validateWorldMotifs(data,baseline);
- assert.equal(data.records.length,25);
- assert.equal(rows.length+duplicates.length,25);
+ assert.equal(data.records.length,30);
+ assert.equal(rows.length+duplicates.length,30);
  assert.equal(duplicates.length,0,'Curated objects must be new, not re-imported original Met art');
- const ids=new Set(rows.map(x=>x.museumObjectId));assert.equal(ids.size,25);
- assert.deepEqual(new Set(rows.map(x=>x.region)),new Set(['东亚邻邦','南亚','波斯与西亚','埃及与地中海','欧洲','美洲']));
+ const ids=new Set(rows.map(x=>x.museumObjectId));assert.equal(ids.size,30);
+ assert.deepEqual(new Set(rows.map(x=>x.region)),new Set(['东亚邻邦','东南亚','南亚','中亚','波斯与西亚','埃及与地中海','欧洲','非洲','美洲']));
  assert(rows.every(x=>x.sourceUrl==='https://www.metmuseum.org/art/collection/search/'+x.museumObjectId));
  assert(rows.every(x=>x.originalTitle&&!x.originalTitle.includes('见原始页面')&&x.rightsVerifiedAt==='2026-10-20'));
 });
@@ -43,5 +43,5 @@ test('World motif batch refuses duplicate IDs, foreign source URLs and unreviewe
  assert.throws(()=>validateWorldMotifs(judgment),/文化意义边界/);
  const collision=[{sourceUrl:data.records[0].sourceUrl}];
  const result=validateWorldMotifs(data,collision);
- assert.equal(result.rows.length,24);assert.equal(result.duplicates.length,1);
+ assert.equal(result.rows.length,29);assert.equal(result.duplicates.length,1);
 });
