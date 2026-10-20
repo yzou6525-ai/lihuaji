@@ -1,0 +1,20 @@
+name: Verify Public Motif Search Layout
+on:
+  push:
+    branches: [verify/live-motif-search-panel-20261021]
+    paths:
+      - 'scripts/public-motif-search-smoke.cjs'
+      - '.github/workflows/public-motif-search-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: node scripts/public-motif-search-smoke.cjs
