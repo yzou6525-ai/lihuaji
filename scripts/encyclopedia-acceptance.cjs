@@ -114,6 +114,27 @@ fs.mkdirSync(out,{recursive:true});
   assert.equal(await page.locator('#stitch-lab').count(),0);
   assert.equal(await page.locator('#camera-consent').count(),1);
   assert((await page.locator('#main').innerText()).includes('刺绣文化百科'));
+  const ar=page.frameLocator('#ar-frame');
+  await ar.locator('#embroiderer-toggle').click();
+  await ar.locator('#embroiderer-tour:not([hidden])').waitFor();
+  assert((await ar.locator('#embroiderer-tour-desc').innerText()).includes('历史归属'));
+  assert((await ar.locator('#embroiderer-tour-state').innerText()).includes('不'));
+  const guideState=await ar.locator('body').evaluate(()=>window.lihuaARDiagnostics()?.embroidererGuide);
+  assert(guideState?.open&&guideState.spatialMarkVisible&&guideState.hasScript);
+  assert((await ar.locator('#embroiderer-tour-link').getAttribute('href'))==='../#guide');
+  await ar.locator('#target').selectOption({label:'梨花 · 一枝春'});
+  await page.waitForFunction(()=>{
+   const f=document.querySelector('#ar-frame')?.contentWindow;
+   return f?.lihuaARDiagnostics?.()?.targetId==='pear-blossom'&&f?.lihuaARDiagnostics?.()?.embroidererGuide?.hasScript;
+  });
+  assert((await ar.locator('#embroiderer-tour-desc').innerText()).includes('五十六条'));
+  assert((await ar.locator('#embroiderer-tour-link').getAttribute('href'))==='../#guide/stitch-santao');
+  const spokenAvailable=await ar.locator('#embroiderer-tour-listen').isEnabled();
+  if(spokenAvailable){await ar.locator('#embroiderer-tour-listen').click();await ar.locator('#embroiderer-tour-stop').click();}
+  await ar.locator('#embroiderer-toggle').click();
+  assert(await ar.locator('#embroiderer-tour').isHidden());
+  assert(!(await ar.locator('body').evaluate(()=>window.lihuaARDiagnostics()?.embroidererGuide)).open);
+  checks.push('AR guide has optional authentic spatial 3D seal, seven provenance-safe scripts, typed text and opt-in browser speech; needle teaching route remains linked');
   await page.screenshot({path:path.join(out,'04-ar-spatial-only.png'),fullPage:true});
   checks.push('AR keeps camera/3D tracking and removes duplicated MOOC, study paths and regular classroom');
   await page.goto(local.base+'#ar/learn-gun',{waitUntil:'domcontentloaded'});

@@ -1,5 +1,6 @@
 // An explainable, evidence-first multilingual embroidery archive. Local answers are not LLM outputs.
 import {loadSuxiuKnowledge} from './suxiu-knowledge-store.js';
+import {assessEvidenceCoverage} from './embroidery-evidence-coverage.js';
 const normalize=s=>String(s??'').normalize('NFKC').toLocaleLowerCase('zh-CN').replace(/[\s，。？！、“”《》：；,.!?()（）]+/g,'');
 const stop=new Set(['什么','怎么','如何','为什么','有没有','是谁','区别','介绍','告诉我','请问','了解','一下','那些','这些','这个','有什么','详细','继续','是否','我们','他们','这里','那里']);
 const domainWords=['苏绣','湘绣','粤绣','蜀绣','广绣','潮绣','京绣','顾绣','汴绣','羌绣','苗绣','马尾绣','乱针绣','沈寿','杨守玉','韩希孟','丁佩','绣谱','精微绣','镇湖','套针','散套针','滚针','针法','刺绣','博物馆','非遗','Chakan','Al Talli','Kebaya','Altiță','Antep','Zmijanje','巴勒斯坦','塔吉克斯坦','土耳其'];
@@ -105,8 +106,10 @@ export function evidenceReply(question,archive,history=[]){
  const q=String(question||'').trim();const context=resolveFollowUpQuestion(q,history);
  if(q.length<2||(!/[\u3400-\u9FFF]/u.test(q)&&!/Zmijanje|embroidery|Palestine|UNESCO|Chakan|Alti|Antep|Kebaya/i.test(q)))
   return {mode:'evidence',answer:'目前未能从已收录资料找到足够依据。我不会为无关问题编造出处。请提供具体绣种、针法、地区或年代。',citations:[],records:[],contextUsed:false};
- const pool=rankKnowledge(archive.records,context.query,{limit:25});
- const matched=famousComparison(archive.records,context.query);
+ const coverage=assessEvidenceCoverage(context.query,archive.records);
+ if(!coverage.allowed)return {mode:'evidence',answer:'现有已收录资料不足以核实这个问题涉及的具体人物、年代、事件或文化归属；我不能因为看到相关绣种，就把无关文献当作答案。请尝试更明确的馆藏编号、针法或来源。',citations:[],records:[],contextUsed:context.contextUsed,coverageReason:coverage.reason};
+ const pool=rankKnowledge(coverage.records,context.query,{limit:25});
+ const matched=famousComparison(coverage.records,context.query);
  const selected=matched.length>=2?matched:pool.slice(0,3);
  if(!selected.length)return {mode:'evidence',answer:'目前已经核验的资料里没有足够依据直接回答这个问题。我不能用猜测替代文献。可以尝试提供具体绣种、时代、针法或馆藏名称。',citations:[],records:[],contextUsed:context.contextUsed};
  const prefix='以下是已核验公开资料的检索归纳（不是大语言模型生成）：';

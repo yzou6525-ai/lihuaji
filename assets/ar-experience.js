@@ -2,6 +2,7 @@ import * as THREE from './vendor/three/build/three.module.js';
 import {LayeredPattern} from './ar/LayeredPattern.js';
 import {CraftOverlay} from './ar/CraftOverlay.js';
 import {TrackingState} from './ar/TrackingState.js';
+import {createARStoryGuide} from './ar/EmbroidererStoryGuide.js';
 
 const $=s=>document.querySelector(s),post=data=>{if(parent!==window)parent.postMessage({scope:'lihua-ar',...data},location.origin);};
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -19,6 +20,7 @@ async function main(){
  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(40,4/3,.01,100);camera.position.z=2.15;
  scene.add(new THREE.HemisphereLight(0xffffff,0x777c57,2.4));const light=new THREE.DirectionalLight(0xffffff,2);light.position.set(2,3,5);scene.add(light);
  const anchor=new THREE.Group(),content=new THREE.Group(),legacy=new THREE.Group();scene.add(anchor);anchor.name='anchor';anchor.add(content);content.name='content';content.add(legacy);
+ const embroidererGuide=createARStoryGuide(THREE,anchor,{reducedMotion});
  const hoop=new THREE.Mesh(new THREE.TorusGeometry(.53,.026,12,96),new THREE.MeshStandardMaterial({color:0xaf8550,roughness:.6}));legacy.add(hoop);
  const cloth=new THREE.Mesh(new THREE.CircleGeometry(.505,72),new THREE.MeshStandardMaterial({color:0xf9f5e9,side:THREE.DoubleSide,roughness:1}));legacy.add(cloth);
  const artwork=new THREE.Mesh(new THREE.PlaneGeometry(.78,.78),new THREE.MeshBasicMaterial({transparent:true,side:THREE.DoubleSide,depthWrite:false}));artwork.position.z=.008;legacy.add(artwork);
@@ -76,7 +78,7 @@ async function main(){
  function selectLayer(index){if(!layered||santao||santaoLoading)return;if(index<0){layered.clearHighlight();overlay.hide();}else{layered.highlightLayer(index);showCraft(index);}document.querySelectorAll('[data-layer]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.layer)===index)));}
  function setView(next){exitSantao();view=next;document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));overlay.hide();layered?.clearHighlight();const authoredAmount=Number(layered?.presentation.explodeAmount)||1;layered?.setExplodeAmount(view==='appreciate'?authoredAmount:Math.max(1.8,authoredAmount*1.2));if(layered&&!layered.expanded)layered.playExplosion();$('#layer-list').hidden=view==='appreciate';document.querySelectorAll('[data-layer]').forEach(b=>b.setAttribute('aria-pressed','false'));$('#view-help').textContent={appreciate:layered?.entries.length===6?'六层共用中心轴，仅沿轴向逐层分开；拖动可从不同角度查看。':'拖动欣赏层次，点击“解绣”细看构图。',explain:'各层沿中心轴拉开。选择下方名称，或进入“看针”点选画面。',craft:'点击纹样部件或下方名称查看结构。点击画面空白处取消选择。'}[view];if(eligible())$('#view-help').textContent='点击金色圆环内的目标梨花瓣，或选择前层花瓣，查看散套针数字显影。';if(mode==='preview')content.rotation.set(-.27,view==='appreciate'?-.32:-.6,0);updateToggle();}
  async function loadVisual(index,open=true){
-   exitSantao();const ticket=++visualEpoch;pendingVisual=index;targetIndex=index;metadata(index);
+   exitSantao();const ticket=++visualEpoch;pendingVisual=index;targetIndex=index;metadata(index);embroidererGuide?.selectTarget(targets[index]?.id);
    layered?.dispose();layered=null;legacy.visible=false;$('#layer-tools').hidden=true;overlay.hide();
    const data=targets[index];let candidate=null;
    if(data.layers?.length){candidate=new LayeredPattern({reducedMotion,onWarning:text=>status(text)});const loaded=await candidate.load(data);if(!alive||ticket!==visualEpoch){candidate.dispose();return;}if(loaded){layered=candidate;layered.mount(content);showLayers();$('#layer-tools').hidden=false;$('#toggle-layers').disabled=false;layered.amount=Number(data.presentation?.explodeAmount)||(view==='appreciate'?1:1.7);if(open)layered.playExplosion();else{updateToggle();$('#view-help').textContent=layered.entries.length===6?'六层沿同一中心轴逐层展开；识别后播放，也可手动收拢。预览可拖动调整观察角度。':'拖动欣赏层次，点击“解绣”细看构图。';}}else candidate.dispose();}
@@ -91,7 +93,7 @@ async function main(){
    renderer.setSize(Math.max(1,Math.round(rw)),Math.max(1,Math.round(rh)),false);renderer.domElement.style.width=rw+'px';renderer.domElement.style.height=rh+'px';
  }
  function animate(t,xrFrame){
-   if(!alive)return;
+   if(!alive)return;embroidererGuide?.update(t);
    if(!santao)layered?.update(t);if(mode==='scan')tracking.tick(t);if(layered?.state==='active')tracking.active();
    if(collapseDeadline&&t>=collapseDeadline){anchor.visible=false;collapseDeadline=0;}
    if(legacy.visible){const a=t*.0012,x=Math.sin(a)*.27,y=Math.cos(a*1.3)*.26,z=.06+Math.sin(t*.006)*.13;needle.position.set(x,y,z);const p=thread.geometry.attributes.position;p.setXYZ(0,x,y,.018);p.setXYZ(1,x,y,z+.12);p.needsUpdate=true;}
@@ -99,7 +101,7 @@ async function main(){
    updateHotspot();santao?.update(t);renderer.render(scene,camera);
  }
  renderer.setAnimationLoop(animate);
- function closeInput(){exitSantao();epoch++;collapseDeadline=0;delete document.body.dataset.matched;tracking.reset();controller?.stopProcessVideo();controller?.dispose();controller?.worker?.terminate();controller=null;stream?.getTracks().forEach(t=>t.stop());stream=null;$('#camera').pause();$('#camera').srcObject=null;$('#camera').style.display='none';found=false;}
+ function closeInput(){embroidererGuide?.halt();exitSantao();epoch++;collapseDeadline=0;delete document.body.dataset.matched;tracking.reset();controller?.stopProcessVideo();controller?.dispose();controller?.worker?.terminate();controller=null;stream?.getTracks().forEach(t=>t.stop());stream=null;$('#camera').pause();$('#camera').srcObject=null;$('#camera').style.display='none';found=false;}
  function preview({open=true}={}){
    if(xrSession){xrSession.end();return;}closeInput();mode='preview';anchor.matrixAutoUpdate=true;anchor.position.set(0,0,0);anchor.quaternion.identity();anchor.scale.setScalar(1);anchor.visible=true;content.rotation.set(-.42,view==='appreciate'&&layered?.entries.length===6?-.48:-.6,0);camera.position.set(0,0,layered?.entries.length===6?2.9:2.15);camera.quaternion.identity();camera.fov=40;camera.near=.01;camera.far=100;camera.updateProjectionMatrix();resize();
    if(open)layered?.playExplosion();updateToggle();$('#badge').textContent='3D 预览 · 摄像头未开启';status(layered?'图层动画沿中心轴展开，不绕轴旋转；预览可拖动调整观察角度。也可用示例图片验证识别。':'拖动调整观察角度。针线动作用于示意，真实针法请查看教学资料。',false);
@@ -175,11 +177,11 @@ async function main(){
  }
  if(navigator.xr){navigator.xr.isSessionSupported('immersive-ar').then(ok=>{if(!alive)return;$('#plane').disabled=!ok;$('#plane').textContent=ok?'扫描平面并放置':'本设备不支持平面 AR';}).catch(()=>$('#plane').textContent='本设备不支持平面 AR');}else $('#plane').textContent='本设备不支持平面 AR';$('#plane').onclick=guard(plane);
  const observer=new ResizeObserver(()=>{resize();post({type:'resize',height:document.body.getBoundingClientRect().height});});observer.observe($('#stage'));observer.observe(document.body);
- function destroy(){if(!alive)return;alive=false;closeInput();visualEpoch++;layered?.dispose();layered=null;xrSession?.end();observer.disconnect();window.removeEventListener('message',message);document.removeEventListener('visibilitychange',visibility);renderer.setAnimationLoop(null);scene.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose();});renderer.dispose();renderer.forceContextLoss();}
+ function destroy(){if(!alive)return;alive=false;closeInput();embroidererGuide?.dispose();visualEpoch++;layered?.dispose();layered=null;xrSession?.end();observer.disconnect();window.removeEventListener('message',message);document.removeEventListener('visibilitychange',visibility);renderer.setAnimationLoop(null);scene.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose();});renderer.dispose();renderer.forceContextLoss();}
  window.addEventListener('pagehide',destroy,{once:true});
  renderer.domElement.addEventListener('webglcontextlost',e=>{if(!alive)return;e.preventDefault();closeInput();status('图形资源已暂停。请刷新页面恢复；也可下载识别卡稍后体验。',false);});
- await loadVisual(targetIndex,false);preview({open:false});setBusy(false);$('#stop').disabled=false;document.body.dataset.ready='1';post({type:'ready'});
+ await embroidererGuide?.load();await loadVisual(targetIndex,false);preview({open:false});setBusy(false);$('#stop').disabled=false;document.body.dataset.ready='1';post({type:'ready'});
  // Read-only local diagnostics never expose camera frames or user records.
- window.lihuaARDiagnostics=()=>({mode,targetId:targets[visualIndex]?.id,view,targetIndex,visualIndex,santao:santao?.diagnostics()||lastSantao,santaoLoading,presentation:layered?{ornament:Boolean(layered.presentation.ornament),reliefDepth:Number(layered.presentation.reliefDepth)||0,orbitPoints:layered.effects?.orbitGeometry.attributes.position.count||0}:null,hotspot:(()=>{if(!eligible())return null;const v=hotspot.getWorldPosition(new THREE.Vector3()).project(camera),r=renderer.domElement.getBoundingClientRect();return {x:r.left+(v.x+1)*r.width/2,y:r.top+(1-v.y)*r.height/2,uv:craftDefinition().hotspot};})(),visualSnapshot:layered?{selected:layered.selected,expanded:layered.expanded,amount:layered.amount,layers:layered.entries.map(({mesh})=>({visible:mesh.visible,opacity:mesh.material.opacity,position:mesh.position.toArray(),scale:mesh.scale.toArray(),rotation:mesh.rotation.toArray()}))}:null,anchorMatrix:anchor.matrix.toArray(),projection:camera.projectionMatrix.toArray(),tracking:tracking.state,found,layerCount:layered?.entries.length||0,playCount:layered?.playCount||0,layerState:layered?.state,z:layered?.entries.map(e=>e.mesh.position.z)||[],opacity:layered?.entries.map(e=>e.mesh.material.opacity)||[],rotation:content.rotation.toArray().slice(0,3),selected:layered?.selected??-1,resources:{...renderer.info.memory},pixelRatio:renderer.getPixelRatio(),cameraActive:!!stream?.active,alive});
+ window.lihuaARDiagnostics=()=>({mode,targetId:targets[visualIndex]?.id,view,targetIndex,visualIndex,santao:santao?.diagnostics()||lastSantao,santaoLoading,embroidererGuide:embroidererGuide?.state||null,presentation:layered?{ornament:Boolean(layered.presentation.ornament),reliefDepth:Number(layered.presentation.reliefDepth)||0,orbitPoints:layered.effects?.orbitGeometry.attributes.position.count||0}:null,hotspot:(()=>{if(!eligible())return null;const v=hotspot.getWorldPosition(new THREE.Vector3()).project(camera),r=renderer.domElement.getBoundingClientRect();return {x:r.left+(v.x+1)*r.width/2,y:r.top+(1-v.y)*r.height/2,uv:craftDefinition().hotspot};})(),visualSnapshot:layered?{selected:layered.selected,expanded:layered.expanded,amount:layered.amount,layers:layered.entries.map(({mesh})=>({visible:mesh.visible,opacity:mesh.material.opacity,position:mesh.position.toArray(),scale:mesh.scale.toArray(),rotation:mesh.rotation.toArray()}))}:null,anchorMatrix:anchor.matrix.toArray(),projection:camera.projectionMatrix.toArray(),tracking:tracking.state,found,layerCount:layered?.entries.length||0,playCount:layered?.playCount||0,layerState:layered?.state,z:layered?.entries.map(e=>e.mesh.position.z)||[],opacity:layered?.entries.map(e=>e.mesh.material.opacity)||[],rotation:content.rotation.toArray().slice(0,3),selected:layered?.selected??-1,resources:{...renderer.info.memory},pixelRatio:renderer.getPixelRatio(),cameraActive:!!stream?.active,alive});
 }
 main().catch(error=>{document.body.dataset.ready='error';$('#hint').textContent='3D 体验暂未启动。请在支持 WebGL 的系统浏览器中重新打开。';$('#fatal').hidden=false;$('#fatal').textContent=error.message;post({type:'error',message:error.message});});
