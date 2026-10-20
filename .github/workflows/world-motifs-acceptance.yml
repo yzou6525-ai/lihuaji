@@ -1,0 +1,52 @@
+name: World Motif Museum Archive Acceptance
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app.js'
+      - 'pages.css'
+      - 'assets/world-motifs-page.js'
+      - 'content/world-motifs.json'
+      - 'scripts/world-motifs-*'
+      - 'scripts/world-motifs.test.cjs'
+      - 'package.json'
+      - '.github/workflows/world-motifs-acceptance.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'app.js'
+      - 'pages.css'
+      - 'assets/world-motifs-page.js'
+      - 'content/world-motifs.json'
+      - 'scripts/world-motifs-*'
+      - 'scripts/world-motifs.test.cjs'
+      - 'package.json'
+      - '.github/workflows/world-motifs-acceptance.yml'
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install test browser
+        run: npm install --no-save playwright@1.56.1
+      - name: Test 1088 original assets, world cultural sources and protected open access
+        run: |
+          npm test
+          npm run build
+      - name: Verify original world motif browsing in real Chrome
+        run: node scripts/world-motifs-acceptance.cjs
+      - name: Upload owner review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: world-motifs-acceptance
+          path: docs/world-motifs/validation/
+          retention-days: 30
+          if-no-files-found: warn
