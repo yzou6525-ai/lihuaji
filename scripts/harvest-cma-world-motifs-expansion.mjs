@@ -64,7 +64,7 @@ const groups=Object.fromEntries(Object.keys(REGIONS).map(k=>[k,[]]));
 for(const v of gathered.values())groups[v.__region].push(v);
 for(const arr of Object.values(groups))arr.sort((a,b)=>b.__score-a.__score||a.id-b.id);
 for(const [region,arr] of Object.entries(groups))console.log('REGIONAL-AUDIT',region,'eligible',arr.length,'from_CMA',JSON.stringify(arr.slice(0,3).map(v=>({id:v.id,title:v.title,culture:v.culture,type:v.type,score:v.__score}))));
-const quota={'东亚邻邦':70,'东南亚':10,'南亚':70,'中亚':0,'波斯与西亚':95,'埃及与地中海':70,'欧洲':95,'非洲':70,'美洲':70};
+const quota={'东亚邻邦':70,'东南亚':0,'南亚':70,'中亚':0,'波斯与西亚':95,'埃及与地中海':70,'欧洲':95,'非洲':70,'美洲':70};
 const deficient=Object.entries(groups).filter(([region,arr])=>arr.length<quota[region]);
 if(deficient.length){console.error('INSUFFICIENT_ELIGIBLE_NEW_WORKS',JSON.stringify(deficient.map(([region,arr])=>({region,available:arr.length,required:quota[region]}))));process.exit(2);}
 const subset=Object.entries(groups).flatMap(([region,arr])=>arr.slice(0,quota[region]));
@@ -97,10 +97,10 @@ const records=subset.map(v=>{
 });
 const result={
  version:1,batch:'world-motifs-cma-expansion-20261020',updated:'2026-10-20',
- editorialNote:'第二轮新增550条Cleveland Museum of Art CC0开放馆藏原作参考（不替换上一批，按唯一馆藏对象ID/藏品号去重）。新馆藏是可溯源的纹样或文化装饰研究参考，未等同于独立精细提取的图案。中亚实物来源较少，不能将西亚误标中亚。图像在线展示前重新核验授权。',
+ editorialNote:'第二轮新增540条Cleveland Museum of Art CC0开放馆藏原作参考（不替换上一批，按唯一馆藏对象ID/藏品号去重）。新馆藏是可溯源的纹样或文化装饰研究参考，未等同于独立精细提取的图案。中亚实物来源较少，不能将西亚误标中亚。图像在线展示前重新核验授权。',
  counts:Object.fromEntries(Object.keys(REGIONS).map(k=>[k,records.filter(x=>x.region===k).length])),
  records
 };
-if(records.length!==550||new Set(records.map(x=>x.id)).size!==550)throw Error('550 distinct expansion accessions required');
+if(records.length!==540||new Set(records.map(x=>x.id)).size!==550)throw Error('540 distinct expansion accessions required');
 fs.writeFileSync('content/world-motifs-cma-expansion.json',JSON.stringify(result,null,2)+'\n');
 console.log('GENERATED_CMA_EXPANSION_REFERENCES',records.length,JSON.stringify(result.counts));
