@@ -24,7 +24,7 @@ export function makeIndex(official,world){
    facts:(k.facts||[]).map(f=>f.text),citations:[...new Set(k.sourceIds||[])],official:k,verified:true
  }));
  const expanded=world.filter(k=>k?.verified===true).map(k=>({
-   id:k.id,title:k.title,section:k.section,lineage:k.section==='suxiu'?'suxiu':k.section,
+   id:k.id,title:k.title,section:k.section,lineage:k.lineage|| (k.section==='suxiu'?'suxiu':k.section),
    summary:k.summary,region:k.region,period:k.period,keywords:k.keywords||[],
    facts:(k.facts||[]).map(f=>f.text),citations:[k.source?.url,...(k.additionalSources||[]).map(s=>s.url)],
    source:k.source,museum:k.museum||null,verified:true
