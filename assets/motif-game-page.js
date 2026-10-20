@@ -9,7 +9,7 @@ function saveProgress(save){try{localStorage.setItem(GAME_SAVE_KEY,JSON.stringif
 function loadImage(src,timeout=9000){return new Promise(resolve=>{const image=new Image();let done=false;const finish=ok=>{if(done)return;done=true;clearTimeout(t);image.onload=null;image.onerror=null;resolve(ok)};const t=setTimeout(()=>finish(false),timeout);image.onload=()=>finish(image.naturalWidth>0);image.onerror=()=>finish(false);image.src=src;if(image.complete)finish(image.naturalWidth>0)})}
 export function mountMotifJourney(root,{patterns=[],loadBasic=async()=>[],loadMuseum=async()=>[],verifyMuseum=async()=>({ok:false}),onLegacyScore=()=>{},isCurrent=()=>true}={}){
  const link=document.createElement('link');if(!document.querySelector('link[data-motif-game]')){link.rel='stylesheet';link.href='./assets/motif-game.css?v=20261021';link.dataset.motifGame='';document.head.append(link)}
- let disposed=false,save=readSave(),nativeRows=normalizePlayable(patterns),museumRows=[],museumLoading=false,mode='journey',selectedLevel=Math.min(save.unlocked,40),free={...DEFAULT_FREE},round=null,interval=0,delay=0,secondsLeft=0,lastTick=0,selectedTheme='';
+ let disposed=false,save=readSave(),nativeRows=normalizePlayable(patterns),museumRows=[],museumLoading=false,basicReady=Promise.resolve(),mode='journey',selectedLevel=Math.min(save.unlocked,40),free={...DEFAULT_FREE},round=null,interval=0,delay=0,secondsLeft=0,lastTick=0,selectedTheme='';
  const live=()=>!disposed&&isCurrent();
  const q=s=>root.querySelector(s);
  const qa=s=>[...root.querySelectorAll(s)];
@@ -87,11 +87,18 @@ export function mountMotifJourney(root,{patterns=[],loadBasic=async()=>[],loadMu
   const btn=q('#motif-game-start');if(btn)btn.disabled=n<pairs;
  }
  async function refreshCatalog(){
-  let elements=[];
-  try{elements=await loadBasic()}catch(e){console.warn('独立SVG纹样暂未加载',e)}
+  // Starting immediately after navigation must not race the new SVG catalog:
+  // opening a level awaits this lightweight local source preparation, while
+  // the larger optional museum metadata catalog continues in the background.
+  basicReady=(async()=>{
+   let elements=[];
+   try{elements=await loadBasic()}catch(e){console.warn('独立SVG纹样暂未加载',e)}
+   if(!live())return;
+   nativeRows=normalizePlayable(patterns,elements);
+   setupPanel();
+  })();
+  await basicReady;
   if(!live())return;
-  nativeRows=normalizePlayable(patterns,elements);
-  setupPanel();
   museumLoading=true;
   try{const found=await loadMuseum();if(!live())return;museumRows=(Array.isArray(found)?found:[]).filter(x=>x.isWorldMotif===true&&typeof x.sourceApiUrl==='string')}
   catch(e){if(live())notify('馆藏接口暂不可用，仍可使用本地图录和独立SVG闯关。',true)}
@@ -151,6 +158,8 @@ export function mountMotifJourney(root,{patterns=[],loadBasic=async()=>[],loadMu
   root.innerHTML=`<section class="motif-game mg-loading" id="motif-game-loading"><span class="mg-eyebrow">纹样奇遇记 · 备牌中</span><h2>正在挑选本关纹样…</h2><p>加载清晰图案并核验馆藏使用许可。记忆倒计时将在图片全部准备好后开始。</p><div class="mg-spinner" aria-hidden="true"></div><p id="motif-game-message" role="status"></p><button id="motif-game-cancel">返回选关</button></section>`;
   q('#motif-game-cancel').onclick=()=>{clearRound();lobby()};
   try{
+   await basicReady;
+   if(!live()||!q('#motif-game-loading'))return;
    const selected=await prepareRows(level,options);
    if(!live()||!q('#motif-game-loading'))return;
    begin(level,makeDeck(selected,level.pairs),options);
