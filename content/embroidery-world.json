@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updated": "2026-10-20",
-  "notice": "精选开放可核验网页事实的简短原创整理；不重发正文和第三方图片。全球地区仍需继续扩充；不宣称所有刺绣文化已收录。",
+  "notice": "经权威公开网页逐条核对的原创事实摘要。保留85条苏绣专业记录，进一步覆盖中国地方名绣、历史材料和博物馆实物及多国非遗；项目未获得行业专家终审。对象的中国文化归属≠苏绣产地鉴定；外链不等于图片版权授权。",
   "records": [
     {
       "id": "world-suxiu",
@@ -107,15 +107,15 @@
       "section": "suxiu",
       "region": "江苏·常州",
       "period": "20世纪",
-      "summary": "乱针绣以不同方向的交错针迹表现色彩、光影和质感，不能理解为毫无秩序的随意刺绣。",
+      "summary": "常州乱针绣以交错针迹与混合色彩表现光影。创制年代在国家非遗苏绣主项目及常州扩展项目之间存在记述差异，需保留各自出处而不强行统一。",
       "facts": [
         {
-          "text": "国家非遗苏绣项目资料记载杨守玉于20世纪30年代创乱针绣。",
+          "text": "常州乱针绣扩展项目将杨守玉创制时间记为1912年，采用纵横交错与长短并用的针迹组织。",
           "sourceUrl": "https://www.ihchina.cn/project_details/23716.html"
         },
         {
-          "text": "常州乱针绣作为苏绣扩展项目另有官方条目。",
-          "sourceUrl": "https://www.ihchina.cn/project_details/23716.html"
+          "text": "苏绣国家级非遗主项目将杨守玉创乱针绣概述为20世纪30年代；这两份国家非遗项目文字存在创制时间差异。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
         }
       ],
       "source": {
@@ -131,7 +131,13 @@
       ],
       "reviewStatus": "source-paraphrased-not-expert-reviewed",
       "copyright": "original-short-summary-no-rehosted-media",
-      "verified": true
+      "verified": true,
+      "additionalSources": [
+        {
+          "title": "国家级非遗主项目：苏绣",
+          "url": "https://www.ihchina.cn/project_details/13978/"
+        }
+      ]
     },
     {
       "id": "world-suxiu-wuxi",
@@ -427,16 +433,16 @@
       "facts": [
         {
           "text": "2014年联合国教科文组织相关决定文件说明以蓝线绣制几何纹样的实践。",
-          "sourceUrl": "https://ich.unesco.org/en/decisions/9.com/10.7"
+          "sourceUrl": "https://ich.unesco.org/en/RL/zmijanje-embroidery-00990"
         },
         {
           "text": "其传承涉及实践教学、社群参与与口述经验。",
-          "sourceUrl": "https://ich.unesco.org/en/decisions/9.com/10.7"
+          "sourceUrl": "https://ich.unesco.org/en/RL/zmijanje-embroidery-00990"
         }
       ],
       "source": {
         "title": "UNESCO ICH",
-        "url": "https://ich.unesco.org/en/decisions/9.com/10.7"
+        "url": "https://ich.unesco.org/en/RL/zmijanje-embroidery-00990"
       },
       "keywords": [
         "波黑",
@@ -642,6 +648,1081 @@
       "reviewStatus": "source-paraphrased-not-expert-reviewed",
       "copyright": "original-short-summary-no-rehosted-media",
       "verified": true
+    },
+    {
+      "id": "world-dingpei-book",
+      "title": "丁佩《绣谱》：苏绣理论著述",
+      "section": "suxiu",
+      "region": "江苏·苏州",
+      "period": "清代道光年间",
+      "summary": "官方苏绣项目史述记载，苏州女子丁佩在清代道光年间总结刺绣技艺，著有《绣谱》，是理解清代技艺语言的重要文献线索。",
+      "facts": [
+        {
+          "text": "非遗官方项目将《绣谱》列为中国第一部刺绣专业著作。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        },
+        {
+          "text": "应区分史籍对该书的称誉与今天可以实际核对的版本文本，不能自行杜撰其中条文。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/13978/"
+      },
+      "keywords": [
+        "丁佩",
+        "绣谱",
+        "清代",
+        "史料"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-shen-manual",
+      "title": "沈寿《雪宧绣谱》与经验记录",
+      "section": "suxiu",
+      "region": "江苏·南通及苏州体系",
+      "period": "清末民初",
+      "summary": "沈寿晚年口述总结刺绣经验的《雪宧绣谱》，是苏绣仿真绣与近代绣艺研究的重要著述。",
+      "facts": [
+        {
+          "text": "中国非遗网苏绣项目史述提到沈寿在晚年口述《雪宧绣谱》。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        },
+        {
+          "text": "名称存在异体字和流通版本差异；本站只确认官网页已有的书名及形成背景，不宣称已阅读全文。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/13978/"
+      },
+      "keywords": [
+        "沈寿",
+        "雪宧绣谱",
+        "雪宦",
+        "绣书",
+        "口述"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-suxiu-three-schools",
+      "title": "苏绣三大谱系",
+      "section": "suxiu",
+      "region": "江苏·苏州",
+      "period": "明代以来至现代",
+      "summary": "国家非遗苏绣项目将尚有明确传承谱系的影响较大流派概括为传统细绣、仿真绣和乱针绣三类。",
+      "facts": [
+        {
+          "text": "传统细绣、沈寿仿真绣与杨守玉乱针绣在官方苏绣项目描述中被并列为三大谱系。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        },
+        {
+          "text": "三大谱系是该官方项目的历史分类，不表示苏绣只有三种针法，也不代表其他苏绣分支不存在。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/13978/"
+      },
+      "keywords": [
+        "传统细绣",
+        "仿真绣",
+        "乱针绣",
+        "三大流派"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-yuan-nine-techniques",
+      "title": "元代苏绣残片中的多种针法",
+      "section": "history",
+      "region": "江苏·苏州关联",
+      "period": "元代",
+      "summary": "苏绣历史研究可以依据实际遗存讨论技术成熟程度；官方项目资料举出一件元代残片运用九种刺绣针法的例子。",
+      "facts": [
+        {
+          "text": "国家非遗苏绣项目记录元代苏绣残片在单件作品中使用九种针法。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        },
+        {
+          "text": "网页没有提供该残片完整馆藏编号，因此本站不构造虚假的作品名、馆藏图片或展厅位置。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/13978/"
+      },
+      "keywords": [
+        "元代",
+        "九种针法",
+        "残片",
+        "实物"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true,
+      "lineage": "suxiu"
+    },
+    {
+      "id": "world-ming-literati-styles",
+      "title": "明代画稿与苏绣审美",
+      "section": "history",
+      "region": "江南·苏州",
+      "period": "明代",
+      "summary": "明代苏绣吸收文人画稿，官方项目资料将精细雅洁视为其逐渐形成的重要艺术特征。",
+      "facts": [
+        {
+          "text": "明代绣品多采用文人画稿这一描述来自国家非遗苏绣项目页。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        },
+        {
+          "text": "文人绘画影响不能用来断定任何一件未核实出处的明代绣品必然制作于苏州。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/13978/"
+      },
+      "keywords": [
+        "文人画",
+        "明代",
+        "绣稿",
+        "书画审美"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true,
+      "lineage": "suxiu"
+    },
+    {
+      "id": "world-qing-embroidery-market",
+      "title": "清代苏州绣市与商品绣",
+      "section": "history",
+      "region": "江苏·苏州",
+      "period": "清代",
+      "summary": "清代苏绣形成产业，商品绣兴盛，官方项目资料记载苏州因而有“绣市”之称。",
+      "facts": [
+        {
+          "text": "国家非遗苏绣史料明确提及清代商品绣发达及苏州的绣市称呼。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        },
+        {
+          "text": "绣市反映工艺商品化环境，与宫廷收藏、文人画绣等不同消费语境需分别研究。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/13978/"
+      },
+      "keywords": [
+        "清代",
+        "绣市",
+        "商品绣",
+        "商业"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true,
+      "lineage": "suxiu"
+    },
+    {
+      "id": "world-suxiu-institute",
+      "title": "苏州刺绣研究所的现代作用",
+      "section": "suxiu",
+      "region": "江苏·苏州",
+      "period": "20世纪50年代起",
+      "summary": "20世纪50年代苏州刺绣研究所建立，聚集并培养苏绣人才，对针法整理、传承和创新具有重要作用。",
+      "facts": [
+        {
+          "text": "国家非遗苏绣项目历史部分记载20世纪50年代建立苏州刺绣研究所。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        },
+        {
+          "text": "机构名称和法人形式可能随时期变化；本站不将当代机构资料直接套用于历史各阶段。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/13978/"
+      },
+      "keywords": [
+        "苏州刺绣研究所",
+        "保护",
+        "1950年代",
+        "教育"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-zhenhu-place",
+      "title": "镇湖与当代苏绣传承地理",
+      "section": "suxiu",
+      "region": "江苏·苏州高新区",
+      "period": "当代",
+      "summary": "国家非遗苏绣项目页记载，苏绣行业现主要集中于苏州市区及高新区东渚镇、镇湖街道一带；这不等于苏绣历史仅发生在镇湖。",
+      "facts": [
+        {
+          "text": "官方国家级项目将苏州市区、东渚镇和镇湖街道列为主要集聚区。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        },
+        {
+          "text": "苏州历史上的城乡绣艺分布比当代行业集聚区广得多。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/13978/"
+      },
+      "keywords": [
+        "镇湖",
+        "苏绣村",
+        "东渚",
+        "传承地理"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-yangshouyu-date-difference",
+      "title": "乱针绣创制年代：两份官方叙述",
+      "section": "history",
+      "region": "江苏·苏州与常州关联",
+      "period": "20世纪早期",
+      "summary": "官方不同项目文本对乱针绣创制年代记述不完全一致：苏绣主项目概括为20世纪30年代，而常州乱针绣扩展项目明确表述1912年。这里应保留差异、继续考证。",
+      "facts": [
+        {
+          "text": "常州乱针绣扩展项目将杨守玉创制时间记为1912年，采用纵横交错与长短并用的针迹组织。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/23716.html"
+        },
+        {
+          "text": "苏绣国家级非遗主项目将杨守玉创乱针绣概述为20世纪30年代；这两份国家非遗项目文字存在创制时间差异。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/23716.html"
+      },
+      "keywords": [
+        "杨守玉",
+        "乱针绣",
+        "1912",
+        "1930",
+        "创制",
+        "争议"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true,
+      "additionalSources": [
+        {
+          "title": "国家级非遗主项目：苏绣",
+          "url": "https://www.ihchina.cn/project_details/13978/"
+        }
+      ],
+      "lineage": "suxiu"
+    },
+    {
+      "id": "world-changzhou-light",
+      "title": "常州乱针绣的混色与光影",
+      "section": "craft",
+      "region": "江苏·常州",
+      "period": "20世纪至今",
+      "summary": "常州乱针绣并非随机落针，而通过不同方向和长度的针迹叠绣，协调底层、表现层及平衡层来组织色彩和明暗。",
+      "facts": [
+        {
+          "text": "常州乱针绣项目官方资料将图层描述为基础层、表现层、平衡层。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/23716.html"
+        },
+        {
+          "text": "所述三层是常州乱针绣工艺表达，不是梨花季 AR 演示图层数量的官方依据。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/23716.html"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/23716.html"
+      },
+      "keywords": [
+        "乱针绣",
+        "层次",
+        "光影",
+        "基础层",
+        "表现层",
+        "平衡层"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true,
+      "lineage": "suxiu"
+    },
+    {
+      "id": "world-wuxi-double",
+      "title": "无锡双面精微绣与小幅细节",
+      "section": "suxiu",
+      "region": "江苏·无锡",
+      "period": "20世纪80年代起",
+      "summary": "精微绣突出小画面精细人物、书写和复杂场景。官方资料还记载20世纪80年代初发展出双面精微绣。",
+      "facts": [
+        {
+          "text": "无锡精微绣是国家非遗项目Ⅶ-18下2008年扩展项目。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13979.html"
+        },
+        {
+          "text": "其双面精微绣的年代和起源应与一般苏绣双面绣概念区别开。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13979.html"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/13979.html"
+      },
+      "keywords": [
+        "无锡",
+        "双面",
+        "精微绣",
+        "80年代"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-suxiu-heirs",
+      "title": "苏绣代表性传承人名单如何查证",
+      "section": "heritage",
+      "region": "江苏·苏州",
+      "period": "当代保护制度",
+      "summary": "非遗名录中代表性传承人有具体编号与项目对应；不宜凭媒体称呼推断国家级身份，也不宜把个人作品无证据归为集体传统。",
+      "facts": [
+        {
+          "text": "苏绣国家级项目页列有顾文霞、李娥瑛、姚建萍、姚惠芬等相关代表性传承人。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        },
+        {
+          "text": "具体职称、授权肖像、作品归属与现状须逐一核对，不由名单自动推断。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/13978/"
+      },
+      "keywords": [
+        "顾文霞",
+        "李娥瑛",
+        "姚建萍",
+        "姚惠芬",
+        "名录"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-gu-school",
+      "title": "顾绣：晚明松江家族画绣",
+      "section": "china",
+      "region": "上海·松江",
+      "period": "明代至现代",
+      "summary": "顾绣为上海松江地区以家族命名的刺绣传统，晚明韩希孟将绘画素养融入绣品制作，推进了半绣半绘的艺术语言。",
+      "facts": [
+        {
+          "text": "2006年国家级非遗项目Ⅶ-17，独立于苏绣项目Ⅶ-18。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13977/"
+        },
+        {
+          "text": "官方顾绣史料介绍缪氏、韩希孟、顾兰玉等家族女性与顾绣发展之间的联系。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13977/"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/13977/"
+      },
+      "keywords": [
+        "顾绣",
+        "韩希孟",
+        "上海",
+        "松江",
+        "画绣",
+        "家族"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-gu-color",
+      "title": "顾绣的半绣半绘与补色",
+      "section": "craft",
+      "region": "上海·松江",
+      "period": "明代",
+      "summary": "顾绣在书画语境中融合刺绣与绘画；针线之外配合补色、借色和中间色化晕，被官方项目列为重要特点。",
+      "facts": [
+        {
+          "text": "国家非遗顾绣项目列出半绣半绘、用料奇特、中间色化晕等特点。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13977/"
+        },
+        {
+          "text": "不能把所有有颜料痕迹的绣品都判断为顾绣，需依具体馆藏判断。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13977/"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/13977/"
+      },
+      "keywords": [
+        "顾绣",
+        "补色",
+        "借色",
+        "中间色",
+        "绣画"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-beijing-embroidery",
+      "title": "京绣：燕京宫绣与金活绒活",
+      "section": "china",
+      "region": "北京·房山",
+      "period": "元明清至现代",
+      "summary": "京绣以宫廷服务传统为重要背景，官方项目将其技法概括为金活与绒活两个部分，作品常见装饰性较强的金银线和传统纹样。",
+      "facts": [
+        {
+          "text": "京绣为国家级非遗项目Ⅶ-110（2014年）。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/14244/"
+        },
+        {
+          "text": "北京房山京绣官方资料提及圈金、平金、打籽等针法。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/14244/"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/14244/"
+      },
+      "keywords": [
+        "京绣",
+        "宫绣",
+        "金活",
+        "绒活",
+        "房山"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-beijing-dingxing",
+      "title": "河北定兴京绣传承",
+      "section": "china",
+      "region": "河北·定兴",
+      "period": "清末至现代",
+      "summary": "京绣不仅存在于北京，国家级非遗项目资料还记录河北定兴地区的传承支系，具有不同的用色和装饰倾向。",
+      "facts": [
+        {
+          "text": "河北定兴京绣国家非遗项目页介绍梁枝学习宫廷艺人技法并传予家族和弟子。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/14245/"
+        },
+        {
+          "text": "定兴京绣不应与房山支系的具体工艺材料和视觉风格完全等同。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/14245/"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/14245/"
+      },
+      "keywords": [
+        "京绣",
+        "河北",
+        "定兴",
+        "宫廷",
+        "家传"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-bian-embroidery",
+      "title": "汴绣：开封宋绣与名画摹绣",
+      "section": "china",
+      "region": "河南·开封",
+      "period": "宋代渊源至现代",
+      "summary": "汴绣又称宋绣，发源于河南开封的城市刺绣传统；其现代传承者整理针法、擅长花鸟与传统书画题材。",
+      "facts": [
+        {
+          "text": "2008年列国家级非遗Ⅶ-74，由河南开封申报。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/14179.html"
+        },
+        {
+          "text": "国家非遗项目资料记载现代汴绣艺人总结了36种针法。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/14179.html"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/14179.html"
+      },
+      "keywords": [
+        "汴绣",
+        "宋绣",
+        "开封",
+        "名画",
+        "36种针法"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-qiang-embroidery",
+      "title": "羌族刺绣：挑花与生活穿戴",
+      "section": "china",
+      "region": "四川·汶川及周边",
+      "period": "明清以来至现代",
+      "summary": "羌族刺绣常见架花挑花、纳花和勾花等技术，结合传统图案装饰围腰、云云鞋等生活用品。",
+      "facts": [
+        {
+          "text": "国家级非遗羌族刺绣项目Ⅶ-76，2008年公布，汶川申报。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/14181.html"
+        },
+        {
+          "text": "官方资料指出密集针脚既有装饰作用，也可帮助服饰易磨损部位更加耐用。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/14181.html"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/14181.html"
+      },
+      "keywords": [
+        "羌绣",
+        "羌族刺绣",
+        "挑花",
+        "云云鞋",
+        "汶川"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-shui-hair",
+      "title": "水族马尾绣：马尾作芯的技艺",
+      "section": "china",
+      "region": "贵州·三都水族自治县",
+      "period": "传统与当代",
+      "summary": "水族马尾绣以马尾作为重要结构材料，先用丝线缠绕马尾形成可盘绣的绣线，再结合轮廓与填绣，带来浅浮雕般的纹样。",
+      "facts": [
+        {
+          "text": "国家级非遗Ⅶ-23，2006年第一批公布。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13992"
+        },
+        {
+          "text": "项目描述部分步骤采用三至四根马尾作芯，以白色丝线包缠。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13992"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/13992"
+      },
+      "keywords": [
+        "马尾绣",
+        "水族",
+        "贵州",
+        "三都",
+        "盘绣"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-taijiang-miao",
+      "title": "台江苗绣：针法与服饰记忆",
+      "section": "china",
+      "region": "贵州·台江",
+      "period": "传统与当代",
+      "summary": "台江苗绣在不同支系中体现服饰纹样、地方记忆与生活礼仪，包含平绣、锁绣、打籽等多种针法。",
+      "facts": [
+        {
+          "text": "台江苗绣为苗绣Ⅶ-22的国家级扩展项目（2011年）。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13991"
+        },
+        {
+          "text": "官方项目列出多种服饰类型及蝴蝶、鱼、龙等纹样题材，不能概括全体苗绣。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13991"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/13991"
+      },
+      "keywords": [
+        "苗绣",
+        "台江",
+        "苗族",
+        "服饰",
+        "纹样"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-chakan",
+      "title": "塔吉克斯坦 Chakan 刺绣",
+      "section": "world",
+      "region": "塔吉克斯坦",
+      "period": "2018年列名",
+      "summary": "Chakan 为以棉或丝底料、彩色线绣制花卉与象征性图案的传统，广泛用于衣饰、头巾、家用织品与节庆场景。",
+      "facts": [
+        {
+          "text": "2018年列入联合国教科文组织人类非物质文化遗产代表作名录。",
+          "sourceUrl": "https://ich.unesco.org/en/RL/chakan-embroidery-art-in-the-republic-of-tajikistan-01397"
+        },
+        {
+          "text": "教科文组织资料提及女性家庭传承和 ustod-shogird 师徒制。",
+          "sourceUrl": "https://ich.unesco.org/en/RL/chakan-embroidery-art-in-the-republic-of-tajikistan-01397"
+        }
+      ],
+      "source": {
+        "title": "UNESCO Intangible Cultural Heritage",
+        "url": "https://ich.unesco.org/en/RL/chakan-embroidery-art-in-the-republic-of-tajikistan-01397"
+      },
+      "keywords": [
+        "Chakan",
+        "Tajikistan",
+        "塔吉克",
+        "刺绣",
+        "花卉"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-antep",
+      "title": "土耳其加济安泰普 Antep İşi 抽纱刺绣",
+      "section": "world",
+      "region": "土耳其·加济安泰普",
+      "period": "2025年列名",
+      "summary": "Antep İşi 是传统抽纱针艺，通过抽取或剪断底布部分纱线形成图案。传统样式多用白底白线，也有后期多色变化。",
+      "facts": [
+        {
+          "text": "2025年列入联合国教科文组织人类非物质文化遗产代表作名录。",
+          "sourceUrl": "https://ich.unesco.org/en/RL/antep-i-drawn-thread-embroidery-of-gaziantep-02294"
+        },
+        {
+          "text": "官方说明该手工艺常用于衣物、台布、床品及配饰，需细密操作，不宜等同机器刺绣。",
+          "sourceUrl": "https://ich.unesco.org/en/RL/antep-i-drawn-thread-embroidery-of-gaziantep-02294"
+        }
+      ],
+      "source": {
+        "title": "UNESCO Intangible Cultural Heritage",
+        "url": "https://ich.unesco.org/en/RL/antep-i-drawn-thread-embroidery-of-gaziantep-02294"
+      },
+      "keywords": [
+        "Antep",
+        "İşi",
+        "土耳其",
+        "抽纱",
+        "刺绣",
+        "Gaziantep"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-altita",
+      "title": "罗马尼亚与摩尔多瓦 Altiță 肩绣衬衣",
+      "section": "world",
+      "region": "罗马尼亚、摩尔多瓦",
+      "period": "2022年列名",
+      "summary": "Altiță 指传统衬衣肩部的刺绣装饰方式，具有复杂针线组织和地域变化，承载服饰认同与代际传承。",
+      "facts": [
+        {
+          "text": "2022年以罗马尼亚、摩尔多瓦共同项目列入 UNESCO 人类非遗代表作名录。",
+          "sourceUrl": "https://ich.unesco.org/en/RL/the-art-of-the-traditional-blouse-with-embroidery-on-the-shoulder-alti-an-element-of-cultural-identity-in-romania-and-the-republic-of-moldova-01861"
+        },
+        {
+          "text": "布料可以为亚麻、棉、麻或丝等天然纤维，地区与穿着年龄影响图样变化。",
+          "sourceUrl": "https://ich.unesco.org/en/RL/the-art-of-the-traditional-blouse-with-embroidery-on-the-shoulder-alti-an-element-of-cultural-identity-in-romania-and-the-republic-of-moldova-01861"
+        }
+      ],
+      "source": {
+        "title": "UNESCO Intangible Cultural Heritage",
+        "url": "https://ich.unesco.org/en/RL/the-art-of-the-traditional-blouse-with-embroidery-on-the-shoulder-alti-an-element-of-cultural-identity-in-romania-and-the-republic-of-moldova-01861"
+      },
+      "keywords": [
+        "Altiță",
+        "罗马尼亚",
+        "摩尔多瓦",
+        "肩绣",
+        "衬衣"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-kebaya",
+      "title": "东南亚 Kebaya 上衣与刺绣工艺",
+      "section": "world",
+      "region": "印度尼西亚、马来西亚、文莱、新加坡、泰国",
+      "period": "2024年列名",
+      "summary": "Kebaya 是跨东南亚地区的一种传统女性服装，上衣常配有刺绣与别针；其遗产项目涵盖服装的制作与穿着知识，并非单独把某一针法列为非遗。",
+      "facts": [
+        {
+          "text": "2024年 Kebaya 传统列入联合国教科文组织人类非物质文化遗产代表作名录。",
+          "sourceUrl": "https://ich.unesco.org/en/RL/kebaya-knowledge-skills-traditions-and-practices-02090"
+        },
+        {
+          "text": "相关制作涉及选择与裁剪面料，以及不同刺绣和缝制技术。",
+          "sourceUrl": "https://ich.unesco.org/en/RL/kebaya-knowledge-skills-traditions-and-practices-02090"
+        }
+      ],
+      "source": {
+        "title": "UNESCO Intangible Cultural Heritage",
+        "url": "https://ich.unesco.org/en/RL/kebaya-knowledge-skills-traditions-and-practices-02090"
+      },
+      "keywords": [
+        "Kebaya",
+        "可巴雅",
+        "东南亚",
+        "服装",
+        "刺绣"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-altalli",
+      "title": "阿联酋 Al Talli 编带与绣饰边界",
+      "section": "world",
+      "region": "阿联酋",
+      "period": "2022年列名",
+      "summary": "Al Talli 常译作传统绣饰技艺，但它实际以多股棉线与金属色线交织编带为核心，属于需和针刺绣区分的相关服饰工艺。",
+      "facts": [
+        {
+          "text": "UNESCO 将 Al Talli 收录为2022年人类非遗代表作项目。",
+          "sourceUrl": "https://ich.unesco.org/en/RL/al-talli-traditional-embroidery-skills-in-the-united-arab-emirates-01712"
+        },
+        {
+          "text": "官方说明其常以六股棉线及中间一股银色线编织图形，因此本站不将其误称为在既有底布上落针。",
+          "sourceUrl": "https://ich.unesco.org/en/RL/al-talli-traditional-embroidery-skills-in-the-united-arab-emirates-01712"
+        }
+      ],
+      "source": {
+        "title": "UNESCO Intangible Cultural Heritage",
+        "url": "https://ich.unesco.org/en/RL/al-talli-traditional-embroidery-skills-in-the-united-arab-emirates-01712"
+      },
+      "keywords": [
+        "Al",
+        "Talli",
+        "阿联酋",
+        "编带",
+        "绣饰",
+        "非针绣"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-li-textile",
+      "title": "黎族传统纺染织绣技艺：绣与织的区分",
+      "section": "heritage",
+      "region": "中国·海南",
+      "period": "2024年转入代表作名录",
+      "summary": "黎族纺染织绣技艺包含纺纱、染色、织造与刺绣，不能只称为刺绣技艺。图案保存了与群体历史、礼仪及生活有关的文化信息。",
+      "facts": [
+        {
+          "text": "UNESCO 项目2009年列入急需保护名录，2024年列入人类非遗代表作名录。",
+          "sourceUrl": "https://ich.unesco.org/en/RL/traditional-li-textile-techniques-spinning-dyeing-weaving-and-embroidering-02153"
+        },
+        {
+          "text": "项目描述提到双面绣与单面提花织造并存，技术要各自区分。",
+          "sourceUrl": "https://ich.unesco.org/en/RL/traditional-li-textile-techniques-spinning-dyeing-weaving-and-embroidering-02153"
+        }
+      ],
+      "source": {
+        "title": "UNESCO Intangible Cultural Heritage",
+        "url": "https://ich.unesco.org/en/RL/traditional-li-textile-techniques-spinning-dyeing-weaving-and-embroidering-02153"
+      },
+      "keywords": [
+        "黎族",
+        "纺染织绣",
+        "海南",
+        "双面绣",
+        "UNESCO"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-met-liao",
+      "title": "大都会馆藏：辽代龙虎纹刺绣残片",
+      "section": "museum",
+      "region": "中国·辽代",
+      "period": "907—1125年",
+      "summary": "馆藏原名 Embroidery with Tiger-Dragon，使用丝与金属线，馆藏分类为刺绣类纺织品。图案名与博物馆文化归属应以馆藏记录为准，不应额外标为苏绣。",
+      "facts": [
+        {
+          "text": "The Met 馆藏号 1997.216a, b，分类 Textiles-Embroidered。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/70812"
+        },
+        {
+          "text": "页面标示 Public Domain；不能据此推断制作地或刺绣作者。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/70812"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/70812"
+      },
+      "keywords": [
+        "辽代",
+        "龙虎纹",
+        "馆藏",
+        "The",
+        "Met",
+        "1997.216"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true,
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "1997.216a, b",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "Regional embroidery school not stated by museum; do not label Su embroidery."
+      }
+    },
+    {
+      "id": "world-met-ming-guanyin",
+      "title": "大都会馆藏：明代千手观音丝绣",
+      "section": "museum",
+      "region": "中国·明代",
+      "period": "16世纪",
+      "summary": "大都会博物馆所藏《千手观音坐莲》使用彩色丝线在丝底上绣制，是可以从实物材料观察中国宗教图像刺绣的案例。",
+      "facts": [
+        {
+          "text": "藏品名 Thousand-armed Guanyin seated on lotus，编号 27.176.1。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/60529"
+        },
+        {
+          "text": "馆方标明16世纪、明代与中国文化归属；本条不推断其产自苏州。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/60529"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/60529"
+      },
+      "keywords": [
+        "明代",
+        "千手观音",
+        "文物",
+        "27.176.1"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true,
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "27.176.1",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "Regional embroidery school not stated by museum; do not label Su embroidery."
+      }
+    },
+    {
+      "id": "world-met-shou",
+      "title": "大都会馆藏：寿字纹献礼绣方",
+      "section": "museum",
+      "region": "中国·清代",
+      "period": "18世纪",
+      "summary": "一件以寿字中心圆纹为装饰的绣方，采用金属线及丝线在丝缎上施绣，有助于观察清代吉祥纹样与材质的结合。",
+      "facts": [
+        {
+          "text": "藏品号 36.75.2，馆方名称为 Presentation square with medallion of character of longevity (shou)。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/69098"
+        },
+        {
+          "text": "官方年代为18世纪，分类 Textiles-Embroidered；不是已证实的苏绣归属。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/69098"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/69098"
+      },
+      "keywords": [
+        "清代",
+        "寿字纹",
+        "献礼",
+        "绣方",
+        "36.75.2"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true,
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "36.75.2",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "Regional embroidery school not stated by museum; do not label Su embroidery."
+      }
+    },
+    {
+      "id": "world-met-chinoiserie",
+      "title": "大都会馆藏：华风人物园景绣片",
+      "section": "museum",
+      "region": "中国文化归属；刺绣地点不确定",
+      "period": "17—18世纪",
+      "summary": "这件花园人物纹样丝绣片被馆方归为中国文化，明确注记可能在澳门或欧洲绣制，是跨文化制作与传播的好例子。",
+      "facts": [
+        {
+          "text": "作品名 Fragment with Chinoiserie figures in a garden，馆藏号 42.99。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/69449"
+        },
+        {
+          "text": "The Met 日期注明 17th to 18th century (embroidered in Macau or Europe)，因此不能只凭图像称其在中国本土绣制。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/69449"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/69449"
+      },
+      "keywords": [
+        "澳门",
+        "欧洲",
+        "外销",
+        "中西交流",
+        "Chinoiserie",
+        "42.99"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true,
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "42.99",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "Culture China; site of embroidery noted as Macau or Europe."
+      }
+    },
+    {
+      "id": "world-met-coverlet",
+      "title": "大都会馆藏：中国为欧洲市场制作的丝绣床罩",
+      "section": "museum",
+      "region": "中国制作／欧洲市场",
+      "period": "17世纪",
+      "summary": "大都会馆藏一件17世纪丝缎床罩，材料包括丝线与包金纸线，标注为中国制作、面向欧洲市场，有助于理解刺绣与海外贸易。",
+      "facts": [
+        {
+          "text": "馆藏号 1975.208d，分类 Textiles-Embroidered。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/229483"
+        },
+        {
+          "text": "馆方文化字段为 Chinese, for European market，须同时保留制作文化与目标市场的区别。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/229483"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/229483"
+      },
+      "keywords": [
+        "外销绣品",
+        "欧洲",
+        "市场",
+        "丝绣",
+        "床罩",
+        "1975.208d"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true,
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "1975.208d",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "Made in China for European market; not a named regional Chinese embroidery school."
+      }
+    },
+    {
+      "id": "world-met-textile",
+      "title": "大都会馆藏：16世纪中国刺绣小片",
+      "section": "museum",
+      "region": "中国",
+      "period": "16世纪",
+      "summary": "大都会博物馆的一件16世纪中国织绣小片，在馆藏分类中明确标为刺绣类纺织品，可为博物馆对象检索提供具体编号示例。",
+      "facts": [
+        {
+          "text": "馆藏名 Textile，编号 20.148.131，尺寸约 3.5×7.9厘米。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/53668"
+        },
+        {
+          "text": "网页没有证明作品是苏绣、湘绣等某地方流派，应保持未知。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/53668"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/53668"
+      },
+      "keywords": [
+        "16世纪",
+        "中国",
+        "刺绣残片",
+        "20.148.131"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true,
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "20.148.131",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "Regional embroidery school not stated by museum; do not label Su embroidery."
+      }
     }
   ]
 }

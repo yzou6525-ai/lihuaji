@@ -20,18 +20,25 @@ function validWorld(data){
 function itemCard(record,archive,officialRenderer){
  if(record.official)return officialRenderer(record.official,archive.original);
  const links=record.citations.map(id=>archive.sources.get(id)).filter(Boolean);
- return '<article class="card encyclopedia-record" data-global-embroidery="'+esc(record.id)+'"><h2>'+esc(record.title)+'</h2><p>'+esc(record.summary)+'</p>'+
+ const provenance=record.museum?'<div class="encyclopedia-object"><strong>THE MET · 馆藏实物</strong><span>馆藏编号 '+esc(record.museum.objectNumber)+'</span><span>'+esc(record.museum.classification)+'</span></div>':'';
+ return '<article class="card encyclopedia-record" data-global-embroidery="'+esc(record.id)+'"><h2>'+esc(record.title)+'</h2><p>'+esc(record.summary)+'</p>'+provenance+
  '<div class="encyclopedia-meta">'+esc(record.region)+' · '+esc(record.period)+' · 来源整理未获专业审定</div>'+
  '<details><summary>事实与来源</summary>'+record.facts.map(x=>'<p>'+esc(x)+'</p>').join('')+
+ (record.museum?'<p class="encyclopedia-attribution">归属边界：'+esc(record.museum.attributionNote)+'</p><p class="small">图像许可：'+esc(record.museum.rights)+'</p>':'')+
  links.map(s=>'<a href="'+esc(safeUrl(s.url))+'" target="_blank" rel="noopener noreferrer">打开原始公开资料 ↗ '+esc(s.organization)+'</a>').join('')+
  '<p class="small">不转载馆方原文或受保护图片；时代／文化分类为编辑性索引。</p></details></article>';
 }
-function appendMessage(chat,role,text,citations=[]){
+function appendMessage(chat,role,text,citations=[],records=[],archive=null){
  const article=document.createElement('article');article.className='embroider-message '+(role==='user'?'is-user':'is-guide');
  const meta=document.createElement('span');meta.className='embroider-message-label';meta.textContent=role==='user'?'你':'绣娘 · '+(role==='ai'?'AI 文献问答':'有出处的资料检索');article.append(meta);
  const p=document.createElement('p');p.textContent=text;article.append(p);
  if(citations.length){const refs=document.createElement('div');refs.className='embroider-citations';
   const seen=new Set();for(const s of citations){const url=safeUrl(s.url);if(!url||seen.has(url))continue;seen.add(url);const a=document.createElement('a');a.href=url;a.rel='noopener noreferrer';a.target='_blank';a.textContent='出处 ↗ '+(s.organization||s.title||'原始来源');refs.append(a);}article.append(refs);}
+ if(archive&&records.length){const nav=document.createElement('div');nav.className='embroider-related-records';const label=document.createElement('span');label.textContent='打开引用的知识档案';nav.append(label);
+  for(const id of records){const row=archive.records.find(x=>x.id===id);if(!row)continue;
+   const button=document.createElement('button');button.type='button';button.textContent=row.title;button.dataset.guideRecord=row.id;nav.append(button);}
+  if(nav.children.length>1)article.append(nav);
+ }
  chat.append(article);chat.scrollTop=chat.scrollHeight;return article;
 }
 export async function mountEmbroideryEncyclopedia(root,{initialQuery='',officialRenderer,practiceRenderer,isCurrent=()=>true,onOpenAR=()=>{location.hash='#ar'}}={}){
@@ -41,6 +48,12 @@ export async function mountEmbroideryEncyclopedia(root,{initialQuery='',official
  const stopVoice=()=>{try{speechSynthesis.cancel();}catch{}try{listening?.abort();}catch{}root.querySelector('.embroider-persona')?.setAttribute('data-speaking','false');speaking=false};
  root.innerHTML=`<div class="encyclopedia-root">
  <header class="encyclopedia-hero"><div><span class="encyclopedia-eyebrow">LIHUAJI / EMBROIDERY CULTURE ARCHIVE</span><h1>刺绣文化百科 <small>· 苏绣专藏</small></h1><p>从苏州绣艺到四大名绣，再走向世界刺绣文明。读有出处的文化档案，向绣娘提问；进入 AR 绣境，看针线与纹样在空间中展开。</p><div class="encyclopedia-hero-tags"><span>苏绣重点深研</span><span>原始文献可追溯</span><span>文字与语音互动</span></div></div><a class="encyclopedia-ar-link" href="#ar">进入 AR 绣境 ↗</a></header>
+ <section class="encyclopedia-featured" aria-label="刺绣重点典藏入口">
+ <button type="button" data-feature-topic="suxiu" data-feature-query=""><span>01 · SUZHOU</span><strong>苏绣 · 源流谱系</strong><small>绣谱、细绣、仿真绣与乱针绣</small><i>浏览专藏 ↗</i></button>
+ <button type="button" data-feature-topic="four" data-feature-query=""><span>02 · FOUR SCHOOLS</span><strong>四大名绣 · 地域比较</strong><small>苏、湘、粤、蜀分别考据</small><i>了解流派 ↗</i></button>
+ <button type="button" data-feature-topic="museum" data-feature-query=""><span>03 · MUSEUM OBJECTS</span><strong>馆藏 · 一物一证</strong><small>实物编号、年代、材料与出处</small><i>查看实物 ↗</i></button>
+ <button type="button" data-feature-topic="world" data-feature-query=""><span>04 · GLOBAL HERITAGE</span><strong>世界 · 针线文明</strong><small>UNESCO 与跨地区刺绣文化</small><i>发现更多 ↗</i></button>
+ </section>
  <section class="encyclopedia-headgrid"><div class="encyclopedia-library-panel">
  <div class="encyclopedia-sectionhead"><div><span>01 / KNOWLEDGE ATLAS</span><h2>刺绣知识典藏</h2><p>按文化、技法与时代检索；开放历史记录和学术证据，不以传说替代考据。</p></div><strong id="embroidery-knowledge-count">正在载入…</strong></div>
  <div class="encyclopedia-tabs" id="encyclopedia-tabs" role="group" aria-label="刺绣百科主题分类"></div>
@@ -55,6 +68,7 @@ export async function mountEmbroideryEncyclopedia(root,{initialQuery='',official
  </aside></section>
  <section class="encyclopedia-learning" id="encyclopedia-learning"><div class="encyclopedia-sectionhead"><div><span>03 / STUDY & PRACTICE</span><h2>针法课堂与学习路径</h2><p>官方课程、练习步骤、数字拆针都在知识库学习区。AR 主页面只负责立体观察和动态空间显影。</p></div></div><section id="learning-path" aria-label="针法学习路径"></section><section id="stitch-lab" class="card" aria-label="数字针迹实验室"></section><details id="encyclopedia-basic-lessons"><summary>展开基础练习与入门知识</summary><div class="grid" id="encyclopedia-practice"></div></details><section id="official-videos" aria-label="官方苏绣课程与工艺影像"></section><section id="digital-tools" aria-label="数字刺绣工具拓展"></section></section>
  <footer class="encyclopedia-disclaimer"><h2>知识依据与 AI 能力边界</h2><p>历史、针法、传承及馆藏资料均应核对原始出处；摘要由梨花季整理并非官方原文，也未取得行业专家最终审定。文字回复在后端未配置时是检索式归纳，<strong>不是 DeepSeek、豆包或其他大模型生成。</strong>浏览器语音合成的声音由设备提供，语音识别可能依赖浏览器云服务。数字针法与 AR 可视化不是工艺实体操作考核。</p></footer>
+
  </div>`;
  const search=root.querySelector('#knowledge-search'),list=root.querySelector('#knowledge-list'),tabArea=root.querySelector('#encyclopedia-tabs'),chat=root.querySelector('#embroider-conversation');
  let topic='all',q=initialQuery;
@@ -77,27 +91,55 @@ export async function mountEmbroideryEncyclopedia(root,{initialQuery='',official
  tabArea.innerHTML=TOPICS.map(t=>'<button type="button" data-encyclopedia-topic="'+esc(t.id)+'" aria-pressed="'+String(t.id==='all')+'">'+esc(t.label)+'</button>').join('');
  const setTopic=code=>{topic=code;tabArea.querySelectorAll('[data-encyclopedia-topic]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.encyclopediaTopic===topic)));recalc()};
  tabArea.addEventListener('click',e=>{const b=e.target.closest('[data-encyclopedia-topic]');if(b)setTopic(b.dataset.encyclopediaTopic)});
+ root.querySelectorAll('[data-feature-topic]').forEach(button=>button.addEventListener('click',()=>{
+  setTopic(button.dataset.featureTopic);search.value=button.dataset.featureQuery||'';recalc();
+  root.querySelector('#encyclopedia-tabs')?.scrollIntoView({behavior:'smooth',block:'start'});
+ }));
+ chat.addEventListener('click',e=>{const button=e.target.closest('[data-guide-record]');if(!button)return;
+  const row=archive.records.find(x=>x.id===button.dataset.guideRecord);if(!row)return;
+  setTopic('all');search.value=row.title;recalc();
+  root.querySelector('#knowledge-search')?.scrollIntoView({behavior:'smooth',block:'start'});
+ });
  search.addEventListener('input',()=>{searchRevision++;recalc()});recalc();
  appendMessage(chat,'evidence','你好，我是《梨花季》的数字绣娘。你可以问我苏绣历史、四大名绣、人物与针法。我会标出检索到的原始资料；目前后端未启用时，使用有出处的资料归纳，不冒充实时大模型。');
  const lastAnswer={text:''};
  const submit=async prompt=>{
   if(!alive||!isCurrent()||!archive)return;
   const value=String(prompt||'').trim().slice(0,320);if(!value)return;
-  abort?.abort();abort=new AbortController();stopVoice();
-  appendMessage(chat,'user',value);conversation.push({role:'user',content:value});if(conversation.length>8)conversation=conversation.slice(-8);
+  abort?.abort();const request=new AbortController();abort=request;stopVoice();
+  const historyBeforeQuestion=conversation.slice(-6);
+  appendMessage(chat,'user',value);conversation.push({role:'user',content:value});
   const button=root.querySelector('#embroider-submit');button.disabled=true;status('正在核对馆藏与非遗资料…');
   let reply,mode='evidence';
-  if(endpoint){
-   try{
-    const response=await fetch(endpoint.replace(/\/$/,'')+'/api/embroidery/ask',{method:'POST',mode:'cors',headers:{'content-type':'application/json'},body:JSON.stringify({question:value,history:conversation.slice(-6)}),signal:abort.signal});
-    if(!response.ok)throw Error('模型服务暂不可用（HTTP '+response.status+'）');
-    const data=await response.json();if(!data.answer||!Array.isArray(data.citations))throw Error('服务返回的数据不完整');
-    reply={answer:String(data.answer).slice(0,4000),citations:data.citations.filter(s=>safeUrl(s.url)).slice(0,5)};mode='ai';
-   }catch(error){if(error.name==='AbortError')return;reply=evidenceReply(value,archive);status('云端模型不可用，已切换为本地有出处资料检索。');}
-  }else reply=evidenceReply(value,archive);
-  if(!alive||!isCurrent()||abort.signal.aborted)return;
-  appendMessage(chat,mode,reply.answer,reply.citations);lastAnswer.text=reply.answer;conversation.push({role:'assistant',content:reply.answer.slice(0,1500)});button.disabled=false;
-  if(!endpoint)status('资料检索回答 · 不等于生成式 AI；已显示来源。');else if(mode==='ai')status('大模型文献问答已返回；请核对原始出处。');
+  try{
+   if(endpoint){
+    try{
+     const response=await fetch(endpoint.replace(/\/$/,'')+'/api/embroidery/ask',{
+      method:'POST',mode:'cors',headers:{'content-type':'application/json'},
+      body:JSON.stringify({question:value,history:historyBeforeQuestion}),signal:request.signal
+     });
+     if(!response.ok)throw Error('模型服务暂不可用（HTTP '+response.status+'）');
+     const data=await response.json();
+     if(!data.answer||!Array.isArray(data.citations))throw Error('服务返回的数据不完整');
+     reply={answer:String(data.answer).slice(0,4000),citations:data.citations.filter(s=>safeUrl(s.url)).slice(0,8),
+      records:Array.isArray(data.usedRecordIds)?data.usedRecordIds.slice(0,8):[]};
+     mode='ai';
+    }catch(error){
+     if(error.name==='AbortError')return;
+     reply=evidenceReply(value,archive,historyBeforeQuestion);
+     status('云端模型暂不可用，已退回有出处的资料归纳。');
+    }
+   }else reply=evidenceReply(value,archive,historyBeforeQuestion);
+   if(!alive||!isCurrent()||request.signal.aborted)return;
+   appendMessage(chat,mode,reply.answer,reply.citations,reply.records,archive);
+   lastAnswer.text=reply.answer;
+   conversation.push({role:'assistant',content:reply.answer.slice(0,1500)});
+   if(conversation.length>10)conversation=conversation.slice(-10);
+   if(!endpoint)status(reply.contextUsed?'已结合上一问的主题检索 · 请核对引用资料。':'资料检索归纳 · 非大模型生成；已显示来源。');
+   else if(mode==='ai')status('模型文献问答已返回，请以引用的原始出处为准。');
+  }finally{
+   if(alive&&abort===request)button.disabled=false;
+  }
  };
  root.querySelector('#embroider-form').addEventListener('submit',e=>{e.preventDefault();const input=root.querySelector('#embroider-question');const value=input.value;input.value='';void submit(value)});
  root.querySelectorAll('[data-embroider-suggest]').forEach(b=>b.addEventListener('click',()=>{root.querySelector('#embroider-question').value=b.dataset.embroiderSuggest;void submit(b.dataset.embroiderSuggest)}));
