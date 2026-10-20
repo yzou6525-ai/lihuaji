@@ -44,12 +44,32 @@ function navigate(hash){if(location.hash===hash)route();else location.hash=hash}
 $('#site-search').onsubmit=e=>{e.preventDefault();navigate('#search/'+encodeURIComponent($('#global-search').value.trim()))};
 function home(){
  main.innerHTML=homeMarkup(site,esc);
+ void loadCatalog('library-stats').then(stats=>{
+  const target=main.querySelector('#home-library-metrics');if(!target)return;
+  if(!Number.isSafeInteger(stats.totalCatalogRecords)||stats.totalCatalogRecords!==stats.originalPatterns+stats.worldMuseumReferences)return;
+  target.querySelector('[data-home-motifs-total]').textContent=stats.totalCatalogRecords.toLocaleString('zh-CN');
+  target.querySelector('[data-home-motifs-new]').textContent=stats.addedMuseumReferences.toLocaleString('zh-CN');
+  target.querySelector('[data-home-motifs-regions]').textContent=String(Object.keys(stats.addedByRegion||{}).length);
+  target.classList.add('is-ready');
+ }).catch(()=>{});
  main.querySelectorAll('[data-stitch]').forEach(b=>b.onclick=()=>{
   const st=stitchArchive[Number(b.dataset.stitch)];
   modal(`<article class="stitch-detail"><img src="./assets/ivory/${st.image}.webp" alt="丝线工艺概念特写"><h2>${esc(st.name)}</h2><p>${esc(st.body)}</p><p class="small">图片为针线质感概念示意。实际操作以课堂练习和专业指导为准。</p><a class="btn primary" href="#ar">进入基础针法课堂 ${icon('arrow')}</a></article>`);
  });
 }
 const libraryState={q:'',kind:'',region:'',page:1};
+function blendWorldLibraryRows(entries){
+ const originals=entries.filter(x=>!x.isWorldMotif),world=entries.filter(x=>x.isWorldMotif);
+ if(!world.length)return entries;
+ const regionOrder=['中亚','东亚邻邦','波斯与西亚','埃及与地中海','欧洲','非洲','南亚','东南亚','美洲'];
+ const bins=new Map(regionOrder.map(name=>[name,[]]));
+ for(const row of world){if(!bins.has(row.region))bins.set(row.region,[]);bins.get(row.region).push(row)}
+ const rotated=[];
+ while(rotated.length<world.length){for(const name of bins.keys()){const item=bins.get(name).shift();if(item)rotated.push(item)}}
+ const merged=[];let i=0,j=0;
+ while(i<originals.length||j<rotated.length){if(j<rotated.length)merged.push(rotated[j++]);for(let k=0;k<2&&i<originals.length;k++)merged.push(originals[i++])}
+ return merged;
+}
 function library(){
  const basicCount=patterns.filter(p=>p.collection==='basic').length,archiveCount=patterns.filter(p=>p.collection==='archive').length;
  libraryItems=[...patterns,...worldLibraryRows];
@@ -67,6 +87,8 @@ function library(){
  const render=()=>{
   const q=libraryState.q.trim().toLowerCase();
   rows=libraryItems.filter(p=>(!libraryState.kind||p.collection===libraryState.kind)&&(!libraryState.region||p.region===libraryState.region)&&(!q||[p.id,p.title,p.originalTitle,p.region,p.culture,p.motif,p.description,p.source,p.sourcePlatform,p.museumObjectId,p.accession,p.date,p.technique,p.batch,p.searchTerms,JSON.stringify(p.tags||[])].join(' ').toLowerCase().includes(q))).sort((a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured))||(b.sortWeight||0)-(a.sortWeight||0));
+  // Default gallery view interleaves accession-backed new world sources and original works without adding any extra tabs or layouts.
+  if(!q&&!libraryState.kind&&!libraryState.region)rows=blendWorldLibraryRows(rows);
   libraryState.page=Math.min(libraryState.page,pageCount());$('#patterns').innerHTML=rows.slice(0,visible()).map(patternCard).join('')||'<p>没有匹配结果，请换个关键词。</p>';bindPatterns();previewCleanup();previewCleanup=fillWorldPreviews($('#patterns'));updatePager();
  };
  for(const [id,key] of [['pattern-search','q'],['pattern-kind','kind'],['pattern-region','region']])$('#'+id).oninput=e=>{libraryState[key]=e.target.value;libraryState.page=1;render()};
@@ -86,6 +108,8 @@ function library(){
   worldMotifVerifier=met.module;worldCmaVerifier=cma.module;worldAicVerifier=aic.module;
   worldLibraryRows=[...fromMet,...fromCma,...fromAic].map(p=>({...p,isWorldMotif:true,collection:'archive'}));
   libraryItems=[...patterns,...worldLibraryRows];
+  const caption=main.querySelector('.page-title .sub');
+  if(caption)caption.textContent='馆藏图录共 '+libraryItems.length.toLocaleString('zh-CN')+' 条：原有 '+patterns.length.toLocaleString('zh-CN')+' 份传统纹样，另有 '+worldLibraryRows.length+' 件世界馆藏原作参考；本轮新增 '+(fromCma.length+fromAic.length)+' 件，九个文化地区各50件。图像须由博物馆开放许可核验，部分条目可能暂时无图。';
   const select=$('#pattern-region');if(!select)return;const selected=select.value;
   select.innerHTML='<option value="">全部地区</option>'+[...new Set(libraryItems.map(x=>x.region))].map(x=>`<option>${esc(x)}</option>`).join('');
   select.value=selected;
