@@ -38,12 +38,26 @@ export function mountMotifJourney(root,{patterns=[],loadBasic=async()=>[],loadMu
  const saveCount=()=>Object.keys(save.levels).filter(k=>save.levels[k].stars>0).length;
  const starsDisplay=n=>'★'.repeat(n)+'☆'.repeat(3-n);
  function lobby(){
-  if(!live())return;clearRound();root.innerHTML=`<section class="motif-game" id="motif-game-home">
-   <div class="mg-hero"><span class="mg-eyebrow">PEAR BLOSSOM · MEMORY QUEST</span><h1>纹样奇遇记</h1><p>祥云配对挑战 · 在花叶与纹饰之间，练习记忆，也发现传统图案的美。</p>
-     <div class="mg-stats"><span><strong>${saveCount()} / 40</strong> 已通关</span><span><strong>${save.unlocked}</strong> 当前解锁</span><span><strong>${Math.max(0,...Object.values(save.levels).map(x=>x.score))}</strong> 单关最高分</span></div></div>
-   <div class="mg-modes" role="tablist" aria-label="选择游戏玩法"><button type="button" role="tab" data-game-mode="journey" aria-selected="${mode==='journey'}">云绣之旅 · 40关</button><button type="button" role="tab" data-game-mode="free" aria-selected="${mode==='free'}">自由挑战 · 自选纹样</button></div>
-   <div id="motif-game-setup"></div><p id="motif-game-message" class="mg-message" role="status" aria-live="polite"></p>
-   <p class="mg-note">使用图库中可辨认的本地纹样与独立SVG；馆藏原作必须由官方接口实时核验开放权限。成绩仅保存于当前浏览器。积分道具与好友挑战将在后续阶段开发。</p>
+  if(!live())return;clearRound();
+  root.innerHTML=`<section class="motif-game mg-arcade-home" id="motif-game-home">
+    <div class="mg-arcade-hero">
+      <div class="mg-arcade-titlebox">
+        <div class="mg-arcade-topline"><span class="mg-arcade-kite" aria-hidden="true">✿</span><span>PEAR BLOSSOM · MEMORY ADVENTURE</span></div>
+        <h1>纹样<span>奇遇记</span></h1>
+        <p class="mg-arcade-subtitle">踏上云端的绣纹之旅 · 记忆配对，逐关登顶</p>
+      </div>
+      <div class="mg-arcade-hud" aria-label="闯关进度">
+        <div class="mg-hud-pill"><span aria-hidden="true">✦</span><div><strong>${saveCount()}<small>/40</small></strong><em>通关进度</em></div></div>
+        <div class="mg-hud-pill"><span aria-hidden="true">★</span><div><strong>${Object.values(save.levels).reduce((sum,entry)=>sum+entry.stars,0)}</strong><em>累计星星</em></div></div>
+        <div class="mg-hud-pill"><span aria-hidden="true">♕</span><div><strong>${Math.max(0,...Object.values(save.levels).map(x=>x.score))}</strong><em>最佳战绩</em></div></div>
+      </div>
+    </div>
+    <div class="mg-arcade-tabs" role="tablist" aria-label="选择游戏玩法">
+      <button type="button" role="tab" data-game-mode="journey" aria-selected="${mode==='journey'}"><span aria-hidden="true">✿</span><b>闯关大冒险</b><small>40关 · 云绣之旅</small></button>
+      <button type="button" role="tab" data-game-mode="free" aria-selected="${mode==='free'}"><span aria-hidden="true">✧</span><b>自由配对</b><small>选纹样 · 自定义挑战</small></button>
+    </div>
+    <div id="motif-game-setup"></div><p id="motif-game-message" class="mg-message" role="status" aria-live="polite"></p>
+    <p class="mg-arcade-footnote">每张牌都来自真实可用的纹样图库；馆藏图片需核验开放许可。当前支持单机闯关与本机存档，积分道具及好友邀请将在后续阶段上线。</p>
   </section>`;
   qa('[data-game-mode]').forEach(btn=>btn.onclick=()=>{mode=btn.dataset.gameMode;lobby()});
   setupPanel();
