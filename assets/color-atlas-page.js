@@ -21,8 +21,9 @@ function schemeCard(s){
  const facts=work?[['作品',work.title],['馆藏',work.institution],['创作年代',work.date],['馆藏编号',work.accession],['图片许可',work.license]]
   .filter(([,v])=>v!==undefined&&v!==null&&String(v).trim())
   .map(([label,value])=>'<div><dt>'+escapeHTML(label)+'</dt><dd>'+escapeHTML(value)+'</dd></div>').join(''):'';
- const libraryLink=['world-pattern','museum-derivative'].includes(s.source)&&/^CMA-[A-Za-z0-9-]+$/.test(String(work?.workId||''))
-  ?'#library/'+encodeURIComponent(work.workId):'';
+ const catalogId=work?.catalogPatternId||work?.workId;
+ const libraryLink=['world-pattern','museum-derivative'].includes(s.source)&&/^(?:CMA-[A-Za-z0-9-]+|met-cloud-\\d{3})$/.test(String(catalogId||''))
+  ?'#library/'+encodeURIComponent(catalogId):'';
  return '<article class="atlas-scheme">'+
    (picture?'<figure class="atlas-work-figure"><img class="atlas-work-img" src="./'+escapeHTML(picture)+'" loading="lazy" alt="'+escapeHTML(work.title)+' · 馆藏数字图像"><figcaption>原作数字图像 · 用于颜色参考，并非颜料实测</figcaption></figure>':'')+
    '<div class="atlas-scheme-inner"><small>'+escapeHTML(sourceName(s.source))+'</small><h3>'+escapeHTML(s.name)+'</h3>'+
