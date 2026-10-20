@@ -33,3 +33,13 @@ test('AIC IIIF public domain and origin verification is fail closed',async()=>{
 test('Cultural meaning is explicitly unverified for every new museum image reference',()=>{
  for(const r of [...cma.records,...aic.records]){assert.equal(r.meaningStatus,'unverified');assert.equal(r.review.expertReviewed,false);assert(!r.thumbnail&&!r.image);assert(r.sourceUrl.startsWith('https://'));assert(r.semanticScope.includes('不推定吉祥'));}
 });
+
+test('Visible homepage and library counters reflect true separate source datasets',()=>{
+ const stats=read('content/library-stats.json');
+ assert.equal(stats.originalPatterns,base.length);
+ assert.equal(stats.metMuseumReferences,met.length);
+ assert.equal(stats.addedMuseumReferences,cma.records.length+aic.records.length);
+ assert.equal(stats.worldMuseumReferences,met.length+cma.records.length+aic.records.length);
+ assert.equal(stats.totalCatalogRecords,base.length+stats.worldMuseumReferences);
+ assert.deepEqual(stats.addedByRegion,Object.fromEntries(Object.keys(stats.addedByRegion).map(name=>[name,[...cma.records,...aic.records].filter(x=>x.region===name).length])));
+});
