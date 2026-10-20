@@ -61,3 +61,23 @@
 .atlas-hero{height:auto;min-height:0;display:block}
 @media(max-width:760px){.atlas-shortcuts{display:grid;grid-template-columns:1fr;gap:9px}.atlas-shortcuts button{width:100%;flex:none}.atlas-controls label{min-width:0}}
 @media(prefers-reduced-motion:reduce){.atlas-root *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Source-led artwork cards: the original image and six sampled colors are
+   viewed together on desktop, while small screens keep a readable vertical flow. */
+.atlas-scheme-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+.atlas-scheme:has(.atlas-work-figure){display:grid;grid-template-columns:minmax(0,39%) minmax(0,61%);align-items:stretch}
+.atlas-work-figure{display:flex;flex-direction:column;min-width:0;margin:0;background:#F4F1EA;border-right:1px solid #ECE8DF}
+.atlas-work-figure .atlas-work-img{display:block;width:100%;height:100%;min-height:265px;max-height:440px;object-fit:contain;flex:1;border:0}
+.atlas-work-figure figcaption{padding:9px 14px;font-size:11px;line-height:1.6;color:#778378;border-top:1px solid #E6E3DC}
+.atlas-work-facts{display:grid;gap:6px;margin:14px 0 12px;padding-top:11px;border-top:1px solid #E9E7DF}
+.atlas-work-facts>div{display:grid;grid-template-columns:70px minmax(0,1fr);gap:7px;min-width:0}
+.atlas-work-facts dt{font-size:11px;color:#8B958A}
+.atlas-work-facts dd{margin:0;min-width:0;font-size:11px;line-height:1.6;color:#4B6153;overflow-wrap:anywhere}
+.atlas-scheme .atlas-actions{margin-top:15px}
+@media(max-width:680px){
+ .atlas-scheme:has(.atlas-work-figure){display:flex;flex-direction:column}
+ .atlas-work-figure{border-right:0;border-bottom:1px solid #ECE8DF}
+ .atlas-work-figure .atlas-work-img{height:205px;min-height:205px;max-height:205px}
+ .atlas-work-facts>div{grid-template-columns:64px minmax(0,1fr)}
+}
