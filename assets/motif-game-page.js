@@ -1,5 +1,6 @@
 import {REGION_GROUPS,STYLE_GROUPS,canonicalRegion,matchesMotifStyle} from './library-filter-model.js';
 import {GAME_SAVE_KEY,CHAPTERS,LEVELS,FREE_PAIR_CHOICES,freeSettings,shuffleRows,makeDeck,normalizePlayable,filterPlayable,emptySave,sanitizeSave,recordWin,gradeRound} from './motif-game-engine.js';
+import {renderVerticalJourney,currentMission} from './motif-arcade-map.js?v=20261021';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtTime=seconds=>{const n=Math.max(0,Math.ceil(seconds));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')};
 const capName=name=>String(name||'').slice(0,42);
@@ -9,6 +10,7 @@ function saveProgress(save){try{localStorage.setItem(GAME_SAVE_KEY,JSON.stringif
 function loadImage(src,timeout=9000){return new Promise(resolve=>{const image=new Image();let done=false;const finish=ok=>{if(done)return;done=true;clearTimeout(t);image.onload=null;image.onerror=null;resolve(ok)};const t=setTimeout(()=>finish(false),timeout);image.onload=()=>finish(image.naturalWidth>0);image.onerror=()=>finish(false);image.src=src;if(image.complete)finish(image.naturalWidth>0)})}
 export function mountMotifJourney(root,{patterns=[],loadBasic=async()=>[],loadMuseum=async()=>[],verifyMuseum=async()=>({ok:false}),onLegacyScore=()=>{},isCurrent=()=>true}={}){
  const link=document.createElement('link');if(!document.querySelector('link[data-motif-game]')){link.rel='stylesheet';link.href='./assets/motif-game.css?v=20261021';link.dataset.motifGame='';document.head.append(link)}
+ if(!document.querySelector('link[data-motif-arcade]')){const arcade=document.createElement('link');arcade.rel='stylesheet';arcade.href='./assets/motif-arcade.css?v=20261021';arcade.dataset.motifArcade='';document.head.append(arcade)}
  let disposed=false,save=readSave(),nativeRows=normalizePlayable(patterns),museumRows=[],museumLoading=false,basicReady=Promise.resolve(),mode='journey',selectedLevel=Math.min(save.unlocked,40),free={...DEFAULT_FREE},round=null,interval=0,delay=0,secondsLeft=0,lastTick=0,selectedTheme='';
  const live=()=>!disposed&&isCurrent();
  const q=s=>root.querySelector(s);
