@@ -181,6 +181,7 @@ def audit_and_cultural():
         origin=country if country else group
         work={'institution':'The Metropolitan Museum of Art' if right=='TheMet-PublicDomain' else 'Cleveland Museum of Art',
               'workId':workid,'accession':p.get('accession') or p.get('museumObjectId') or '',
+              'catalogPatternId':p.get('id') if right=='TheMet-PublicDomain' else p.get('id'),
               'title':title,'url':source_url,'imagePath':img,
               'license':'Public Domain / museum Open Access' if right=='TheMet-PublicDomain' else 'CC0',
               'rightsPolicy':'https://www.metmuseum.org/about-the-met/policies-and-documents/open-access' if right=='TheMet-PublicDomain' else 'https://www.clevelandart.org/open-access',
