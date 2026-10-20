@@ -87,3 +87,29 @@ test('Worldwide art catalog is faithfully audited and historical provenance neve
  assert(bySource('world-pattern').every(x=>!coveredIds.has(String(x.artwork.workId))),'Do not duplicate original 100 CMA works');
  assert(bySource('world-pattern').every(x=>fs.existsSync(path.join(root,x.artwork.imagePath))));
 });
+
+test('Cultural motif catalogue exposes only editorial—not historical—regional links to real verified painters and global styles',()=>{
+ const regions=world.culturalDiscovery?.regions||[];
+ assert.equal(regions.length,9,'Nine museum catalog cultural regions should remain distinct');
+ const cultural=world.schemes.filter(x=>x.source==='world-pattern');
+ const painters=world.schemes.filter(x=>x.source==='artist-open-access');
+ const originals=world.schemes.filter(x=>x.source==='art-style-original');
+ const knownArtists=new Set(painters.map(x=>x.artist));
+ const knownStyles=new Set(originals.map(x=>x.id));
+ assert.equal(regions.reduce((sum,r)=>sum+r.cultureCount,0),cultural.length);
+ for(const r of regions){
+  assert(r.artistNames.every(name=>knownArtists.has(name)));
+  assert(r.styleIds.every(id=>knownStyles.has(id)));
+  assert.match(r.notice,/不构成作品作者/);
+ }
+ for(const work of cultural){
+  assert(Array.isArray(work.relatedArtistNames));
+  assert(Array.isArray(work.relatedStyleIds));
+  assert(work.relatedArtistNames.every(name=>knownArtists.has(name)));
+  assert(work.relatedStyleIds.every(id=>knownStyles.has(id)));
+  assert.match(work.crossLinkNote,/不是馆方/);
+ }
+ assert.equal(originals.length,69);
+ assert(originals.filter(s=>s.referenceUrl).length>=45);
+ assert(originals.every(s=>!s.artwork),'Editorial styles must not contain falsely attributed museum paintings');
+});
