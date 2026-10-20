@@ -17,7 +17,7 @@ export function validateWorldEncyclopedia(data){
   try{const u=new URL(source);if(u.protocol!=='https:'||!approvedHosts.includes(u.hostname)||u.username||u.password)errors.push('Unsafe source '+row.id)}catch{errors.push('Malformed source '+row.id)}
   if(!Array.isArray(row.facts)||row.facts.length===0||!row.facts.every(f=>f.text?.length>10&&f.sourceUrl===source))errors.push('Uncited facts '+row.id);
   coverage.add(row.section);
-  if(['湘绣','粤绣：广绣与潮绣的关联','蜀绣：四川传统刺绣','四大名绣应怎样比较？'].includes(row.title))four.add(row.title);
+  if(['湘绣：湖南传统刺绣','粤绣：广绣与潮绣的关联','蜀绣：四川传统刺绣','四大名绣应怎样比较？'].includes(row.title))four.add(row.title);
  }
  if(!['suxiu','four','china','world','museum','craft','heritage','modern'].every(x=>coverage.has(x)))errors.push('Missing cultural breadth');
  if(four.size!==4)errors.push('Missing four famous embroidery coverage');
