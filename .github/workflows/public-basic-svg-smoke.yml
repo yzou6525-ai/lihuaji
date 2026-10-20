@@ -1,0 +1,20 @@
+name: Public Basic Motif SVG Smoke Test
+on:
+  push:
+    branches: [verify/basic-element-public-2143-20261020]
+    paths:
+      - 'scripts/public-basic-svg-smoke.cjs'
+      - '.github/workflows/public-basic-svg-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: node scripts/public-basic-svg-smoke.cjs
