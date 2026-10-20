@@ -1,0 +1,35 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),read=s=>JSON.parse(fs.readFileSync(path.join(root,s),'utf8'));
+const base=read('content/patterns.json'),met=read('content/world-motifs.json').records,cma=read('content/world-motifs-cma.json'),aic=read('content/world-motifs-aic.json');
+const cmaModule=import('../assets/world-motifs-cma.js'),aicModule=import('../assets/world-motifs-aic.js');
+test('1088 immutable originals plus 43 Met and 450 source-checked two-museum references share one filterable library',async()=>{
+ const c=await cmaModule,a=await aicModule;
+ assert.equal(base.length,1088);assert.equal(met.length,43);
+ assert.equal(cma.records.length,405);assert.equal(aic.records.length,45);
+ assert.equal(c.validateCmaWorldMotifs(cma,[...base,...met]).rows.length,405);
+ assert.equal(a.validateAicWorldMotifs(aic,[...base,...met,...cma.records]).rows.length,45);
+ const counts={};for(const r of [...cma.records,...aic.records])counts[r.region]=(counts[r.region]||0)+1;
+ assert.equal(Object.keys(counts).length,9);
+ assert(Object.entries(counts).every(([region,count])=>count===50),JSON.stringify(counts));
+ assert.equal(new Set([...base,...met,...cma.records,...aic.records].map(x=>x.id)).size,1581);
+});
+test('CMA image security fails closed for wrong IDs, license and foreign image URLs',async()=>{
+ const {verifyCmaPatternImage}=await cmaModule;const r=cma.records[0];
+ const art={id:r.museumObjectId,accession_number:r.accession,title:r.originalTitle,url:r.sourceUrl,share_license_status:'CC0',images:{web:{url:'https://openaccess-cdn.clevelandart.org/123/safe_web.jpg'}}};
+ assert(verifyCmaPatternImage(r,{data:art}).ok);
+ assert(!verifyCmaPatternImage(r,{data:{...art,id:0}}).ok);
+ assert(!verifyCmaPatternImage(r,{data:{...art,share_license_status:'Copyrighted'}}).ok);
+ assert(!verifyCmaPatternImage(r,{data:{...art,images:{web:{url:'https://phishing.invalid/image.jpg'}}}}).ok);
+});
+test('AIC IIIF public domain and origin verification is fail closed',async()=>{
+ const {verifyAicPatternImage}=await aicModule;const r=aic.records[0],image_id='2d484387-2509-5e8e-2c43-22f9981972eb';
+ const item={id:r.museumObjectId,title:r.originalTitle,main_reference_number:r.accession,image_id,is_public_domain:true,place_of_origin:r.culture};
+ const api={data:item,config:{iiif_url:'https://www.artic.edu/iiif/2'}};
+ assert(verifyAicPatternImage(r,api).ok);
+ assert(!verifyAicPatternImage(r,{...api,data:{...item,is_public_domain:false}}).ok);
+ assert(!verifyAicPatternImage(r,{...api,data:{...item,place_of_origin:'Iran'}}).ok);
+ assert(!verifyAicPatternImage(r,{...api,config:{iiif_url:'https://evil.invalid/iiif/2'}}).ok);
+});
+test('Cultural meaning is explicitly unverified for every new museum image reference',()=>{
+ for(const r of [...cma.records,...aic.records]){assert.equal(r.meaningStatus,'unverified');assert.equal(r.review.expertReviewed,false);assert(!r.thumbnail&&!r.image);assert(r.sourceUrl.startsWith('https://'));assert(r.semanticScope.includes('不推定吉祥'));}
+});
