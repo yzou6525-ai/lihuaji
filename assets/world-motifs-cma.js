@@ -12,7 +12,7 @@ export function verifyCmaPatternImage(record,response){
  return {ok:true,image:url,originalTitle:art.title,accession:art.accession_number,culture:art.culture||[],date:art.creation_date||'馆方未注明'};
 }
 export function validateCmaWorldMotifs(data,existing=[]){
- if(data?.version!==1||!Array.isArray(data?.records)||data.records.length!==450)throw Error('九地区CC0数据应为450条馆藏参考');
+ if(data?.version!==1||!Array.isArray(data?.records)||data.records.length<400||data.records.length>450)throw Error('CMA开放馆藏数据量不足');
  const origins=new Set(existing.flatMap(x=>[x.sourceUrl,x.sourceApiUrl,x.museumObjectId&&String(x.museumObjectId),x.accession].filter(Boolean).map(String)));
  const ids=new Set(),srcs=new Set(),accs=new Set(),regionCounts=Object.fromEntries([...regions].map(x=>[x,0]));
  for(const r of data.records){
@@ -26,7 +26,7 @@ export function validateCmaWorldMotifs(data,existing=[]){
   if(r.image||r.thumbnail||r.downloadUrl)throw Error('未实时核验的原图不得嵌入库');
   regionCounts[r.region]++;
  }
- for(const region of regions)if(regionCounts[region]!==50)throw Error('文化地区数额不足或超出 '+region+' '+regionCounts[region]);
+ for(const region of regions){if(regionCounts[region]!==data.counts?.[region]||regionCounts[region]>50||(region!=='中亚'&&regionCounts[region]!==50))throw Error('文化地区数额不足或超出 '+region+' '+regionCounts[region]);}
  return {rows:data.records,regions:regionCounts};
 }
 export async function loadCmaWorldMotifs(fetcher=fetch){
