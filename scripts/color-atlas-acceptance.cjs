@@ -130,6 +130,7 @@ fs.mkdirSync(output,{recursive:true});
   const localCard=page.locator('.atlas-scheme').first();
   await localCard.locator('[data-crop]').click();
   await page.locator('.atlas-crop-dialog').waitFor();
+  assert.equal(await page.locator('.atlas-crop-dialog').count(),1,'Opening a single artwork sampler must never duplicate dialogs after SPA remounts');
   await page.waitForFunction(()=>document.querySelector('#atlas-crop-status')?.textContent.includes('拖动框选'),{timeout:20000});
   const region=await page.locator('.atlas-crop-stage canvas').boundingBox();
   assert(region&&region.width>150&&region.height>120,'Art crop needs visible canvas');
