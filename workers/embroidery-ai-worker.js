@@ -1,3 +1,4 @@
+import {assessEvidenceCoverage} from '../assets/embroidery-evidence-coverage.js';
 // Optional Cloudflare Worker. Not automatically deployed by GitHub Pages.
 // Server alone performs RAG retrieval from curated first-party JSON; caller cannot
 // submit its own passages, citations, model credentials, or arbitrary upstream URLs.
@@ -19,8 +20,10 @@ export function chooseEvidence(question,legacy,world){
   const rows=[k.source,...(k.additionalSources||[])].map(s=>({url:s.url,title:s.title,organization:s.title}));
   all.push({id:k.id,title:k.title,summary:k.summary,facts:k.facts.map(f=>f.text),source:rows[0],sources:rows});
  }
+ const coverage=assessEvidenceCoverage(question,all);
+ if(!coverage.allowed)return [];
  const tt=toks(question);const nq=norm(question);
- const ranked=all.map(x=>({item:x,score:(norm(x.title)===nq?100:0)+tt.reduce((n,t)=>n+(norm(x.title).includes(t)?8:0)+(norm(x.summary).includes(t)?2:0),0)})).filter(x=>x.score>=4).sort((a,b)=>b.score-a.score).slice(0,6);
+ const ranked=coverage.records.map(x=>({item:x,score:(norm(x.title)===nq?100:0)+tt.reduce((n,t)=>n+(norm(x.title).includes(t)?8:0)+(norm(x.summary).includes(t)?2:0),0)})).filter(x=>x.score>=4).sort((a,b)=>b.score-a.score).slice(0,6);
  // For direct comparisons force the four numbered types into context if present.
  const compare=nq.includes('区别')||nq.includes('比较');
  if(compare){for(const name of ['苏绣','湘绣','粤绣','蜀绣'])if(nq.includes(name)&&!ranked.some(p=>p.item.title===name)){
@@ -71,9 +74,14 @@ export default {
   }catch{return resp({error:'AI 模型暂不可用，请改用本地有出处的资料检索'},503)}
   const answer=String(output?.response||output?.choices?.[0]?.message?.content||'').trim();
   if(!answer)return resp({error:'模型未返回可读内容'},503);
-  const citations=[...new Map(used.flatMap(x=>x.sources||[x.source]).filter(s=>s?.url?.startsWith('https://')).map(s=>[s.url,{
+  const usedMarkers=[...answer.matchAll(/(?:〔|\[)(\d{1,2})(?:〕|\])/g)].map(m=>Number(m[1]));
+  if(!usedMarkers.length||usedMarkers.some(n=>n<1||n>used.length))
+   return resp({answer:'模型答复未能提供与本次馆藏摘录对应的引文编号。为避免不可靠内容，不展示该次生成结果；请改用有出处的资料检索。',citations:[],mode:'insufficient-citations',usedRecordIds:[]});
+  const seenIds=new Set(usedMarkers);
+  const citing=used.filter((_,i)=>seenIds.has(i+1));
+  const citations=[...new Map(citing.flatMap(x=>x.sources||[x.source]).filter(s=>s?.url?.startsWith('https://')).map(s=>[s.url,{
     url:s.url,title:s.title,organization:s.organization||s.title
   }])).values()].slice(0,10);
-  return resp({answer:answer.slice(0,4000),citations,mode:'ai-rag',usedRecordIds:used.map(x=>x.id)});
+  return resp({answer:answer.slice(0,4000),citations,mode:'ai-rag',usedRecordIds:citing.map(x=>x.id)});
  }
 };
