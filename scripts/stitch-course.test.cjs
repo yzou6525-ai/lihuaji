@@ -56,7 +56,7 @@ test('MOOC course is indexed under all requested teaching terms and a local dire
  }
  const card=store.videoCard(record);
  assert.match(card,/官方公开课程来源/);
- assert.match(card,/#ar\/mooc-suxiu/);
+ assert.match(card,/#guide\/mooc-suxiu/);
  assert.doesNotMatch(card,/target="_blank"/);
 });
 
