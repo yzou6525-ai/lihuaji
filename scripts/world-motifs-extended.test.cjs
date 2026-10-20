@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),read=s=>JSON.parse(fs.readFileSync(path.join(root,s),'utf8'));
-const base=read('content/patterns.json'),met=read('content/world-motifs.json').records,cma=read('content/world-motifs-cma.json'),aic=read('content/world-motifs-aic.json');
+const base=read('content/patterns.json'),met=read('content/world-motifs.json').records,cma=read('content/world-motifs-cma.json'),aic=read('content/world-motifs-aic.json'),extra=read('content/world-motifs-cma-expansion.json');
 const cmaModule=import('../assets/world-motifs-cma.js'),aicModule=import('../assets/world-motifs-aic.js');
 test('1088 immutable originals plus 43 Met and 450 source-checked two-museum references share one filterable library',async()=>{
  const c=await cmaModule,a=await aicModule;
@@ -31,15 +31,33 @@ test('AIC IIIF public domain and origin verification is fail closed',async()=>{
  assert(!verifyAicPatternImage(r,{...api,config:{iiif_url:'https://evil.invalid/iiif/2'}}).ok);
 });
 test('Cultural meaning is explicitly unverified for every new museum image reference',()=>{
- for(const r of [...cma.records,...aic.records]){assert.equal(r.meaningStatus,'unverified');assert.equal(r.review.expertReviewed,false);assert(!r.thumbnail&&!r.image);assert(r.sourceUrl.startsWith('https://'));assert(r.semanticScope.includes('不推定吉祥'));}
+ for(const r of [...cma.records,...aic.records,...extra.records]){assert.equal(r.meaningStatus,'unverified');assert.equal(r.review.expertReviewed,false);assert(!r.thumbnail&&!r.image);assert(r.sourceUrl.startsWith('https://'));assert(r.semanticScope.includes('不推定吉祥'));}
 });
 
 test('Visible homepage and library counters reflect true separate source datasets',()=>{
  const stats=read('content/library-stats.json');
  assert.equal(stats.originalPatterns,base.length);
  assert.equal(stats.metMuseumReferences,met.length);
- assert.equal(stats.addedMuseumReferences,cma.records.length+aic.records.length);
- assert.equal(stats.worldMuseumReferences,met.length+cma.records.length+aic.records.length);
+ assert.equal(stats.addedMuseumReferences,cma.records.length+aic.records.length+extra.records.length);
+ assert.equal(stats.worldMuseumReferences,met.length+cma.records.length+aic.records.length+extra.records.length);
  assert.equal(stats.totalCatalogRecords,base.length+stats.worldMuseumReferences);
- assert.deepEqual(stats.addedByRegion,Object.fromEntries(Object.keys(stats.addedByRegion).map(name=>[name,[...cma.records,...aic.records].filter(x=>x.region===name).length])));
+ assert(stats.totalCatalogRecords>2000);
+ assert.equal(stats.latestBatchMuseumReferences,extra.records.length);
+ assert.deepEqual(stats.addedByRegion,Object.fromEntries(Object.keys(stats.addedByRegion).map(name=>[name,[...cma.records,...aic.records,...extra.records].filter(x=>x.region===name).length])));
+ assert.deepEqual(stats.latestBatchByRegion,extra.counts);
+});
+
+test('540 genuine additional museum originals are unique, region-grounded and keep all original sources intact',async()=>{
+ const {validateCmaExpansionWorldMotifs}=await cmaModule;
+ const prior=[...base,...met,...cma.records,...aic.records];
+ const verified=validateCmaExpansionWorldMotifs(extra,prior);
+ assert.equal(verified.rows.length,540);
+ assert.equal(new Set([...prior,...verified.rows].map(x=>x.id)).size,2121);
+ assert.deepEqual(verified.regions,extra.counts);
+ assert.equal(verified.regions['中亚'],0,'Do not reclassify Persian objects as Central Asian');
+ assert.equal(verified.regions['东南亚'],0,'Do not count undecorated Southeast Asian objects as motifs');
+ assert(verified.rows.every(r=>!r.description.includes('smooth, undecorated surface')));
+ assert(verified.rows.every(r=>r.sourceUrl.startsWith('https://clevelandart.org/art/')));
+ const sources=[...cma.records,...extra.records];
+ assert.equal(new Set(sources.map(r=>r.museumObjectId)).size,sources.length);
 });
