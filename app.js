@@ -43,6 +43,7 @@ document.addEventListener('keydown',e=>{
 function navigate(hash){if(location.hash===hash)route();else location.hash=hash}
 $('#site-search').onsubmit=e=>{e.preventDefault();navigate('#search/'+encodeURIComponent($('#global-search').value.trim()))};
 function home(){
+ if(!document.querySelector('link[data-home-library-stats]')){const link=document.createElement('link');link.rel='stylesheet';link.href='./assets/home-library-stats.css?v=20261020';link.dataset.homeLibraryStats='';document.head.append(link)}
  main.innerHTML=homeMarkup(site,esc);
  void loadCatalog('library-stats').then(stats=>{
   const target=main.querySelector('#home-library-metrics');if(!target)return;
