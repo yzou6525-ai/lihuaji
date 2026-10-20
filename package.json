@@ -5,7 +5,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "audit:palettes": "node scripts/audit-palette-quality.mjs",
-    "test": "node --test scripts/ar-state.test.cjs scripts/story.test.cjs scripts/library.test.cjs scripts/met-clouds.test.cjs scripts/suxiu.test.cjs scripts/stitch.test.cjs scripts/stitch-course.test.cjs scripts/digital-tools.test.cjs scripts/learning-paths.test.cjs scripts/santao-cinematic.test.cjs scripts/ar-santao.test.cjs scripts/color-atlas.test.cjs scripts/encyclopedia.test.cjs",
+    "test": "node --test scripts/ar-state.test.cjs scripts/story.test.cjs scripts/library.test.cjs scripts/met-clouds.test.cjs scripts/suxiu.test.cjs scripts/stitch.test.cjs scripts/stitch-course.test.cjs scripts/digital-tools.test.cjs scripts/learning-paths.test.cjs scripts/santao-cinematic.test.cjs scripts/ar-santao.test.cjs scripts/color-atlas.test.cjs scripts/encyclopedia.test.cjs scripts/embroidery-qa-regression.test.cjs",
     "validate:embroidery": "node scripts/validate-embroidery-world.mjs"
   },
   "engines": {
