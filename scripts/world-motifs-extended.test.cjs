@@ -40,7 +40,10 @@ test('Visible homepage and library counters reflect true separate source dataset
  assert.equal(stats.metMuseumReferences,met.length);
  assert.equal(stats.addedMuseumReferences,cma.records.length+aic.records.length+extra.records.length);
  assert.equal(stats.worldMuseumReferences,met.length+cma.records.length+aic.records.length+extra.records.length);
- assert.equal(stats.totalCatalogRecords,base.length+stats.worldMuseumReferences);
+ assert.equal(stats.totalCatalogRecords,base.length+stats.worldMuseumReferences+stats.basicElementReferences);
+ assert.equal(stats.basicElementReferences,22);
+ assert.equal(stats.basicElementGoal,1000);
+ assert.equal(stats.totalCatalogRecords,2143);
  assert(stats.totalCatalogRecords>2000);
  assert.equal(stats.latestBatchMuseumReferences,extra.records.length);
  assert.deepEqual(stats.addedByRegion,Object.fromEntries(Object.keys(stats.addedByRegion).map(name=>[name,[...cma.records,...aic.records,...extra.records].filter(x=>x.region===name).length])));
