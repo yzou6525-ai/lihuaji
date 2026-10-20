@@ -397,6 +397,37 @@ def main():
     allids=[x['id'] for x in schemes]
     assert len(allids)==len(set(allids))
     assert all(len(x['colors'])==6 for x in schemes)
+    # Global motif discovery is linked to A/B by explicitly broad cultural
+    # neighborhoods. These are editorial browsing suggestions, not an
+    # assertion that any artist painted this motif or belongs to this period.
+    culture_countries={
+        '中国传统':('中国',),'东亚邻邦':('日本','韩国'),
+        '南亚织绣':('印度',),'波斯与西亚':('伊朗','土耳其'),
+        '埃及与地中海':('埃及','希腊','意大利'),
+        '东南亚织绣':('印度尼西亚','越南','柬埔寨','泰国'),
+        '欧洲与其他传统':('意大利','法国','荷兰','英国','德国','西班牙','奥地利','挪威'),
+        '中亚与丝路':('伊朗','中国'),
+        '藏地与喜马拉雅':('中国','印度')
+    }
+    connections=[]
+    for region,countries in culture_countries.items():
+        related_artists=sorted({s['artist'] for s in artist_all
+            if s.get('country') in countries})
+        related_styles=[s['id'] for s in styles_all
+            if any(country in str(s.get('culturalContext') or '')
+                   for country in countries)]
+        connections.append({
+            'region':region,'artistNames':related_artists,
+            'styleIds':related_styles,'cultureCount':sum(1 for x in cultural if x['region']==region),
+            'notice':'当代跨文化浏览索引；不构成作品作者、流派、创作年代或历史影响关系的鉴定。'
+        })
+    regional={x['region']:x for x in connections}
+    for scheme in cultural:
+        link=regional.get(scheme.get('region'))
+        if link:
+            scheme['relatedArtistNames']=link['artistNames']
+            scheme['relatedStyleIds']=link['styleIds']
+            scheme['crossLinkNote']='按文化地区的当代编辑性推荐，不是馆方的作者或风格归属。'
     colors=[]
     for scheme in schemes:
         for i,color in enumerate(scheme['colors']):
@@ -410,6 +441,7 @@ def main():
            'colorEntries':len(colors),'uniqueHex':len({x['hex'] for x in colors})},
         'artistAcquisition':{'attemptedMetIds':MET_IDS,'attemptedAicIds':AIC_IDS,'attemptedCmaMonet':CMA_MONET_ACCESSIONS,'cmaDiscoveryCandidates':len(CANDIDATES),'newVerifiedArtistWorks':len(expanded_artists),'skipped':errors+discovery_errors},
         'auditSummary':audit,
+        'culturalDiscovery':{'type':'editorial-regional-browsing','regions':connections,'sourceOfTruth':'Existing museum artifact and official artist image data','notice':'地域层级的探索推荐不是画家作者归属、文物国籍或历史影响关系鉴定'},
         'sources':[{'name':'The Met Open Access','url':'https://www.metmuseum.org/about-the-met/policies-and-documents/open-access'},
                    {'name':'Art Institute of Chicago API','url':'https://api.artic.edu/docs/'},
                    {'name':'Cleveland Museum of Art Open Access','url':'https://www.clevelandart.org/open-access'}],
