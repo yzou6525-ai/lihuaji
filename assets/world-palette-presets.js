@@ -26,6 +26,30 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "梵高 · Bouquet of Flowers in a Vase",
+  "colors": [
+   "#5C4432",
+   "#737653",
+   "#969B78",
+   "#BBB58C",
+   "#2A272D",
+   "#D0CBA1"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "梵高 · Roses",
+  "colors": [
+   "#839D6C",
+   "#ADA89B",
+   "#5D6856",
+   "#273B36",
+   "#99958A",
+   "#3D5345"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "梵高 · The Flowering Orchard",
   "colors": [
    "#464E20",
@@ -38,6 +62,90 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "莫奈 · Gardener's House at Antibes",
+  "colors": [
+   "#83A0B8",
+   "#939577",
+   "#BC9686",
+   "#B3B5B4",
+   "#45655D",
+   "#6E6B6A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "莫奈 · Water Lilies (Agapanthus)",
+  "colors": [
+   "#857B92",
+   "#707168",
+   "#495B42",
+   "#AFAEA6",
+   "#38392C",
+   "#9B9698"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "莫奈 · Spring Flowers",
+  "colors": [
+   "#2A2116",
+   "#4A4333",
+   "#8D8177",
+   "#675A4C",
+   "#A59B92",
+   "#120C08"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "莫奈 · The Red Kerchief",
+  "colors": [
+   "#3F4140",
+   "#5C615C",
+   "#717C7F",
+   "#ABB3B5",
+   "#272528",
+   "#6A5847"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "莫奈 · Low Tide at Pourville, near Diep",
+  "colors": [
+   "#588AA0",
+   "#AF9F81",
+   "#857D65",
+   "#46656B",
+   "#6A8085",
+   "#8E9487"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "红地抽象动物方形纹 · 馆藏取色",
+  "colors": [
+   "#82532A",
+   "#A79476",
+   "#5A3E21",
+   "#996F42",
+   "#26251D",
+   "#9E825D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "曼荼罗 · 馆藏取色",
+  "colors": [
+   "#694C35",
+   "#94785A",
+   "#3C301F",
+   "#7C6348",
+   "#51412C",
+   "#272014"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "龙纹海水朝袍 · 馆藏取色",
   "colors": [
    "#D4D5D3",
@@ -46,6 +154,78 @@ export const worldPalettes = [
    "#635F54",
    "#B3B3B0",
    "#A69B8C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#AD865E",
+   "#B4B2B1",
+   "#7B5C3C",
+   "#B09A84",
+   "#9C7249",
+   "#624A2E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#A07A51",
+   "#B6B4B3",
+   "#805F3C",
+   "#654D2D",
+   "#B1A295",
+   "#AD8962"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花卉 · 几何纹 · 织物 · 馆藏取色",
+  "colors": [
+   "#887F6C",
+   "#CAC8C4",
+   "#504937",
+   "#6C624E",
+   "#403928",
+   "#BAB7AF"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "蓝金色起伏藤蔓织锦 · 馆藏取色",
+  "colors": [
+   "#A5A0A2",
+   "#987D53",
+   "#716549",
+   "#4B4B3C",
+   "#2D3934",
+   "#998A74"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "披肩 · 织物 · 馆藏取色",
+  "colors": [
+   "#534538",
+   "#CACAC1",
+   "#706D5C",
+   "#908B7F",
+   "#AAA89E",
+   "#422E27"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#908B8A",
+   "#8B5447",
+   "#616162",
+   "#703A2F",
+   "#2B2726",
+   "#9C6F5B"
   ],
   "source": "Open image digital extraction"
  },
@@ -76,12 +256,180 @@ export const worldPalettes = [
  {
   "name": "边饰与织锦 · 馆藏取色",
   "colors": [
+   "#A48380",
+   "#BBA19C",
+   "#D3D3D1",
+   "#866462",
+   "#604543",
+   "#AE8E8A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#F6F6F6",
+   "#4F4431",
+   "#B56A47",
+   "#C8AA98",
+   "#3B301F",
+   "#6F5740"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#A6A5A9",
+   "#824A68",
+   "#A77E90",
+   "#97687E",
+   "#81315C",
+   "#B18A9C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "袍服 · 馆藏取色",
+  "colors": [
+   "#A9886F",
+   "#EAE8E5",
+   "#8E6A53",
+   "#5D4837",
+   "#CDBFB2",
+   "#BC9E84"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
    "#894544",
    "#AEAFAA",
    "#524444",
    "#66242F",
    "#372729",
    "#9A938F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#BDB9B6",
+   "#B5A38F",
+   "#A1815F",
+   "#686352",
+   "#682731",
+   "#644743"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织锦 · 馆藏取色",
+  "colors": [
+   "#9C2C42",
+   "#9E6863",
+   "#A9A4A5",
+   "#924B4D",
+   "#B01F47",
+   "#AA3F51"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "刺绣 · 馆藏取色",
+  "colors": [
+   "#937A4E",
+   "#B19868",
+   "#624E2A",
+   "#0C0805",
+   "#80633B",
+   "#4B3318"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "刺绣 · 馆藏取色",
+  "colors": [
+   "#AE946C",
+   "#997948",
+   "#644D31",
+   "#432E19",
+   "#7B613F",
+   "#9C8563"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#8F344D",
+   "#BA8F6F",
+   "#B6BABB",
+   "#996059",
+   "#7E1240",
+   "#9A7F63"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#D2B478",
+   "#B79651",
+   "#EED293",
+   "#AAA5A2",
+   "#DAC08C",
+   "#C2A56D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "刺绣 · 馆藏取色",
+  "colors": [
+   "#BE927D",
+   "#CFBEAE",
+   "#F8F5F5",
+   "#90735A",
+   "#9C8A73",
+   "#B5A38E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#D6B687",
+   "#C29C67",
+   "#AA824E",
+   "#FAF4F2",
+   "#E0C8A7",
+   "#CCA978"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#B3AA9F",
+   "#DAD4D6",
+   "#978E81",
+   "#CCC3BB",
+   "#A89F94",
+   "#BEB5AA"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#793E41",
+   "#9F846E",
+   "#7A6947",
+   "#F5F1F2",
+   "#CDBEB3",
+   "#8E5654"
   ],
   "source": "Open image digital extraction"
  },
@@ -112,6 +460,30 @@ export const worldPalettes = [
  {
   "name": "刺绣 · 馆藏取色",
   "colors": [
+   "#9C864E",
+   "#989898",
+   "#7C643F",
+   "#615234",
+   "#8B7645",
+   "#A89164"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "粉绿花枝刺绣边框 · 馆藏取色",
+  "colors": [
+   "#B5A187",
+   "#948368",
+   "#B7B7B2",
+   "#B1615B",
+   "#856A58",
+   "#A8A8A3"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "刺绣 · 馆藏取色",
+  "colors": [
    "#DCD8C8",
    "#B49A7A",
    "#D3B897",
@@ -134,6 +506,246 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#D9DAD5",
+   "#989082",
+   "#75695B",
+   "#8C7D6B",
+   "#5E5345",
+   "#C5C4BC"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "橙绿细密花枝绣面 · 馆藏取色",
+  "colors": [
+   "#BDA07B",
+   "#DDD7CA",
+   "#8F6E4E",
+   "#6B543A",
+   "#978B6D",
+   "#F1E9DE"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "刺绣 · 馆藏取色",
+  "colors": [
+   "#DCC7A9",
+   "#BBA079",
+   "#EDE3DA",
+   "#95835D",
+   "#CBB594",
+   "#8A6347"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "刺绣 · 馆藏取色",
+  "colors": [
+   "#DED4BC",
+   "#C9A68F",
+   "#CEBFA4",
+   "#B3927E",
+   "#D9DED6",
+   "#D4CAB4"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "刺绣 · 馆藏取色",
+  "colors": [
+   "#F0E8D4",
+   "#D0AF8E",
+   "#A19C86",
+   "#BD9475",
+   "#90846B",
+   "#D8CFBB"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "彩色连枝花叶刺绣罩 · 馆藏取色",
+  "colors": [
+   "#716454",
+   "#B4AA9A",
+   "#8F7F6D",
+   "#A19786",
+   "#926555",
+   "#A98472"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "刺绣 · 馆藏取色",
+  "colors": [
+   "#D4C1B4",
+   "#A58978",
+   "#606564",
+   "#B0A9A1",
+   "#BE9787",
+   "#BDB7B3"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "地毯 · 馆藏取色",
+  "colors": [
+   "#716B66",
+   "#917848",
+   "#874E41",
+   "#B49458",
+   "#AE7562",
+   "#64554A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "红地花树与排列边饰绣罩 · 馆藏取色",
+  "colors": [
+   "#672F36",
+   "#B4B5B9",
+   "#855E5E",
+   "#95857C",
+   "#83414B",
+   "#A99B93"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "蓝绿花卉几何披肩 · 馆藏取色",
+  "colors": [
+   "#8D8676",
+   "#A8ACAD",
+   "#6F685C",
+   "#694142",
+   "#9E9688",
+   "#8E7264"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "白地横列小花刺绣 · 馆藏取色",
+  "colors": [
+   "#C3B6A1",
+   "#A99A86",
+   "#877A69",
+   "#C2C4BE",
+   "#998875",
+   "#CEC2AF"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "金地红白花卉床罩 · 馆藏取色",
+  "colors": [
+   "#CAB587",
+   "#DCDBD1",
+   "#B26A54",
+   "#BC8D6D",
+   "#DECBA5",
+   "#A9AD9A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "人物花木绣边组合 · 馆藏取色",
+  "colors": [
+   "#DBD7D1",
+   "#AD8B7C",
+   "#D2C3AC",
+   "#8B5D5B",
+   "#BCAB94",
+   "#8D8B72"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "红地卷枝中心团花绣片 · 馆藏取色",
+  "colors": [
+   "#420109",
+   "#652F30",
+   "#836D57",
+   "#A28770",
+   "#725146",
+   "#52171D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#758E5D",
+   "#9C6F52",
+   "#5E613A",
+   "#1F2516",
+   "#984F3C",
+   "#567E4A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "刺绣 · 馆藏取色",
+  "colors": [
+   "#C7CAC0",
+   "#AA8D5C",
+   "#C9A775",
+   "#B2613E",
+   "#B0B099",
+   "#DABE8F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "刺绣 · 馆藏取色",
+  "colors": [
+   "#B89A77",
+   "#B8BAB9",
+   "#90704E",
+   "#745230",
+   "#A68764",
+   "#80613F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#B58263",
+   "#5C694D",
+   "#976651",
+   "#B9B6B0",
+   "#817654",
+   "#C19A6E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#A57C58",
+   "#BFBDB5",
+   "#8B5847",
+   "#B7A492",
+   "#B48B68",
+   "#CDCBC5"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "细密花叶长枕套 · 馆藏取色",
+  "colors": [
+   "#A48E75",
+   "#544B3B",
+   "#4D2821",
+   "#7C6959",
+   "#908C8E",
+   "#443C31"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "刺绣 · 馆藏取色",
   "colors": [
    "#A49C89",
@@ -142,6 +754,66 @@ export const worldPalettes = [
    "#4F5B4D",
    "#C2C6BF",
    "#2F3F32"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "刺绣 · 馆藏取色",
+  "colors": [
+   "#E36787",
+   "#CCD1C9",
+   "#B5776E",
+   "#C8A990",
+   "#BA4D64",
+   "#AD9A77"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "浅蓝地卷草方形绣片 · 馆藏取色",
+  "colors": [
+   "#959C94",
+   "#CFD2CC",
+   "#7E8078",
+   "#5C584F",
+   "#BDB8A8",
+   "#47453E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "红地金色花篮刺绣 · 馆藏取色",
+  "colors": [
+   "#BBBDB8",
+   "#CFB287",
+   "#A7504C",
+   "#AD8564",
+   "#C2A17A",
+   "#AC6858"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "青绿色连续花纹绣袋 · 馆藏取色",
+  "colors": [
+   "#C7B18A",
+   "#DADBD3",
+   "#A79672",
+   "#778F75",
+   "#BBC6B3",
+   "#A2AC8F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "袍服 · 馆藏取色",
+  "colors": [
+   "#BCBBB7",
+   "#988173",
+   "#DFDDD9",
+   "#4F3934",
+   "#725B50",
+   "#AC9687"
   ],
   "source": "Open image digital extraction"
  },
@@ -158,6 +830,42 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "刺绣 · 织物 · 馆藏取色",
+  "colors": [
+   "#94761A",
+   "#BD9C23",
+   "#6F450D",
+   "#050B0E",
+   "#19301E",
+   "#A88620"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "彩色星形几何绣面 · 馆藏取色",
+  "colors": [
+   "#B6B6AC",
+   "#A08963",
+   "#655E4C",
+   "#A4A08A",
+   "#856A50",
+   "#8A8E80"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "绿地橙红花枝刺绣 · 馆藏取色",
+  "colors": [
+   "#886C55",
+   "#58493C",
+   "#C2C3BC",
+   "#676651",
+   "#B0AEA5",
+   "#7E5846"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "黑地中心团花坐榻罩 · 馆藏取色",
   "colors": [
    "#2E2822",
@@ -166,6 +874,54 @@ export const worldPalettes = [
    "#5C544C",
    "#7B7369",
    "#9B9086"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "粉地星形中心花纹绣面 · 馆藏取色",
+  "colors": [
+   "#90625B",
+   "#9D9084",
+   "#A8ACAD",
+   "#AC6F6C",
+   "#724C46",
+   "#957A69"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花卉 · 织物 · 馆藏取色",
+  "colors": [
+   "#BA9363",
+   "#DCDCD6",
+   "#D4B68A",
+   "#CDA472",
+   "#D1AD7C",
+   "#C29E70"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "刺绣 · 馆藏取色",
+  "colors": [
+   "#61351E",
+   "#866045",
+   "#0E0D0E",
+   "#744B30",
+   "#977458",
+   "#3B281B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "刺绣 · 馆藏取色",
+  "colors": [
+   "#B7B3A8",
+   "#967859",
+   "#232A3E",
+   "#6C5746",
+   "#B69568",
+   "#483C39"
   ],
   "source": "Open image digital extraction"
  },
@@ -182,6 +938,18 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "刺绣 · 馆藏取色",
+  "colors": [
+   "#B3B4B4",
+   "#C4311B",
+   "#7C5641",
+   "#C26C55",
+   "#85785F",
+   "#9DA09D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "吉祥与礼仪 · 馆藏取色",
   "colors": [
    "#A5815F",
@@ -190,6 +958,30 @@ export const worldPalettes = [
    "#6A5A4D",
    "#4B3C37",
    "#BCAC94"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "鸟纹补子 · 馆藏取色",
+  "colors": [
+   "#BFC0BB",
+   "#91856E",
+   "#584F44",
+   "#38312D",
+   "#A9A395",
+   "#7C6B58"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#8F7866",
+   "#AFAEAA",
+   "#302E3B",
+   "#C9CBC6",
+   "#675F56",
+   "#9F8F7F"
   ],
   "source": "Open image digital extraction"
  },
@@ -206,6 +998,102 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "袍服 · 织物 · 馆藏取色",
+  "colors": [
+   "#CCB498",
+   "#A79176",
+   "#D8D7D4",
+   "#887762",
+   "#59554F",
+   "#A9A391"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#D5C5AB",
+   "#B6A187",
+   "#927765",
+   "#544848",
+   "#7B6459",
+   "#A28E78"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "袍服 · 馆藏取色",
+  "colors": [
+   "#B09079",
+   "#83604C",
+   "#C6AC94",
+   "#D6CAB9",
+   "#59473B",
+   "#977C64"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#BE9E7F",
+   "#82604C",
+   "#DCBF9C",
+   "#9E866F",
+   "#634B3B",
+   "#906F5A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#996B5C",
+   "#CDA695",
+   "#B78A79",
+   "#DDCBBD",
+   "#744D45",
+   "#AAA099"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#CCB293",
+   "#AD967B",
+   "#937863",
+   "#6C5B4F",
+   "#EBD5B5",
+   "#ACA9A3"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#796F5B",
+   "#908E7E",
+   "#784F3D",
+   "#C7C5BE",
+   "#5B5F4C",
+   "#8C7D68"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#8B8883",
+   "#686463",
+   "#D5D5D2",
+   "#ABA199",
+   "#474D52",
+   "#C1C0BD"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "边饰与织锦 · 馆藏取色",
   "colors": [
    "#A6A5A3",
@@ -214,6 +1102,18 @@ export const worldPalettes = [
    "#2E4D5F",
    "#D6BF9E",
    "#666B67"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#7B9353",
+   "#9E9E9E",
+   "#CAB490",
+   "#6C693D",
+   "#8F987B",
+   "#6C8146"
   ],
   "source": "Open image digital extraction"
  },
@@ -242,6 +1142,54 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "树木 · 刺绣 · 织物 · 馆藏取色",
+  "colors": [
+   "#E3CB92",
+   "#BFA879",
+   "#927856",
+   "#C5BFAF",
+   "#4D412C",
+   "#A79168"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花卉 · 狮纹 · 团形纹 · 馆藏取色",
+  "colors": [
+   "#D0BA9C",
+   "#B59873",
+   "#EDD8B7",
+   "#8F774D",
+   "#F5EEE1",
+   "#B1785E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#E1DECE",
+   "#928F7F",
+   "#FAF8EA",
+   "#AAAD9E",
+   "#85595C",
+   "#C8C8BA"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "刺绣 · 馆藏取色",
+  "colors": [
+   "#AAA9A5",
+   "#AF987B",
+   "#9B7E50",
+   "#644C38",
+   "#9B8667",
+   "#876C4C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "刺绣 · 馆藏取色",
   "colors": [
    "#CDAA61",
@@ -266,6 +1214,30 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "金线花枝马具绣饰 · 馆藏取色",
+  "colors": [
+   "#A5A5A5",
+   "#8C7350",
+   "#A99067",
+   "#7B4236",
+   "#5A1212",
+   "#712223"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#ADA8AA",
+   "#43030B",
+   "#512727",
+   "#978F84",
+   "#78564F",
+   "#653B39"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "刺绣 · 丝绒 · 馆藏取色",
   "colors": [
    "#490207",
@@ -274,6 +1246,18 @@ export const worldPalettes = [
    "#412421",
    "#DCD5D1",
    "#9E8F89"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "刺绣 · 丝绒 · 馆藏取色",
+  "colors": [
+   "#4A0B12",
+   "#D7D3CD",
+   "#826562",
+   "#633A3A",
+   "#B3A7A2",
+   "#442724"
   ],
   "source": "Open image digital extraction"
  },
@@ -290,6 +1274,42 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "丝绒 · 馆藏取色",
+  "colors": [
+   "#A85E47",
+   "#C17E62",
+   "#D0CDC6",
+   "#8F3C2B",
+   "#751F11",
+   "#640300"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "人物叙事与卷叶刺绣 · 馆藏取色",
+  "colors": [
+   "#87745E",
+   "#A1A19B",
+   "#5E4C39",
+   "#3D3225",
+   "#9C8971",
+   "#6C6351"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#BEBEBB",
+   "#B1A18C",
+   "#857C6D",
+   "#E3D4BC",
+   "#6F6759",
+   "#C8B8A2"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "边饰与织锦 · 馆藏取色",
   "colors": [
    "#B0ADB0",
@@ -298,6 +1318,90 @@ export const worldPalettes = [
    "#872A34",
    "#563C35",
    "#959493"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "人物建筑礼仪绣饰 · 馆藏取色",
+  "colors": [
+   "#BFBEB7",
+   "#7D6B54",
+   "#4F4137",
+   "#A39481",
+   "#958067",
+   "#645948"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "菱形人物礼仪刺绣 · 馆藏取色",
+  "colors": [
+   "#B8B7B6",
+   "#97846E",
+   "#69242C",
+   "#745952",
+   "#A09F9A",
+   "#CCCBC8"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "人物群像菱形绣饰 · 馆藏取色",
+  "colors": [
+   "#CAC7C4",
+   "#A2937D",
+   "#7F685B",
+   "#614D46",
+   "#B3A797",
+   "#91806A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "团形纹 · 馆藏取色",
+  "colors": [
+   "#BAB7AD",
+   "#A28A73",
+   "#846B57",
+   "#674C3D",
+   "#B6A18C",
+   "#51322A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#F4F6F6",
+   "#A88C5F",
+   "#956B2F",
+   "#AA8139",
+   "#8D7454",
+   "#E9E2D9"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#68573F",
+   "#ABA7A4",
+   "#3C4B37",
+   "#162424",
+   "#8D877D",
+   "#50382E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#C08B3A",
+   "#AAA6A2",
+   "#8C663F",
+   "#593222",
+   "#744B27",
+   "#BC975E"
   ],
   "source": "Open image digital extraction"
  },
@@ -314,6 +1418,30 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#978C7C",
+   "#756B5C",
+   "#4B413B",
+   "#5F574E",
+   "#ABA293",
+   "#897E6E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#9CA0A4",
+   "#453320",
+   "#775C3F",
+   "#BEC3C5",
+   "#25220E",
+   "#86775C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "红绿拼色花叶童衣 · 馆藏取色",
   "colors": [
    "#CB1137",
@@ -322,6 +1450,90 @@ export const worldPalettes = [
    "#842229",
    "#4A251B",
    "#E1D7D7"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "斜条纹金属线绣片 · 馆藏取色",
+  "colors": [
+   "#A67D4D",
+   "#E3B6B4",
+   "#C39B79",
+   "#D1A596",
+   "#E2D4C8",
+   "#B68D69"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#C4CCC9",
+   "#84827F",
+   "#B69F8E",
+   "#E0E5E3",
+   "#6A585C",
+   "#A58A7B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "孔雀 · 狮纹 · 团形纹 · 馆藏取色",
+  "colors": [
+   "#E2BB52",
+   "#AF883A",
+   "#A0936A",
+   "#8A602E",
+   "#CDA34D",
+   "#C9AF69"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "几何纹 · 馆藏取色",
+  "colors": [
+   "#AE957F",
+   "#9D645F",
+   "#D8DCD0",
+   "#843839",
+   "#89524D",
+   "#938071"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织锦 · 丝绒 · 馆藏取色",
+  "colors": [
+   "#7D200E",
+   "#B78062",
+   "#92533A",
+   "#B3B3B7",
+   "#B4998F",
+   "#AB6A4E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "翼狮纹旗面 · 馆藏取色",
+  "colors": [
+   "#C7C8C3",
+   "#65472A",
+   "#99714A",
+   "#A59F98",
+   "#6A5B43",
+   "#7B6D5E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "几何与团花 · 馆藏取色",
+  "colors": [
+   "#826549",
+   "#A6926B",
+   "#553627",
+   "#361711",
+   "#6C4E36",
+   "#927656"
   ],
   "source": "Open image digital extraction"
  },
@@ -338,6 +1550,18 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "袍服 · 馆藏取色",
+  "colors": [
+   "#96918A",
+   "#716046",
+   "#777777",
+   "#4B3F30",
+   "#2B1F16",
+   "#5E4D37"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "边饰与织锦 · 馆藏取色",
   "colors": [
    "#888782",
@@ -346,6 +1570,42 @@ export const worldPalettes = [
    "#6B6965",
    "#B2A78F",
    "#36302E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "袍服 · 馆藏取色",
+  "colors": [
+   "#6E6E6C",
+   "#4E4E4D",
+   "#A99076",
+   "#C2B6A1",
+   "#312C26",
+   "#888684"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花卉 · 馆藏取色",
+  "colors": [
+   "#BD8463",
+   "#8B8A8A",
+   "#995A41",
+   "#575756",
+   "#643C2E",
+   "#737171"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "环形中心莲花刺绣挂片 · 馆藏取色",
+  "colors": [
+   "#66583C",
+   "#877B5E",
+   "#B1A590",
+   "#532921",
+   "#16120B",
+   "#4D3F2A"
   ],
   "source": "Open image digital extraction"
  },
@@ -374,6 +1634,30 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "玫红地几何胸饰长衣 · 馆藏取色",
+  "colors": [
+   "#AAA6A2",
+   "#A4193F",
+   "#743332",
+   "#915347",
+   "#7D0B28",
+   "#7B4C3A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "绿地几何胸饰长衣 · 馆藏取色",
+  "colors": [
+   "#AAA6A2",
+   "#364C41",
+   "#6F5637",
+   "#5A2329",
+   "#8E8573",
+   "#534D37"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "边饰与织锦 · 馆藏取色",
   "colors": [
    "#DFD7BC",
@@ -398,6 +1682,42 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "深色花鸟卷叶裙布 · 馆藏取色",
+  "colors": [
+   "#33221C",
+   "#614F43",
+   "#7B6B5D",
+   "#0D1110",
+   "#4C352A",
+   "#502B1B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "蓝白花叶拼接衣布 · 馆藏取色",
+  "colors": [
+   "#A38660",
+   "#242935",
+   "#583720",
+   "#BDC0C0",
+   "#75593C",
+   "#BB9E76"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#C4C4C1",
+   "#928880",
+   "#604C44",
+   "#3F3430",
+   "#DCD9CF",
+   "#A8A299"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "刺绣 · 馆藏取色",
   "colors": [
    "#CCCBCB",
@@ -406,6 +1726,66 @@ export const worldPalettes = [
    "#6F7976",
    "#B3A29A",
    "#603134"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "披肩 · 馆藏取色",
+  "colors": [
+   "#6A6259",
+   "#C5BCB1",
+   "#857B71",
+   "#4D453F",
+   "#AAA197",
+   "#968D83"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "袍服 · 馆藏取色",
+  "colors": [
+   "#29282C",
+   "#AFAFAC",
+   "#8B8F8C",
+   "#6B6B68",
+   "#444342",
+   "#7F7C7A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#B7857A",
+   "#AF5849",
+   "#89515C",
+   "#8D786F",
+   "#BDBEB7",
+   "#A99A8F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#605C59",
+   "#8A5147",
+   "#663435",
+   "#704E45",
+   "#976151",
+   "#743F3A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#B5B4AE",
+   "#583A31",
+   "#3C1F19",
+   "#736159",
+   "#251511",
+   "#A9A59F"
   ],
   "source": "Open image digital extraction"
  },
@@ -422,6 +1802,18 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#909294",
+   "#BDBEC0",
+   "#77716D",
+   "#554D49",
+   "#3E332F",
+   "#A8A8A8"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "人物生平场景唐卡 · 馆藏取色",
   "colors": [
    "#986B49",
@@ -430,6 +1822,54 @@ export const worldPalettes = [
    "#B7B5A2",
    "#78816A",
    "#304153"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "狮纹 · 团形纹 · 几何纹 · 馆藏取色",
+  "colors": [
+   "#1E273A",
+   "#D3C3AF",
+   "#575747",
+   "#8A8779",
+   "#40403D",
+   "#B9AD9C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#E7B981",
+   "#B88C55",
+   "#E0E2D3",
+   "#D3A36A",
+   "#A6753C",
+   "#EBCCA2"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "双尖拱花纹织锦 · 馆藏取色",
+  "colors": [
+   "#6F603A",
+   "#BBA677",
+   "#96865A",
+   "#C4CDB6",
+   "#817047",
+   "#D3DCC4"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#B88750",
+   "#D1B389",
+   "#735A39",
+   "#D5D7C8",
+   "#40331E",
+   "#967750"
   ],
   "source": "Open image digital extraction"
  },
@@ -446,6 +1886,42 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "红金色尖拱花叶织锦 · 馆藏取色",
+  "colors": [
+   "#7E584F",
+   "#B4B4AE",
+   "#CECEC9",
+   "#633538",
+   "#8A7464",
+   "#694E44"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "连环人物头像织锦 · 馆藏取色",
+  "colors": [
+   "#867560",
+   "#B8B4A7",
+   "#A3947F",
+   "#5A4B3A",
+   "#B8A892",
+   "#948570"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#B4AD99",
+   "#8D625C",
+   "#C5C5BC",
+   "#888673",
+   "#733E3E",
+   "#A29986"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "丝绒 · 馆藏取色",
   "colors": [
    "#857656",
@@ -454,6 +1930,66 @@ export const worldPalettes = [
    "#5D665D",
    "#12222E",
    "#9C967C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "丝绒 · 馆藏取色",
+  "colors": [
+   "#7E6A5B",
+   "#532327",
+   "#BBB8B0",
+   "#6B4341",
+   "#AAA59C",
+   "#3A0C11"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#E2E4D5",
+   "#D2A26A",
+   "#B37E45",
+   "#ECBF88",
+   "#D8C4A4",
+   "#C1935A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花卉 · 鸟纹 · 织物 · 馆藏取色",
+  "colors": [
+   "#6C6F55",
+   "#BABBB4",
+   "#474C37",
+   "#89896D",
+   "#A1A291",
+   "#585E47"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "黑地细密花卉披肩 · 馆藏取色",
+  "colors": [
+   "#928977",
+   "#B3B5B6",
+   "#56554C",
+   "#2B2926",
+   "#7A6B58",
+   "#42403A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#937F5B",
+   "#7D6033",
+   "#3A2D12",
+   "#A9AEAC",
+   "#5C4824",
+   "#9F9173"
   ],
   "source": "Open image digital extraction"
  },
@@ -470,6 +2006,66 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "黑白鸟兽枝叶衣布 · 馆藏取色",
+  "colors": [
+   "#A67C54",
+   "#ABADAD",
+   "#382417",
+   "#5B3F27",
+   "#7E6043",
+   "#B59F88"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#B78165",
+   "#7D513C",
+   "#AFAFAE",
+   "#AC684C",
+   "#C5C4C2",
+   "#915C44"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#A68158",
+   "#7D5836",
+   "#273339",
+   "#ABA8AC",
+   "#8E6D48",
+   "#5D432D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#957959",
+   "#CDCEC9",
+   "#AE9679",
+   "#756046",
+   "#BCB3A8",
+   "#E2E2E0"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#C0B29A",
+   "#40241E",
+   "#63453C",
+   "#997D6C",
+   "#7E6256",
+   "#AD9480"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "边饰与织锦 · 馆藏取色",
   "colors": [
    "#D5BB9F",
@@ -478,6 +2074,30 @@ export const worldPalettes = [
    "#685235",
    "#B39473",
    "#473C23"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "细格与尖三角边饰裙布 · 馆藏取色",
+  "colors": [
+   "#C3C4BD",
+   "#8B7255",
+   "#B59D7D",
+   "#704C3D",
+   "#A38566",
+   "#77614C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "人物叙事刺绣横幅 · 馆藏取色",
+  "colors": [
+   "#978671",
+   "#7D6B59",
+   "#BBB0A1",
+   "#5F5043",
+   "#302D2A",
+   "#A99B87"
   ],
   "source": "Open image digital extraction"
  },
@@ -502,6 +2122,18 @@ export const worldPalettes = [
    "#6E675F",
    "#969084",
    "#504C46"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花卉 · 织物 · 馆藏取色",
+  "colors": [
+   "#09090B",
+   "#312C25",
+   "#999182",
+   "#5F5A51",
+   "#B4AB9A",
+   "#80796E"
   ],
   "source": "Open image digital extraction"
  },
@@ -538,6 +2170,30 @@ export const worldPalettes = [
    "#ACAB98",
    "#747365",
    "#38362E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花卉 · 织物 · 馆藏取色",
+  "colors": [
+   "#0D0C0E",
+   "#C7BEA7",
+   "#6B665A",
+   "#413B31",
+   "#8D8676",
+   "#AEA58F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "藤蔓 · 花卉 · 边饰 · 馆藏取色",
+  "colors": [
+   "#A6A594",
+   "#7C7D70",
+   "#5F5F55",
+   "#32342F",
+   "#161713",
+   "#919080"
   ],
   "source": "Open image digital extraction"
  },
@@ -602,6 +2258,18 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "花卉 · 鸟纹 · 织物 · 馆藏取色",
+  "colors": [
+   "#5D5448",
+   "#BCB2A3",
+   "#A19688",
+   "#776E60",
+   "#181412",
+   "#8C8375"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "藤蔓 · 织物 · 馆藏取色",
   "colors": [
    "#5A5142",
@@ -610,6 +2278,18 @@ export const worldPalettes = [
    "#A39786",
    "#7F7665",
    "#322E28"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "动物 · 边饰 · 织物 · 馆藏取色",
+  "colors": [
+   "#D8C4AB",
+   "#0F0D11",
+   "#B3A088",
+   "#96856F",
+   "#4F453B",
+   "#C8B49C"
   ],
   "source": "Open image digital extraction"
  },
@@ -626,6 +2306,18 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "动物 · 人物 · 馆藏取色",
+  "colors": [
+   "#090708",
+   "#C9BCA6",
+   "#48453B",
+   "#9E907C",
+   "#6F675B",
+   "#B5A793"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "人物 · 馆藏取色",
   "colors": [
    "#0E0D12",
@@ -634,6 +2326,162 @@ export const worldPalettes = [
    "#7B6D59",
    "#B7A894",
    "#382F27"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "红色放射花形刺绣 · 馆藏取色",
+  "colors": [
+   "#C6B49E",
+   "#8F6054",
+   "#B6957D",
+   "#763E3A",
+   "#A37966",
+   "#D7CBB7"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "庭园人物故事刺绣 · 馆藏取色",
+  "colors": [
+   "#AEA38C",
+   "#C2C2BB",
+   "#797562",
+   "#454740",
+   "#222526",
+   "#9A8F79"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "刺绣 · 馆藏取色",
+  "colors": [
+   "#C0AC84",
+   "#AC9264",
+   "#E7D3AD",
+   "#242322",
+   "#7B6642",
+   "#967C50"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "红地卷云纹书套 · 馆藏取色",
+  "colors": [
+   "#BF2427",
+   "#B55041",
+   "#A07E5E",
+   "#E2C7BF",
+   "#B56851",
+   "#AB3D34"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#C3A245",
+   "#C3A57F",
+   "#64432D",
+   "#FEF8F2",
+   "#967332",
+   "#D2B562"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#977849",
+   "#BFB097",
+   "#A1916B",
+   "#E2D8CA",
+   "#7D7E48",
+   "#ADA085"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#C6862F",
+   "#FEF9F2",
+   "#C1A584",
+   "#9E6234",
+   "#A9793C",
+   "#CFB593"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#FFFBF3",
+   "#8C8356",
+   "#72663E",
+   "#DED6C5",
+   "#7F784A",
+   "#7A6C43"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#9E101B",
+   "#552036",
+   "#202A4F",
+   "#F2EAEE",
+   "#756573",
+   "#801A27"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#B88842",
+   "#615D3E",
+   "#E3D6BD",
+   "#A8732E",
+   "#827147",
+   "#9D8249"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#AD8B3C",
+   "#856E44",
+   "#FFF7F1",
+   "#B5A176",
+   "#574831",
+   "#92875B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#A18044",
+   "#BE9F59",
+   "#816129",
+   "#D0BE98",
+   "#F6EDE4",
+   "#907135"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#B2884F",
+   "#6E502C",
+   "#986B39",
+   "#F4EDE9",
+   "#B99E71",
+   "#806137"
   ],
   "source": "Open image digital extraction"
  },
@@ -650,6 +2498,162 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#5F4722",
+   "#F9F5E9",
+   "#3E2A0D",
+   "#AEA084",
+   "#786032",
+   "#573312"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#845E35",
+   "#B6976E",
+   "#9A7C51",
+   "#C8B090",
+   "#FAF2E9",
+   "#A88A5F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#9A8F55",
+   "#A08429",
+   "#685A2E",
+   "#FEF7F1",
+   "#D0B15D",
+   "#B7A051"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#FBF6F0",
+   "#C3AF8F",
+   "#7C6E55",
+   "#5A5747",
+   "#97907A",
+   "#3D4138"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#F9F3ED",
+   "#715C43",
+   "#543C26",
+   "#D3CABF",
+   "#654B33",
+   "#402D1E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "褐地团花与卷云锦 · 馆藏取色",
+  "colors": [
+   "#834C27",
+   "#9E744C",
+   "#583A24",
+   "#AB9071",
+   "#F6F2EF",
+   "#896341"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#FDF8F1",
+   "#908F6C",
+   "#5B6743",
+   "#DBDACB",
+   "#74825D",
+   "#7A5A38"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "蓝灰地花卉横幅 · 馆藏取色",
+  "colors": [
+   "#F9F3EE",
+   "#716D5E",
+   "#55534A",
+   "#C1BCB3",
+   "#724D3D",
+   "#3C403C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "绿地对称花叶长锦 · 馆藏取色",
+  "colors": [
+   "#887F52",
+   "#FDF5EF",
+   "#686343",
+   "#DED5C9",
+   "#815533",
+   "#514E38"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#403C16",
+   "#827A50",
+   "#F7F5ED",
+   "#555635",
+   "#D0CFB8",
+   "#A0905F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "金地缠枝大花织物 · 馆藏取色",
+  "colors": [
+   "#C8A76A",
+   "#927148",
+   "#DDCEB7",
+   "#A68757",
+   "#B69662",
+   "#BE9D65"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "绿地大花叶长条锦 · 馆藏取色",
+  "colors": [
+   "#9D945B",
+   "#8F743A",
+   "#C1C0B7",
+   "#7C5E29",
+   "#A7A478",
+   "#95834C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "方格与团花组合锦 · 馆藏取色",
+  "colors": [
+   "#C7AB85",
+   "#8B7352",
+   "#AF916A",
+   "#665238",
+   "#D7C0A1",
+   "#48463A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "青绿地多色团花边饰 · 馆藏取色",
   "colors": [
    "#F9F3EE",
@@ -662,6 +2666,150 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "蓝地对称卷枝花纹 · 馆藏取色",
+  "colors": [
+   "#7E715E",
+   "#F4EEE8",
+   "#404849",
+   "#998E7C",
+   "#665F52",
+   "#555A54"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#B57555",
+   "#C5966E",
+   "#F9F2EF",
+   "#D8B18E",
+   "#775649",
+   "#A68A6D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#8E6E43",
+   "#C0C8BD",
+   "#AF9267",
+   "#DFE0D0",
+   "#CBB893",
+   "#745C39"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "浅地细密卷草花纹 · 馆藏取色",
+  "colors": [
+   "#967D5F",
+   "#B39B7E",
+   "#FBF7ED",
+   "#C8B69D",
+   "#7A5E42",
+   "#EAE1D7"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#7B6547",
+   "#9C805D",
+   "#EAEBE4",
+   "#63462E",
+   "#D1C6B5",
+   "#944C3A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#936E45",
+   "#B78254",
+   "#9BA091",
+   "#B4BAAC",
+   "#705238",
+   "#928568"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#B19768",
+   "#836B43",
+   "#FEF8F1",
+   "#5A5543",
+   "#D6C9B2",
+   "#9D7B4F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#D6B56E",
+   "#B4B5B2",
+   "#A98852",
+   "#C39F5E",
+   "#E3C48C",
+   "#C6B590"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "绿地曲枝花叶锦 · 馆藏取色",
+  "colors": [
+   "#857346",
+   "#FDF5F1",
+   "#605D38",
+   "#D3CDB8",
+   "#958758",
+   "#4F4F2E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "菱格小花织锦 · 馆藏取色",
+  "colors": [
+   "#9A9183",
+   "#816F62",
+   "#595949",
+   "#B6AFA4",
+   "#434336",
+   "#8F7F71"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#6F5529",
+   "#997E50",
+   "#FDF1F7",
+   "#BEAC91",
+   "#886A3C",
+   "#7B6333"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#B0B3A3",
+   "#6B7051",
+   "#8A8E6A",
+   "#564D34",
+   "#9B9D87",
+   "#BFC3B3"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "黑地折枝花卉锦 · 馆藏取色",
   "colors": [
    "#BEBEB9",
@@ -670,6 +2818,162 @@ export const worldPalettes = [
    "#A8A18D",
    "#6F6A5F",
    "#4C4B46"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "褐地彩色团花锦 · 馆藏取色",
+  "colors": [
+   "#82531B",
+   "#BA904D",
+   "#5A4727",
+   "#CFAD72",
+   "#F8F2E6",
+   "#6A3D0A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#E1A850",
+   "#AF7D3B",
+   "#FBF5EF",
+   "#845D2C",
+   "#F3E2C5",
+   "#C09D5B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#A47E42",
+   "#7E5F32",
+   "#5A4D30",
+   "#976E34",
+   "#B59253",
+   "#886E3E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#837D6F",
+   "#1B253B",
+   "#47554A",
+   "#733E41",
+   "#C7C3BB",
+   "#54272F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#586429",
+   "#F1EEEA",
+   "#9C744D",
+   "#B59965",
+   "#DBD8C6",
+   "#6B773B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#8C7C68",
+   "#C3C3C0",
+   "#A39B89",
+   "#675C51",
+   "#7C6E5B",
+   "#958C7A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#D4A264",
+   "#AB753C",
+   "#F6F0EA",
+   "#DAC0A2",
+   "#C28D51",
+   "#ECE1D6"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#D1B251",
+   "#907A44",
+   "#A19468",
+   "#46463C",
+   "#E6DBB8",
+   "#B9A970"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#624722",
+   "#8F6D43",
+   "#755B34",
+   "#473C25",
+   "#846136",
+   "#744D27"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#A39779",
+   "#6D6149",
+   "#D8C6AB",
+   "#827A61",
+   "#514B38",
+   "#928B72"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#F9F1EB",
+   "#876940",
+   "#A88D5B",
+   "#5C482F",
+   "#CDBBA1",
+   "#907B55"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "绿地卷枝花叶残片 · 馆藏取色",
+  "colors": [
+   "#90814D",
+   "#64683A",
+   "#B6A876",
+   "#EBE8DB",
+   "#9C956A",
+   "#9F753C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#9D493D",
+   "#636E52",
+   "#B0B1A3",
+   "#7C533E",
+   "#645B42",
+   "#8C5341"
   ],
   "source": "Open image digital extraction"
  },
@@ -688,12 +2992,84 @@ export const worldPalettes = [
  {
   "name": "织物 · 馆藏取色",
   "colors": [
+   "#B09E6D",
+   "#847554",
+   "#FEFBF2",
+   "#C4B58F",
+   "#9D885E",
+   "#6E6347"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#B99F72",
+   "#9D8457",
+   "#DECFB6",
+   "#8E7347",
+   "#AC9265",
+   "#A48A5E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#5B6336",
+   "#787657",
+   "#F9F7F2",
+   "#3B4232",
+   "#96977E",
+   "#E5E3DA"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
    "#A2A49F",
    "#848276",
    "#4B737E",
    "#335162",
    "#F8F3F7",
    "#BABFBE"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#696E53",
+   "#4C4E39",
+   "#C0BFAD",
+   "#84805E",
+   "#69613F",
+   "#7D7752"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "金色卷枝花卉织物 · 馆藏取色",
+  "colors": [
+   "#8E5728",
+   "#BC8B53",
+   "#E9D8CB",
+   "#CAA167",
+   "#A5713E",
+   "#7D461F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "黄地连续团纹横锦 · 馆藏取色",
+  "colors": [
+   "#8A683A",
+   "#AF8752",
+   "#F8F0E9",
+   "#C1A67B",
+   "#655437",
+   "#E5D9CC"
   ],
   "source": "Open image digital extraction"
  },
@@ -710,6 +3086,42 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "红地八角网格织物 · 馆藏取色",
+  "colors": [
+   "#AA896D",
+   "#9F684C",
+   "#795441",
+   "#FDF6F0",
+   "#CDBBAC",
+   "#94775C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#BB8058",
+   "#D7A678",
+   "#FEF5EF",
+   "#EFD9C2",
+   "#B76A39",
+   "#CB9068"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "黑地金色菱格团纹 · 馆藏取色",
+  "colors": [
+   "#92764F",
+   "#2A2F29",
+   "#685438",
+   "#CBC0B2",
+   "#151C1A",
+   "#483E2C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "织物 · 馆藏取色",
   "colors": [
    "#FDF5EF",
@@ -718,6 +3130,186 @@ export const worldPalettes = [
    "#5B6C6E",
    "#7A8989",
    "#CFCDC2"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#677762",
+   "#4C5747",
+   "#6A4237",
+   "#323D33",
+   "#766754",
+   "#566756"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#B0AFAC",
+   "#847752",
+   "#9C9171",
+   "#6C5839",
+   "#B5A58A",
+   "#707044"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰 · 馆藏取色",
+  "colors": [
+   "#AEAEA9",
+   "#5B5D42",
+   "#8A8967",
+   "#697458",
+   "#88744F",
+   "#A1A190"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#AB9B72",
+   "#B4B4AF",
+   "#75796B",
+   "#535A4C",
+   "#8C7451",
+   "#998B68"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#5D5C3C",
+   "#B2B2AE",
+   "#86805C",
+   "#9C9C8A",
+   "#6C6E50",
+   "#4A4C31"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰 · 馆藏取色",
+  "colors": [
+   "#817356",
+   "#A89873",
+   "#B1B1AB",
+   "#5E4E35",
+   "#818573",
+   "#6E5C43"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰 · 馆藏取色",
+  "colors": [
+   "#B6A67D",
+   "#A1774D",
+   "#6A533A",
+   "#433A29",
+   "#AEAE9B",
+   "#807050"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#A99C74",
+   "#82897A",
+   "#DEDACF",
+   "#6F7768",
+   "#9F916C",
+   "#8A9586"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "金色卷云与结形纹 · 馆藏取色",
+  "colors": [
+   "#A16C2B",
+   "#C99857",
+   "#F4EFE8",
+   "#D7BE9C",
+   "#B78443",
+   "#AA7736"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "绿地卷枝花叶锦 · 馆藏取色",
+  "colors": [
+   "#94875B",
+   "#576745",
+   "#F6F2ED",
+   "#ADA68A",
+   "#76754E",
+   "#455131"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#A98252",
+   "#8D6737",
+   "#6A4122",
+   "#D2B88E",
+   "#F3EADD",
+   "#BB975F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#BD944F",
+   "#786B4A",
+   "#EDE9E4",
+   "#5B4F37",
+   "#CCB890",
+   "#AD7D3E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "黑地飞鸟水波锦 · 馆藏取色",
+  "colors": [
+   "#7D654A",
+   "#202127",
+   "#5B4B3A",
+   "#F1EEE9",
+   "#9E9587",
+   "#3C322B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "八角团花组合织锦 · 馆藏取色",
+  "colors": [
+   "#B9A47D",
+   "#827F67",
+   "#50584B",
+   "#F5F1EB",
+   "#9F8D6C",
+   "#6F6A56"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "黑地小团花边饰 · 馆藏取色",
+  "colors": [
+   "#97815B",
+   "#1C2625",
+   "#584E36",
+   "#FAF5F2",
+   "#B1A893",
+   "#7D6846"
   ],
   "source": "Open image digital extraction"
  },
@@ -746,6 +3338,66 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "褐地团花散点锦 · 馆藏取色",
+  "colors": [
+   "#89522F",
+   "#AB7C44",
+   "#F0E7DD",
+   "#71441B",
+   "#B89161",
+   "#986937"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#81804C",
+   "#A6A177",
+   "#5C6655",
+   "#EEECE7",
+   "#484E46",
+   "#7F5B40"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#A77E62",
+   "#875442",
+   "#EFE4DD",
+   "#996753",
+   "#B08E76",
+   "#7D4B38"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#A39975",
+   "#8A7550",
+   "#FAF5F0",
+   "#655435",
+   "#E1DDD0",
+   "#8E8563"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "红地对称花叶方锦 · 馆藏取色",
+  "colors": [
+   "#C5AC8E",
+   "#B4784F",
+   "#C54D26",
+   "#C48E63",
+   "#A86035",
+   "#C56C41"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "织物 · 馆藏取色",
   "colors": [
    "#6A5F4E",
@@ -754,6 +3406,78 @@ export const worldPalettes = [
    "#524034",
    "#4A636B",
    "#E8E3DA"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#A1764E",
+   "#894A3C",
+   "#EEE0D7",
+   "#886546",
+   "#AB8561",
+   "#9C5540"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "金地大花叶残片 · 馆藏取色",
+  "colors": [
+   "#9A764A",
+   "#BE9D6E",
+   "#5E4F3C",
+   "#DFD3C6",
+   "#AE8C5F",
+   "#8A6840"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "金色龙纹云纹织物 · 馆藏取色",
+  "colors": [
+   "#876B49",
+   "#A18665",
+   "#EDE4D8",
+   "#B09A7B",
+   "#987C5B",
+   "#7B5E3C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#B9A47E",
+   "#907752",
+   "#EDE9E5",
+   "#6D5432",
+   "#D6CDBC",
+   "#A48C68"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "波纹地多色团花锦 · 馆藏取色",
+  "colors": [
+   "#A9936E",
+   "#976740",
+   "#353A3A",
+   "#5B5243",
+   "#F2ECE4",
+   "#817458"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#996C36",
+   "#AF8C5F",
+   "#814F1F",
+   "#E5D9CA",
+   "#BC9F76",
+   "#6B4928"
   ],
   "source": "Open image digital extraction"
  },
@@ -770,6 +3494,186 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "浅地散花包袱布 · 馆藏取色",
+  "colors": [
+   "#AC9774",
+   "#AEAEAE",
+   "#8B5F46",
+   "#967A5B",
+   "#BAA684",
+   "#785139"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#87898B",
+   "#877060",
+   "#725133",
+   "#6B5755",
+   "#9C9E9D",
+   "#7A7B79"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#B99F72",
+   "#97999B",
+   "#7A633B",
+   "#A08150",
+   "#554A31",
+   "#8F7143"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "浅蓝地花蝶条纹锦 · 馆藏取色",
+  "colors": [
+   "#6A7669",
+   "#959386",
+   "#AFB3AB",
+   "#768175",
+   "#BCBEB7",
+   "#616A5E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#C2A242",
+   "#9B7D44",
+   "#D4D4CC",
+   "#B59E6B",
+   "#C7C3AE",
+   "#E3E3E0"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#B0B6B3",
+   "#C5AF78",
+   "#887248",
+   "#8A8A6D",
+   "#695838",
+   "#AE9D65"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#B8B7B0",
+   "#8D7E60",
+   "#AF9D7A",
+   "#D2CCBC",
+   "#A28E6A",
+   "#B8AE96"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#68573E",
+   "#38352A",
+   "#ADA08C",
+   "#663727",
+   "#221E17",
+   "#534631"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "蓝地水波花叶书衣 · 馆藏取色",
+  "colors": [
+   "#FDF5EF",
+   "#464D4B",
+   "#8C7F6A",
+   "#646760",
+   "#C2BBAF",
+   "#343C3C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#C19C6B",
+   "#99784E",
+   "#6B593E",
+   "#CDAE85",
+   "#AF8A5A",
+   "#826441"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#46483F",
+   "#22252D",
+   "#665C45",
+   "#343837",
+   "#545747",
+   "#503F31"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#5E5838",
+   "#897A57",
+   "#C6BDAE",
+   "#846241",
+   "#47402B",
+   "#554C31"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#997539",
+   "#79582D",
+   "#B59658",
+   "#F1EDEA",
+   "#D9CAB1",
+   "#5D4727"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "动物 · 边饰 · 织物 · 馆藏取色",
+  "colors": [
+   "#978A78",
+   "#D9CAB5",
+   "#B2A490",
+   "#6C6254",
+   "#38332D",
+   "#837766"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "孔雀 · 人物 · 边饰 · 馆藏取色",
+  "colors": [
+   "#120F14",
+   "#CF856E",
+   "#D7C7AE",
+   "#8B755B",
+   "#B09E83",
+   "#AB7A61"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "树木 · 边饰 · 馆藏取色",
   "colors": [
    "#CEC1A0",
@@ -778,6 +3682,102 @@ export const worldPalettes = [
    "#7A725C",
    "#090906",
    "#29251C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "动物 · 人物 · 边饰 · 馆藏取色",
+  "colors": [
+   "#CAB496",
+   "#0D0D0E",
+   "#776249",
+   "#927D61",
+   "#AB9679",
+   "#5E4D3B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "孔雀 · 边饰 · 馆藏取色",
+  "colors": [
+   "#917454",
+   "#C2A681",
+   "#745A3C",
+   "#0D080B",
+   "#AE8F6E",
+   "#231C18"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "人物与花叶拼接袈裟 · 馆藏取色",
+  "colors": [
+   "#BD9677",
+   "#A07B62",
+   "#725B4A",
+   "#D1B298",
+   "#32373B",
+   "#D0A084"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "浅地花环卷叶织锦 · 馆藏取色",
+  "colors": [
+   "#D7CBB4",
+   "#B6A98E",
+   "#8B7A65",
+   "#B8BEB8",
+   "#A09077",
+   "#C7B89D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#B6B6B3",
+   "#727068",
+   "#4D4943",
+   "#979895",
+   "#2D2B2C",
+   "#86857F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "鸟纹 · 边饰 · 馆藏取色",
+  "colors": [
+   "#BAAA96",
+   "#625443",
+   "#0E0E10",
+   "#988976",
+   "#D5C4AE",
+   "#837361"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "白地花草飞鸟挂幅 · 馆藏取色",
+  "colors": [
+   "#CAC4AF",
+   "#B48C76",
+   "#A6634E",
+   "#ACA992",
+   "#BCB6A1",
+   "#A77C66"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#E5EADB",
+   "#D8CFB7",
+   "#7A868A",
+   "#A7B7B3",
+   "#F2E7BC",
+   "#9E9E93"
   ],
   "source": "Open image digital extraction"
  },
@@ -794,6 +3794,42 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "蓝色对称花鸟刺绣 · 馆藏取色",
+  "colors": [
+   "#B9AFA2",
+   "#4A5B65",
+   "#7E8687",
+   "#647179",
+   "#9A9991",
+   "#CCC6B9"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "藤蔓 · 花卉 · 馆藏取色",
+  "colors": [
+   "#514B45",
+   "#908B85",
+   "#77726C",
+   "#C8C3BC",
+   "#141211",
+   "#A8A39C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "几何纹 · 边饰 · 馆藏取色",
+  "colors": [
+   "#93887A",
+   "#312920",
+   "#63594B",
+   "#7C7163",
+   "#493F34",
+   "#867C6D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "浅地花束粉边裙布 · 馆藏取色",
   "colors": [
    "#A36B6D",
@@ -802,6 +3838,234 @@ export const worldPalettes = [
    "#79665D",
    "#55514A",
    "#DBD0B9"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "白地密排金色花纹锦 · 馆藏取色",
+  "colors": [
+   "#CAC2AF",
+   "#AAA18B",
+   "#927D6B",
+   "#989079",
+   "#B9B19E",
+   "#D4CEBC"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "狮纹 · 团形纹 · 织锦 · 馆藏取色",
+  "colors": [
+   "#D0D2C9",
+   "#3C2D2F",
+   "#6F1C30",
+   "#6F605A",
+   "#96877C",
+   "#544341"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "庭园持酒人物织锦 · 馆藏取色",
+  "colors": [
+   "#775B39",
+   "#A88651",
+   "#7F7958",
+   "#DEDFDD",
+   "#CBC4B0",
+   "#B59C6D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "蔷薇 · 蝴蝶 · 馆藏取色",
+  "colors": [
+   "#B68F68",
+   "#B9B9BE",
+   "#6E6654",
+   "#985D48",
+   "#9E7B57",
+   "#4E564C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#745144",
+   "#AFACA9",
+   "#8C726B",
+   "#543539",
+   "#A0918C",
+   "#826257"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#664F42",
+   "#2F261E",
+   "#621F1B",
+   "#56392E",
+   "#111616",
+   "#383731"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#6D3230",
+   "#ACB1AF",
+   "#926C73",
+   "#761627",
+   "#572D26",
+   "#703E3B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "褐白斜线肩巾 · 馆藏取色",
+  "colors": [
+   "#C2C3BE",
+   "#866A5A",
+   "#462A1E",
+   "#614637",
+   "#A08B7C",
+   "#AFA295"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "深色卷枝肩布 · 馆藏取色",
+  "colors": [
+   "#C5C6C1",
+   "#463C38",
+   "#725D52",
+   "#907C6E",
+   "#A8A098",
+   "#5A4D46"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "红地中心菱形头巾 · 馆藏取色",
+  "colors": [
+   "#C25052",
+   "#8E281C",
+   "#B0B2B2",
+   "#63211C",
+   "#AE7170",
+   "#B03E3C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "黑白人物几何衣布 · 馆藏取色",
+  "colors": [
+   "#5B4E45",
+   "#2A241E",
+   "#C7C8C2",
+   "#8A786E",
+   "#DDDED8",
+   "#6D6158"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "红地中心菱格头巾 · 馆藏取色",
+  "colors": [
+   "#AEACA7",
+   "#7C4630",
+   "#602321",
+   "#845C4C",
+   "#743829",
+   "#6D3125"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "橙地细枝花叶腰布 · 馆藏取色",
+  "colors": [
+   "#B1592C",
+   "#603D1F",
+   "#B3B4B3",
+   "#8C461E",
+   "#A68966",
+   "#3F2E1B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "褐地环形花叶头巾 · 馆藏取色",
+  "colors": [
+   "#684C39",
+   "#BABFC0",
+   "#452D22",
+   "#897262",
+   "#61341E",
+   "#543D2F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#774D33",
+   "#B2B1AD",
+   "#502612",
+   "#85624B",
+   "#653A22",
+   "#ADA298"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "褐地细密卷叶礼仪织物 · 馆藏取色",
+  "colors": [
+   "#49342B",
+   "#A6A5A8",
+   "#887E77",
+   "#554439",
+   "#35271F",
+   "#4F3E34"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#462417",
+   "#7A3F29",
+   "#836C64",
+   "#B6A6A1",
+   "#EAE3DF",
+   "#573B2F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "金色叶形花横列织锦 · 馆藏取色",
+  "colors": [
+   "#8A092D",
+   "#AF6D61",
+   "#AFB1AE",
+   "#954D4A",
+   "#87333A",
+   "#B27E72"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "黄地花叶边饰纱丽片 · 馆藏取色",
+  "colors": [
+   "#DEBB6F",
+   "#C7835A",
+   "#AFB0AF",
+   "#B75A49",
+   "#C9A661",
+   "#B4A587"
   ],
   "source": "Open image digital extraction"
  },
@@ -818,6 +4082,54 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "白地红花列纹头巾 · 馆藏取色",
+  "colors": [
+   "#E0D1B7",
+   "#EDF0F7",
+   "#995C58",
+   "#D0B298",
+   "#AD8678",
+   "#EDE6DD"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "红地横列圆形花纹书衣 · 馆藏取色",
+  "colors": [
+   "#99635C",
+   "#A83851",
+   "#666262",
+   "#0F090C",
+   "#484B4E",
+   "#9D8077"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "红地散点小花书衣 · 馆藏取色",
+  "colors": [
+   "#A14151",
+   "#6D363C",
+   "#2E1519",
+   "#90283F",
+   "#865653",
+   "#9C3349"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "红地金色叶形花纹书衣 · 馆藏取色",
+  "colors": [
+   "#9C1B39",
+   "#884F44",
+   "#700C22",
+   "#AE7962",
+   "#A06052",
+   "#6F3B35"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "彩色珠饰门楣边饰 · 馆藏取色",
   "colors": [
    "#E1E1DD",
@@ -826,6 +4138,126 @@ export const worldPalettes = [
    "#4A4732",
    "#CAC2B2",
    "#BDA07B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "红地连环团花织锦 · 馆藏取色",
+  "colors": [
+   "#9F2742",
+   "#905A54",
+   "#761E2E",
+   "#210C10",
+   "#664742",
+   "#A1796C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "白地蓝色折枝花织锦 · 馆藏取色",
+  "colors": [
+   "#CEB897",
+   "#9E9885",
+   "#AFB1AC",
+   "#818274",
+   "#B7AC93",
+   "#DAC8AA"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花卉 · 织锦 · 馆藏取色",
+  "colors": [
+   "#79625E",
+   "#594148",
+   "#372633",
+   "#141013",
+   "#85766B",
+   "#615E56"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "黄地红色折枝花织锦 · 馆藏取色",
+  "colors": [
+   "#AB7141",
+   "#CA9739",
+   "#8A502A",
+   "#AB7C28",
+   "#99692B",
+   "#BB8B34"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "黄地蓝色小花织锦 · 馆藏取色",
+  "colors": [
+   "#C8984A",
+   "#B3AFAD",
+   "#A87A3B",
+   "#865C47",
+   "#998457",
+   "#BAA585"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "红地金色小花织锦 · 馆藏取色",
+  "colors": [
+   "#71202F",
+   "#8D5141",
+   "#A7765E",
+   "#B1B3AF",
+   "#7A3E38",
+   "#AE876F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "红地金色动物散点锦 · 馆藏取色",
+  "colors": [
+   "#8B3941",
+   "#A26A53",
+   "#371D1D",
+   "#A94052",
+   "#7E5646",
+   "#6F3938"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "红地金色花苞散点锦 · 馆藏取色",
+  "colors": [
+   "#872438",
+   "#846146",
+   "#B1B2AF",
+   "#B8784F",
+   "#554A40",
+   "#B29D8F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#A2A59F",
+   "#A09078",
+   "#857462",
+   "#C8BA9E",
+   "#635449",
+   "#B3A58A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "藤蔓 · 花卉 · 织锦 · 馆藏取色",
+  "colors": [
+   "#8E7059",
+   "#1C364A",
+   "#AB9770",
+   "#516165",
+   "#394E58",
+   "#788073"
   ],
   "source": "Open image digital extraction"
  },
@@ -854,6 +4286,174 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "黄绿地折枝花织锦 · 馆藏取色",
+  "colors": [
+   "#A99748",
+   "#A36248",
+   "#84712C",
+   "#70462E",
+   "#120F0A",
+   "#C1AB62"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花瓶式叶形团纹织锦 · 馆藏取色",
+  "colors": [
+   "#996453",
+   "#634F47",
+   "#B18E7A",
+   "#080808",
+   "#3A312C",
+   "#8F786A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "金色连环叶形织锦残片 · 馆藏取色",
+  "colors": [
+   "#A9765F",
+   "#735247",
+   "#AF9383",
+   "#CAAF9D",
+   "#0F0B0B",
+   "#8A7263"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "红地层叠扇形团纹织锦 · 馆藏取色",
+  "colors": [
+   "#740E27",
+   "#95263E",
+   "#90564A",
+   "#5A3D44",
+   "#AE6E64",
+   "#54232F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#79573E",
+   "#4B3E24",
+   "#0E101B",
+   "#684B2E",
+   "#896847",
+   "#232329"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "孔雀 · 边饰 · 馆藏取色",
+  "colors": [
+   "#AA2E24",
+   "#6A221B",
+   "#2A0B0A",
+   "#872E22",
+   "#4B1F1C",
+   "#9A251E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "团形纹 · 馆藏取色",
+  "colors": [
+   "#47322D",
+   "#B7A388",
+   "#A5805A",
+   "#816044",
+   "#634435",
+   "#C9B296"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#C2B9A5",
+   "#9A8367",
+   "#514431",
+   "#796B55",
+   "#A89F8C",
+   "#655944"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "褐色连珠圆纹肩颈饰 · 馆藏取色",
+  "colors": [
+   "#B6763F",
+   "#C0AE9D",
+   "#824A24",
+   "#491707",
+   "#A66427",
+   "#6A3417"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#B49F7E",
+   "#D6D5D2",
+   "#918062",
+   "#C5B195",
+   "#7B6C4E",
+   "#A68D6F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "红白菱格花形床饰 · 馆藏取色",
+  "colors": [
+   "#B4B4A9",
+   "#63271F",
+   "#937062",
+   "#8E4A40",
+   "#A68F7D",
+   "#B7A690"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "披肩 · 馆藏取色",
+  "colors": [
+   "#57453D",
+   "#8A7D74",
+   "#715E56",
+   "#B1A79C",
+   "#3A2822",
+   "#605C59"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "绿地葡萄卷枝织锦 · 馆藏取色",
+  "colors": [
+   "#AB915A",
+   "#887C4C",
+   "#345225",
+   "#C9AF74",
+   "#625D33",
+   "#77673C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "狮纹 · 馆藏取色",
+  "colors": [
+   "#892434",
+   "#955B53",
+   "#CCB49C",
+   "#5B5D41",
+   "#9A8768",
+   "#7A6F58"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "地毯 · 织物 · 馆藏取色",
   "colors": [
    "#A16030",
@@ -878,6 +4478,18 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "红绿枝叶刺绣床饰 · 馆藏取色",
+  "colors": [
+   "#C5C4C0",
+   "#9D5862",
+   "#BDAB9A",
+   "#948D82",
+   "#6C6963",
+   "#B6B6B3"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "马纹 · 馆藏取色",
   "colors": [
    "#9F876A",
@@ -886,6 +4498,66 @@ export const worldPalettes = [
    "#5D4539",
    "#BDAA89",
    "#491F21"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "狮纹 · 团形纹 · 织物 · 馆藏取色",
+  "colors": [
+   "#F7F6EE",
+   "#41252F",
+   "#5D4449",
+   "#A49B98",
+   "#6C605F",
+   "#4B373C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "浅金大花叶织物 · 馆藏取色",
+  "colors": [
+   "#BFC5BD",
+   "#AB997A",
+   "#897B63",
+   "#C6B695",
+   "#685D4D",
+   "#9B8B6E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "深浅相间大花叶织物 · 馆藏取色",
+  "colors": [
+   "#C7B8A1",
+   "#928268",
+   "#AD9E86",
+   "#5D4E3A",
+   "#D6D6CF",
+   "#7C694E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花卉 · 织物 · 馆藏取色",
+  "colors": [
+   "#C9BDA9",
+   "#A5907C",
+   "#B5A793",
+   "#DCCFBC",
+   "#BEB4A1",
+   "#B59A88"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织锦 · 馆藏取色",
+  "colors": [
+   "#735E52",
+   "#DDD5CA",
+   "#8E766A",
+   "#514138",
+   "#AD9B8F",
+   "#644D41"
   ],
   "source": "Open image digital extraction"
  },
@@ -902,6 +4574,90 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#AB956B",
+   "#ADAEAB",
+   "#7E7662",
+   "#474136",
+   "#AAA18B",
+   "#6D614B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "浅地人物故事衣片 · 馆藏取色",
+  "colors": [
+   "#9F9C9B",
+   "#C8C9C7",
+   "#7C7071",
+   "#6B434E",
+   "#8C8789",
+   "#B6B4B1"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "刺绣 · 织物 · 馆藏取色",
+  "colors": [
+   "#77766B",
+   "#989584",
+   "#1C1C1B",
+   "#5E5A4A",
+   "#32312E",
+   "#48463C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "狮纹 · 团形纹 · 织物 · 馆藏取色",
+  "colors": [
+   "#B7A78D",
+   "#763125",
+   "#A48460",
+   "#8D583D",
+   "#453F2F",
+   "#796B4E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#9C9A8A",
+   "#CCCBC8",
+   "#797768",
+   "#5E5C4D",
+   "#AFAEA0",
+   "#898777"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "几何纹 · 丝绒 · 馆藏取色",
+  "colors": [
+   "#847755",
+   "#A0A378",
+   "#6A4135",
+   "#925049",
+   "#566940",
+   "#859664"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "动物 · 馆藏取色",
+  "colors": [
+   "#B6B6AF",
+   "#816F53",
+   "#655339",
+   "#9D8A6D",
+   "#C9C9C2",
+   "#4F3D26"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "狮纹 · 团形纹 · 织物 · 馆藏取色",
   "colors": [
    "#8C5D3E",
@@ -910,6 +4666,54 @@ export const worldPalettes = [
    "#442F1F",
    "#F7F8F2",
    "#E5DBD1"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "动物 · 馆藏取色",
+  "colors": [
+   "#CCC9BF",
+   "#918F85",
+   "#B1B0A7",
+   "#79776E",
+   "#DCDACF",
+   "#BBBFB9"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#73572F",
+   "#4D381D",
+   "#FBF7EF",
+   "#917F62",
+   "#614827",
+   "#3A2C19"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "对称卷草人物绣片 · 馆藏取色",
+  "colors": [
+   "#BAA488",
+   "#927B61",
+   "#E8E9E4",
+   "#CEBDA8",
+   "#6B5545",
+   "#D5CEC3"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "人物 · 织物 · 馆藏取色",
+  "colors": [
+   "#D8CFC5",
+   "#A5A59E",
+   "#9B8D7B",
+   "#C1BCAE",
+   "#99776B",
+   "#B4B2A6"
   ],
   "source": "Open image digital extraction"
  },
@@ -926,6 +4730,54 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "浅地花束缎面织锦 · 馆藏取色",
+  "colors": [
+   "#AEAFA8",
+   "#978D75",
+   "#EAE0CC",
+   "#70664D",
+   "#ACA186",
+   "#CCC2AB"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花卉 · 丝绒 · 织物 · 馆藏取色",
+  "colors": [
+   "#AF8433",
+   "#7E5F38",
+   "#BEA468",
+   "#9A835C",
+   "#7C6B56",
+   "#CBB680"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#A6AAAD",
+   "#C6A880",
+   "#CACED1",
+   "#967E5E",
+   "#5D4D3C",
+   "#AF916A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "鸟纹 · 边饰 · 馆藏取色",
+  "colors": [
+   "#221C20",
+   "#CBC4B2",
+   "#837C71",
+   "#A9A392",
+   "#443E3B",
+   "#BAB2A1"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "鸟纹 · 动物 · 边饰 · 馆藏取色",
   "colors": [
    "#E0D3C3",
@@ -934,6 +4786,42 @@ export const worldPalettes = [
    "#8D8377",
    "#A89E91",
    "#312D2C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花卉 · 边饰 · 馆藏取色",
+  "colors": [
+   "#AEA598",
+   "#0C0C0E",
+   "#6B6257",
+   "#91877A",
+   "#423C35",
+   "#241F1D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "藤蔓 · 花卉 · 鸟纹 · 馆藏取色",
+  "colors": [
+   "#110D13",
+   "#898479",
+   "#666157",
+   "#433F39",
+   "#A09B90",
+   "#2A2725"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花卉 · 织物 · 馆藏取色",
+  "colors": [
+   "#ECD9C8",
+   "#CDBCA1",
+   "#B99F80",
+   "#978068",
+   "#CEC5C0",
+   "#B7AEA2"
   ],
   "source": "Open image digital extraction"
  },
@@ -950,6 +4838,66 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#A9885F",
+   "#D1B389",
+   "#F3EBE1",
+   "#BB9C73",
+   "#E3DAD0",
+   "#C7A97F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花卉 · 鸟纹 · 织物 · 馆藏取色",
+  "colors": [
+   "#0F0E14",
+   "#4D463D",
+   "#B8AFA0",
+   "#746C60",
+   "#9D9587",
+   "#61594E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰 · 披肩 · 织物 · 馆藏取色",
+  "colors": [
+   "#BF9E6E",
+   "#CDBAAC",
+   "#926852",
+   "#634A39",
+   "#8B4A3F",
+   "#A48A6B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "披肩 · 馆藏取色",
+  "colors": [
+   "#7B5F55",
+   "#523E37",
+   "#807F7D",
+   "#5A5854",
+   "#746F6B",
+   "#674C43"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "黄地花卉方形靠垫 · 馆藏取色",
+  "colors": [
+   "#B99149",
+   "#949394",
+   "#927645",
+   "#5F5D45",
+   "#A9966C",
+   "#4B453D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "边饰 · 披肩 · 织物 · 馆藏取色",
   "colors": [
    "#9A8C7F",
@@ -962,6 +4910,30 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "蓝地弯茎花叶机织纹 · 馆藏取色",
+  "colors": [
+   "#0A1111",
+   "#10294E",
+   "#57667C",
+   "#3B4B63",
+   "#7D879A",
+   "#293C57"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "地毯 · 馆藏取色",
+  "colors": [
+   "#7A594A",
+   "#3D1A14",
+   "#613A32",
+   "#EEF0ED",
+   "#927A6C",
+   "#DFDCD9"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "花卉 · 几何纹 · 织物 · 馆藏取色",
   "colors": [
    "#0C0C0F",
@@ -970,6 +4942,18 @@ export const worldPalettes = [
    "#B1A490",
    "#655B4E",
    "#2E2A26"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花草藤蔓 · 馆藏取色",
+  "colors": [
+   "#0F0F14",
+   "#423F39",
+   "#C0BDB6",
+   "#938F89",
+   "#6B6761",
+   "#ABA8A1"
   ],
   "source": "Open image digital extraction"
  },
@@ -994,6 +4978,102 @@ export const worldPalettes = [
    "#D7B9A3",
    "#9F7166",
    "#F3DFC7"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "扇形花边白绣手帕 · 馆藏取色",
+  "colors": [
+   "#2B2B2B",
+   "#B2A692",
+   "#948875",
+   "#CABFAB",
+   "#796F60",
+   "#A29784"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "四角花叶白绣手帕 · 馆藏取色",
+  "colors": [
+   "#1F1D1D",
+   "#AFAAA3",
+   "#CEC8BD",
+   "#83807B",
+   "#494845",
+   "#999894"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "圆形中心花叶白绣手帕 · 馆藏取色",
+  "colors": [
+   "#D4CABA",
+   "#201E1E",
+   "#B8AE9F",
+   "#85817A",
+   "#504C47",
+   "#9B9790"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "刺绣 · 馆藏取色",
+  "colors": [
+   "#9B9B92",
+   "#1E1E1D",
+   "#73736C",
+   "#46453E",
+   "#5E5D55",
+   "#868680"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花卉 · 人物 · 馆藏取色",
+  "colors": [
+   "#BCB09B",
+   "#131217",
+   "#635B4F",
+   "#9C907C",
+   "#CFC3AE",
+   "#867C6C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花卉 · 龙纹 · 动物 · 馆藏取色",
+  "colors": [
+   "#CDC0AC",
+   "#101014",
+   "#857764",
+   "#AB9D88",
+   "#52493F",
+   "#BFB29E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#3F2C25",
+   "#958464",
+   "#77654B",
+   "#5D503C",
+   "#867D64",
+   "#7D725A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "淡紫地铃兰散点织物 · 馆藏取色",
+  "colors": [
+   "#E7DFD6",
+   "#BEB4C6",
+   "#9485A4",
+   "#A9A0AE",
+   "#847399",
+   "#F4ECE3"
   ],
   "source": "Open image digital extraction"
  },
@@ -1034,6 +5114,102 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "人物庭园卷叶印花布 · 馆藏取色",
+  "colors": [
+   "#E5D8C8",
+   "#9E8B7F",
+   "#C3B2A4",
+   "#746057",
+   "#F3EEE4",
+   "#AD9D8E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "孔雀 · 织物 · 馆藏取色",
+  "colors": [
+   "#9D9D9D",
+   "#6F4A32",
+   "#4D2E1B",
+   "#89705D",
+   "#95887D",
+   "#7B5A43"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "蓝地四瓣形团纹桌罩 · 馆藏取色",
+  "colors": [
+   "#BABCBB",
+   "#A08158",
+   "#223C52",
+   "#5F5C55",
+   "#8A6B4A",
+   "#404A51"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "橙地团纹桌旗 · 馆藏取色",
+  "colors": [
+   "#A3734A",
+   "#AAA9A9",
+   "#91542A",
+   "#BA642A",
+   "#94643E",
+   "#B0541B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "暖色横列花纹丝织物 · 馆藏取色",
+  "colors": [
+   "#97653C",
+   "#A6A4A4",
+   "#6B4F33",
+   "#9B8B7B",
+   "#967451",
+   "#7D5E3C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "动物 · 人物 · 馆藏取色",
+  "colors": [
+   "#74777B",
+   "#9E967D",
+   "#5A594C",
+   "#8E8167",
+   "#77705F",
+   "#AFA68C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "莲花 · 花卉 · 狮纹 · 馆藏取色",
+  "colors": [
+   "#BEB4AA",
+   "#9B8C72",
+   "#7C7160",
+   "#5F554E",
+   "#3E3D3F",
+   "#B0A18D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "团形纹 · 馆藏取色",
+  "colors": [
+   "#D1BCA3",
+   "#6D3E31",
+   "#926551",
+   "#531915",
+   "#6E5F4A",
+   "#9E7C64"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "蓝地尖拱卷枝花纹锦 · 馆藏取色",
   "colors": [
    "#6B583F",
@@ -1042,6 +5218,54 @@ export const worldPalettes = [
    "#484132",
    "#887A5B",
    "#BDB59B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "动物 · 人物 · 边饰 · 馆藏取色",
+  "colors": [
+   "#C3BCAF",
+   "#3D372C",
+   "#111113",
+   "#70695D",
+   "#A0998C",
+   "#554F44"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#928771",
+   "#BABDB6",
+   "#AFA690",
+   "#68777E",
+   "#4C5457",
+   "#58676F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#BEA37B",
+   "#CEC7B8",
+   "#9C8158",
+   "#CFB999",
+   "#826F4B",
+   "#AD936B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "孔雀 · 织物 · 馆藏取色",
+  "colors": [
+   "#B6AA8D",
+   "#71542C",
+   "#8C7249",
+   "#5C4018",
+   "#A49373",
+   "#806238"
   ],
   "source": "Open image digital extraction"
  },
@@ -1070,6 +5294,78 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "浅地花瓶小花印花布 · 馆藏取色",
+  "colors": [
+   "#C9BBA1",
+   "#A49680",
+   "#837562",
+   "#744E46",
+   "#9D7666",
+   "#BEA990"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "浅地飞鸟花环织锦 · 馆藏取色",
+  "colors": [
+   "#EEEDE6",
+   "#ADACA7",
+   "#5D605E",
+   "#888985",
+   "#C1C0BB",
+   "#E0DED9"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花卉 · 鸟纹 · 馆藏取色",
+  "colors": [
+   "#C3B292",
+   "#C6C6BD",
+   "#9F7260",
+   "#A99A80",
+   "#91836E",
+   "#A3836D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "黑地金线对称花束刺绣 · 馆藏取色",
+  "colors": [
+   "#B0AFA5",
+   "#1B200F",
+   "#7D7057",
+   "#393926",
+   "#A79B80",
+   "#625C48"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "黑地散花团纹披肩 · 馆藏取色",
+  "colors": [
+   "#7A5F41",
+   "#15151B",
+   "#514135",
+   "#B3A89B",
+   "#897455",
+   "#2F2623"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "满地枝叶花卉披肩 · 馆藏取色",
+  "colors": [
+   "#B2B3B3",
+   "#69655E",
+   "#979287",
+   "#3B3734",
+   "#827E75",
+   "#CECABD"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "红白菱格披巾 · 馆藏取色",
   "colors": [
    "#BD7F31",
@@ -1094,6 +5390,18 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#BBAD91",
+   "#C3C4BA",
+   "#9D9179",
+   "#766350",
+   "#673634",
+   "#847C65"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "披肩 · 馆藏取色",
   "colors": [
    "#6B3931",
@@ -1102,6 +5410,18 @@ export const worldPalettes = [
    "#E9DFD3",
    "#CEC1B1",
    "#9E7F6F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "红地折枝花叶锦 · 馆藏取色",
+  "colors": [
+   "#EAA873",
+   "#D55130",
+   "#B8BBBD",
+   "#E1794F",
+   "#D69262",
+   "#D7BDA0"
   ],
   "source": "Open image digital extraction"
  },
@@ -1130,6 +5450,78 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "曼荼罗 · 织物 · 馆藏取色",
+  "colors": [
+   "#9F7F4B",
+   "#806436",
+   "#B4B6B6",
+   "#3E3C2C",
+   "#B39565",
+   "#595439"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#ABAB90",
+   "#717766",
+   "#4A5244",
+   "#91927C",
+   "#636757",
+   "#3B4032"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "人物环形装饰纹 · 馆藏取色",
+  "colors": [
+   "#F4F2EE",
+   "#9F7252",
+   "#6B3936",
+   "#BD986F",
+   "#392620",
+   "#756043"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "红褐菱格几何挂毯 · 馆藏取色",
+  "colors": [
+   "#949396",
+   "#4D2B2B",
+   "#897663",
+   "#6C473F",
+   "#B9AF9B",
+   "#A28C73"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#675740",
+   "#948368",
+   "#B09E82",
+   "#272A30",
+   "#806A4C",
+   "#525A5F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#0A0708",
+   "#908A82",
+   "#767069",
+   "#605B54",
+   "#201D1A",
+   "#837F78"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "蔷薇 · 丝绒 · 馆藏取色",
   "colors": [
    "#E9E8E4",
@@ -1142,6 +5534,150 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "蔷薇 · 织物 · 馆藏取色",
+  "colors": [
+   "#77623F",
+   "#A1A399",
+   "#98825B",
+   "#995D3F",
+   "#98937E",
+   "#8B704A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "狮纹 · 织物 · 馆藏取色",
+  "colors": [
+   "#C3B493",
+   "#71625A",
+   "#63272B",
+   "#AD9376",
+   "#624640",
+   "#917661"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#C8C0BE",
+   "#96818F",
+   "#AEA3A6",
+   "#796674",
+   "#B9B5B8",
+   "#8C7585"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "凤鸟 · 馆藏取色",
+  "colors": [
+   "#C9B7A3",
+   "#473C34",
+   "#9D8E7E",
+   "#655A4F",
+   "#241E20",
+   "#574C41"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#B1B2AB",
+   "#8B7555",
+   "#AB9675",
+   "#6B573A",
+   "#9A8463",
+   "#7E6746"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "团形纹 · 织物 · 馆藏取色",
+  "colors": [
+   "#7C7464",
+   "#5A4F43",
+   "#3F352E",
+   "#6B5F52",
+   "#4C4439",
+   "#837A6A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "新艺术风格对称花叶丝织物 · 馆藏取色",
+  "colors": [
+   "#B1AA99",
+   "#99907C",
+   "#7F7763",
+   "#21201D",
+   "#423E36",
+   "#A49C89"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "几何交织圆形纹饰 · 馆藏取色",
+  "colors": [
+   "#C5A588",
+   "#382327",
+   "#563F3C",
+   "#7B6050",
+   "#AB8C6C",
+   "#B89A7B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花卉 · 狮纹 · 团形纹 · 馆藏取色",
+  "colors": [
+   "#B3B4AD",
+   "#A88869",
+   "#9E1435",
+   "#A2525A",
+   "#906F56",
+   "#845245"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "几何与团花 · 馆藏取色",
+  "colors": [
+   "#C5BDAC",
+   "#C9886D",
+   "#B75E50",
+   "#E0A789",
+   "#D19A7B",
+   "#B6755B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#CEC1AF",
+   "#817055",
+   "#53432C",
+   "#B6A891",
+   "#655A43",
+   "#978669"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "蓝地团形花叶织物 · 馆藏取色",
+  "colors": [
+   "#484E4E",
+   "#6E6D66",
+   "#BCBCBA",
+   "#283137",
+   "#87857D",
+   "#605D55"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "龙纹 · 织物 · 馆藏取色",
   "colors": [
    "#D1CBAD",
@@ -1150,6 +5686,54 @@ export const worldPalettes = [
    "#ECE4CB",
    "#BFB18D",
    "#583E21"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花卉 · 鸟纹 · 边饰 · 馆藏取色",
+  "colors": [
+   "#D3CCC3",
+   "#875552",
+   "#B8A89E",
+   "#513A39",
+   "#9A7166",
+   "#7A3B40"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花卉 · 鸟纹 · 边饰 · 馆藏取色",
+  "colors": [
+   "#C8C5BD",
+   "#865351",
+   "#9B8A7F",
+   "#513937",
+   "#996F64",
+   "#5E524E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花卉 · 鸟纹 · 边饰 · 馆藏取色",
+  "colors": [
+   "#D3CCC4",
+   "#996E63",
+   "#7B3B40",
+   "#B29F94",
+   "#513939",
+   "#BFBBB0"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花卉 · 鸟纹 · 边饰 · 馆藏取色",
+  "colors": [
+   "#D2CCC5",
+   "#865452",
+   "#B5A599",
+   "#523939",
+   "#9A7165",
+   "#5E524E"
   ],
   "source": "Open image digital extraction"
  },
@@ -1190,6 +5774,30 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "菱格动物与人像衣片 · 馆藏取色",
+  "colors": [
+   "#603232",
+   "#7E614C",
+   "#A2886C",
+   "#DAD5C2",
+   "#BDA68C",
+   "#64503E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "蔷薇 · 织物 · 馆藏取色",
+  "colors": [
+   "#8B7051",
+   "#B69A73",
+   "#D2B48B",
+   "#828282",
+   "#5A514B",
+   "#6A6764"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "树木 · 馆藏取色",
   "colors": [
    "#766537",
@@ -1198,6 +5806,30 @@ export const worldPalettes = [
    "#B6A384",
    "#D4C3AA",
    "#554B29"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "菱格联珠花卉织物 · 馆藏取色",
+  "colors": [
+   "#9B784A",
+   "#878584",
+   "#675C42",
+   "#846C45",
+   "#979591",
+   "#564C3B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "红地散点纹衣片 · 馆藏取色",
+  "colors": [
+   "#ABADAC",
+   "#955634",
+   "#A3281B",
+   "#A5714F",
+   "#AC998F",
+   "#904029"
   ],
   "source": "Open image digital extraction"
  },
@@ -1214,6 +5846,330 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "蓝色花卉海景织物 · 馆藏取色",
+  "colors": [
+   "#3B5969",
+   "#88856C",
+   "#ABA991",
+   "#283E4D",
+   "#BFC3C0",
+   "#597076"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "鸡鸟与花叶织物 · 馆藏取色",
+  "colors": [
+   "#959595",
+   "#977A54",
+   "#625C3C",
+   "#3F4527",
+   "#7A6C4A",
+   "#553B24"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#8C7657",
+   "#6C5B3F",
+   "#AFB1AB",
+   "#9C9079",
+   "#52422B",
+   "#938264"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#BDB19C",
+   "#333C3F",
+   "#834E4A",
+   "#A18665",
+   "#574E43",
+   "#746A58"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "蔷薇 · 团形纹 · 馆藏取色",
+  "colors": [
+   "#563221",
+   "#9A9A97",
+   "#66553D",
+   "#878480",
+   "#63442C",
+   "#4B4426"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "鱼形彩色织物残片 · 馆藏取色",
+  "colors": [
+   "#A9957C",
+   "#8C6A45",
+   "#683C2F",
+   "#2C2D2A",
+   "#484434",
+   "#93806A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#7D653A",
+   "#5C5C5C",
+   "#868381",
+   "#4E3F28",
+   "#C1A875",
+   "#947944"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#2F3336",
+   "#875B3B",
+   "#A27E55",
+   "#5E4E36",
+   "#9B714D",
+   "#8D6B47"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "藤蔓 · 鸟纹 · 刺绣 · 馆藏取色",
+  "colors": [
+   "#C1A280",
+   "#9B7553",
+   "#7E5839",
+   "#BEBFBA",
+   "#B58F69",
+   "#BE9972"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "蓝地花叶团纹残片 · 馆藏取色",
+  "colors": [
+   "#7B7256",
+   "#555A53",
+   "#2E3D3F",
+   "#6A6D68",
+   "#424C46",
+   "#202C30"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "坐姿人物圆形纹饰 · 馆藏取色",
+  "colors": [
+   "#857969",
+   "#52524C",
+   "#A19786",
+   "#928878",
+   "#6E685C",
+   "#8C8070"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#DCCCB9",
+   "#A7937E",
+   "#C3B29F",
+   "#89755F",
+   "#97846E",
+   "#E6D6C3"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#665E28",
+   "#8D403E",
+   "#B3AEB2",
+   "#988979",
+   "#662E1F",
+   "#7F2E2C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "狮纹 · 动物 · 团形纹 · 馆藏取色",
+  "colors": [
+   "#D2C0A2",
+   "#D7D5D3",
+   "#B9A686",
+   "#C8B798",
+   "#D9CAAF",
+   "#E2E1DF"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#A2A3A7",
+   "#A38167",
+   "#733E2B",
+   "#885F48",
+   "#AA9687",
+   "#966F57"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "鸟纹 · 馆藏取色",
+  "colors": [
+   "#BDAA8F",
+   "#823435",
+   "#A56E50",
+   "#58372B",
+   "#83573F",
+   "#6C2827"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "团形纹 · 织物 · 馆藏取色",
+  "colors": [
+   "#8C715B",
+   "#735141",
+   "#B5A996",
+   "#3B3838",
+   "#515143",
+   "#8B5A49"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "狮纹 · 动物 · 团形纹 · 馆藏取色",
+  "colors": [
+   "#AB9370",
+   "#8F5239",
+   "#66472E",
+   "#A16C51",
+   "#C1A382",
+   "#833C2A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "团形纹 · 馆藏取色",
+  "colors": [
+   "#88412E",
+   "#B9A482",
+   "#AC754F",
+   "#4B4831",
+   "#965B3C",
+   "#B48E64"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花卉 · 织物 · 馆藏取色",
+  "colors": [
+   "#CDBDA9",
+   "#84623E",
+   "#A17F60",
+   "#B79679",
+   "#946F4F",
+   "#BDAE97"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "树木 · 团形纹 · 馆藏取色",
+  "colors": [
+   "#705F47",
+   "#C9BBAB",
+   "#A49279",
+   "#503F2B",
+   "#8D7A61",
+   "#624E38"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "树木 · 团形纹 · 馆藏取色",
+  "colors": [
+   "#CBC5B5",
+   "#6F5744",
+   "#A07C5C",
+   "#45352A",
+   "#A59079",
+   "#816852"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "团形纹 · 馆藏取色",
+  "colors": [
+   "#3A312C",
+   "#A18D66",
+   "#6A5A42",
+   "#887657",
+   "#524738",
+   "#B4A174"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "团形纹 · 织物 · 馆藏取色",
+  "colors": [
+   "#A58F79",
+   "#D0C2A7",
+   "#7E6553",
+   "#5F4136",
+   "#BDA891",
+   "#947B67"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "团形纹 · 馆藏取色",
+  "colors": [
+   "#E7E1CC",
+   "#A48A78",
+   "#896C5C",
+   "#673C36",
+   "#C6AB99",
+   "#715647"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "人物 · 团形纹 · 馆藏取色",
+  "colors": [
+   "#4A3833",
+   "#B3ACA0",
+   "#766B61",
+   "#978E82",
+   "#61554D",
+   "#2F2A28"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "动物 · 团形纹 · 边饰 · 馆藏取色",
+  "colors": [
+   "#B1B2AD",
+   "#7D5638",
+   "#9C7752",
+   "#A58C6C",
+   "#69492F",
+   "#AEA595"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "鱼纹 · 人物 · 馆藏取色",
   "colors": [
    "#E3E3E3",
@@ -1226,6 +6182,42 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "刺绣 · 馆藏取色",
+  "colors": [
+   "#613C44",
+   "#323332",
+   "#95826E",
+   "#7A6355",
+   "#B8AA95",
+   "#1F1919"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "龙纹 · 孔雀 · 馆藏取色",
+  "colors": [
+   "#A28668",
+   "#746446",
+   "#A49A91",
+   "#9A6E54",
+   "#534B3C",
+   "#7E755D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "人物故事 · 馆藏取色",
+  "colors": [
+   "#593522",
+   "#A79474",
+   "#886845",
+   "#6A4F35",
+   "#977A56",
+   "#58412E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "彩色对称花束织锦 · 馆藏取色",
   "colors": [
    "#C7C5BA",
@@ -1234,6 +6226,54 @@ export const worldPalettes = [
    "#7B6D4D",
    "#CDAF91",
    "#584F38"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "彩绣边饰组合 · 馆藏取色",
+  "colors": [
+   "#71695E",
+   "#705338",
+   "#A58B64",
+   "#463733",
+   "#8B6A45",
+   "#4E5A55"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "佛教造像 · 人物 · 馆藏取色",
+  "colors": [
+   "#706243",
+   "#9C6249",
+   "#48412B",
+   "#B29472",
+   "#9E7F5C",
+   "#282B24"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "枝叶飞鸟尖角边饰裙布 · 馆藏取色",
+  "colors": [
+   "#5A5C5E",
+   "#B9A485",
+   "#99836E",
+   "#322424",
+   "#775C4D",
+   "#474647"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "浅地花鸟枝蔓裙布 · 馆藏取色",
+  "colors": [
+   "#616063",
+   "#BCB69E",
+   "#918C7C",
+   "#4D4B49",
+   "#A9A18E",
+   "#747065"
   ],
   "source": "Open image digital extraction"
  },
@@ -1262,6 +6302,18 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "花环交织锦段 · 馆藏取色",
+  "colors": [
+   "#A58C6B",
+   "#949494",
+   "#846B4F",
+   "#635239",
+   "#C0B19C",
+   "#997756"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "刺绣 · 馆藏取色",
   "colors": [
    "#D0B78E",
@@ -1274,6 +6326,198 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "粉地山水建筑锦段 · 馆藏取色",
+  "colors": [
+   "#AD6D4C",
+   "#C1926F",
+   "#C2AC97",
+   "#837A75",
+   "#674D3B",
+   "#8A6D56"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "流水飞鸟锦段 · 馆藏取色",
+  "colors": [
+   "#AB9177",
+   "#584F3E",
+   "#836B55",
+   "#C5B39C",
+   "#E1CFBA",
+   "#8B837C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "蓝地折枝花锦段 · 馆藏取色",
+  "colors": [
+   "#444B4D",
+   "#75634C",
+   "#AFB0B0",
+   "#7C776F",
+   "#615444",
+   "#585952"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "褐地散点花锦段 · 馆藏取色",
+  "colors": [
+   "#765A3A",
+   "#563C22",
+   "#9A9999",
+   "#644C2F",
+   "#816746",
+   "#6E5030"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花瓶折枝花刺绣腰带 · 馆藏取色",
+  "colors": [
+   "#CCC0AA",
+   "#998A76",
+   "#B0A590",
+   "#6D584E",
+   "#653030",
+   "#787162"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "树木 · 动物 · 织物 · 馆藏取色",
+  "colors": [
+   "#A69B88",
+   "#111116",
+   "#E3D8C4",
+   "#C0B4A0",
+   "#4C4842",
+   "#CFC4B0"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "浅地扇形花卉毛巾边饰 · 馆藏取色",
+  "colors": [
+   "#CCC0A6",
+   "#A49984",
+   "#866C5C",
+   "#B3B4AE",
+   "#8F7F6B",
+   "#BFC1BA"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "刺绣 · 馆藏取色",
+  "colors": [
+   "#C3C1BB",
+   "#987667",
+   "#AC9F88",
+   "#DBD5C8",
+   "#925C56",
+   "#C7AD8A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "浅地弧形花叶毛巾边饰 · 馆藏取色",
+  "colors": [
+   "#BFBFB9",
+   "#918571",
+   "#A8A08D",
+   "#DBD2BE",
+   "#B8B3A5",
+   "#CDC1AB"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "浅地花树成列刺绣 · 馆藏取色",
+  "colors": [
+   "#C5CBC4",
+   "#C19A80",
+   "#A57D64",
+   "#717353",
+   "#C7BCA5",
+   "#E2DCC9"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "郁金香大花织物残片 · 馆藏取色",
+  "colors": [
+   "#877257",
+   "#EAE4D9",
+   "#4A4E44",
+   "#949685",
+   "#733D3A",
+   "#685A48"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#D2B694",
+   "#3B3E3D",
+   "#967857",
+   "#6B563F",
+   "#B0987B",
+   "#292A29"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "骑马人物圆纹残片 · 馆藏取色",
+  "colors": [
+   "#AE9C83",
+   "#642727",
+   "#7B573C",
+   "#1C1E1C",
+   "#9C805E",
+   "#3E2F22"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "团形纹 · 馆藏取色",
+  "colors": [
+   "#AC977F",
+   "#5C3F2A",
+   "#7D6046",
+   "#744B3C",
+   "#462C1D",
+   "#64533C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "紫地金色连续花纹织物 · 馆藏取色",
+  "colors": [
+   "#937471",
+   "#D7D8D6",
+   "#6F4957",
+   "#52204A",
+   "#AD9BA0",
+   "#7D5964"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "文字条带与团纹枕套 · 馆藏取色",
+  "colors": [
+   "#444E41",
+   "#91785C",
+   "#C4B594",
+   "#745947",
+   "#A69980",
+   "#633F35"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "人物故事 · 馆藏取色",
   "colors": [
    "#8B5233",
@@ -1282,6 +6526,150 @@ export const worldPalettes = [
    "#DBD4CA",
    "#3A352E",
    "#A89377"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "曼荼罗 · 馆藏取色",
+  "colors": [
+   "#A98572",
+   "#8C5646",
+   "#46433D",
+   "#DEC9B8",
+   "#857061",
+   "#675346"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰 · 馆藏取色",
+  "colors": [
+   "#BDA985",
+   "#8C5949",
+   "#A37B62",
+   "#362F36",
+   "#624D46",
+   "#7D3833"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "中心团花人物绣被 · 馆藏取色",
+  "colors": [
+   "#A28672",
+   "#CCB3A0",
+   "#7A6059",
+   "#B2A290",
+   "#DBCDBA",
+   "#84786F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#AEA397",
+   "#86463D",
+   "#A27968",
+   "#722A21",
+   "#323426",
+   "#62503E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "鸟纹 · 馆藏取色",
+  "colors": [
+   "#A2A3A4",
+   "#E3D2BD",
+   "#917D67",
+   "#C3A989",
+   "#50493F",
+   "#CFC0A8"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花鸟博古长条挂幅 · 馆藏取色",
+  "colors": [
+   "#9D784F",
+   "#A29477",
+   "#C8B696",
+   "#635D4A",
+   "#293B48",
+   "#AEAFAE"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "地毯 · 馆藏取色",
+  "colors": [
+   "#86684A",
+   "#4E3B2B",
+   "#E1E0DE",
+   "#A48D7C",
+   "#6F4E39",
+   "#3F2C1F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "虎丘十二景册面装饰 · 馆藏取色",
+  "colors": [
+   "#79676E",
+   "#B29E86",
+   "#51484A",
+   "#927B6A",
+   "#715950",
+   "#A08C79"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "地毯 · 织物 · 馆藏取色",
+  "colors": [
+   "#C5C3B9",
+   "#AAA494",
+   "#666964",
+   "#8D8677",
+   "#4A4B45",
+   "#545A59"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "光背人物接引绣像 · 馆藏取色",
+  "colors": [
+   "#846540",
+   "#614B30",
+   "#292726",
+   "#473828",
+   "#6D5436",
+   "#8F6F48"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "蓝地花叶袈裟 · 馆藏取色",
+  "colors": [
+   "#BFBFBB",
+   "#6F6B64",
+   "#8D867A",
+   "#4C5353",
+   "#2B3135",
+   "#A39D93"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#876D62",
+   "#342B26",
+   "#615348",
+   "#9A8474",
+   "#483D36",
+   "#93756A"
   ],
   "source": "Open image digital extraction"
  },
@@ -1334,6 +6722,30 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "团形纹 · 馆藏取色",
+  "colors": [
+   "#69301F",
+   "#A4A6A6",
+   "#815B4D",
+   "#938C8A",
+   "#6E4532",
+   "#979899"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "石榴 · 丝绒 · 馆藏取色",
+  "colors": [
+   "#957C66",
+   "#BAA089",
+   "#C3C3B7",
+   "#51262D",
+   "#735049",
+   "#DBDBCE"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "人物头像几何角饰 · 馆藏取色",
   "colors": [
    "#C1B198",
@@ -1342,6 +6754,114 @@ export const worldPalettes = [
    "#B08C69",
    "#605546",
    "#403531"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "团形纹 · 织物 · 馆藏取色",
+  "colors": [
+   "#AA9883",
+   "#837260",
+   "#EEE6DD",
+   "#635244",
+   "#A4816D",
+   "#DACFC4"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#A7917D",
+   "#947857",
+   "#6F593C",
+   "#886D44",
+   "#A0835D",
+   "#776648"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "龙纹 · 云纹 · 织物 · 馆藏取色",
+  "colors": [
+   "#585654",
+   "#AC884F",
+   "#8C6937",
+   "#57411F",
+   "#C59F62",
+   "#755C33"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "袍服 · 织物 · 馆藏取色",
+  "colors": [
+   "#8B8E8E",
+   "#6C7779",
+   "#585852",
+   "#626867",
+   "#798182",
+   "#979B9A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "藤蔓 · 鸟纹 · 织物 · 馆藏取色",
+  "colors": [
+   "#A9815C",
+   "#BEBFB8",
+   "#846644",
+   "#62462F",
+   "#B2AC9C",
+   "#937652"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "几何与团花 · 馆藏取色",
+  "colors": [
+   "#AF9E80",
+   "#4F4026",
+   "#161E20",
+   "#6E5D3E",
+   "#614E2E",
+   "#302B1F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "红地连环花卉机织样 · 馆藏取色",
+  "colors": [
+   "#D4AC8D",
+   "#B07968",
+   "#B4B4B8",
+   "#99574D",
+   "#C89180",
+   "#BCA99D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "书法页花卉装饰边框 · 馆藏取色",
+  "colors": [
+   "#CEB581",
+   "#BDBEBA",
+   "#AA8C69",
+   "#AEA38A",
+   "#967157",
+   "#B69B72"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "圆框人物群像绣片 · 馆藏取色",
+  "colors": [
+   "#65615E",
+   "#94866C",
+   "#3E3A33",
+   "#7E7159",
+   "#605545",
+   "#8B7C63"
   ],
   "source": "Open image digital extraction"
  },
@@ -1358,6 +6878,30 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "蓝地人物鸟兽列纹衣布 · 馆藏取色",
+  "colors": [
+   "#A76C5D",
+   "#B5B7B8",
+   "#726157",
+   "#23272E",
+   "#4C4442",
+   "#A18678"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "人物群像与花叶唐卡 · 馆藏取色",
+  "colors": [
+   "#784F41",
+   "#A86E50",
+   "#BE975E",
+   "#453E38",
+   "#DAB468",
+   "#876A51"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "马纹 · 馆藏取色",
   "colors": [
    "#E0DBCF",
@@ -1366,6 +6910,246 @@ export const worldPalettes = [
    "#8E7157",
    "#A7937C",
    "#312B22"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "鸟纹 · 团形纹 · 织物 · 馆藏取色",
+  "colors": [
+   "#C6C7BD",
+   "#603722",
+   "#7A5737",
+   "#212122",
+   "#A2967B",
+   "#5A5136"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "佛教造像 · 馆藏取色",
+  "colors": [
+   "#ECE3C9",
+   "#5D3F31",
+   "#7F6245",
+   "#BEAF92",
+   "#422F27",
+   "#69543D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "鸟纹 · 馆藏取色",
+  "colors": [
+   "#896452",
+   "#C8BAA7",
+   "#AB8C74",
+   "#5C483B",
+   "#BCA189",
+   "#9B765F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "团形纹 · 边饰 · 织物 · 馆藏取色",
+  "colors": [
+   "#A88360",
+   "#C6B59F",
+   "#514E43",
+   "#7A634B",
+   "#B79C81",
+   "#8F7458"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "树木 · 动物 · 馆藏取色",
+  "colors": [
+   "#B25B3A",
+   "#C98452",
+   "#DFDDD3",
+   "#DABC9D",
+   "#D49762",
+   "#CA6A4D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "鸟形织物方形残片 · 馆藏取色",
+  "colors": [
+   "#663019",
+   "#8E5B31",
+   "#F6F3EE",
+   "#37261A",
+   "#B4997D",
+   "#E5DFD4"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "鸟纹 · 织物 · 馆藏取色",
+  "colors": [
+   "#9D6A3C",
+   "#ADADB1",
+   "#793C20",
+   "#A9988A",
+   "#9B7B60",
+   "#8A512C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "鸟纹 · 团形纹 · 织物 · 馆藏取色",
+  "colors": [
+   "#D2B897",
+   "#AE825A",
+   "#8C5D37",
+   "#73371C",
+   "#C1A078",
+   "#9C6C46"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "圆形棕榈树纹贴饰 · 馆藏取色",
+  "colors": [
+   "#ACA498",
+   "#684C32",
+   "#19180F",
+   "#82654B",
+   "#3F2C1B",
+   "#533F2B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "树木 · 团形纹 · 馆藏取色",
+  "colors": [
+   "#C8BAA7",
+   "#84745C",
+   "#9F8D75",
+   "#6B5A43",
+   "#4E3C28",
+   "#B3A590"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "马纹 · 织物 · 馆藏取色",
+  "colors": [
+   "#B9AF9C",
+   "#6C4E4D",
+   "#8B776E",
+   "#A8948B",
+   "#7A625C",
+   "#5C3F3E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "鸟纹 · 团形纹 · 馆藏取色",
+  "colors": [
+   "#CFB494",
+   "#AE8A61",
+   "#865B34",
+   "#493B26",
+   "#987248",
+   "#BC986F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "鸟纹 · 馆藏取色",
+  "colors": [
+   "#7F6B50",
+   "#663731",
+   "#2E2218",
+   "#70533F",
+   "#92795B",
+   "#4F3428"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "鸟纹 · 馆藏取色",
+  "colors": [
+   "#A16F32",
+   "#775E3A",
+   "#463529",
+   "#201F21",
+   "#724426",
+   "#8C622D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "人物 · 馆藏取色",
+  "colors": [
+   "#816A4D",
+   "#392B20",
+   "#FAF7EC",
+   "#5E4730",
+   "#BCAE9B",
+   "#907C61"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "联珠动物圆纹条饰 · 馆藏取色",
+  "colors": [
+   "#6B4A30",
+   "#A1A2A4",
+   "#3C251B",
+   "#917C69",
+   "#826245",
+   "#563924"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "拱形人物故事挂幅 · 馆藏取色",
+  "colors": [
+   "#D8CEBC",
+   "#C7AF91",
+   "#726354",
+   "#AC8B72",
+   "#4C403A",
+   "#92735F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "方框内人物圆纹衣饰 · 馆藏取色",
+  "colors": [
+   "#9A6224",
+   "#D4CEC1",
+   "#673918",
+   "#3F1D0E",
+   "#B0A38E",
+   "#814C18"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "对狮与花树圆形纹饰 · 馆藏取色",
+  "colors": [
+   "#987C61",
+   "#572723",
+   "#6C4C36",
+   "#221F18",
+   "#AC8F75",
+   "#352D20"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "团形纹 · 织物 · 馆藏取色",
+  "colors": [
+   "#979797",
+   "#A58464",
+   "#8B6447",
+   "#644A32",
+   "#987556",
+   "#7C5E43"
   ],
   "source": "Open image digital extraction"
  },
@@ -1382,6 +7166,54 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#C7AD8B",
+   "#615433",
+   "#A57151",
+   "#AB9272",
+   "#353925",
+   "#99503A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "树木 · 狮纹 · 鸟纹 · 馆藏取色",
+  "colors": [
+   "#957454",
+   "#A5A7A7",
+   "#483521",
+   "#7B462D",
+   "#958F85",
+   "#9D563C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "纵向格纹裙布 · 馆藏取色",
+  "colors": [
+   "#B0B2B1",
+   "#5C432A",
+   "#97866E",
+   "#392416",
+   "#6F563E",
+   "#887760"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "树木 · 团形纹 · 馆藏取色",
+  "colors": [
+   "#5E4937",
+   "#9F9B8F",
+   "#2B2623",
+   "#766F65",
+   "#45372C",
+   "#AFAC9F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "黑红心叶形花纹饰 · 馆藏取色",
   "colors": [
    "#60221F",
@@ -1390,6 +7222,18 @@ export const worldPalettes = [
    "#9C7C59",
    "#85543D",
    "#B5AD9F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "双兽对称椭圆纹饰 · 馆藏取色",
+  "colors": [
+   "#BCB6A7",
+   "#63271E",
+   "#9A7041",
+   "#3C1B0F",
+   "#AC8E69",
+   "#784728"
   ],
   "source": "Open image digital extraction"
  },
@@ -1406,6 +7250,54 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "船形人物礼仪方巾 · 馆藏取色",
+  "colors": [
+   "#94755A",
+   "#571B1B",
+   "#6E4336",
+   "#9A999B",
+   "#865B4C",
+   "#463D33"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "中亚人物头像壁画残片 · 馆藏取色",
+  "colors": [
+   "#5B5442",
+   "#8A7861",
+   "#AF9072",
+   "#D8C9B2",
+   "#C1AE95",
+   "#A96F54"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "中亚菩萨头像壁画残片 · 馆藏取色",
+  "colors": [
+   "#615B47",
+   "#9D8267",
+   "#B4A28B",
+   "#596C8C",
+   "#7F8D99",
+   "#866C54"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "人物故事 · 馆藏取色",
+  "colors": [
+   "#624330",
+   "#957453",
+   "#BCB3A9",
+   "#3A3328",
+   "#7D5C42",
+   "#783B2A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "吉祥与礼仪 · 馆藏取色",
   "colors": [
    "#754E3B",
@@ -1414,6 +7306,30 @@ export const worldPalettes = [
    "#292E34",
    "#4A4D4A",
    "#74725D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#B4996C",
+   "#9D8051",
+   "#C4C3C0",
+   "#755C34",
+   "#C3B7A2",
+   "#8F7243"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "藤蔓 · 凤鸟 · 馆藏取色",
+  "colors": [
+   "#A1A179",
+   "#807155",
+   "#5F5339",
+   "#BBBA90",
+   "#6F6147",
+   "#4F432B"
   ],
   "source": "Open image digital extraction"
  },
@@ -1430,6 +7346,198 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "袍服 · 馆藏取色",
+  "colors": [
+   "#8E5933",
+   "#A07F5B",
+   "#E4E4E3",
+   "#A69784",
+   "#A46944",
+   "#8C724D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "树枝群鸟织锦挂幅 · 馆藏取色",
+  "colors": [
+   "#987247",
+   "#5E4F38",
+   "#786143",
+   "#54391C",
+   "#967E5C",
+   "#897151"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "龙纹 · 馆藏取色",
+  "colors": [
+   "#825035",
+   "#C4B69A",
+   "#4F3829",
+   "#95775D",
+   "#7F674C",
+   "#5E4F3C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "中心人物与环列小像唐卡 · 馆藏取色",
+  "colors": [
+   "#AD7B3F",
+   "#765240",
+   "#49453C",
+   "#99543E",
+   "#93734B",
+   "#36312F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "双护法人物绘画挂幅 · 馆藏取色",
+  "colors": [
+   "#68523B",
+   "#89775E",
+   "#473728",
+   "#7C6548",
+   "#564531",
+   "#918169"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "狮纹 · 馆藏取色",
+  "colors": [
+   "#E3BB6B",
+   "#C39A54",
+   "#F5E1BF",
+   "#AE8643",
+   "#D6AB5D",
+   "#BA9348"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "缠枝花卉刺绣边饰 · 馆藏取色",
+  "colors": [
+   "#7B413A",
+   "#412A2D",
+   "#B2B2B2",
+   "#84786C",
+   "#94908E",
+   "#4A4A40"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "鸟兽团纹金织物 · 馆藏取色",
+  "colors": [
+   "#6E583D",
+   "#CFC39D",
+   "#4D402E",
+   "#807053",
+   "#BEB18F",
+   "#614F37"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "天鹅狩猎纹织锦 · 馆藏取色",
+  "colors": [
+   "#837D4E",
+   "#67572E",
+   "#A3A8A6",
+   "#8C8B6B",
+   "#786C40",
+   "#5D4C25"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织锦 · 馆藏取色",
+  "colors": [
+   "#56373F",
+   "#E8D9C4",
+   "#BBA49A",
+   "#70524F",
+   "#5F433D",
+   "#684945"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "黄绿花鸟交织织物 · 馆藏取色",
+  "colors": [
+   "#867D73",
+   "#C4B174",
+   "#A39A67",
+   "#716E5A",
+   "#81825B",
+   "#BBA46B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "狮纹 · 馆藏取色",
+  "colors": [
+   "#967955",
+   "#BD986C",
+   "#634F34",
+   "#D5CDB4",
+   "#382D21",
+   "#826143"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织锦 · 馆藏取色",
+  "colors": [
+   "#E8D9C5",
+   "#904238",
+   "#A06E4D",
+   "#CFAC96",
+   "#945E41",
+   "#EEDFCA"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花卉 · 凤鸟 · 馆藏取色",
+  "colors": [
+   "#6E4B2F",
+   "#906245",
+   "#B7A98A",
+   "#52331A",
+   "#7C5337",
+   "#C1B294"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "褐色人物几何礼仪布 · 馆藏取色",
+  "colors": [
+   "#6A4E40",
+   "#836D59",
+   "#D4D5D0",
+   "#47362E",
+   "#B0A99A",
+   "#C7C2B6"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#837D7D",
+   "#755232",
+   "#96724D",
+   "#5F4830",
+   "#866340",
+   "#857363"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "边饰与织锦 · 馆藏取色",
   "colors": [
    "#A88052",
@@ -1442,6 +7550,30 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#BDB798",
+   "#875A32",
+   "#303C39",
+   "#947953",
+   "#5C5038",
+   "#AEA284"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "莲花 · 织物 · 馆藏取色",
+  "colors": [
+   "#F3F0E6",
+   "#88653A",
+   "#AC8E6B",
+   "#504B31",
+   "#BBAA8F",
+   "#9F7652"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "莲花 · 花卉 · 织物 · 馆藏取色",
   "colors": [
    "#F2EFE5",
@@ -1450,6 +7582,222 @@ export const worldPalettes = [
    "#856847",
    "#823A28",
    "#C3BAA6"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "牡丹 · 树木 · 凤鸟 · 馆藏取色",
+  "colors": [
+   "#38311C",
+   "#5E635C",
+   "#1A1A13",
+   "#4D4737",
+   "#4D554D",
+   "#463A25"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "牡丹 · 云纹 · 刺绣 · 馆藏取色",
+  "colors": [
+   "#0B1D30",
+   "#543C2B",
+   "#451916",
+   "#273931",
+   "#5D2A1D",
+   "#5F5833"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "几何纹 · 织物 · 馆藏取色",
+  "colors": [
+   "#74552D",
+   "#271F19",
+   "#95764D",
+   "#84663E",
+   "#A68860",
+   "#150D0A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#7C5225",
+   "#B1B1B2",
+   "#917247",
+   "#A29687",
+   "#8A6233",
+   "#6A4720"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "织物 · 馆藏取色",
+  "colors": [
+   "#6D5E3B",
+   "#9B8D79",
+   "#534322",
+   "#B0A08F",
+   "#7D6D4A",
+   "#63512D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "曼荼罗 · 馆藏取色",
+  "colors": [
+   "#A76A5C",
+   "#A84544",
+   "#4E4B46",
+   "#A78B7A",
+   "#725F55",
+   "#75766F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "莲花 · 狮纹 · 团形纹 · 馆藏取色",
+  "colors": [
+   "#7E5646",
+   "#BEBDB6",
+   "#5C3D30",
+   "#9E8D80",
+   "#A9ABA3",
+   "#8E6A59"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "凤鸟 · 织锦 · 馆藏取色",
+  "colors": [
+   "#30231C",
+   "#C19D79",
+   "#DFC4AB",
+   "#8E7761",
+   "#CDB495",
+   "#E6D4C1"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "凤鸟 · 云纹 · 织锦 · 馆藏取色",
+  "colors": [
+   "#EADBC6",
+   "#646757",
+   "#8D8D80",
+   "#77684F",
+   "#685B45",
+   "#6F6148"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "莲花 · 花卉 · 织锦 · 馆藏取色",
+  "colors": [
+   "#913F32",
+   "#E5D8C3",
+   "#D0B3A1",
+   "#733D2B",
+   "#883B2F",
+   "#7D3D2D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "莲座人物绢画 · 馆藏取色",
+  "colors": [
+   "#978465",
+   "#844139",
+   "#6F7158",
+   "#A79981",
+   "#845943",
+   "#5D5E51"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "鸟纹 · 刺绣 · 馆藏取色",
+  "colors": [
+   "#A98A47",
+   "#6C4E18",
+   "#926E2D",
+   "#1C292B",
+   "#463A1F",
+   "#C29E57"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#D2D2D2",
+   "#765433",
+   "#97724C",
+   "#BEB2A5",
+   "#AB855C",
+   "#664A2D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "袍服 · 馆藏取色",
+  "colors": [
+   "#121514",
+   "#AB5F20",
+   "#764719",
+   "#4B3216",
+   "#A17947",
+   "#59472B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "龙纹 · 凤鸟 · 织物 · 馆藏取色",
+  "colors": [
+   "#806E4A",
+   "#55533C",
+   "#BBB59B",
+   "#9F9472",
+   "#99855B",
+   "#6B6143"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "狮纹 · 团形纹 · 馆藏取色",
+  "colors": [
+   "#A1A0A0",
+   "#6F5E4D",
+   "#977F69",
+   "#D3D3D3",
+   "#534036",
+   "#8C8C8B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#9F7D4D",
+   "#2D2B25",
+   "#7B603D",
+   "#B08F5C",
+   "#926B40",
+   "#463A2B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "人物 · 馆藏取色",
+  "colors": [
+   "#AB9274",
+   "#BABAB5",
+   "#976850",
+   "#5B3C32",
+   "#8B483B",
+   "#C2AC91"
   ],
   "source": "Open image digital extraction"
  },
@@ -1478,6 +7826,102 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "红边多色花格腰布 · 馆藏取色",
+  "colors": [
+   "#6F3938",
+   "#AAACAB",
+   "#926C65",
+   "#41433D",
+   "#6A5E59",
+   "#6C1B21"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "红边星形团纹腰布 · 馆藏取色",
+  "colors": [
+   "#854F4E",
+   "#ADAEAE",
+   "#6B121D",
+   "#5C3836",
+   "#A49293",
+   "#714343"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "红边点状花格腰布 · 馆藏取色",
+  "colors": [
+   "#792325",
+   "#7E4D47",
+   "#51484E",
+   "#ACACAB",
+   "#A38F8C",
+   "#896B61"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "红边细菱格腰布 · 馆藏取色",
+  "colors": [
+   "#5F161D",
+   "#76514B",
+   "#ADADAC",
+   "#534038",
+   "#9F9190",
+   "#693434"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "人物 · 织物 · 馆藏取色",
+  "colors": [
+   "#4B3E36",
+   "#9D8776",
+   "#2E231E",
+   "#67574D",
+   "#807064",
+   "#AB9885"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "袍服 · 织物 · 馆藏取色",
+  "colors": [
+   "#EFF1F2",
+   "#564B41",
+   "#231C16",
+   "#A2998F",
+   "#6E6257",
+   "#D9DBDB"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "狮纹 · 团形纹 · 几何纹 · 馆藏取色",
+  "colors": [
+   "#B28E6F",
+   "#5B0A0C",
+   "#936B51",
+   "#DBC6AC",
+   "#814637",
+   "#C6A480"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "狮纹 · 团形纹 · 馆藏取色",
+  "colors": [
+   "#431914",
+   "#804B40",
+   "#98958B",
+   "#C4C2BE",
+   "#653129",
+   "#AEAAA3"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "花卉 · 织物 · 馆藏取色",
   "colors": [
    "#D98B6E",
@@ -1490,6 +7934,18 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "方格侧身动物衣片 · 馆藏取色",
+  "colors": [
+   "#A77F57",
+   "#8C6541",
+   "#A8A8A8",
+   "#5E3A24",
+   "#211916",
+   "#462619"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "莲花 · 花卉 · 馆藏取色",
   "colors": [
    "#D0B593",
@@ -1498,6 +7954,18 @@ export const worldPalettes = [
    "#A73536",
    "#734839",
    "#0F0D0A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "边饰与织锦 · 馆藏取色",
+  "colors": [
+   "#763A48",
+   "#836567",
+   "#B79E9B",
+   "#A17D7F",
+   "#D4D0CE",
+   "#574A4B"
   ],
   "source": "Open image digital extraction"
  },
@@ -1526,6 +7994,30 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "土库曼连续团纹地毯 · 馆藏取色",
+  "colors": [
+   "#761D1D",
+   "#886046",
+   "#4B1D11",
+   "#A38369",
+   "#E8E3DD",
+   "#6B3F2B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "拼接团形花纹靠垫罩 · 馆藏取色",
+  "colors": [
+   "#AE4B5D",
+   "#A5756C",
+   "#816953",
+   "#ABA29A",
+   "#521D25",
+   "#6E4E42"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "袍服 · 馆藏取色",
   "colors": [
    "#858585",
@@ -1546,6 +8038,90 @@ export const worldPalettes = [
    "#9E886B",
    "#E2D1B2",
    "#693F36"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "佛教三尊人物绢画 · 馆藏取色",
+  "colors": [
+   "#5A4835",
+   "#7E6244",
+   "#AB8A64",
+   "#9C7B56",
+   "#46382B",
+   "#856E4D"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "披肩 · 馆藏取色",
+  "colors": [
+   "#765F54",
+   "#817D79",
+   "#5A443B",
+   "#392923",
+   "#95928E",
+   "#4B362E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "披肩 · 馆藏取色",
+  "colors": [
+   "#96928D",
+   "#7C4E48",
+   "#746F69",
+   "#56312C",
+   "#76212D",
+   "#916D64"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "披肩 · 馆藏取色",
+  "colors": [
+   "#694C48",
+   "#876E66",
+   "#1E1E1E",
+   "#D4D1CB",
+   "#B7B2AA",
+   "#805A57"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "蛇形环绕花纹织锦 · 馆藏取色",
+  "colors": [
+   "#753F47",
+   "#776B64",
+   "#CBD1CC",
+   "#AB8A7D",
+   "#563D3E",
+   "#725755"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花瓶式花卉礼仪绣帘 · 馆藏取色",
+  "colors": [
+   "#84674D",
+   "#8B3D35",
+   "#AF8766",
+   "#89121C",
+   "#363D4D",
+   "#54565A"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "袍服 · 馆藏取色",
+  "colors": [
+   "#C4C6C5",
+   "#521525",
+   "#181B23",
+   "#81152A",
+   "#705B59",
+   "#34272D"
   ],
   "source": "Open image digital extraction"
  },
