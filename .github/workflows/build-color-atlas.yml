@@ -1,6 +1,11 @@
 name: Refresh Cleveland Museum CC0 Color Atlas
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-color-atlas.yml'
+      - 'scripts/build-color-atlas-museum.py'
 permissions:
   contents: write
 jobs:
