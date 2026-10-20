@@ -9,6 +9,7 @@ export function validateWorldEncyclopedia(data){
   if(!/^world-[a-z0-9-]+$/.test(row.id))errors.push('Invalid record id '+row.id);
   if(ids.has(row.id))errors.push('Duplicate record '+row.id);ids.add(row.id);
   if(!['suxiu','four','china','world','history','craft','museum','heritage','modern'].includes(row.section))errors.push('Invalid section '+row.id);
+  if(row.lineage!==undefined&&(row.lineage!=='suxiu'||!row.source?.url?.startsWith('https://www.ihchina.cn/')))errors.push('Unsupported Su genealogy '+row.id);
   if(!row.title?.trim()||row.summary?.length<25)errors.push('Missing content '+row.id);
   if(!row.region||!row.period||!row.keywords?.length)errors.push('Missing provenance context '+row.id);
   if(row.verified!==true||row.reviewStatus!=='source-paraphrased-not-expert-reviewed')errors.push('Unverified or falsely expert approved '+row.id);
