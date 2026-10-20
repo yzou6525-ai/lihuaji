@@ -1,0 +1,20 @@
+name: Live Library Visibility Diagnosis
+on:
+  push:
+    branches: [fix/world-motif-live-visibility-20261020]
+    paths:
+      - 'scripts/diagnose-live-library.cjs'
+      - '.github/workflows/diagnose-live-library.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: node scripts/diagnose-live-library.cjs
