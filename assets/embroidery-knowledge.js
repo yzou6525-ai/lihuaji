@@ -26,7 +26,7 @@ export function makeIndex(official,world){
  const expanded=world.filter(k=>k?.verified===true).map(k=>({
    id:k.id,title:k.title,section:k.section,lineage:k.section==='suxiu'?'suxiu':k.section,
    summary:k.summary,region:k.region,period:k.period,keywords:k.keywords||[],
-   facts:(k.facts||[]).map(f=>f.text),citations:[k.source?.url],
+   facts:(k.facts||[]).map(f=>f.text),citations:[k.source?.url,...(k.additionalSources||[]).map(s=>s.url)],
    source:k.source,museum:k.museum||null,verified:true
  }));
  const ids=new Set();return [...original,...expanded].filter(row=>{
@@ -63,10 +63,10 @@ export async function loadEmbroideryArchive(fetcher=(...args)=>fetch(...args)){
  ]);
  if(!Array.isArray(wide.records))throw Error('跨文化刺绣数据格式不正确');
  const safe=wide.records.filter(k=>/^world-[a-z0-9-]+$/.test(k.id)&&k.verified===true&&
-   /^https:\/\//.test(k.source?.url||'')&&k.facts?.length&&k.facts.every(f=>f.sourceUrl===k.source.url));
+   /^https:\/\//.test(k.source?.url||'')&&k.facts?.length&&k.facts.every(f=>[k.source.url,...(k.additionalSources||[]).map(s=>s.url)].includes(f.sourceUrl)));
  const archive=makeIndex(original.knowledge,safe);
  const sources=new Map(original.sources.filter(s=>s.verified&&/^https:\/\//.test(s.url)).map(s=>[s.id,{url:s.url,title:s.title,organization:s.organization}]));
- for(const item of safe)sources.set(item.source.url,{url:item.source.url,title:item.title,organization:item.source.title||'馆藏与非遗权威资料'});
+ for(const item of safe){sources.set(item.source.url,{url:item.source.url,title:item.title,organization:item.source.title||'馆藏与非遗权威资料'});for(const s of item.additionalSources||[])sources.set(s.url,{url:s.url,title:s.title,organization:'中国非物质文化遗产网'});}
  return {records:archive,sources,original,wide};
 }
 export function resolveFollowUpQuestion(question,history=[]){
