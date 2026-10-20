@@ -31,10 +31,13 @@ export function makeDeck(rows,pairs,random=Math.random){
  return shuffleRows(chosen.flatMap(row=>[{...row,cardKey:row.id+'-a'},{...row,cardKey:row.id+'-b'}]),random);
 }
 export function normalizePlayable(patterns=[],elements=[]){
+ // Historical patterns.json paths are "assets/patterns/...", whereas newly
+ // drawn SVG elements use "./assets/basic-elements/...". Both are real local assets.
  const local=rows=>rows.filter(row=>!row.isWorldMotif).filter(row=>{
   const url=row.isBasicElement?row.image:row.thumbnail;
-  return typeof url==='string'&&/^\.\/assets\/[a-zA-Z0-9_.\/-]+\.(?:webp|png|jpg|jpeg|svg)$/.test(url)&&!url.includes('..');
- }).map(row=>({...row,gameImage:row.isBasicElement?row.image:row.thumbnail,gameSource:'本地已收录纹样'}));
+  const candidate=typeof url==='string'?url.replace(/^\.\//,''):'';
+  return /^assets\/[a-zA-Z0-9_.\/-]+\.(?:webp|png|jpg|jpeg|svg)$/.test(candidate)&&!candidate.includes('..');
+ }).map(row=>({...row,gameImage:'./'+(row.isBasicElement?row.image:row.thumbnail).replace(/^\.\//,''),gameSource:'本地已收录纹样'}));
  return [...new Map([...local(patterns),...local(elements)].map(row=>[row.id,row])).values()];
 }
 export function filterPlayable(rows,{region='',style='',keyword=''}={}){
