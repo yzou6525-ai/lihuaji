@@ -13,7 +13,7 @@ test('Ascending adventure map preserves exactly five chapters and all 40 unique 
  assert(result.includes('第1章 / 0 / 8'));
  assert(result.includes('第5章 / 0 / 8'));
  assert.equal((result.match(/selected frontier/g)||[]).length,1);
- assert.equal((result.match(/disabled aria-label=/g)||[]).length,39);
+ assert.equal((result.match(/disabled\s+aria-label=/g)||[]).length,39);
  assert(result.includes('现在挑战'));
 });
 test('Selected mission is a large genuine start control; saved stars rehydrate map decorations',async()=>{
