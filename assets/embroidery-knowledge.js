@@ -81,6 +81,7 @@ function citeRows(rows,sources){
 }
 export function evidenceReply(query,archive,history=[]){
  const q=String(query||'').trim();
+ if(!/[\u3400-\u9FFF]/u.test(q)&&!/Zmijanje|embroidery|Palestine|UNESCO/i.test(q))return {mode:'evidence',answer:'当前问题没有匹配到可信的刺绣知识资料，请用中文绣种、针法或时代再试；我不会编造来源。',citations:[],records:[]};
  const comparison=q.includes('苏绣')&&['湘绣','粤绣','蜀绣'].some(x=>q.includes(x));
  const pool=rankKnowledge(archive.records,q,{limit:16});
  const wanted=comparison?['苏绣',...['湘绣','粤绣','蜀绣'].filter(x=>q.includes(x))]:[];
