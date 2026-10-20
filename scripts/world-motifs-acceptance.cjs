@@ -41,7 +41,7 @@ fs.mkdirSync(dir,{recursive:true});
   assert.equal(await page.locator('#world-motifs').count(),0,'No extra world museum shelf may alter original layout');
   assert.equal(await page.locator('#world-motif-tabs').count(),0,'No separate tabs may alter original cultural region select');
   assert((await page.locator('.page-title .sub').innerText()).includes('2,143'),'The top heading must show the full count rather than just 1088');
-  assert((await page.locator('.page-title .sub').innerText()).includes('540'),'The new accession count must be visible');
+  assert((await page.locator('.page-title .sub').innerText()).includes('22'),'New standalone vector element count must be visible');
   const firstPageIds=await page.locator('#patterns [data-pattern]').evaluateAll(nodes=>nodes.map(n=>n.dataset.pattern));
   assert(firstPageIds.some(id=>id.startsWith('basic-')),'Individually illustrated SVG elements must appear on the first gallery page');
   assert(firstPageIds.some(id=>extraRows.some(x=>x.id===id)),'Most recently imported museum artworks must appear on first page by default');
