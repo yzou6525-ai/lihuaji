@@ -30,7 +30,7 @@ try{
  assert(await playCTA.evaluate(el=>el.getBoundingClientRect().height>=76),'Primary challenge action must be as prominent as a game button');
  assert(await page.locator('.mg-mission-card').isVisible());
 
- assert((await page.locator('#motif-game-start').innerText()).includes('进入关卡'));
+ assert((await page.locator('#motif-game-start').innerText()).includes('开始挑战'));
  await page.screenshot({path:path.join(dir,'01-game-map-desktop.png'),fullPage:true});
  checks.push('40 sequential levels in five chapters, first level only unlocked, original jade/ivory game map');
  await page.locator('#motif-game-start').click();
