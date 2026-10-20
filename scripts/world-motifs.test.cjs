@@ -43,7 +43,7 @@ test('World motif batch refuses duplicate IDs, foreign source URLs and unreviewe
  assert.throws(()=>validateWorldMotifs(judgment),/文化意义边界/);
  const collision=[{sourceUrl:data.records[0].sourceUrl}];
  const result=validateWorldMotifs(data,collision);
- assert.equal(result.rows.length,29);assert.equal(result.duplicates.length,1);
+ assert.equal(result.rows.length,42);assert.equal(result.duplicates.length,1);
 });
 
 test('Thirteen second-wave works are official unique records with cultural context and no cached unverified images',async()=>{
