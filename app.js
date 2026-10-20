@@ -99,19 +99,22 @@ function library(){
  void Promise.all([
   import('./assets/world-motifs-page.js').then(async m=>({module:m,data:await m.loadWorldMotifCatalog()})),
   import('./assets/world-motifs-cma.js').then(async m=>({module:m,data:await m.loadCmaWorldMotifs()})),
-  import('./assets/world-motifs-aic.js').then(async m=>({module:m,data:await m.loadAicWorldMotifs()}))
- ]).then(([met,cma,aic])=>{
+  import('./assets/world-motifs-aic.js').then(async m=>({module:m,data:await m.loadAicWorldMotifs()})),
+  import('./assets/world-motifs-cma.js').then(async m=>({module:m,data:await m.loadCmaExpansionWorldMotifs()}))
+ ]).then(([met,cma,aic,extra])=>{
   if(worldEpoch!==epoch)return;
   const fromMet=met.module.validateWorldMotifs(met.data,patterns).rows;
   const fromCma=cma.module.validateCmaWorldMotifs(cma.data,[...patterns,...fromMet]).rows;
   const fromAic=aic.module.validateAicWorldMotifs(aic.data,[...patterns,...fromMet,...fromCma]).rows;
+  const fromExtra=extra.module.validateCmaExpansionWorldMotifs(extra.data,[...patterns,...fromMet,...fromCma,...fromAic]).rows;
   const counted=Object.fromEntries(['东亚邻邦','东南亚','南亚','中亚','波斯与西亚','埃及与地中海','欧洲','非洲','美洲'].map(region=>[region,[...fromCma,...fromAic].filter(x=>x.region===region).length]));
   if(Object.values(counted).some(count=>count!==50))throw Error('每个文化地区需要50件馆方可溯源馆藏');
   worldMotifVerifier=met.module;worldCmaVerifier=cma.module;worldAicVerifier=aic.module;
-  worldLibraryRows=[...fromMet,...fromCma,...fromAic].map(p=>({...p,isWorldMotif:true,collection:'archive'}));
+  // Newest CC0 artworks are interleaved at the top of the unchanged library grid, rather than hidden on later pages.
+  worldLibraryRows=[...fromExtra,...fromCma,...fromAic,...fromMet].map(p=>({...p,isWorldMotif:true,collection:'archive'}));
   libraryItems=[...patterns,...worldLibraryRows];
   const caption=main.querySelector('.page-title .sub');
-  if(caption)caption.textContent='馆藏图录共 '+libraryItems.length.toLocaleString('zh-CN')+' 条：原有 '+patterns.length.toLocaleString('zh-CN')+' 份传统纹样，另有 '+worldLibraryRows.length+' 件世界馆藏原作参考；本轮新增 '+(fromCma.length+fromAic.length)+' 件，九个文化地区各50件。图像须由博物馆开放许可核验，部分条目可能暂时无图。';
+  if(caption)caption.textContent='馆藏图录共 '+libraryItems.length.toLocaleString('zh-CN')+' 条：原有 '+patterns.length.toLocaleString('zh-CN')+' 份传统纹样，另有 '+worldLibraryRows.length.toLocaleString('zh-CN')+' 件世界馆藏原作参考。累计扩充 '+(fromCma.length+fromAic.length+fromExtra.length).toLocaleString('zh-CN')+' 件，本次再补充 '+fromExtra.length+' 件；九个文化地区持续保留，图像由馆方开放接口核验后自动显示。';
   const select=$('#pattern-region');if(!select)return;const selected=select.value;
   select.innerHTML='<option value="">全部地区</option>'+[...new Set(libraryItems.map(x=>x.region))].map(x=>`<option>${esc(x)}</option>`).join('');
   select.value=selected;
