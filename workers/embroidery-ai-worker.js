@@ -55,8 +55,9 @@ export default {
   })):[];
   let corpus;
   try{
-   const [a,b]=await Promise.all([fetch(DOCUMENT_BASE+'suxiu-knowledge.json'),fetch(DOCUMENT_BASE+'suxiu-sources.json')]);
-   const w=await fetch(DOCUMENT_BASE+'embroidery-world.json');
+   const trustedFetch=typeof env.KNOWLEDGE_FETCH==='function'?env.KNOWLEDGE_FETCH:fetch;
+   const [a,b]=await Promise.all([trustedFetch(DOCUMENT_BASE+'suxiu-knowledge.json'),trustedFetch(DOCUMENT_BASE+'suxiu-sources.json')]);
+   const w=await trustedFetch(DOCUMENT_BASE+'embroidery-world.json');
    if(!a.ok||!b.ok||!w.ok)throw Error('Knowledge documents unreachable');
    corpus={legacy:{knowledge:await a.json(),sources:await b.json()},world:await w.json()};
   }catch{return resp({error:'专业知识资料暂不可用，请改用前端本地资料检索'},503)}
