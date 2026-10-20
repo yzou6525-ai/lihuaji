@@ -10,11 +10,24 @@ function saveProgress(save){try{localStorage.setItem(GAME_SAVE_KEY,JSON.stringif
 function loadImage(src,timeout=9000){return new Promise(resolve=>{const image=new Image();let done=false;const finish=ok=>{if(done)return;done=true;clearTimeout(t);image.onload=null;image.onerror=null;resolve(ok)};const t=setTimeout(()=>finish(false),timeout);image.onload=()=>finish(image.naturalWidth>0);image.onerror=()=>finish(false);image.src=src;if(image.complete)finish(image.naturalWidth>0)})}
 export function mountMotifJourney(root,{patterns=[],loadBasic=async()=>[],loadMuseum=async()=>[],verifyMuseum=async()=>({ok:false}),onLegacyScore=()=>{},isCurrent=()=>true}={}){
  const link=document.createElement('link');if(!document.querySelector('link[data-motif-game]')){link.rel='stylesheet';link.href='./assets/motif-game.css?v=20261021';link.dataset.motifGame='';document.head.append(link)}
- if(!document.querySelector('link[data-motif-arcade]')){const arcade=document.createElement('link');arcade.rel='stylesheet';arcade.href='./assets/motif-arcade.css?v=20261021';arcade.dataset.motifArcade='';document.head.append(arcade)}
+ if(!document.querySelector('link[data-motif-arcade]')){const arcade=document.createElement('link');arcade.rel='stylesheet';arcade.href='./assets/motif-arcade.css?v=20261021';arcade.dataset.motifArcade='';arcade.addEventListener('load',()=>{requestAnimationFrame(()=>{if(live()&&mode==='journey')scrollCurrentNode()})},{once:true});document.head.append(arcade)}
  let disposed=false,save=readSave(),nativeRows=normalizePlayable(patterns),museumRows=[],museumLoading=false,basicReady=Promise.resolve(),mode='journey',selectedLevel=Math.min(save.unlocked,40),free={...DEFAULT_FREE},round=null,interval=0,delay=0,secondsLeft=0,lastTick=0,selectedTheme='';
  const live=()=>!disposed&&isCurrent();
  const q=s=>root.querySelector(s);
  const qa=s=>[...root.querySelectorAll(s)];
+ function scrollCurrentNode(){
+  if(!live())return;
+  const scroller=q('.mg-map-scroll'),active=q('.mg-route-node.selected');
+  if(!scroller||!active)return;
+  // Measure real CSS-painted positions after the page stylesheet is available;
+  // a Github Pages cold cache may load styles after the initial DOM insertion.
+  const outer=scroller.getBoundingClientRect(),node=active.getBoundingClientRect();
+  if(!scroller.clientHeight||!node.height)return;
+  const target=scroller.scrollTop+node.top-outer.top-scroller.clientHeight*.58;
+  scroller.style.scrollBehavior='auto';
+  scroller.scrollTop=Math.max(0,target);
+  scroller.style.scrollBehavior='';
+ }
  const tickStop=()=>{clearInterval(interval);interval=0};
  const delayStop=()=>{clearTimeout(delay);delay=0};
  const clearRound=()=>{tickStop();delayStop();round=null};
@@ -83,18 +96,10 @@ export function mountMotifJourney(root,{patterns=[],loadBasic=async()=>[],loadMu
      const target=Number(btn.dataset.gameLevel);if(target>save.unlocked)return;
      selectedLevel=target;setupPanel();
    });
-   const scroller=q('.mg-map-scroll'),active=q('.mg-route-node.selected');
-   if(scroller&&active){
-    // Positioned nodes use a chapter as offsetParent (not the scroll viewport).
-    // Measure against the actual viewport so Chapter 1 / Level 1 is visible
-    // immediately on first entry, even though Level 40 is at the top of the DOM.
-    const viewport=scroller.getBoundingClientRect();
-    const target=active.getBoundingClientRect();
-    const y=scroller.scrollTop+(target.top-viewport.top)-scroller.clientHeight*.59;
-    scroller.style.scrollBehavior='auto';
-    scroller.scrollTop=Math.max(0,y);
-    scroller.style.scrollBehavior='';
-   }
+   scrollCurrentNode();
+   // Different network/cache timings can make CSS arrive after the initial
+   // markup. Re-center once browser layout and stylesheet have settled.
+   requestAnimationFrame(()=>{if(live()&&mode==='journey')scrollCurrentNode()});
   }else{
    const options=FREE_PAIR_CHOICES.map(n=>'<option value="'+n+'" '+(n===Number(free.pairs)?'selected':'')+'>'+n+'对 · '+n*2+'张牌</option>').join('');
    panel.innerHTML=`<div class="mg-free-adventure"><div class="mg-free-heading"><span class="mg-eyebrow">CUSTOM MEMORY CHALLENGE</span><h2>自己挑纹样，开启一局挑战</h2><p>选好文化地区与装饰风格，挑战属于你的专属牌组！</p></div><div class="mg-free-fields">
