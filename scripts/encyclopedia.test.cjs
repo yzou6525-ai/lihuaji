@@ -29,6 +29,7 @@ test('Offline Q&A is source-backed retrieval, not a fabricated LLM conversation'
 test('New article categories and identity routing retain the original verified knowledge archive',async()=>{
  const [mod]=await units,rows=mod.makeIndex(legacy,wide.records);
  const su=mod.rankKnowledge(rows,'沈寿',{section:'suxiu'});assert(su.some(x=>x.title.includes('沈寿')));
+ assert(mod.rankKnowledge(rows,'',{section:'suxiu',limit:200}).some(x=>x.id==='world-yangshouyu-date-difference'),'Su history must remain navigable in its own specialty portal');
  const four=mod.rankKnowledge(rows,'',{section:'four'});assert(four.length>=5);
  const world=mod.rankKnowledge(rows,'',{section:'world'});assert(world.length>=3);
  const exact=mod.rankKnowledge(rows,'湘绣');assert.equal(exact[0].title,'湘绣：湖南传统刺绣');
