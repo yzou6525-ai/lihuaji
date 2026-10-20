@@ -108,6 +108,25 @@ test('Museum object sources maintain global diversity and no unsupported Suzhou 
  assert.equal(new Set(numbers).size,numbers.length);
  assert(objects.every(x=>/Public Domain/.test(x.museum.rights)));
 });
+test('A published but unactivated Worker cannot create a billable AI request',async()=>{
+ const [,,worker]=await units;
+ let requests=0,limits=0;
+ const AI={run:async()=>{requests++;return {response:'fake answer'}}};
+ const RATE_LIMITER={limit:async()=>{limits++;return {success:true}}};
+ const TOTAL_RATE_LIMITER={limit:async()=>{limits++;return {success:true}}};
+ const request=()=>new Request('https://worker.example/api/embroidery/ask',{method:'POST',headers:{
+  Origin:'https://yzou6525-ai.github.io','content-type':'application/json'
+ },body:JSON.stringify({question:'苏绣的起源是什么？'})});
+ const disabled=await worker.default.fetch(request(),{AI,AI_ENABLED:'false',RATE_LIMITER,TOTAL_RATE_LIMITER});
+ assert.equal(disabled.status,503);assert.equal(requests,0);assert.equal(limits,0);
+ const noGlobal=await worker.default.fetch(request(),{AI,AI_ENABLED:'true',RATE_LIMITER});
+ assert.equal(noGlobal.status,503);
+ const throttled=await worker.default.fetch(request(),{AI,AI_ENABLED:'true',RATE_LIMITER:{limit:async()=>({success:false})},TOTAL_RATE_LIMITER});
+ assert.equal(throttled.status,429);assert.equal(requests,0);
+ const wrangler=JSON.parse(fs.readFileSync(path.join(root,'workers/wrangler.jsonc'),'utf8'));
+ assert.equal(wrangler.vars.AI_ENABLED,'false');
+ assert.deepEqual(wrangler.ratelimits.map(x=>x.name).sort(),['RATE_LIMITER','TOTAL_RATE_LIMITER']);
+});
 test('Guide and AR responsibilities are separated in source code',()=>{
  const app=fs.readFileSync(path.join(root,'app.js'),'utf8');
  const ar=app.slice(app.indexOf('async function ar('),app.indexOf('function officialKnowledgeCard('));
