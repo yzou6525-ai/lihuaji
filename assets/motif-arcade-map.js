@@ -21,8 +21,8 @@ export function renderVerticalJourney({chapters,levels,progress,selectedLevel,es
  const esc=escapeHtml;
  if(chapters.length!==5||levels.length!==40)throw Error('Expected full 40-stage game route');
  const completed=new Set(Object.entries(progress.levels||{}).filter(([,v])=>v.stars>0).map(([k])=>Number(k)));
- const scene=chapters.map((chapter,c)=>{
-  const index=4-c,chapterLevels=levels.slice(index*8,index*8+8);
+ const scene=chapters.map((_,c)=>{
+  const index=4-c,chapter=chapters[index],chapterLevels=levels.slice(index*8,index*8+8);
   const completedCount=chapterLevels.filter(l=>completed.has(l.number)).length;
   const marker=chapterLevels.map((level,j)=>{
    const loc=positions[j],done=completed.has(level.number),current=level.number===selectedLevel,available=level.number<=progress.unlocked;
