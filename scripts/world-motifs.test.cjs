@@ -5,10 +5,10 @@ test('Original 1088 assets are preserved; global archive is a nonduplicating new
  assert.equal(baseline.length,1088);
  const {validateWorldMotifs}=await modulePromise;
  const {rows,duplicates}=validateWorldMotifs(data,baseline);
- assert.equal(data.records.length,30);
- assert.equal(rows.length+duplicates.length,30);
+ assert.equal(data.records.length,43);
+ assert.equal(rows.length+duplicates.length,43);
  assert.equal(duplicates.length,0,'Curated objects must be new, not re-imported original Met art');
- const ids=new Set(rows.map(x=>x.museumObjectId));assert.equal(ids.size,30);
+ const ids=new Set(rows.map(x=>x.museumObjectId));assert.equal(ids.size,43);
  assert.deepEqual(new Set(rows.map(x=>x.region)),new Set(['东亚邻邦','东南亚','南亚','中亚','波斯与西亚','埃及与地中海','欧洲','非洲','美洲']));
  assert(rows.every(x=>x.sourceUrl==='https://www.metmuseum.org/art/collection/search/'+x.museumObjectId));
  assert(rows.every(x=>x.originalTitle&&!x.originalTitle.includes('见原始页面')&&x.rightsVerifiedAt==='2026-10-20'));
@@ -44,4 +44,14 @@ test('World motif batch refuses duplicate IDs, foreign source URLs and unreviewe
  const collision=[{sourceUrl:data.records[0].sourceUrl}];
  const result=validateWorldMotifs(data,collision);
  assert.equal(result.rows.length,29);assert.equal(result.duplicates.length,1);
+});
+
+test('Thirteen second-wave works are official unique records with cultural context and no cached unverified images',async()=>{
+ const {validateWorldMotifs}=await modulePromise;
+ const ids=[321378,321217,307991,318889,313152,448214,78206,876115,74589,682119,217229,446138,229248];
+ const added=data.records.filter(x=>x.curationWave==='museum-origin-expansion-20261020');
+ assert.equal(added.length,13);assert.deepEqual(added.map(x=>x.museumObjectId),ids);
+ assert.equal(new Set(added.map(x=>x.museumObjectId)).size,13);
+ for(const r of added){assert.equal(r.sourcePlatform,'The Met');assert.equal(r.imagePolicy,'on-demand-official-api-public-domain-only');assert.equal(r.review.expertReviewed,false);assert.equal(r.imageStatus,'awaiting-live-api-check');assert(!r.image&&!r.thumbnail);assert(r.semanticScope.includes('不推定吉祥'));}
+ assert.equal(validateWorldMotifs(data,baseline).duplicates.length,0);
 });
