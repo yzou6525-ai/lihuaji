@@ -1,7 +1,7 @@
 {
   "baseCommit": "f290c5e6c110c57013f5ce741f87f8d62d160e35",
   "sha256": {
-    "index.html": "871d7fb59ab0832a48a66242286f6d4c7ab505b912a7d146b6f92032c82236aa",
+    "index.html": "a1dfe87ab125a43691024b9992e498562f16cf53f6164ace8ea6c1aadc9a3486",
     "style.css": "cd8cd6d3c8afa70b286b274beaf1224be18b2bbde7ea17bb89d195031188c250",
     "pages.css": "01eea19b083861cba7196d6a71d964d6c9d70e90d9a97bfb1d692762876383c2",
     "assets/ui.js": "322c7387ebbacf38533cafbdb65c571043451d90724a359cdd478c2affebccb6",
