@@ -1,5 +1,6 @@
 import {TOPICS,rankKnowledge,loadEmbroideryArchive,evidenceReply} from './embroidery-knowledge.js';
 import {knowledge as practice,retrieve as findPractice} from './knowledge.js';
+import {mountMetImagePreview} from './embroidery-met-preview.js';
 
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=url=>/^https:\/\/[^\s<>"']+$/.test(String(url||''))?url:'';
@@ -20,7 +21,8 @@ function validWorld(data){
 function itemCard(record,archive,officialRenderer){
  if(record.official)return officialRenderer(record.official,archive.original);
  const links=record.citations.map(id=>archive.sources.get(id)).filter(Boolean);
- const provenance=record.museum?'<div class="encyclopedia-object"><strong>THE MET · 馆藏实物</strong><span>馆藏编号 '+esc(record.museum.objectNumber)+'</span><span>'+esc(record.museum.classification)+'</span></div>':'';
+ const provenance=record.museum?'<div class="encyclopedia-object"><strong>THE MET · 馆藏实物</strong><span>馆藏编号 '+esc(record.museum.objectNumber)+'</span><span>'+esc(record.museum.classification)+'</span></div>'+
+ '<div class="encyclopedia-met-preview"><button type="button" data-met-preview="'+esc(record.id)+'">查看馆方开放图像 ↗</button><div data-met-preview-region aria-live="polite">由馆方 API 验证图片是否为 Public Domain，点击后才加载。</div></div>':'';
  return '<article class="card encyclopedia-record" data-global-embroidery="'+esc(record.id)+'"><h2>'+esc(record.title)+'</h2><p>'+esc(record.summary)+'</p>'+provenance+
  '<div class="encyclopedia-meta">'+esc(record.region)+' · '+esc(record.period)+' · 来源整理未获专业审定</div>'+
  '<details><summary>事实与来源</summary>'+record.facts.map(x=>'<p>'+esc(x)+'</p>').join('')+
@@ -101,6 +103,7 @@ export async function mountEmbroideryEncyclopedia(root,{initialQuery='',official
   root.querySelector('#knowledge-search')?.scrollIntoView({behavior:'smooth',block:'start'});
  });
  search.addEventListener('input',()=>{searchRevision++;recalc()});recalc();
+ const disposeMetImages=mountMetImagePreview(list,archive.records);
  appendMessage(chat,'evidence','你好，我是《梨花季》的数字绣娘。你可以问我苏绣历史、四大名绣、人物与针法。我会标出检索到的原始资料；目前后端未启用时，使用有出处的资料归纳，不冒充实时大模型。');
  const lastAnswer={text:''};
  const submit=async prompt=>{
@@ -168,5 +171,5 @@ export async function mountEmbroideryEncyclopedia(root,{initialQuery='',official
  catch{}
  if(endpoint)root.querySelector('#embroider-mode').textContent='云端 AI 文献问答 · 需来源核查';
  // Mounting study integrations happens in app.js; this module owns the read/chat UI.
- return ()=>{alive=false;abort?.abort();stopVoice();root.replaceChildren();};
+ return ()=>{alive=false;abort?.abort();disposeMetImages?.();stopVoice();root.replaceChildren();};
 }
