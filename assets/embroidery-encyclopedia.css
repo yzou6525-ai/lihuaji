@@ -70,3 +70,27 @@
 @media(max-width:1020px){.encyclopedia-headgrid{grid-template-columns:minmax(0,1fr)}.embroider-assistant{position:static;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}.embroider-assistant-top{grid-row:span 4;height:100%}.encyclopedia-list{max-height:650px}}
 @media(max-width:700px){.encyclopedia-hero{flex-direction:column;align-items:flex-start;padding:28px 20px}.encyclopedia-hero h1{font-size:30px}.encyclopedia-hero h1 small{display:block;font-size:17px;margin-top:3px}.encyclopedia-library-panel{padding:17px}.encyclopedia-headgrid{gap:15px}.embroider-assistant{display:block}.embroider-persona{width:160px;height:160px}.encyclopedia-learning{padding:15px}.encyclopedia-sectionhead{flex-direction:column}.encyclopedia-sectionhead strong{margin:0}.encyclopedia-list{max-height:610px}.embroider-compose-actions button{font-size:10px;padding:6px}}
 @media(prefers-reduced-motion:reduce){.embroider-persona svg,.embroider-persona[data-speaking="true"] .embroider-mouth{animation:none!important}}
+
+
+/* Phase II: editorial discovery shelf, museum accession provenance, and navigable answer cards */
+.encyclopedia-featured{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:-7px 0 22px}
+.encyclopedia-featured button{position:relative;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:146px;padding:17px 16px;border:1px solid #D7DCD0;border-radius:5px;background:linear-gradient(155deg,#F6F8F0,#EEEFE3);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;cursor:pointer}
+.encyclopedia-featured button:nth-child(2){background:linear-gradient(155deg,#F6F2E8,#F3F0E7)}
+.encyclopedia-featured button:nth-child(3){background:linear-gradient(155deg,#EFF2EB,#E6EEE9)}
+.encyclopedia-featured button:nth-child(4){background:linear-gradient(155deg,#F3F3E9,#EDF0EA)}
+.encyclopedia-featured button:hover{transform:translateY(-3px);border-color:#819F85;box-shadow:0 9px 18px #1F3D3216}
+.encyclopedia-featured button:focus-visible{outline:3px solid #608976;outline-offset:2px}
+.encyclopedia-featured span{font:10px Georgia,serif;letter-spacing:.12em;color:#9C987E}
+.encyclopedia-featured strong{font-size:15px;line-height:1.45;letter-spacing:.03em;font-weight:500;color:#375A47}
+.encyclopedia-featured small{font-size:11px;line-height:1.6;color:#738579;flex:1}
+.encyclopedia-featured i{font-style:normal;color:#5C8064;font-size:11px}
+.encyclopedia-object{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;border-left:2px solid #B6A276;background:#F4F1E8;padding:8px 11px;margin:10px 0 9px;color:#636A57;font-size:11px;line-height:1.6}
+.encyclopedia-object strong{font:10px Georgia,serif;letter-spacing:.08em;color:#807044}
+.encyclopedia-attribution{background:#F4F6EF;border-left:2px solid #6F9177;padding:8px 9px}
+.embroider-related-records{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:12px}
+.embroider-related-records span{flex-basis:100%;font-size:10px;color:#718A74}
+.embroider-related-records button{min-height:34px;border:1px solid #BDCEC0;background:#EDF3EA;color:#43694C;border-radius:4px;padding:5px 9px;font-size:10px;line-height:1.4;text-align:left}
+.embroider-related-records button:hover{border-color:#718F73;background:#E4EDE2}
+@media(max-width:980px){.encyclopedia-featured{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:510px){.encyclopedia-featured{grid-template-columns:1fr 1fr;gap:7px}.encyclopedia-featured button{min-height:135px;padding:12px 10px;gap:6px}.encyclopedia-featured strong{font-size:13px}.encyclopedia-featured small{font-size:10px}.encyclopedia-featured span{font-size:8px}.encyclopedia-object{display:block}.encyclopedia-object span{display:block}}
+@media(prefers-reduced-motion:reduce){.encyclopedia-featured button{transition:none}.encyclopedia-featured button:hover{transform:none}}
