@@ -6,6 +6,12 @@ on:
     paths:
       - '.github/workflows/color-atlas-acceptance.yml'
       - 'scripts/color-atlas-acceptance.cjs'
+      - 'assets/color-atlas-page.js'
+      - 'assets/color-atlas.css'
+      - 'assets/engine.js'
+      - 'assets/story-page.js'
+      - 'content/color-atlas-design.json'
+      - 'content/color-atlas-museum.json'
 permissions:
   contents: read
 jobs:
