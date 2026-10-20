@@ -110,12 +110,12 @@
       "summary": "常州乱针绣以交错针迹与混合色彩表现光影。创制年代在国家非遗苏绣主项目及常州扩展项目之间存在记述差异，需保留各自出处而不强行统一。",
       "facts": [
         {
-          "text": "常州乱针绣扩展项目官方页面记载杨守玉于1912年创制乱针绣；苏绣主项目则使用20世纪30年代的表述。",
+          "text": "常州乱针绣扩展项目将杨守玉创制时间记为1912年，采用纵横交错与长短并用的针迹组织。",
           "sourceUrl": "https://www.ihchina.cn/project_details/23716.html"
         },
         {
-          "text": "乱针绣的工艺特点包括针迹方向交错、长短并用及通过混色表现明暗。",
-          "sourceUrl": "https://www.ihchina.cn/project_details/23716.html"
+          "text": "苏绣国家级非遗主项目将杨守玉创乱针绣概述为20世纪30年代；这两份国家非遗项目文字存在创制时间差异。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
         }
       ],
       "source": {
@@ -131,7 +131,13 @@
       ],
       "reviewStatus": "source-paraphrased-not-expert-reviewed",
       "copyright": "original-short-summary-no-rehosted-media",
-      "verified": true
+      "verified": true,
+      "additionalSources": [
+        {
+          "title": "国家级非遗主项目：苏绣",
+          "url": "https://www.ihchina.cn/project_details/13978/"
+        }
+      ]
     },
     {
       "id": "world-suxiu-wuxi",
@@ -901,12 +907,12 @@
       "summary": "官方不同项目文本对乱针绣创制年代记述不完全一致：苏绣主项目概括为20世纪30年代，而常州乱针绣扩展项目明确表述1912年。这里应保留差异、继续考证。",
       "facts": [
         {
-          "text": "常州乱针绣国家非遗项目文本记载由杨守玉于1912年创制。",
+          "text": "常州乱针绣扩展项目将杨守玉创制时间记为1912年，采用纵横交错与长短并用的针迹组织。",
           "sourceUrl": "https://www.ihchina.cn/project_details/23716.html"
         },
         {
-          "text": "苏绣主项目另见20世纪30年代的概括，因此本站不把其中一个日期当作全部文献已经一致同意的定论。",
-          "sourceUrl": "https://www.ihchina.cn/project_details/23716.html"
+          "text": "苏绣国家级非遗主项目将杨守玉创乱针绣概述为20世纪30年代；这两份国家非遗项目文字存在创制时间差异。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
         }
       ],
       "source": {
@@ -923,7 +929,13 @@
       ],
       "reviewStatus": "source-paraphrased-not-expert-reviewed",
       "copyright": "original-short-summary-no-rehosted-media",
-      "verified": true
+      "verified": true,
+      "additionalSources": [
+        {
+          "title": "国家级非遗主项目：苏绣",
+          "url": "https://www.ihchina.cn/project_details/13978/"
+        }
+      ]
     },
     {
       "id": "world-changzhou-light",
