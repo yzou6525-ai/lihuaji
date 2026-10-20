@@ -119,7 +119,7 @@ fs.mkdirSync(out,{recursive:true});
   await ar.locator('#embroiderer-tour:not([hidden])').waitFor();
   assert((await ar.locator('#embroiderer-tour-desc').innerText()).includes('历史归属'));
   assert((await ar.locator('#embroiderer-tour-state').innerText()).includes('不'));
-  const guideState=await page.locator('#ar-frame').contentFrame().evaluate(()=>window.lihuaARDiagnostics()?.embroidererGuide);
+  const guideState=await ar.locator('body').evaluate(()=>window.lihuaARDiagnostics()?.embroidererGuide);
   assert(guideState?.open&&guideState.spatialMarkVisible&&guideState.hasScript);
   assert((await ar.locator('#embroiderer-tour-link').getAttribute('href'))==='../#guide');
   await ar.locator('#target').selectOption({label:'梨花 · 一枝春'});
@@ -133,7 +133,7 @@ fs.mkdirSync(out,{recursive:true});
   if(spokenAvailable){await ar.locator('#embroiderer-tour-listen').click();await ar.locator('#embroiderer-tour-stop').click();}
   await ar.locator('#embroiderer-toggle').click();
   assert(await ar.locator('#embroiderer-tour').isHidden());
-  assert(!(await page.locator('#ar-frame').contentFrame().evaluate(()=>window.lihuaARDiagnostics()?.embroidererGuide)).open);
+  assert(!(await ar.locator('body').evaluate(()=>window.lihuaARDiagnostics()?.embroidererGuide)).open);
   checks.push('AR guide has optional authentic spatial 3D seal, seven provenance-safe scripts, typed text and opt-in browser speech; needle teaching route remains linked');
   await page.screenshot({path:path.join(out,'04-ar-spatial-only.png'),fullPage:true});
   checks.push('AR keeps camera/3D tracking and removes duplicated MOOC, study paths and regular classroom');
