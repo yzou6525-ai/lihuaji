@@ -2,19 +2,31 @@
   "version": 1,
   "originalPatterns": 1088,
   "metMuseumReferences": 43,
-  "addedMuseumReferences": 450,
-  "worldMuseumReferences": 493,
-  "totalCatalogRecords": 1581,
+  "addedMuseumReferences": 990,
+  "worldMuseumReferences": 1033,
+  "totalCatalogRecords": 2121,
   "addedByRegion": {
-    "东亚邻邦": 50,
+    "东亚邻邦": 120,
     "东南亚": 50,
-    "南亚": 50,
+    "南亚": 120,
     "中亚": 50,
-    "波斯与西亚": 50,
-    "埃及与地中海": 50,
-    "欧洲": 50,
-    "非洲": 50,
-    "美洲": 50
+    "波斯与西亚": 145,
+    "埃及与地中海": 120,
+    "欧洲": 145,
+    "非洲": 120,
+    "美洲": 120
   },
-  "editorialNote": "数字代表原有纹样记录与馆藏原作参考的统一检索总条数，不等于1581件均为单独提取的历史纹样图"
+  "editorialNote": "正式馆藏库共2,121条检索记录：原有1,088份纹样、43条大都会参考，以及Cleveland/Chicago累计990件追加馆藏原作参考。本批再新增540条Cleveland官方CC0来源，东南亚/中亚既有50件保留不伪造新增。记录数并非均已单独提取并专家复核的纹样图片数。",
+  "latestBatchMuseumReferences": 540,
+  "latestBatchByRegion": {
+    "东亚邻邦": 70,
+    "东南亚": 0,
+    "南亚": 70,
+    "中亚": 0,
+    "波斯与西亚": 95,
+    "埃及与地中海": 70,
+    "欧洲": 95,
+    "非洲": 70,
+    "美洲": 70
+  }
 }
