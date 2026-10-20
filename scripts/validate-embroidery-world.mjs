@@ -3,7 +3,7 @@ import {fileURLToPath} from 'node:url';
 const approvedHosts=['www.ihchina.cn','ich.unesco.org','www.metmuseum.org','www.vam.ac.uk','www.dpm.org.cn'];
 export function validateWorldEncyclopedia(data){
  const errors=[],ids=new Set();
- if(!Array.isArray(data?.records)||data.records.length<52)errors.push('At least 52 sourced cross-cultural dossiers are required');
+ if(!Array.isArray(data?.records)||data.records.length<70)errors.push('At least 70 sourced cross-cultural dossiers are required');
  const coverage=new Set(),four=new Set();
  for(const row of data.records||[]){
   if(!/^world-[a-z0-9-]+$/.test(row.id))errors.push('Invalid record id '+row.id);
@@ -27,6 +27,9 @@ export function validateWorldEncyclopedia(data){
   if(allowed.size!==allSources.length)errors.push('Duplicate source URL '+row.id);
   if(!Array.isArray(row.facts)||row.facts.length===0||!row.facts.every(f=>f.text?.length>10&&allowed.has(f.sourceUrl)))errors.push('Uncited facts '+row.id);
   if(row.id.startsWith('world-met-')){
+   const idFromPath=Number(String(source).split('/').at(-1));
+   if(!Number.isSafeInteger(idFromPath)||idFromPath<=0||row.museum?.apiObjectId&&row.museum.apiObjectId!==idFromPath)errors.push('Mismatched Met API ID '+row.id);
+   if(row.museum?.rights!=='Public Domain on the linked Met collection page')errors.push('Met image license not fully checked '+row.id);
    if(!source.startsWith('https://www.metmuseum.org/art/collection/search/'))errors.push('Museum source must be an object record '+row.id);
    if(!row.museum||row.museum.institution!=='The Metropolitan Museum of Art'||!row.museum.objectNumber||!row.museum.classification||!row.museum.attributionNote)errors.push('Missing museum item provenance '+row.id);
    if(/(?:^|[ ,])苏绣(?:[ ,]|$)/.test(row.museum.attributionNote||''))errors.push('Potential unsupported museum Suzhou attribution '+row.id);
@@ -36,6 +39,8 @@ export function validateWorldEncyclopedia(data){
  }
  if(!['suxiu','four','china','world','museum','craft','heritage','modern'].every(x=>coverage.has(x)))errors.push('Missing cultural breadth');
  if(four.size!==4)errors.push('Missing four famous embroidery coverage');
+ if((data.records||[]).filter(row=>row.id.startsWith('world-met-')).length!==24)errors.push('Expected 24 accession-linked museum items');
+ for(const row of data.records||[]){if(row.id.startsWith('world-met-')&&!row.museum?.objectNumber)errors.push('Missing real accession '+row.id)}
  if(errors.length)throw Error(errors.join('\n'));
  return {ok:true,records:data.records.length,sections:[...coverage],sources:new Set(data.records.flatMap(x=>[x.source.url,...(x.additionalSources||[]).map(s=>s.url)])).size,
   claim:'Each fact has an official referenced webpage; not expert signed off; no third-party images copied'};

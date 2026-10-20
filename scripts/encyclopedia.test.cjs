@@ -4,11 +4,11 @@ const wide=read('content/embroidery-world.json'),legacy=read('content/suxiu-know
 const units=Promise.all([import('../assets/embroidery-knowledge.js'),import('./validate-embroidery-world.mjs'),import('../workers/embroidery-ai-worker.js')]);
 test('Sourced global/Chinese embroidery dossiers are verified and cannot masquerade as expert-reviewed',async()=>{
  const [,validator]=await units;const report=validator.validateWorldEncyclopedia(wide);
- assert.equal(report.records,52);assert(report.sources>=18);
+ assert.equal(report.records,70);assert(report.sources>=18);
  assert(wide.records.some(x=>x.title.includes('湘绣'))&&wide.records.some(x=>x.title.includes('蜀绣'))&&wide.records.some(x=>x.title.includes('潮绣')));
  assert(wide.records.some(x=>x.title.includes('巴勒斯坦')));
  assert(wide.records.some(x=>x.title.includes('羌族刺绣'))&&wide.records.some(x=>x.title.includes('顾绣')));
- assert(wide.records.filter(x=>x.museum?.institution==='The Metropolitan Museum of Art').length===6);
+ assert(wide.records.filter(x=>x.museum?.institution==='The Metropolitan Museum of Art').length===24);
  assert(wide.records.every(x=>x.source?.url?.startsWith('https://')));
  assert(wide.records.every(x=>x.reviewStatus==='source-paraphrased-not-expert-reviewed'));
 });
@@ -78,12 +78,54 @@ test('Contextual followups resolve prior topics and do not silently claim genera
 });
 test('Met embroidered objects retain actual accession IDs and never acquire invented Suzhou provenance',()=>{
  const records=wide.records.filter(x=>x.id.startsWith('world-met-'));
- assert.equal(records.length,6);
+ assert.equal(records.length,24);
  for(const row of records){
   assert(row.museum.objectNumber&&row.museum.classification==='Textiles-Embroidered');
   assert(/未|not |China|Macau|Europe|Chinese/.test(row.museum.attributionNote));
   assert(/^https:\/\/www.metmuseum.org\/art\/collection\/search\/\d+$/.test(row.source.url));
  }
+});
+test('Open-access museum image preview validates genuine Met object identity, classification and per-object rights',async()=>{
+ const image=await import('../assets/embroidery-met-preview.js');
+ const item=wide.records.find(x=>x.id==='world-met-854572');
+ assert(item&&item.museum.objectNumber==='2022.147.9');
+ const base={objectID:854572,classification:'Textiles-Embroidered',accessionNumber:'2022.147.9',isPublicDomain:true,
+  primaryImageSmall:'https://images.metmuseum.org/CRDImages/es/web-large/DP_IMG.jpg'};
+ const pass=image.validateMetImage(base,item);
+ assert.equal(pass.ok,true);
+ for(const incorrect of [
+  {...base,objectID:999},{...base,isPublicDomain:false},{...base,classification:'Paintings'},
+  {...base,accessionNumber:'2022.147.8'},
+  {...base,primaryImageSmall:'https://evil.example/museum.jpg'},
+  {...base,primaryImageSmall:'http://images.metmuseum.org/file.jpg'}
+ ])assert.equal(image.validateMetImage(incorrect,item).ok,false);
+});
+test('Museum object sources maintain global diversity and no unsupported Suzhou attribution',()=>{
+ const objects=wide.records.filter(x=>x.id.startsWith('world-met-'));
+ assert.equal(objects.length,24);
+ assert(objects.some(x=>x.region.includes('印度'))&&objects.some(x=>x.region.includes('日本'))&&objects.some(x=>x.region.includes('中国')));
+ const numbers=objects.map(x=>x.museum.objectNumber);
+ assert.equal(new Set(numbers).size,numbers.length);
+ assert(objects.every(x=>/Public Domain/.test(x.museum.rights)));
+});
+test('A published but unactivated Worker cannot create a billable AI request',async()=>{
+ const [,,worker]=await units;
+ let requests=0,limits=0;
+ const AI={run:async()=>{requests++;return {response:'fake answer'}}};
+ const RATE_LIMITER={limit:async()=>{limits++;return {success:true}}};
+ const TOTAL_RATE_LIMITER={limit:async()=>{limits++;return {success:true}}};
+ const request=()=>new Request('https://worker.example/api/embroidery/ask',{method:'POST',headers:{
+  Origin:'https://yzou6525-ai.github.io','content-type':'application/json'
+ },body:JSON.stringify({question:'苏绣的起源是什么？'})});
+ const disabled=await worker.default.fetch(request(),{AI,AI_ENABLED:'false',RATE_LIMITER,TOTAL_RATE_LIMITER});
+ assert.equal(disabled.status,503);assert.equal(requests,0);assert.equal(limits,0);
+ const noGlobal=await worker.default.fetch(request(),{AI,AI_ENABLED:'true',RATE_LIMITER});
+ assert.equal(noGlobal.status,503);
+ const throttled=await worker.default.fetch(request(),{AI,AI_ENABLED:'true',RATE_LIMITER:{limit:async()=>({success:false})},TOTAL_RATE_LIMITER});
+ assert.equal(throttled.status,429);assert.equal(requests,0);
+ const wrangler=JSON.parse(fs.readFileSync(path.join(root,'workers/wrangler.jsonc'),'utf8'));
+ assert.equal(wrangler.vars.AI_ENABLED,'false');
+ assert.deepEqual(wrangler.ratelimits.map(x=>x.name).sort(),['RATE_LIMITER','TOTAL_RATE_LIMITER']);
 });
 test('Guide and AR responsibilities are separated in source code',()=>{
  const app=fs.readFileSync(path.join(root,'app.js'),'utf8');

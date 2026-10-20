@@ -13,11 +13,11 @@ fs.mkdirSync(out,{recursive:true});
   await page.goto(local.base+'#guide',{waitUntil:'domcontentloaded'});
   await page.locator('#knowledge-list [data-suxiu="suxiu"]').waitFor();
   assert.equal(await page.locator('[data-suxiu]').count(),85);
-  assert.equal(await page.locator('[data-global-embroidery]').count(),52);
+  assert.equal(await page.locator('[data-global-embroidery]').count(),70);
   assert((await page.locator('.encyclopedia-hero').innerText()).includes('刺绣文化百科'));
-  assert((await page.locator('#embroidery-knowledge-count').innerText()).includes('137'));
+  assert((await page.locator('#embroidery-knowledge-count').innerText()).includes('155'));
   await page.screenshot({path:path.join(out,'01-encyclopedia-desktop.png'),fullPage:true});
-  checks.push('Homepage loads all 85 legacy verified Su embroidery dossiers and 52 new source-backed cross-cultural dossiers');
+  checks.push('Homepage loads all 85 legacy verified Su embroidery dossiers and 70 new source-backed cross-cultural dossiers');
   assert.equal(await page.locator('.encyclopedia-featured button').count(),4);
   await page.locator('[data-feature-topic="museum"]').click();
   await page.locator('[data-global-embroidery="world-met-liao"]').waitFor();
@@ -25,7 +25,30 @@ fs.mkdirSync(out,{recursive:true});
   assert((await page.locator('[data-global-embroidery="world-met-liao"]').innerText()).includes('1997.216a, b'));
   assert((await page.locator('[data-global-embroidery="world-met-liao"]').innerText()).includes('归属边界'));
   await page.screenshot({path:path.join(out,'02a-met-museum-object-provenance.png'),fullPage:true});
-  checks.push('Curated museum entry opens 6 actual Met accession records with object numbers and no unsupported Suzhou attribution');
+  // Real browser path uses a deterministic response with the same documented Met API schema.
+  // No rights assertion is inferred from filenames; every preview requires API verification.
+  await page.route('https://collectionapi.metmuseum.org/public/collection/v1/objects/854572',route=>
+   route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({
+    objectID:854572,accessionNumber:'2022.147.9',classification:'Textiles-Embroidered',
+    isPublicDomain:true,primaryImageSmall:'https://images.metmuseum.org/CRDImages/es/web-large/embroidery-test-image.jpg'
+   })}));
+  await page.route('https://images.metmuseum.org/**',route=>route.fulfill({status:200,contentType:'image/png',
+   body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/lxcAAAAASUVORK5CYII=','base64')}));
+  const card=page.locator('[data-global-embroidery="world-met-854572"]');
+  await card.locator('[data-met-preview]').click();
+  await card.locator('.encyclopedia-met-figure img').waitFor();
+  assert((await card.locator('.encyclopedia-met-figure figcaption').innerText()).includes('2022.147.9'));
+  const denied=page.locator('[data-global-embroidery="world-met-37629"]');
+  await page.route('https://collectionapi.metmuseum.org/public/collection/v1/objects/37629',route=>
+   route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({
+    objectID:37629,accessionNumber:'1994.508',classification:'Textiles-Embroidered',
+    isPublicDomain:false,primaryImageSmall:'https://images.metmuseum.org/CRDImages/es/web-large/not-allowed.jpg'
+   })}));
+  await denied.locator('[data-met-preview]').click();
+  await page.waitForFunction(()=>document.querySelector('[data-global-embroidery="world-met-37629"] [data-met-preview-region]')?.textContent.includes('未明确开放'));
+  assert.equal(await denied.locator('img').count(),0);
+  checks.push('Met image preview loads an individual officially verified PD thumbnail and refuses a non-PD response, with on-demand requests only');
+  checks.push('Curated museum entry opens 24 actual Met accession records with object numbers and no unsupported Suzhou attribution');
   await page.locator('[data-feature-topic="suxiu"]').click();
   await page.locator('#knowledge-search').fill('乱针绣创制年代');
   await page.locator('[data-global-embroidery="world-yangshouyu-date-difference"]').waitFor();
