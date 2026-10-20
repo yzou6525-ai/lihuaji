@@ -772,7 +772,8 @@
       ],
       "reviewStatus": "source-paraphrased-not-expert-reviewed",
       "copyright": "original-short-summary-no-rehosted-media",
-      "verified": true
+      "verified": true,
+      "lineage": "suxiu"
     },
     {
       "id": "world-ming-literati-styles",
@@ -803,7 +804,8 @@
       ],
       "reviewStatus": "source-paraphrased-not-expert-reviewed",
       "copyright": "original-short-summary-no-rehosted-media",
-      "verified": true
+      "verified": true,
+      "lineage": "suxiu"
     },
     {
       "id": "world-qing-embroidery-market",
@@ -834,7 +836,8 @@
       ],
       "reviewStatus": "source-paraphrased-not-expert-reviewed",
       "copyright": "original-short-summary-no-rehosted-media",
-      "verified": true
+      "verified": true,
+      "lineage": "suxiu"
     },
     {
       "id": "world-suxiu-institute",
@@ -935,7 +938,8 @@
           "title": "国家级非遗主项目：苏绣",
           "url": "https://www.ihchina.cn/project_details/13978/"
         }
-      ]
+      ],
+      "lineage": "suxiu"
     },
     {
       "id": "world-changzhou-light",
@@ -968,7 +972,8 @@
       ],
       "reviewStatus": "source-paraphrased-not-expert-reviewed",
       "copyright": "original-short-summary-no-rehosted-media",
-      "verified": true
+      "verified": true,
+      "lineage": "suxiu"
     },
     {
       "id": "world-wuxi-double",
