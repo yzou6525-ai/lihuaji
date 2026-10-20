@@ -1,0 +1,105 @@
+import {palettes as editingPalettes} from './engine.js';
+
+const escapeHTML=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const goodHex=h=>/^#[0-9A-Fa-f]{6}$/.test(h);
+const safeLink=url=>/^https:\/\//.test(String(url||''))?url:'';
+const sourceName=s=>({'museum-derivative':'克利夫兰艺术博物馆 · CC0 图像取色','radix-derived':'Radix Colors · 二次配色','radix-colors':'Radix Colors · MIT','chinese-colors':'中华传统色开源参考','brand':'梨花季原配色'})[s]||'设计参考';
+async function readJson(file){
+ const response=await fetch('./content/'+file+'.json');
+ if(!response.ok)throw Error(file+' 加载失败');
+ return response.json();
+}
+function swatchBar(colors){
+ return '<div class="atlas-swatches" aria-label="六色搭配">'+colors.map(c=>'<span style="background:'+ (goodHex(c)?c:'#fff')+'" title="'+escapeHTML(c)+'"></span>').join('')+'</div>';
+}
+function schemeCard(s){
+ const work=s.artwork;
+ const picture=work&&/^assets\/[\w./-]+$/.test(work.imagePath)&&!work.imagePath.includes('..')?work.imagePath:null;
+ const origin=safeLink(s.sourceUrl);
+ return '<article class="atlas-scheme">'+
+   (picture?'<img class="atlas-work-img" src="./'+escapeHTML(picture)+'" loading="lazy" alt="'+escapeHTML(work.title)+'馆藏开放图像">':'')+
+   '<div class="atlas-scheme-inner"><small>'+escapeHTML(sourceName(s.source))+'</small><h3>'+escapeHTML(s.name)+'</h3>'+
+   swatchBar(s.colors)+
+   '<div class="atlas-hex-row">'+s.colors.map(h=>'<button type="button" data-copy="'+escapeHTML(h)+'" title="复制此色">'+escapeHTML(h)+'</button>').join('')+'</div>'+
+   '<p>'+escapeHTML(s.description||'数字屏幕设计参考，不等于实物丝线色号。')+'</p>'+
+   '<div class="atlas-actions"><button type="button" class="atlas-use" data-use="'+s.paletteIndex+'">用于故事纹样</button>'+
+   '<button type="button" data-export="'+escapeHTML(s.id)+'">导出配色</button>'+
+   (origin?'<a href="'+escapeHTML(origin)+'" rel="noopener noreferrer" target="_blank">查看原始出处 ↗</a>':'')+
+   '</div></div></article>';
+}
+function colorCard(c){
+ return '<article class="atlas-color-card"><button type="button" class="atlas-color-block" data-copy="'+escapeHTML(c.hex)+'" style="background:'+c.hex+'" aria-label="复制'+escapeHTML(c.name)+' '+c.hex+'"></button>'+
+ '<div class="atlas-color-meta"><strong>'+escapeHTML(c.name)+'</strong><button type="button" data-copy="'+escapeHTML(c.hex)+'">'+escapeHTML(c.hex)+'</button>'+
+ '<small>'+escapeHTML(sourceName(c.source))+'</small></div></article>';
+}
+function saveScheme(s){
+ const record={name:s.name,colors:s.colors,source:s.source,sourceUrl:s.sourceUrl,
+  notice:'数字参考色谱；若来自馆藏则仅为本项目对 CC0 图像的计算取色，非博物馆官方色卡；屏幕色不等于真实丝线色。'};
+ const blob=new Blob([JSON.stringify(record,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='lihuaji-palette-'+String(s.id).replace(/[^a-z0-9_-]/gi,'-')+'.json';
+ document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+export async function mountColorAtlas(root,{isCurrent=()=>true}={}){
+ root.innerHTML='<section role="status" class="atlas-loading"><h1>东方色谱</h1><p>正在整理有出处的色彩档案…</p></section>';
+ let design,museum;
+ try{[design,museum]=await Promise.all([readJson('color-atlas-design'),readJson('color-atlas-museum')]);}
+ catch(e){if(isCurrent()&&root.isConnected)root.innerHTML='<article class="card"><h2>色谱暂时未能加载</h2><p>'+escapeHTML(e.message)+'</p><a class="btn" href="#palette">重新加载</a></article>';return;}
+ if(!isCurrent()||!root.isConnected)return;
+ if(museum.schemes.length!==100||design.schemes.length<100)throw Error('色谱方案数量尚未达到已审定的最低值');
+ const originals=editingPalettes.slice(0,4).map((p,i)=>({id:'brand-'+i,name:p.name,colors:p.colors,source:'brand',paletteIndex:i,description:'梨花季保留的原始六色搭配。'}));
+ const designSchemes=design.schemes.map((s,i)=>({...s,paletteIndex:i+4}));
+ const museumSchemes=museum.schemes.map((s,i)=>({...s,paletteIndex:i+4+designSchemes.length}));
+ const schemes=[...originals,...museumSchemes,...designSchemes];
+ const colors=[...design.colors,...museum.colors].filter(c=>goodHex(c.hex));
+ const uniqueHex=new Set(colors.map(c=>c.hex.toUpperCase())).size;
+ if(editingPalettes.length!==schemes.length)throw Error('成套配色的选项编号与纹样引擎不一致');
+ const statusSource= '<p>馆藏色值由梨花季从 CC0 图像计算取色，<b>不是博物馆官方配色</b>；Radix Colors 与中华传统色开源项目采用 MIT 许可。所有 HEX 都是屏幕数字颜色，不等于真实苏绣丝线色号。</p>';
+ root.innerHTML='<div class="atlas-root">'+
+  '<header class="atlas-hero"><span class="atlas-kicker">LIHUAJI / COLOUR ATLAS</span><h1>东方色谱</h1><p>从传统色、现代设计色阶与馆藏开放图像中寻找一场颜色的相遇。</p>'+
+  '<div class="atlas-counts"><div><b>'+uniqueHex+'</b><span>种不同 HEX</span></div><div><b>'+schemes.length+'</b><span>套六色搭配</span></div><div><b>'+museumSchemes.length+'</b><span>套馆藏取色</span></div></div></header>'+
+  '<aside class="atlas-provenance">'+statusSource+'</aside>'+
+  '<div class="atlas-controls"><div class="atlas-mode"><button type="button" data-mode="schemes" aria-pressed="true">多色搭配</button><button type="button" data-mode="colors" aria-pressed="false">单色检索</button></div>'+
+  '<label>搜索色名、色系、作品<input type="search" id="atlas-query" placeholder="梨花、胭脂、jade、花鸟…"></label>'+
+  '<label>资料来源<select id="atlas-source"><option value="all">全部来源</option><option value="museum">馆藏开放图像</option><option value="design">Radix 现代设计色</option><option value="chinese">中华传统色</option><option value="brand">梨花季原有色</option></select></label></div>'+
+  '<p class="atlas-results" id="atlas-results" role="status"></p><div id="atlas-cards" class="atlas-scheme-grid"></div><div id="atlas-more"></div>'+
+  '<footer class="atlas-footer"><h2>取色与许可说明</h2>'+statusSource+
+  '<p><a href="https://www.clevelandart.org/open-access" target="_blank" rel="noopener noreferrer">克利夫兰艺术博物馆开放数据</a> · <a href="https://github.com/radix-ui/colors" target="_blank" rel="noopener noreferrer">Radix Colors</a> · <a href="https://github.com/zerosoul/chinese-colors" target="_blank" rel="noopener noreferrer">中华传统色社区</a> · <a href="https://github.com/yzou6525-ai/lihuaji/blob/main/docs/color-atlas/SOURCES.md" target="_blank" rel="noopener noreferrer">详细来源记录</a></p></footer></div>';
+ const querySelector=s=>root.querySelector(s);
+ const state={mode:'schemes',query:'',source:'all',page:1};
+ const sourceMatch=x=>state.source==='all'||state.source==='museum'&&x.source==='museum-derivative'||state.source==='chinese'&&x.source==='chinese-colors'||state.source==='brand'&&x.source==='brand'||state.source==='design'&&['radix-derived','radix-colors'].includes(x.source);
+ function render(){
+  if(!isCurrent()||!root.isConnected)return;
+  const data=state.mode==='schemes'?schemes:colors;
+  const q=state.query.toLowerCase();
+  const filtered=data.filter(x=>sourceMatch(x)&&(!q||[x.name,x.hex,x.group,x.id,x.artwork?.title,x.artwork?.accession].filter(Boolean).some(v=>String(v).toLowerCase().includes(q))));
+  const displayed=filtered.slice(0,state.page*24);
+  querySelector('#atlas-results').textContent='当前找到 '+filtered.length+' '+(state.mode==='schemes'?'套配色方案':'条单色记录')+'；已显示 '+displayed.length+' 条。'+(state.mode==='colors'?'不同来源可能含相同 HEX。':'');
+  const area=querySelector('#atlas-cards');area.className=state.mode==='schemes'?'atlas-scheme-grid':'atlas-color-grid';
+  area.innerHTML=displayed.length?displayed.map(state.mode==='schemes'?schemeCard:colorCard).join(''):'<p>没有找到匹配颜色，请换个关键词。</p>';
+  querySelector('#atlas-more').innerHTML=filtered.length>displayed.length?'<button id="atlas-load-next" type="button">加载下一批色卡</button>':'';
+  querySelector('#atlas-load-next')?.addEventListener('click',()=>{state.page++;render();});
+ }
+ const reset=()=>{state.page=1;render()};
+ root.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
+  state.mode=b.dataset.mode;root.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));reset();
+ }));
+ querySelector('#atlas-query').addEventListener('input',e=>{state.query=e.target.value.trim();reset()});
+ querySelector('#atlas-source').addEventListener('change',e=>{state.source=e.target.value;reset()});
+ root.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b||!root.contains(b))return;
+  if(b.dataset.copy&&goodHex(b.dataset.copy)){
+   try{await navigator.clipboard.writeText(b.dataset.copy);querySelector('#atlas-results').textContent='已复制：'+b.dataset.copy;}
+   catch{querySelector('#atlas-results').textContent='浏览器未允许自动复制，请手动复制：'+b.dataset.copy;}
+  }
+  if(b.dataset.use!==undefined){
+   const i=Number(b.dataset.use);if(!Number.isInteger(i)||i<0||i>=editingPalettes.length)return;
+   try{sessionStorage.setItem('lihuaji:color-atlas-preset',String(i));}catch{}
+   location.hash='#story';
+  }
+  if(b.dataset.export){
+   const s=schemes.find(x=>x.id===b.dataset.export);if(s)saveScheme(s);
+  }
+ });
+ render();
+}
