@@ -1,0 +1,647 @@
+{
+  "version": 1,
+  "updated": "2026-10-20",
+  "notice": "精选开放可核验网页事实的简短原创整理；不重发正文和第三方图片。全球地区仍需继续扩充；不宣称所有刺绣文化已收录。",
+  "records": [
+    {
+      "id": "world-suxiu",
+      "title": "苏绣",
+      "section": "suxiu",
+      "region": "江苏·苏州",
+      "period": "历史至今",
+      "summary": "苏绣是以苏州为中心发展的传统刺绣体系，国家级非遗项目Ⅶ-18。苏绣具体起源年代并不明确，现有历史资料可据实物和文献追索其发展。",
+      "facts": [
+        {
+          "text": "2006年首批国家级非物质文化遗产代表性项目，项目编号Ⅶ-18。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        },
+        {
+          "text": "不能把技艺起源不详简化成确定的创始朝代。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/13978/"
+      },
+      "keywords": [
+        "苏绣",
+        "起源",
+        "历史",
+        "国家级非遗",
+        "苏州"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-history-suxiu",
+      "title": "从宋元到清末：苏绣发展的主要证据",
+      "section": "suxiu",
+      "region": "江苏·苏州",
+      "period": "宋—清",
+      "summary": "苏绣历史线索包括宋代以来绣品、元代针法运用、明代文人画稿与清代商品绣的发展。应把可考实物、史籍记述和后世传说区别陈述。",
+      "facts": [
+        {
+          "text": "官方项目记录元代刺绣残片已使用多种针法。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        },
+        {
+          "text": "明代绣品多采用文人画稿；清代刺绣商品化发展，苏州被称作绣市。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/13978/"
+      },
+      "keywords": [
+        "历史",
+        "宋代",
+        "元代",
+        "明代",
+        "清代",
+        "绣市",
+        "实物"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-suxiu-shen",
+      "title": "沈寿与仿真绣",
+      "section": "suxiu",
+      "region": "江苏·南通",
+      "period": "清末民初",
+      "summary": "沈寿吸收写实绘画观察与传统刺绣技艺，探索仿真绣；南通仿真绣是苏绣国家级非遗扩展项目。",
+      "facts": [
+        {
+          "text": "国家非遗记录将南通仿真绣又称沈绣，作为苏绣分支。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13980"
+        },
+        {
+          "text": "相关资料强调借鉴西洋美术并运用针法表现肌理。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13980"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/13980"
+      },
+      "keywords": [
+        "沈寿",
+        "仿真绣",
+        "南通",
+        "沈绣",
+        "写实"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-suxiu-modern",
+      "title": "乱针绣与现代苏绣创新",
+      "section": "suxiu",
+      "region": "江苏·常州",
+      "period": "20世纪",
+      "summary": "乱针绣以不同方向的交错针迹表现色彩、光影和质感，不能理解为毫无秩序的随意刺绣。",
+      "facts": [
+        {
+          "text": "国家非遗苏绣项目资料记载杨守玉于20世纪30年代创乱针绣。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/23716.html"
+        },
+        {
+          "text": "常州乱针绣作为苏绣扩展项目另有官方条目。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/23716.html"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/23716.html"
+      },
+      "keywords": [
+        "乱针绣",
+        "杨守玉",
+        "常州",
+        "现代",
+        "针法"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-suxiu-wuxi",
+      "title": "无锡精微绣",
+      "section": "suxiu",
+      "region": "江苏·无锡",
+      "period": "近现代",
+      "summary": "精微绣以小幅面、精细人物与景物表现见长，是苏绣Ⅶ-18下独立记录的扩展项目。",
+      "facts": [
+        {
+          "text": "2008年作为国家级非遗苏绣扩展项目公布。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13979.html"
+        },
+        {
+          "text": "重点在卷幅微小、造型精巧和细密的细节处理。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13979.html"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/13979.html"
+      },
+      "keywords": [
+        "无锡",
+        "精微绣",
+        "苏绣",
+        "分支"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-suxiu-yangzhou",
+      "title": "扬州刺绣与写意绣",
+      "section": "suxiu",
+      "region": "江苏·扬州",
+      "period": "传统与当代",
+      "summary": "扬州刺绣讲究融画理于绣理，擅长体现中国画的水墨写意效果，是苏绣项目关联的扩展流派。",
+      "facts": [
+        {
+          "text": "国家级非遗苏绣（扬州刺绣）为Ⅶ-18扩展项目。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13981.html"
+        },
+        {
+          "text": "官方说明其常以书画为底本，运用针法表达笔墨意境。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13981.html"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/13981.html"
+      },
+      "keywords": [
+        "扬州刺绣",
+        "写意绣",
+        "国画",
+        "苏绣"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-xiang",
+      "title": "湘绣：湖南传统刺绣",
+      "section": "four",
+      "region": "湖南·长沙",
+      "period": "传统与当代",
+      "summary": "湘绣是中国四大名绣之一，以湖南长沙及周边为重要传承区域。应独立研究其工艺和艺术语言，不笼统称为苏绣分支。",
+      "facts": [
+        {
+          "text": "国家级非遗传统美术项目Ⅶ-19，2006年第一批公布。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13982.html"
+        },
+        {
+          "text": "传统产区主要在长沙及周边，近现代经历绣庄、绣厂、研究所和博物馆等多种组织形态。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13982.html"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/13982.html"
+      },
+      "keywords": [
+        "湘绣",
+        "四大名绣",
+        "湖南",
+        "长沙"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-yue",
+      "title": "粤绣：广绣与潮绣的关联",
+      "section": "four",
+      "region": "广东",
+      "period": "传统与当代",
+      "summary": "粤绣是四大名绣之一，广东地区的广绣和潮绣具有各自技艺和历史背景，不能直接将两者混称。",
+      "facts": [
+        {
+          "text": "国家级非遗编号Ⅶ-20。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13983/"
+        },
+        {
+          "text": "官方广绣项目记录丝绒、金银线、线绣、珠绣等类型；潮绣有独立的代表性传承人及相关技艺资料。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13983/"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/13983/"
+      },
+      "keywords": [
+        "粤绣",
+        "广绣",
+        "潮绣",
+        "四大名绣",
+        "广东"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-yue-chao",
+      "title": "潮绣：金绒与立体艺术",
+      "section": "four",
+      "region": "广东·潮州",
+      "period": "近现代",
+      "summary": "潮绣常见金绒绣等工艺，并发展出垫、拼、贴、折等手段形成富有立体层次的表达。",
+      "facts": [
+        {
+          "text": "国家非遗代表性传承人林智成的资料记录潮绣工艺创新。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/2630"
+        },
+        {
+          "text": "应区分具体传承人的个人做法与整个地区所有潮绣工艺。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/2630"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/2630"
+      },
+      "keywords": [
+        "潮绣",
+        "金绒绣",
+        "林智成",
+        "立体"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-shu",
+      "title": "蜀绣：四川传统刺绣",
+      "section": "four",
+      "region": "四川·成都",
+      "period": "历史至今",
+      "summary": "蜀绣又称川绣，与四川地区的桑蚕丝织文化密切相关，是四大名绣之一。",
+      "facts": [
+        {
+          "text": "国家级非遗传统美术项目Ⅶ-21，2006年第一批公布。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13985.html"
+        },
+        {
+          "text": "官方项目介绍其与川西丝织业发展之间的关系。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13985.html"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/13985.html"
+      },
+      "keywords": [
+        "蜀绣",
+        "川绣",
+        "四川",
+        "成都",
+        "四大名绣"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-four-compare",
+      "title": "四大名绣应怎样比较？",
+      "section": "four",
+      "region": "中国",
+      "period": "近现代分类",
+      "summary": "苏绣、湘绣、粤绣、蜀绣是四个重要的中国刺绣区域传统；“四大名绣”是艺术与行业概括，不表示其他刺绣传承不重要。",
+      "facts": [
+        {
+          "text": "官方非遗名录中四者分别对应Ⅶ-18、Ⅶ-19、Ⅶ-20、Ⅶ-21。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        },
+        {
+          "text": "比较时宜观察各自地域、流派、工艺、组织和具体馆藏，而非以一句固定口诀抹平内部差异。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/13978/"
+      },
+      "keywords": [
+        "四大名绣",
+        "苏绣",
+        "湘绣",
+        "粤绣",
+        "蜀绣",
+        "区别",
+        "对比"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-miao",
+      "title": "苗绣：地方生活与多样针法",
+      "section": "china",
+      "region": "贵州及周边苗族地区",
+      "period": "传统与当代",
+      "summary": "苗绣并非单一技法，各支系和地区在刺绣对象、用色、图案与工序上都有差异，应逐项核对。",
+      "facts": [
+        {
+          "text": "国家级非遗苗绣项目编号Ⅶ-22，涉及不同地区与扩展项目。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13991"
+        },
+        {
+          "text": "官方台江苗绣条目介绍了多种绣法与服饰、嫁妆之间的社会联系。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13991"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/13991"
+      },
+      "keywords": [
+        "苗绣",
+        "贵州",
+        "苗族",
+        "非遗"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-global-palestine",
+      "title": "巴勒斯坦刺绣：服饰、图案与社会记忆",
+      "section": "world",
+      "region": "巴勒斯坦",
+      "period": "2021年列名",
+      "summary": "巴勒斯坦传统刺绣不仅是装饰工艺，也通过衣物纹样表达社区身份与世代传承。",
+      "facts": [
+        {
+          "text": "2021年列入联合国教科文组织人类非物质文化遗产代表作名录。",
+          "sourceUrl": "https://ich.unesco.org/en/RL/the-art-of-embroidery-in-palestine-practices-skills-knowledge-and-rituals-01722"
+        },
+        {
+          "text": "传统服饰上的图案与刺绣实践和地域、家庭、日常生活存在联系。",
+          "sourceUrl": "https://ich.unesco.org/en/RL/the-art-of-embroidery-in-palestine-practices-skills-knowledge-and-rituals-01722"
+        }
+      ],
+      "source": {
+        "title": "UNESCO ICH",
+        "url": "https://ich.unesco.org/en/RL/the-art-of-embroidery-in-palestine-practices-skills-knowledge-and-rituals-01722"
+      },
+      "keywords": [
+        "巴勒斯坦刺绣",
+        "世界刺绣",
+        "UNESCO",
+        "embroidery"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-global-zmijanje",
+      "title": "兹米扬涅刺绣（Zmijanje embroidery）",
+      "section": "world",
+      "region": "波黑",
+      "period": "2014年列名",
+      "summary": "兹米扬涅刺绣以蓝色线与几何形式见长，社区的刺绣学习与服饰身份表达彼此联系。",
+      "facts": [
+        {
+          "text": "2014年联合国教科文组织相关决定文件说明以蓝线绣制几何纹样的实践。",
+          "sourceUrl": "https://ich.unesco.org/en/decisions/9.com/10.7"
+        },
+        {
+          "text": "其传承涉及实践教学、社群参与与口述经验。",
+          "sourceUrl": "https://ich.unesco.org/en/decisions/9.com/10.7"
+        }
+      ],
+      "source": {
+        "title": "UNESCO ICH",
+        "url": "https://ich.unesco.org/en/decisions/9.com/10.7"
+      },
+      "keywords": [
+        "波黑",
+        "兹米扬涅",
+        "Zmijanje",
+        "传统刺绣",
+        "世界"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-global-europe",
+      "title": "欧洲刺绣：1600—1800年",
+      "section": "world",
+      "region": "欧洲",
+      "period": "1600—1800",
+      "summary": "欧洲刺绣可在服饰、礼仪织物和室内装饰等不同语境中研究，刺绣以针线在已有底料上构成图案，不应与织机织造概念混为一谈。",
+      "facts": [
+        {
+          "text": "大都会博物馆艺术史专题讨论17至18世纪的欧洲刺绣生产、工坊和用途。",
+          "sourceUrl": "https://www.metmuseum.org/ja/essays/textile-production-in-europe-embroidery-1600-1800"
+        },
+        {
+          "text": "宗教服饰及其他织物的装饰是研究其社会角色的重要材料。",
+          "sourceUrl": "https://www.metmuseum.org/ja/essays/textile-production-in-europe-embroidery-1600-1800"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ja/essays/textile-production-in-europe-embroidery-1600-1800"
+      },
+      "keywords": [
+        "欧洲刺绣",
+        "宗教服饰",
+        "织物",
+        "工坊"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-world-media",
+      "title": "刺绣、织造与印染：技艺分类边界",
+      "section": "world",
+      "region": "世界",
+      "period": "跨时期",
+      "summary": "刺绣一般是在底料上使用针和线增加纹样；织造靠经纬结构形成布料，印染则以染料等改变织物颜色。跨文化比较时要保留三者的不同工艺体系。",
+      "facts": [
+        {
+          "text": "大都会博物馆艺术史用针与线对已有底料进行装饰来概括刺绣。",
+          "sourceUrl": "https://www.metmuseum.org/ja/essays/textile-production-in-europe-embroidery-1600-1800"
+        },
+        {
+          "text": "不同文化的织物工艺可能综合多种技术，但不能把所有纺织非遗一律标为刺绣。",
+          "sourceUrl": "https://www.metmuseum.org/ja/essays/textile-production-in-europe-embroidery-1600-1800"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ja/essays/textile-production-in-europe-embroidery-1600-1800"
+      },
+      "keywords": [
+        "刺绣",
+        "织造",
+        "纺织",
+        "印染",
+        "区别"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-material-classify",
+      "title": "常见刺绣线材与底料",
+      "section": "craft",
+      "region": "跨文化",
+      "period": "传统与现代",
+      "summary": "线材、底布和绣针需要根据针法、纹样密度与作品用途选择。现代数字配色不是实体丝线色号，不应据此直接宣称材料规格。",
+      "facts": [
+        {
+          "text": "不同刺绣作品会使用丝、毛、棉与金属等不同材料，具体以馆藏的实物工艺描述为准。",
+          "sourceUrl": "https://www.metmuseum.org/ja/essays/textile-production-in-europe-embroidery-1600-1800"
+        },
+        {
+          "text": "历史材料与今天的商品线材在纤维、染色与处理方式上可能不同。",
+          "sourceUrl": "https://www.metmuseum.org/ja/essays/textile-production-in-europe-embroidery-1600-1800"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ja/essays/textile-production-in-europe-embroidery-1600-1800"
+      },
+      "keywords": [
+        "材料",
+        "底布",
+        "丝线",
+        "绣针",
+        "绣绷",
+        "蚕丝"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-museum-method",
+      "title": "怎样辨认博物馆中的刺绣实物？",
+      "section": "museum",
+      "region": "跨文化",
+      "period": "各时期",
+      "summary": "阅读馆藏时先核对原始名称、藏品编号、所用材质、产地归属、年代判断与馆方版权声明，再进行二次文化阐释。",
+      "facts": [
+        {
+          "text": "大都会博物馆艺术史举例列出馆藏名称、材质与针法等信息。",
+          "sourceUrl": "https://www.metmuseum.org/ja/essays/textile-production-in-europe-embroidery-1600-1800"
+        },
+        {
+          "text": "根据图片看见的针迹并不等于已经核定的工艺名称；缺失信息应留空。",
+          "sourceUrl": "https://www.metmuseum.org/ja/essays/textile-production-in-europe-embroidery-1600-1800"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ja/essays/textile-production-in-europe-embroidery-1600-1800"
+      },
+      "keywords": [
+        "馆藏",
+        "名作",
+        "文物",
+        "博物馆",
+        "材质",
+        "年代"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-heritage-diff",
+      "title": "国家级非遗与世界非遗是同一个称号吗？",
+      "section": "heritage",
+      "region": "中国与世界",
+      "period": "现代保护制度",
+      "summary": "中国国家级非物质文化遗产代表性项目名录与联合国教科文组织非遗名录由不同程序管理，不能把国家级项目写作自动入选世界非遗。",
+      "facts": [
+        {
+          "text": "苏绣是中国国家级非遗项目Ⅶ-18。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        },
+        {
+          "text": "巴勒斯坦传统刺绣则被列入联合国教科文组织人类非物质文化遗产代表作名录；两者是不同层级的列名事实。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/13978/"
+      },
+      "keywords": [
+        "国家非遗",
+        "UNESCO",
+        "世界非遗",
+        "名录",
+        "区别"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-source-ethics",
+      "title": "AI 为什么必须标明刺绣知识的来源？",
+      "section": "modern",
+      "region": "现代数字化",
+      "period": "当代",
+      "summary": "刺绣术语、起源与针法类型经常存在地方差异，专业知识系统应展示原始来源、证据边界和更新时间，避免把模型生成文本当作官方解释。",
+      "facts": [
+        {
+          "text": "国家非遗项目描述强调具体地域和不同项目的保护背景。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        },
+        {
+          "text": "本条关于知识库建设的原则是梨花季编辑规范，而不是国家政策的官方条款。",
+          "sourceUrl": "https://www.ihchina.cn/project_details/13978/"
+        }
+      ],
+      "source": {
+        "title": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/13978/"
+      },
+      "keywords": [
+        "知识库",
+        "数据",
+        "溯源",
+        "人工智能",
+        "问答",
+        "审核"
+      ],
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    }
+  ]
+}

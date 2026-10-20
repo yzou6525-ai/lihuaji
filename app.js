@@ -17,7 +17,7 @@ const productCard=p=>`<a class="card card-image link" href="#product/${encodeURI
 function bindPatterns(root=main){root.querySelectorAll('[data-pattern]').forEach(b=>b.onclick=()=>showPattern(patterns.find(x=>x.id===b.dataset.pattern)))}
 function safeLink(v){try{const u=new URL(v);return ['http:','https:'].includes(u.protocol)?esc(u.href):'#'}catch{return '#'}}
 async function showPattern(p){if(!p)return;modal(`<h2>${esc(p.title)}</h2><img class="image-fit" src="${esc(p.image)}" alt="${esc(p.title)}"><p>${esc(p.description||'')}</p><p>${esc(p.region)} · ${esc(p.source||'')} · ${esc(p.license||'')}</p><p>作者：${esc(p.author||'请查看原始出处')}</p><div class="row"><a class="btn" href="${safeLink(p.sourceUrl)}" target="_blank" rel="noopener noreferrer">原始出处</a><a class="btn" href="${safeLink(p.licenseUrl)}" target="_blank" rel="noopener noreferrer">使用许可</a><a class="btn primary" href="#create/${encodeURIComponent(p.id)}">以此纹样练习转稿</a></div><p class="small">图片来源及授权以逐件标注的出处和许可为准；未核验图片不得视为可自由使用。</p>${p.batch?`<details class="pattern-source-details"><summary>纹样资料与取样建议</summary><p>原作名称：${esc(p.originalTitle)}</p><p>年代：${esc(p.date||'馆方未注明')} · 馆藏编号：${esc(p.accession)}</p><p>文化归属：${esc((p.culture||[]).join('；'))}</p><p>材料与技法（馆方原文）：${esc(p.technique)}</p><p>题材：${esc((p.tags||[]).join('、'))}</p><p>${esc(p.curationNote)}</p><p>${esc(p.labelNote)}</p><p>图片处理：${esc(p.changes)} · 来源核对：${esc(p.rightsVerifiedAt)}</p>${p.sourcePlatform==='The Met'?`<p>来源平台：${esc(p.sourcePlatform)} · 来源级别：${esc(p.license)} · 质量标记：精选 · 二维转三维：适配参考</p><p>馆藏对象 ID：${esc(p.museumObjectId)} · 对象名称：${esc(p.museumObjectTitle)}</p><p>馆方记录：<a href="${safeLink(p.sourceUrl)}" target="_blank" rel="noopener noreferrer">查看 The Met 藏品页</a> · <a href="${safeLink(p.sourceApiUrl)}" target="_blank" rel="noopener noreferrer">查看开放 API 记录</a></p><p>本条为从馆藏图像中筛选的祥云母版方向；展示整件馆藏图，未单独裁切云纹。</p>`:''}</details>`:''}<div id="pattern-cultural-note"></div>`);if((p.license==='CC0'&&/克利夫兰|Cleveland/.test(String(p.source||'')))||(p.sourcePlatform==='The Met'&&p.publicDomain===true)){const row=$('#modal-body').querySelector('.row');if(row){const link=document.createElement('a');link.className='btn';link.href='#palette';link.textContent='查看此馆藏图像的六色配色';link.onclick=()=>{try{sessionStorage.setItem('lihuaji:color-atlas-query',p.sourcePlatform==='The Met'?String(p.museumObjectId):p.id);}catch{}$('#modal').close();};row.append(link);}}const {appendPatternKnowledge}=await import('./assets/story-page.js');appendPatternKnowledge($('#pattern-cultural-note'),p)}
-const names={story:'故事译绣',home:'首页',library:'灵感 · 祥云纹样库',create:'译绣 · 照片转稿',ar:'针法与 AR 教学',face:'文创试搭',gallery:'梨花绣馆',game:'祥云配对挑战',guide:'苏绣知识',palette:'东方色谱',profile:'我的学习记录',collaborate:'协作修改',about:'功能与隐私说明',search:'搜索绣品、针法、灵感',exhibit:'梨花新绣'};
+const names={story:'故事译绣',home:'首页',library:'灵感 · 祥云纹样库',create:'译绣 · 照片转稿',ar:'AR 绣境',face:'文创试搭',gallery:'梨花绣馆',game:'祥云配对挑战',guide:'刺绣文化百科',palette:'东方色谱',profile:'我的学习记录',collaborate:'协作修改',about:'功能与隐私说明',search:'搜索绣品、针法、文化',exhibit:'梨花新绣'};
 function menu(open){
  document.body.classList.toggle('menu-open',open);
  $('#nav-scrim').hidden=!open;$('#menu').setAttribute('aria-expanded',String(open));
@@ -82,29 +82,21 @@ function face(value=''){const [id,sku]=value.split('~');main.innerHTML=title('�
 async function story(){const ticket=epoch;const {mountStory}=await import('./assets/story-page.js');if(ticket!==epoch)return;const dispose=await mountStory(main,{download,navigate,isCurrent:()=>epoch===ticket});if(epoch===ticket)cleanup=dispose;else dispose();}
 async function ar(id=''){
  const arEpoch=epoch;
- const custom=id==='story'?getStorySession()?.selected:null;if(id==='story'&&!custom){main.innerHTML=title('先选一套故事纹样')+'<a class="btn primary" href="#story">返回故事译绣</a>';return;}
- const learningPathId=id==='learn-gun'?'gun':'tao';
- main.innerHTML=title(custom?'AR 绣境 · 我的故事纹样':'AR 绣境 · 看一枝梨花展开','赏纹、解绣、看针。先欣赏立体构图，也可扫描识别卡，让纹样跟着卡片移动。')+`<label class="check"><input id="camera-consent" type="checkbox">同意本次在设备内使用相机，不上传画面。</label><iframe id="ar-frame" class="demo-frame" title="AR绣境与针法教学" allow="camera; xr-spatial-tracking" src="./assets/ar-experience.html?v=layers-20261009"></iframe><section id="learning-path" aria-label="今日学一针"></section><section id="stitch-lab" class="card" aria-label="数字针迹实验室"></section><section id="digital-tools" aria-label="数字刺绣工具"></section><h2>基础练习</h2><p class="small">项目自编练习，用于入门参考。</p><div class="grid">${lessons.map((l,i)=>`<article class="card"><h2>${esc(l.name)}</h2><p>${esc(l.summary)}</p><ol>${l.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p>${esc(l.tip)}</p><button data-learn="${i}">记录今日练习</button></article>`).join('')}</div><section id="official-videos" aria-label="官方课程与苏绣影像"></section>`;
- const [learningModule,labModule,videoModule,toolsModule]=await Promise.all([import('./assets/learning-path.js'),import('./assets/stitch-lab.js'),import('./assets/stitch-video-store.js'),import('./assets/digital-tools-store.js')]);if(arEpoch!==epoch)return;
- const {mountLearningPath}=learningModule,{mountStitchLab}=labModule,{mountVideoArchive}=videoModule,{mountDigitalTools}=toolsModule;
- let labController,digitalController,videoController;
- const learningController=mountLearningPath($('#learning-path'),{
-  initialPath:learningPathId,
-  onOpenCourse:({target})=>{document.querySelector('#official-videos')?.scrollIntoView({behavior:'smooth',block:'start'});return videoController?.selectCourseModule(target)??false;},
-  onOpenKnowledge:({target})=>{location.hash='#guide/'+encodeURIComponent(target);return true;},
-  onOpenPractice:async({target})=>{document.querySelector('#stitch-lab')?.scrollIntoView({behavior:'smooth',block:'start'});return await labController?.selectDemo(target)??false;},
-  onOpenArt:()=>{const frame=document.querySelector('#ar-frame');frame?.scrollIntoView({behavior:'smooth',block:'start'});frame?.classList.add('learning-target-highlight');setTimeout(()=>frame?.classList.remove('learning-target-highlight'),1800);return true;},
-  onOpenTool:async()=>{const tools=document.querySelector('#digital-tools');tools?.scrollIntoView({behavior:'smooth',block:'start'});return await digitalController?.focusOpenButton()??false;}
- });
- labController=mountStitchLab($('#stitch-lab'),{onDemoProgress:detail=>learningController.recordDemoProgress(detail)});
- digitalController=mountDigitalTools($('#digital-tools'));
- videoController=mountVideoArchive($('#official-videos'),{openCourse:id==='mooc-suxiu'});
- const frame=$('#ar-frame');let active=true,customSent=false;const sendCustom=async()=>{if(!custom||customSent)return;customSent=true;try{const {createARLayersFromSVG}=await import('./assets/ar/svg-layers.js');const generated=await createARLayersFromSVG(custom.svg);if(active){frame.contentWindow.postMessage({scope:'lihua-ar-host',type:'generated-pattern',pattern:{...generated,name:custom.title.slice(0,70)}},location.origin);}}catch(e){if(active)toast('作品分层未完成：'+e.message);}};const send=()=>frame.contentWindow?.postMessage({scope:'lihua-ar-host',type:'consent',value:$('#camera-consent').checked},location.origin);
+ // Backward-compatible learning/course links now belong to the encyclopedia.
+ if(['learn-tao','learn-gun','mooc-suxiu'].includes(id)){
+  navigate('#guide/'+encodeURIComponent(id));return;
+ }
+ const custom=id==='story'?getStorySession()?.selected:null;
+ if(id==='story'&&!custom){main.innerHTML=title('先选一套故事纹样')+'<a class="btn primary" href="#story">返回故事译绣</a>';return;}
+ main.innerHTML=title(custom?'AR 绣境 · 我的故事纹样':'AR 绣境 · 立体观绣',
+  '这里专注于实景识别、立体绣品分层、空间针迹显影。针法文字讲解、官方课程和练习路径统一放入刺绣文化百科。')+
+  `<div class="row"><a class="btn" href="#guide">进入刺绣文化百科与智能绣娘 ↗</a><a class="btn" href="#guide/learn-tao">学习套针课程</a></div><label class="check"><input id="camera-consent" type="checkbox">同意本次在设备内使用相机，不上传画面。</label><iframe id="ar-frame" class="demo-frame" title="AR绣境：立体纹样、识别追踪与动态针迹" allow="camera; xr-spatial-tracking" src="./assets/ar-experience.html?v=layers-20261009"></iframe><p class="small">这是空间动态工艺示意，不是实体刺绣教学认证。有关散套针历史、材料和工艺的解说请返回百科。</p>`;
+ const frame=$('#ar-frame');let active=true,customSent=false;
+ const sendCustom=async()=>{if(!custom||customSent)return;customSent=true;try{const {createARLayersFromSVG}=await import('./assets/ar/svg-layers.js');const generated=await createARLayersFromSVG(custom.svg);if(active){frame.contentWindow.postMessage({scope:'lihua-ar-host',type:'generated-pattern',pattern:{...generated,name:custom.title.slice(0,70)}},location.origin);}}catch(e){if(active)toast('作品分层未完成：'+e.message);}};
+ const send=()=>frame.contentWindow?.postMessage({scope:'lihua-ar-host',type:'consent',value:$('#camera-consent').checked},location.origin);
  const receive=e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow||e.data?.scope!=='lihua-ar')return;if(e.data.type==='ready'){send();sendCustom();}if(e.data.type==='resize'&&Number.isFinite(e.data.height))frame.style.height=Math.min(2200,Math.max(500,Math.ceil(e.data.height)+2))+'px';};
  window.addEventListener('message',receive);$('#camera-consent').onchange=send;frame.onload=send;
- main.querySelectorAll('[data-learn]').forEach(b=>b.onclick=()=>{const date=new Date().toLocaleDateString('sv-SE');if(!progress.days.includes(date))progress.days.push(date);save();toast('今日练习已记在此浏览器')});
- cleanup=()=>{active=false;learningController.dispose();labController();digitalController();videoController();window.removeEventListener('message',receive);frame.contentWindow?.postMessage({scope:'lihua-ar-host',type:'stop'},location.origin);};
- if(id==='learn-tao'||id==='learn-gun')requestAnimationFrame(()=>document.querySelector('#learning-path')?.scrollIntoView({behavior:'smooth',block:'start'}));
+ cleanup=()=>{active=false;window.removeEventListener('message',receive);frame.contentWindow?.postMessage({scope:'lihua-ar-host',type:'stop'},location.origin);};
 }
 function officialKnowledgeCard(k,data,heading='h2'){
  const sourceById=new Map(data.sources.map(s=>[s.id,s])),byId=new Map(data.knowledge.map(x=>[x.id,x]));
@@ -115,15 +107,35 @@ function officialKnowledgeCard(k,data,heading='h2'){
 function practiceKnowledgeCard(k,heading='h2'){return `<article class="card" data-practice="true"><${heading}>${esc(k.title)}</${heading}><p>${esc(k.body)}</p><p class="small">${esc(k.source)}${k.url?' · 原项目概述，非本次核验条目':' · 项目自编内容，非官方教程'}</p>${heading==='h3'?'<a class="text-link" href="#ar">进入基础课堂 '+icon('arrow')+'</a>':''}</article>`}
 async function guide(query=''){
  const routeEpoch=epoch;
- main.innerHTML=title('苏绣知识手册','把针法、材料与练习心得，收进随时可翻阅的小册。这里提供静态知识检索。')+'<label>查找知识<input id="knowledge-search" placeholder="针法、配色、底布…"></label><div id="knowledge-list" class="grid"></div>';
- const input=$('#knowledge-search'),list=$('#knowledge-list');input.value=query;let revision=0;
- const render=async()=>{const current=++revision,q=input.value.trim();let data,official=[],error='';
-  try{const store=await import('./assets/suxiu-knowledge-store.js');data=await store.loadSuxiuKnowledge();const exact=data.knowledge.find(k=>k.id===q);official=exact?[exact]:await store.searchSuxiuKnowledge(q);if(exact&&current===revision)input.value=exact.title}catch{error='官方知识暂未载入；仍可查看原练习说明。请重新输入以重试。'}
-  if(routeEpoch!==epoch||current!==revision||!list.isConnected)return;
-  const practice=q?retrieve(q):knowledge;
-  list.innerHTML=(error?`<p role="status">${esc(error)}</p>`:'')+official.map(k=>officialKnowledgeCard(k,data)).join('')+practice.map(k=>practiceKnowledgeCard(k)).join('')||'<p class="empty">暂未找到这条知识，试试针法、配色或底布。</p>';
- };
- input.oninput=render;await render();
+ const module=await import('./assets/embroidery-encyclopedia.js');if(routeEpoch!==epoch)return;
+ const {mountEmbroideryEncyclopedia}=module;
+ const dispose=await mountEmbroideryEncyclopedia(main,{
+  initialQuery:query,officialRenderer:officialKnowledgeCard,practiceRenderer:practiceKnowledgeCard,
+  isCurrent:()=>routeEpoch===epoch,onOpenAR:()=>navigate('#ar')
+ });
+ if(routeEpoch!==epoch){dispose?.();return;}
+ // Learning paths and official MOOC remain intact; only their page changes.
+ const [learningModule,labModule,videoModule,toolsModule]=await Promise.all([
+  import('./assets/learning-path.js'),import('./assets/stitch-lab.js'),
+  import('./assets/stitch-video-store.js'),import('./assets/digital-tools-store.js')
+ ]);
+ if(routeEpoch!==epoch){dispose?.();return;}
+ let videoController,labController,digitalController;
+ const learningController=learningModule.mountLearningPath($('#learning-path'),{
+  initialPath:query==='learn-gun'?'gun':'tao',
+  onOpenCourse:({target})=>{document.querySelector('#official-videos')?.scrollIntoView({behavior:'smooth',block:'start'});return videoController?.selectCourseModule(target)??false;},
+  onOpenKnowledge:({target})=>{navigate('#guide/'+encodeURIComponent(target));return true;},
+  onOpenPractice:async({target})=>{document.querySelector('#stitch-lab')?.scrollIntoView({behavior:'smooth',block:'start'});return await labController?.selectDemo(target)??false;},
+  onOpenArt:()=>{navigate('#ar');return true;},
+  onOpenTool:async()=>{document.querySelector('#digital-tools')?.scrollIntoView({behavior:'smooth',block:'start'});return await digitalController?.focusOpenButton()??false;}
+ });
+ labController=labModule.mountStitchLab($('#stitch-lab'),{onDemoProgress:detail=>learningController.recordDemoProgress(detail)});
+ digitalController=toolsModule.mountDigitalTools($('#digital-tools'));
+ videoController=videoModule.mountVideoArchive($('#official-videos'),{openCourse:query==='mooc-suxiu'});
+ $('#encyclopedia-practice').innerHTML=lessons.map((l,i)=>`<article class="card"><h3>${esc(l.name)}</h3><p>${esc(l.summary)}</p><ol>${l.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p class="small">${esc(l.tip)}</p><button type="button" data-learn="${i}">记录今日练习</button></article>`).join('');
+ main.querySelectorAll('[data-learn]').forEach(b=>b.onclick=()=>{const day=new Date().toLocaleDateString('sv-SE');if(!progress.days.includes(day))progress.days.push(day);save();toast('今日练习已记在此浏览器')});
+ cleanup=()=>{dispose?.();learningController.dispose();labController?.();digitalController?.();videoController?.();};
+ if(['learn-tao','learn-gun','mooc-suxiu'].includes(query))requestAnimationFrame(()=>document.querySelector('#encyclopedia-learning')?.scrollIntoView({block:'start'}));
 }
 function profile(){main.innerHTML=title('我的 · 慢绣日常','不赶时间，只积攒手上的熟练。练习记录仅保存在当前浏览器，不跨设备同步。')+`<div class="metrics"><div class="metric-box"><span class="metric">${progress.days.length}</span><p>练习天数</p></div><div class="metric-box"><span class="metric">${progress.best}</span><p>配对最高分</p></div></div><div class="card"><h2>365天慢绣计划</h2><p>按自己的节奏，练习直线针、套针与滚针。</p><a class="btn primary" href="#ar">开始练习</a><p>${progress.days.slice(-14).map(esc).join('、')||'尚无练习记录'}</p><button id="export-progress">导出本机学习记录</button></div><div class="profile-links"><a class="card" href="#game">${icon('game')} 纹样配对 ${icon('arrow')}</a><a class="card" href="#palette">${icon('palette')} 东方色谱 ${icon('arrow')}</a><a class="card" href="#collaborate">${icon('users')} 协作修改 ${icon('arrow')}</a></div>`;$('#export-progress').onclick=()=>download('梨花季学习记录.json',JSON.stringify(progress,null,2),'application/json')}
 function collaborate(){main.innerHTML=title('一起修改梨花季','通过公开GitHub仓库协作，提交到main分支后自动更新网站。')+`<article class="card docs-text"><h2>给朋友开放修改权限</h2><p>仓库所有者打开下方“管理合作者”，选择 Add people，输入朋友的GitHub用户名，发送邀请。朋友接受后即可编辑仓库文件。</p><div class="row"><a class="btn primary" href="${site.repository}" target="_blank" rel="noopener">打开公开仓库</a><a class="btn" href="${site.repository}/settings/access" target="_blank" rel="noopener">管理合作者（仅所有者）</a></div><h2>从哪里改内容</h2><ul><li>content/site.json：网站标题、介绍和提示。</li><li>content/patterns.json：纹样标题、地区、来源和许可。</li><li>content/products.json：文创图册与款式介绍。</li><li>app.js、style.css、pages.css：页面布局、交互与样式。</li></ul><a class="btn" href="${site.repository}/edit/main/content/site.json" target="_blank" rel="noopener">编辑首页文字</a><h2>怎样重新发布</h2><p>编辑后点击 Commit changes，提交到 main；如果创建了分支，则由所有者合并 Pull Request 到 main。仓库会自动运行 Publish GitHub Pages。等待 Actions 显示绿色成功，再刷新网站。也可在 Actions → Publish GitHub Pages → Run workflow 手动重新发布。</p><a class="btn" href="${site.repository}/actions" target="_blank" rel="noopener">查看发布进度</a><p>不需要服务器、信用卡或自购域名。公开仓库里的文件所有人都能看，请勿上传密码、客户照片或订单。</p></article>`}
@@ -144,7 +156,7 @@ async function searchPage(query=''){
  if(!query){main.innerHTML+='<div class="row"><a class="btn" href="#search/'+encodeURIComponent('花')+'">花卉纹样</a><a class="btn" href="#search/'+encodeURIComponent('套针')+'">套针练习</a><a class="btn" href="#search/'+encodeURIComponent('眼罩')+'">苏绣眼罩</a></div>';return}
  const q=query.toLowerCase(),block=(heading,items)=>'<section class="search-section"><h2>'+heading+'</h2>'+items+'</section>';
  const learningTerms=['学习路径','套针学习','滚针学习','今日学一针'],learningQuery=learningTerms.some(term=>q.includes(term));
- if(learningQuery){const targets=q.includes('滚针')?['gun']:q.includes('套针')?['tao']:['tao','gun'];const cards=targets.map(pathId=>`<article class="card learning-search-result"><p class="small">针法学习导览</p><h3>${pathId==='tao'?'套针':'滚针'} · 从真实教学到数字拆针</h3><p>官方课程、知识档案、数字针迹、作品观察与机器刺绣拓展。</p><a class="btn" href="#ar/learn-${pathId}">进入${pathId==='tao'?'套针':'滚针'}学习路径 →</a></article>`).join('');main.innerHTML+=block('今日学一针 · 学习路径',`<div class="grid">${cards}</div>`);}
+ if(learningQuery){const targets=q.includes('滚针')?['gun']:q.includes('套针')?['tao']:['tao','gun'];const cards=targets.map(pathId=>`<article class="card learning-search-result"><p class="small">针法学习导览</p><h3>${pathId==='tao'?'套针':'滚针'} · 从真实教学到数字拆针</h3><p>官方课程、知识档案、数字针迹、作品观察与机器刺绣拓展。</p><a class="btn" href="#guide/learn-${pathId}">进入${pathId==='tao'?'套针':'滚针'}学习路径 →</a></article>`).join('');main.innerHTML+=block('今日学一针 · 学习路径',`<div class="grid">${cards}</div>`);}
  await Promise.all([loadCatalog('patterns'),loadCatalog('products')]);if(routeEpoch!==epoch)return;
  const matchedPatterns=patterns.filter(p=>[p.id,p.title,p.originalTitle,p.region,p.description,p.source,p.sourcePlatform,p.museumObjectId,p.museumObjectTitle,p.accession,p.date,p.technique,p.batch,p.searchTerms,JSON.stringify(p.tags||[])].join(' ').toLowerCase().includes(q)).sort((a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured))||(b.sortWeight||0)-(a.sortWeight||0)),matchedProducts=products.filter(p=>(p.title+p.category).toLowerCase().includes(q)),matchedKnowledge=knowledge.filter(k=>(k.title+k.tags+k.body).toLowerCase().includes(q));
  let official=[],craftData,videos=[],digitalTools=[];
@@ -166,7 +178,7 @@ async function searchPage(query=''){
 async function route(){
  cleanup();cleanup=()=>{};epoch++;menu(false);if($('#modal').open)$('#modal').close();
  let [page,id]=location.hash.slice(1).split('/');page=page||'home';
- if(page==='mall')page='gallery';if(page==='ai')page='create';if(page==='avatar')page='guide';
+ if(page==='mall')page='gallery';if(page==='ai')page='create';if(page==='avatar'||page==='encyclopedia')page='guide';
  if(!names[page]&&page!=='product')page='about';
  document.body.dataset.page=page;
  const section=activeSection(page);
