@@ -40,11 +40,12 @@ jobs:
         run: |
           npm test
           npm run build
+          npm run audit:palettes
       - name: Store verified palette data and optimized open artwork previews
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/color-atlas-world.json assets/world-palette-presets.js docs/color-atlas/world-source-audit.json assets/color-atlas/artworks/
+          git add content/color-atlas-world.json assets/world-palette-presets.js docs/color-atlas/world-source-audit.json docs/color-atlas/palette-quality-review.json assets/color-atlas/artworks/
           if ! git diff --cached --quiet; then
             git commit -m "Publish audited world-art palette atlas and CC0 artwork source previews"
             git push
