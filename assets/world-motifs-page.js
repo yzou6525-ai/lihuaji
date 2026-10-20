@@ -4,7 +4,7 @@ const normalize=s=>String(s??'').normalize('NFKC').toLowerCase().trim();
 const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pdImage=u=>{try{const url=new URL(u);return url.protocol==='https:'&&url.hostname==='images.metmuseum.org'&&!url.username&&!url.password;}catch{return false}};
 export function validateWorldMotifs(data,existing=[]){
- if(data?.version!==1||!Array.isArray(data.records)||data.records.length<25)throw Error('全球馆藏扩展数据缺失');
+ if(data?.version!==1||!Array.isArray(data.records)||data.records.length<30)throw Error('全球馆藏扩展数据缺失');
  const ids=new Set(),origins=new Set(),existingRefs=new Set(existing.flatMap(x=>[x.sourceUrl,x.sourceApiUrl,x.museumObjectId&&String(x.museumObjectId)].filter(Boolean)));
  const filtered=[],duplicates=[];
  for(const r of data.records){
@@ -33,7 +33,7 @@ export async function loadWorldMotifCatalog(fetcher=fetch){
  if(!resp.ok)throw Error('全球馆藏资料暂不可用');
  return resp.json();
 }
-const sections=[{key:'',label:'全部地区'},{key:'东亚邻邦',label:'东亚邻邦'},{key:'南亚',label:'南亚'},{key:'波斯与西亚',label:'波斯与西亚'},{key:'埃及与地中海',label:'埃及与地中海'},{key:'欧洲',label:'欧洲'},{key:'美洲',label:'美洲'}];
+const sections=[{key:'',label:'全部地区'},{key:'东亚邻邦',label:'东亚邻邦'},{key:'南亚',label:'南亚'},{key:'东南亚',label:'东南亚'},{key:'中亚',label:'中亚'},{key:'波斯与西亚',label:'波斯与西亚'},{key:'埃及与地中海',label:'埃及与地中海'},{key:'欧洲',label:'欧洲'},{key:'非洲',label:'非洲'},{key:'美洲',label:'美洲'}];
 export async function mountWorldMotifs(root,existing=[],{isCurrent=()=>true,fetcher=fetch}={}){
  let alive=true,observer=null,fetchAbort=new AbortController(),region='',query='',data=[],pending=new Set();
  const drawStatus=t=>{const node=root.querySelector('#world-motif-status');if(node)node.textContent=t};
