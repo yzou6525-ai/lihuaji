@@ -5,6 +5,12 @@ on:
     branches: [main]
     paths:
       - 'assets/color-atlas-page.js'
+      - 'assets/atlas-local-crop.js'
+      - 'assets/engine.js'
+      - 'scripts/audit-palette-quality.mjs'
+      - 'scripts/build-world-color-atlas.py'
+      - 'content/color-atlas-world.json'
+      - 'assets/world-palette-presets.js'
       - 'assets/color-atlas.css'
       - 'app.js'
       - 'scripts/color-atlas-acceptance.cjs'
@@ -15,6 +21,10 @@ on:
       - '.github/workflows/color-atlas-acceptance.yml'
       - 'scripts/color-atlas-acceptance.cjs'
       - 'assets/color-atlas-page.js'
+      - 'assets/atlas-local-crop.js'
+      - 'scripts/audit-palette-quality.mjs'
+      - 'content/color-atlas-world.json'
+      - 'assets/world-palette-presets.js'
       - 'assets/color-atlas.css'
       - 'assets/engine.js'
       - 'assets/story-page.js'
@@ -38,6 +48,7 @@ jobs:
         run: |
           npm test
           npm run build
+          npm run audit:palettes
       - name: Real browser palette filtering and story handoff
         run: node scripts/color-atlas-acceptance.cjs
       - name: Upload actual browser test screenshots
@@ -45,6 +56,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: color-atlas-browser-verification
-          path: docs/color-atlas/validation/
+          path: |
+            docs/color-atlas/validation/
+            docs/color-atlas/palette-quality-review.json
           if-no-files-found: warn
           retention-days: 30

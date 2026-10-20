@@ -6,6 +6,23 @@ export const motifs=[
 ];
 const originalPalettes=[{name:'梨白 · 苔绿',colors:['#f5eee0','#d6c69b','#9da985','#527d66','#294f43','#b9935a']},{name:'海棠 · 胭脂',colors:['#f8e8dd','#e8b4ad','#c7787b','#984d62','#677e67','#b5a171']},{name:'青瓷 · 烟蓝',colors:['#e4eee5','#b7cfc4','#83adb4','#4e788b','#2e515e','#b7a071']},{name:'秋桂 · 金棕',colors:['#f5e5b9','#dbbd70','#b98b43','#846143','#576850','#324d43']}];
 export const palettes=[...originalPalettes,...additionalPalettes,...museumPalettes,...worldPalettes];
+const builtInPaletteCount=palettes.length;
+const localPaletteKey='lihuaji:atlas-local-palette-v1';
+const validLocalPalette=p=>p&&typeof p.name==='string'&&p.name.length<=120&&Array.isArray(p.colors)&&p.colors.length===6&&p.colors.every(c=>/^#[0-9A-Fa-f]{6}$/.test(c));
+export function setAtlasCustomPalette(name,colors){
+ const entry={name:String(name).slice(0,120),colors:[...colors]};
+ if(!validLocalPalette(entry))return -1;
+ entry.colors=entry.colors.map(c=>c.toUpperCase());
+ if(palettes.length>builtInPaletteCount)palettes[builtInPaletteCount]=entry;
+ else palettes.push(entry);
+ try{sessionStorage.setItem(localPaletteKey,JSON.stringify(entry))}catch{}
+ return builtInPaletteCount;
+}
+try{
+ const raw=typeof sessionStorage==='undefined'?null:sessionStorage.getItem(localPaletteKey);
+ if(raw){const entry=JSON.parse(raw);if(validLocalPalette(entry))palettes.push({...entry,colors:entry.colors.map(c=>c.toUpperCase())});}
+}catch{/* No storage, built-in palettes remain unaffected. */}
+
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 export function rng(seed){let s=Number(seed)||1;return ()=>((s=(s*1664525+1013904223)>>>0)/4294967296);}
 export function motifSVG(index=0,variant=1,palette=0,{transparent=false}={}){const m=motifs[index%motifs.length],p=palettes[palette%palettes.length].colors,R=rng(variant*77+index*901),parts=[];

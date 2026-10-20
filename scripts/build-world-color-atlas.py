@@ -27,6 +27,7 @@ OUTPUT=ROOT/'content/color-atlas-world.json'
 MODULE=ROOT/'assets/world-palette-presets.js'
 AUDIT=ROOT/'docs/color-atlas/world-source-audit.json'
 ART_DIR=ROOT/'assets/color-atlas/artworks'
+MET_CLOUD_SNAPSHOT=ROOT/'docs/cloud-library/met-api-snapshot.json'
 UA='LihuajiPaletteResearch/1.0 (open access provenance, 2026)'
 MET_IDS=[436528,436530,436525,436534,436527,437122,437125,437127,438008]
 AIC_IDS=[16568]
@@ -92,7 +93,15 @@ def safe_local_image(p):
     if not isinstance(image,str) or image.startswith('/') or not re.fullmatch(r'assets/patterns/[a-zA-Z0-9_.-]+\.(?:jpg|jpeg|png|webp)',image):
         return None
     full=ROOT/image
-    return image if full.is_file() else None
+    if not full.is_file():
+        return None
+    # The Met cloud set is curated in pairs, but uses one immutable source
+    # image per museum object. Verify the imported file against its recorded hash.
+    if p.get('batch')=='met-cloud-curated-v1':
+        checksum=p.get('thumbnailSha256') if image==p.get('thumbnail') else p.get('imageSha256')
+        if not checksum or hashlib.sha256(full.read_bytes()).hexdigest()!=checksum:
+            return None
+    return image
 
 def licensed(p):
     li=str(p.get('license') or '').upper()
@@ -113,6 +122,7 @@ def normalized_key(p,right):
 
 def audit_and_cultural():
     data=read_json(PATTERNS)
+    met_snapshot={str(o.get('objectID')):o for o in read_json(MET_CLOUD_SNAPSHOT)}
     previous=read_json(EXISTING)['schemes']
     existing_workids={str(s.get('artwork',{}).get('workId')) for s in previous}
     tally=collections.Counter()
@@ -122,6 +132,12 @@ def audit_and_cultural():
     audit=[]
     for p in data:
         right=licensed(p)
+        if p.get('batch')=='met-cloud-curated-v1':
+            source=met_snapshot.get(str(p.get('museumObjectId'))) or {}
+            if not (source.get('isPublicDomain') is True
+                    and source.get('objectURL')==p.get('sourceUrl')
+                    and (source.get('primaryImageSmall') or source.get('primaryImage'))==p.get('imageUrl')):
+                right=None
         img=safe_local_image(p)
         group=str(p.get('region') or '未标明文化地区')
         country=str(p.get('country') or '').strip()
@@ -145,7 +161,7 @@ def audit_and_cultural():
     AUDIT.write_text(json.dumps({'version':'2026-10-20','totalCatalogRecords':len(data),
         'notes':['地区字段是旧图案库的宽泛文化分类，不自动等同独立国家、现代国籍或馆藏机构所在地。',
                  '仅当本地图片存在并且该条明确为 Cleveland CC0 / The Met 公有领域时才会计算配色。',
-                 '相同 The Met museumObjectId 只取一次；已有100套 CMA 馆藏取色不重复纳入。',
+                 '相同 The Met museumObjectId 只取一次；云纹精选目录50条对应25件对象，先核对导入时 API 快照与图像 SHA-256，严禁以50条冒充50幅作品；已有100套 CMA 配色不重复纳入。',
                  '未获明确许可的图像一律跳过，不能将版权不确定等同于公共领域。'],
         'statuses':dict(tally),'regions':dict(origins),'sources':dict(source_types),
         'eligibleUniqueWorks':len(selected),'entries':audit},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
@@ -165,10 +181,13 @@ def audit_and_cultural():
         origin=country if country else group
         work={'institution':'The Metropolitan Museum of Art' if right=='TheMet-PublicDomain' else 'Cleveland Museum of Art',
               'workId':workid,'accession':p.get('accession') or p.get('museumObjectId') or '',
+              'catalogPatternId':p.get('id') if right=='TheMet-PublicDomain' else p.get('id'),
               'title':title,'url':source_url,'imagePath':img,
               'license':'Public Domain / museum Open Access' if right=='TheMet-PublicDomain' else 'CC0',
               'rightsPolicy':'https://www.metmuseum.org/about-the-met/policies-and-documents/open-access' if right=='TheMet-PublicDomain' else 'https://www.clevelandart.org/open-access',
-              'derivation':'Six digital color samples computed from repository-local museum preview; not institution-approved physical colors.'}
+              'derivation':'Six digital color samples computed from repository-local museum preview; not institution-approved physical colors.',
+              'sampleScope':'whole-original-object-image',
+              'validation': 'The Met snapshot isPublicDomain + SHA-256 local image verification' if right=='TheMet-PublicDomain' else 'CMA CC0 + local image verification'}
         results.append({'id':'world-'+idtext,'name':str(p.get('title') or title)[:34]+' · 馆藏取色','colors':shades,
             'source':WORLD_SOURCE,'sourceUrl':source_url,'license':work['license'],
             'region':group,'country':country,'cultureLabel':origin,'artist':'',
@@ -283,6 +302,26 @@ def artist_works():
         except Exception as e:
             omitted.append({'institution':'Cleveland Museum of Art','id':accession,'reason':type(e).__name__+': '+str(e)[:130]})
         time.sleep(.3)
+    # Network outages must not erase already API-verified artwork and on-disk
+    # image pairs. Preserve only provenanced entries with matching file hashes.
+    if OUTPUT.is_file():
+        prior=read_json(OUTPUT).get('schemes',[])
+        current={s['id'] for s in worklist}
+        for entry in prior:
+            if entry.get('source')!=ARTIST_SOURCE or entry.get('id') in current:
+                continue
+            art=entry.get('artwork') or {}
+            local=art.get('imagePath','')
+            if not isinstance(local,str) or not re.fullmatch(r'assets/color-atlas/artworks/[A-Za-z0-9_.-]+\.webp',local):
+                continue
+            image=ROOT/local
+            if (not image.is_file() or
+                hashlib.sha256(image.read_bytes()).hexdigest()!=art.get('imageSha256') or
+                art.get('license') not in ('CC0','Public Domain') or
+                not str(art.get('rightsPolicy','')).startswith('https://')):
+                continue
+            worklist.append(entry)
+            omitted.append({'institution':art.get('institution'),'id':art.get('workId'),'reason':'Reused previously verified local image and provenance after API failure'})
     print('ARTISTS',json.dumps({'verified':len(worklist),'missed':omitted},ensure_ascii=False))
     return worklist,omitted
 
