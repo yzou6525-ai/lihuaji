@@ -20,6 +20,14 @@ test('Chinese cloud categories and requested search aliases are indexed',()=>{
  for(const q of ['祥云','云纹','如意云','灵芝云','流云','波浪云','团云','朵云','云气纹','云肩','The Met','大都会','清代','明代','西汉','乾隆','康熙'])assert(batch.some(p=>p.searchTerms.includes(q)),q);
  for(const p of batch)assert(p.searchTerms.includes(p.title));
 });
-test('catalog view prioritizes curated entries and game selection keeps the established non-curated pool',()=>{
- const source=fs.readFileSync(path.join(root,'app.js'),'utf8');assert(source.includes('Number(Boolean(b.featured))-Number(Boolean(a.featured))'));assert(source.includes("p.collection===k&&!p.featured"));
+test('Catalog retains featured priority and the V2 game includes licensed, curated patterns alongside new SVGs',async()=>{
+ const source=fs.readFileSync(path.join(root,'app.js'),'utf8');
+ assert(source.includes('Number(Boolean(b.featured))-Number(Boolean(a.featured))'));
+ assert(source.includes("import('./assets/motif-game-page.js"));
+ const {normalizePlayable}=await import('../assets/motif-game-engine.js');
+ const basic=read('content/basic-elements-v1.json').records;
+ const playable=normalizePlayable(catalog,basic);
+ assert.equal(playable.length,1110);
+ assert(playable.some(p=>p.featured),'V2 may include curated motifs because they have local verified thumbnails');
+ assert.equal(playable.filter(p=>p.isBasicElement).length,22);
 });
