@@ -1,0 +1,45 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+ const page=await browser.newPage({viewport:{width:1360,height:900}}),errors=[];
+ page.setDefaultTimeout(40000);
+ page.on('pageerror',e=>errors.push(e.message));
+ try{
+  await page.goto('https://yzou6525-ai.github.io/lihuaji/?check=filters-20261021#library',{waitUntil:'domcontentloaded',timeout:60000});
+  await page.waitForFunction(()=>document.querySelector('#pattern-count')?.textContent.includes('2143'));
+  await page.locator('#library-filters .library-filter-header h2').waitFor();
+  const layout=await page.evaluate(()=>({title:document.querySelector('.library-filter-header h2')?.textContent,labels:[...document.querySelectorAll('.library-filter-field .library-filter-label')].map(x=>x.textContent),controlCount:document.querySelectorAll('#library-filters input,#library-filters select').length,css:!!document.querySelector('link[data-library-filters]'),regions:[...document.querySelectorAll('#pattern-region option')].map(x=>x.value),styles:[...document.querySelectorAll('#pattern-kind option')].map(x=>x.value),groupLabels:[...document.querySelectorAll('#pattern-region optgroup')].map(x=>x.label),cardCount:document.querySelectorAll('#patterns [data-pattern]').length}));
+  assert.equal(layout.controlCount,3);
+  assert.deepEqual(layout.labels,['搜索题材或名称','文化地区','纹样风格']);
+  assert(layout.css);
+  assert(layout.regions.includes('南亚')&&!layout.regions.includes('南亚织绣'));
+  assert(layout.regions.includes('东南亚')&&!layout.regions.includes('东南亚织绣'));
+  assert(layout.regions.includes('中亚')&&!layout.regions.includes('中亚与丝路'));
+  assert(layout.styles.includes('element')&&layout.styles.includes('museum')&&layout.styles.includes('floral'));
+  assert.equal(layout.cardCount,24);
+  console.log('PUBLIC_PANEL',JSON.stringify(layout));
+  await page.locator('#pattern-kind').selectOption('element');
+  assert((await page.locator('#pattern-count').innerText()).includes('找到22份'));
+  await page.locator('#pattern-region').selectOption('中国传统');
+  assert((await page.locator('#pattern-count').innerText()).includes('找到2份'));
+  await page.locator('#pattern-search').fill('莲');
+  assert((await page.locator('#pattern-count').innerText()).includes('找到2份'));
+  await page.locator('#library-filter-reset').click();
+  assert((await page.locator('#pattern-count').innerText()).includes('找到2143份'));
+  await page.locator('#pattern-kind').selectOption('museum');
+  assert((await page.locator('#pattern-count').innerText()).includes('找到1033份'));
+  await page.locator('#library-filter-reset').click();
+  await page.locator('[data-library-query="莲花"]').click();
+  assert.equal(await page.locator('#pattern-search').inputValue(),'莲花');
+  await page.locator('#library-filter-reset').click();
+  await page.setViewportSize({width:390,height:844});
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+  assert.equal(await page.locator('.library-search-field').count(),1);
+  console.log('PUBLIC_COMBINATIONS',JSON.stringify({element:22,ChinaElement:2,ChinaLotus:2,museum:1033,reset:2143,quickSearch:'莲花',mobileWidth:390,browserErrors:errors}));
+  await page.goto('https://yzou6525-ai.github.io/lihuaji/?check=filters-20261021#home',{waitUntil:'domcontentloaded',timeout:60000});
+  await page.locator('#home-library-metrics.is-ready').waitFor();
+  const total=await page.locator('[data-home-motifs-total]').innerText();assert.equal(total.replaceAll(',',''),'2143');
+  assert.deepEqual(errors,[]);
+  console.log('PUBLIC_SEARCH_PANEL_PASSED',JSON.stringify({home:total,ok:true}));
+ }finally{await browser.close()}
+})().catch(e=>{console.error('PUBLIC_SEARCH_PANEL_FAILED',e.stack);process.exit(1)});
