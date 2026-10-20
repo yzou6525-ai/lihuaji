@@ -48,6 +48,12 @@ export async function mountEmbroideryEncyclopedia(root,{initialQuery='',official
  const stopVoice=()=>{try{speechSynthesis.cancel();}catch{}try{listening?.abort();}catch{}root.querySelector('.embroider-persona')?.setAttribute('data-speaking','false');speaking=false};
  root.innerHTML=`<div class="encyclopedia-root">
  <header class="encyclopedia-hero"><div><span class="encyclopedia-eyebrow">LIHUAJI / EMBROIDERY CULTURE ARCHIVE</span><h1>刺绣文化百科 <small>· 苏绣专藏</small></h1><p>从苏州绣艺到四大名绣，再走向世界刺绣文明。读有出处的文化档案，向绣娘提问；进入 AR 绣境，看针线与纹样在空间中展开。</p><div class="encyclopedia-hero-tags"><span>苏绣重点深研</span><span>原始文献可追溯</span><span>文字与语音互动</span></div></div><a class="encyclopedia-ar-link" href="#ar">进入 AR 绣境 ↗</a></header>
+ <section class="encyclopedia-featured" aria-label="刺绣重点典藏入口">
+ <button type="button" data-feature-topic="suxiu" data-feature-query=""><span>01 · SUZHOU</span><strong>苏绣 · 源流谱系</strong><small>绣谱、细绣、仿真绣与乱针绣</small><i>浏览专藏 ↗</i></button>
+ <button type="button" data-feature-topic="four" data-feature-query=""><span>02 · FOUR SCHOOLS</span><strong>四大名绣 · 地域比较</strong><small>苏、湘、粤、蜀分别考据</small><i>了解流派 ↗</i></button>
+ <button type="button" data-feature-topic="museum" data-feature-query=""><span>03 · MUSEUM OBJECTS</span><strong>馆藏 · 一物一证</strong><small>实物编号、年代、材料与出处</small><i>查看实物 ↗</i></button>
+ <button type="button" data-feature-topic="world" data-feature-query=""><span>04 · GLOBAL HERITAGE</span><strong>世界 · 针线文明</strong><small>UNESCO 与跨地区刺绣文化</small><i>发现更多 ↗</i></button>
+ </section>
  <section class="encyclopedia-headgrid"><div class="encyclopedia-library-panel">
  <div class="encyclopedia-sectionhead"><div><span>01 / KNOWLEDGE ATLAS</span><h2>刺绣知识典藏</h2><p>按文化、技法与时代检索；开放历史记录和学术证据，不以传说替代考据。</p></div><strong id="embroidery-knowledge-count">正在载入…</strong></div>
  <div class="encyclopedia-tabs" id="encyclopedia-tabs" role="group" aria-label="刺绣百科主题分类"></div>
@@ -62,12 +68,7 @@ export async function mountEmbroideryEncyclopedia(root,{initialQuery='',official
  </aside></section>
  <section class="encyclopedia-learning" id="encyclopedia-learning"><div class="encyclopedia-sectionhead"><div><span>03 / STUDY & PRACTICE</span><h2>针法课堂与学习路径</h2><p>官方课程、练习步骤、数字拆针都在知识库学习区。AR 主页面只负责立体观察和动态空间显影。</p></div></div><section id="learning-path" aria-label="针法学习路径"></section><section id="stitch-lab" class="card" aria-label="数字针迹实验室"></section><details id="encyclopedia-basic-lessons"><summary>展开基础练习与入门知识</summary><div class="grid" id="encyclopedia-practice"></div></details><section id="official-videos" aria-label="官方苏绣课程与工艺影像"></section><section id="digital-tools" aria-label="数字刺绣工具拓展"></section></section>
  <footer class="encyclopedia-disclaimer"><h2>知识依据与 AI 能力边界</h2><p>历史、针法、传承及馆藏资料均应核对原始出处；摘要由梨花季整理并非官方原文，也未取得行业专家最终审定。文字回复在后端未配置时是检索式归纳，<strong>不是 DeepSeek、豆包或其他大模型生成。</strong>浏览器语音合成的声音由设备提供，语音识别可能依赖浏览器云服务。数字针法与 AR 可视化不是工艺实体操作考核。</p></footer>
- <section class="encyclopedia-featured" aria-label="刺绣重点典藏入口">
- <button type="button" data-feature-topic="suxiu" data-feature-query=""><span>01 · SUZHOU</span><strong>苏绣 · 源流谱系</strong><small>绣谱、细绣、仿真绣与乱针绣</small><i>浏览专藏 ↗</i></button>
- <button type="button" data-feature-topic="four" data-feature-query=""><span>02 · FOUR SCHOOLS</span><strong>四大名绣 · 地域比较</strong><small>苏、湘、粤、蜀分别考据</small><i>了解流派 ↗</i></button>
- <button type="button" data-feature-topic="museum" data-feature-query=""><span>03 · MUSEUM OBJECTS</span><strong>馆藏 · 一物一证</strong><small>实物编号、年代、材料与出处</small><i>查看实物 ↗</i></button>
- <button type="button" data-feature-topic="world" data-feature-query=""><span>04 · GLOBAL HERITAGE</span><strong>世界 · 针线文明</strong><small>UNESCO 与跨地区刺绣文化</small><i>发现更多 ↗</i></button>
- </section>
+
  </div>`;
  const search=root.querySelector('#knowledge-search'),list=root.querySelector('#knowledge-list'),tabArea=root.querySelector('#encyclopedia-tabs'),chat=root.querySelector('#embroider-conversation');
  let topic='all',q=initialQuery;
