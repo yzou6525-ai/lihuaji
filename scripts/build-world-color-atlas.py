@@ -30,6 +30,7 @@ ART_DIR=ROOT/'assets/color-atlas/artworks'
 UA='LihuajiPaletteResearch/1.0 (open access provenance, 2026)'
 MET_IDS=[436528,436530,436525,436534,436527,437122,437125,437127,438008]
 AIC_IDS=[16568]
+CMA_MONET_ACCESSIONS=['1916.1044','1960.81','1953.155','1958.39','1947.196']
 WORLD_SOURCE='world-pattern'
 ARTIST_SOURCE='artist-open-access'
 STYLE_SOURCE='art-style-original'
@@ -71,10 +72,23 @@ def image_colors(file):
             chosen.append(rgb)
         if len(chosen)>=6:
             break
+    # A monochrome or low-saturation historical textile may have fewer than six
+    # distant colors. Use additional ACTUALLY PRESENT digital image colors with
+    # progressively smaller distance, without inventing a swatch.
+    for min_distance in (32,24,16,9,3,0):
+        if len(chosen)>=6:
+            break
+        for _,rgb in ranked:
+            if len(chosen)>=6:
+                break
+            if all(distance(rgb,c)>min_distance for c in chosen):
+                chosen.append(rgb)
     return [h(c) for c in chosen] if len(chosen)==6 else []
 
 def safe_local_image(p):
     image=p.get('thumbnail') or p.get('image')
+    if isinstance(image,str) and image.startswith('./'):
+        image=image[2:]
     if not isinstance(image,str) or image.startswith('/') or not re.fullmatch(r'assets/patterns/[a-zA-Z0-9_.-]+\.(?:jpg|jpeg|png|webp)',image):
         return None
     full=ROOT/image
@@ -169,7 +183,7 @@ def get_json(url):
         return json.loads(r.read(2500000))
 
 def get_image(url):
-    if not url.startswith(('https://images.metmuseum.org/','https://www.artic.edu/iiif/2/')):
+    if not url.startswith(('https://images.metmuseum.org/','https://www.artic.edu/iiif/2/','https://openaccess-cdn.clevelandart.org/')):
         raise ValueError('Untrusted museum asset host')
     req=urllib.request.Request(url,headers={'User-Agent':UA,'Accept':'image/*'})
     with urllib.request.urlopen(req,timeout=25) as r:
@@ -243,6 +257,32 @@ def artist_works():
         except Exception as e:
             omitted.append({'institution':'Art Institute of Chicago','id':object_id,'reason':type(e).__name__+': '+str(e)[:130]})
         time.sleep(.3)
+    for accession in CMA_MONET_ACCESSIONS:
+        try:
+            p=get_json('https://openaccess-api.clevelandart.org/api/artworks/'+accession).get('data') or {}
+            creator=' ; '.join(str(c.get('description') or '') for c in p.get('creators',[]))
+            if p.get('share_license_status')!='CC0' or 'Claude Monet' not in creator:
+                omitted.append({'institution':'Cleveland Museum of Art','id':accession,'reason':'not CC0 or wrong artist'});continue
+            asset=(p.get('images') or {}).get('web',{}).get('url','')
+            if not asset.startswith('https://openaccess-cdn.clevelandart.org/'):
+                omitted.append({'institution':'Cleveland Museum of Art','id':accession,'reason':'no verified CDN image'});continue
+            image_path,digest=save_verified_image(get_image(asset),'cma-monet-'+accession.replace('.','-'))
+            colors=image_colors(ROOT/image_path)
+            if len(colors)!=6:
+                omitted.append({'institution':'Cleveland Museum of Art','id':accession,'reason':'less than six sampled colors'});continue
+            title=str(p.get('title') or accession)
+            museum_url='https://www.clevelandart.org/art/'+accession
+            worklist.append({'id':'artist-cma-monet-'+accession.replace('.','-'),'name':'莫奈 · '+title[:32],
+                'colors':colors,'source':ARTIST_SOURCE,'sourceUrl':museum_url,'license':'Cleveland Museum of Art CC0 (API checked)',
+                'artist':'Claude Monet','country':'法国','region':'欧洲绘画','cultureLabel':'法国绘画',
+                'description':'源自克利夫兰艺术博物馆逐件确认 CC0 的莫奈作品数字图像；非画家实物颜料或官方认证色卡。',
+                'artwork':{'institution':'Cleveland Museum of Art','workId':str(p.get('id') or accession),'accession':p.get('accession_number') or accession,
+                    'title':title,'url':museum_url,'imagePath':image_path,'imageSha256':digest,'license':'CC0',
+                    'rightsPolicy':'https://www.clevelandart.org/open-access','date':p.get('creation_date'),
+                    'artistName':'Claude Monet','derivation':'Digital RGB samples from CMA CC0 artwork photo; not physical artwork pigments'}})
+        except Exception as e:
+            omitted.append({'institution':'Cleveland Museum of Art','id':accession,'reason':type(e).__name__+': '+str(e)[:130]})
+        time.sleep(.3)
     print('ARTISTS',json.dumps({'verified':len(worklist),'missed':omitted},ensure_ascii=False))
     return worklist,omitted
 
@@ -303,7 +343,7 @@ def main():
     result={'version':'2026-10-20','notice':'世界文化馆藏和艺术家方案来自逐件确认公有领域或 CC0 的图像；配色由梨花季算法提取。艺术风格提案是原创搭配，不是画家作品的原色证据。屏幕RGB不等于真实绣线色号。',
         'stats':{'schemeCount':len(schemes),'culturalSchemes':len(cultural),'artistSchemes':len(artist),'originalStyleSchemes':len(styles),
            'colorEntries':len(colors),'uniqueHex':len({x['hex'] for x in colors})},
-        'artistAcquisition':{'attemptedMetIds':MET_IDS,'attemptedAicIds':AIC_IDS,'skipped':errors},
+        'artistAcquisition':{'attemptedMetIds':MET_IDS,'attemptedAicIds':AIC_IDS,'attemptedCmaMonet':CMA_MONET_ACCESSIONS,'skipped':errors},
         'auditSummary':audit,
         'sources':[{'name':'The Met Open Access','url':'https://www.metmuseum.org/about-the-met/policies-and-documents/open-access'},
                    {'name':'Art Institute of Chicago API','url':'https://api.artic.edu/docs/'},
