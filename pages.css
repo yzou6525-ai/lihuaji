@@ -108,3 +108,12 @@ footer{padding:25px 20px 105px;gap:15px}.footer-brand{font-size:18px}.footer-bra
 @media(max-width:1250px){.stitch-photo{width:75px;height:75px}}@media(max-width:950px){.stitch-photo{width:88px;height:88px}}@media(max-width:760px){.stitch-photo{width:56px;height:56px}}@media(max-width:360px){.stitch-photo{width:47px;height:47px}}
 
 @media(min-width:761px){.ivory-hero .hero-art img{mask-image:linear-gradient(to right,transparent 20%,#000 50%)}}
+
+/* In-hero library statistics, inherited from original ivory/jade editorial palette */
+.home-library-metrics{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-top:17px;padding:10px 0;border-top:1px solid rgba(63,90,79,.20);text-decoration:none;color:#3f5a4f;max-width:460px}
+.home-library-metrics .home-library-overline{font-size:12px;letter-spacing:.06em;flex-basis:100%}
+.home-library-metrics .home-library-values{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:13px}
+.home-library-metrics [data-home-motifs-total]{font-size:clamp(25px,3vw,36px);font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;color:#375349}
+.home-library-metrics .home-library-extra{font-size:12px;opacity:.83}
+.home-library-metrics:hover .home-library-overline{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.home-library-metrics{margin-top:10px;padding-top:9px}.home-library-metrics [data-home-motifs-total]{font-size:25px}.home-library-metrics .home-library-extra{flex-basis:100%}}
