@@ -50,4 +50,14 @@
 .atlas-footer a{color:#446B59;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:760px){.atlas-hero{padding:26px 20px}.atlas-hero:after{right:-45%;top:-40%;opacity:.45}.atlas-counts>div{margin-right:16px;padding-right:16px}.atlas-counts b{font-size:29px}.atlas-controls{display:grid;gap:11px}.atlas-controls label{min-width:0}.atlas-scheme-grid{grid-template-columns:1fr}.atlas-color-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas-work-img{height:180px}.atlas-hex-row button{font-size:9px}.atlas-scheme-inner{padding:16px}}
 @media(max-width:360px){.atlas-counts>div{margin-right:8px;padding-right:8px}.atlas-counts b{font-size:25px}.atlas-color-grid{gap:8px}.atlas-color-block{height:95px;min-height:95px}}
+
+/* World art/color classification — scoped to this archive only. */
+.atlas-shortcuts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 24px}
+.atlas-shortcuts button{background:#FDFBF6;border:1px solid #D9D8CC;color:#345648;border-radius:7px;padding:11px 16px;font-size:13px;min-height:45px;text-align:center;flex:1 1 205px;white-space:normal}
+.atlas-shortcuts button:hover,.atlas-shortcuts button:focus-visible{background:#EAF1E9;border-color:#8AAA96}
+.atlas-controls label{flex:1 1 185px;min-width:175px}
+.atlas-controls select{white-space:normal;text-overflow:ellipsis}
+.atlas-context{font-size:11px;line-height:1.8;color:#70877B;margin:-4px 0 12px;white-space:normal;overflow-wrap:anywhere}
+.atlas-hero{height:auto;min-height:0;display:block}
+@media(max-width:760px){.atlas-shortcuts{display:grid;grid-template-columns:1fr;gap:9px}.atlas-shortcuts button{width:100%;flex:none}.atlas-controls label{min-width:0}}
 @media(prefers-reduced-motion:reduce){.atlas-root *{scroll-behavior:auto!important;transition:none!important}}
