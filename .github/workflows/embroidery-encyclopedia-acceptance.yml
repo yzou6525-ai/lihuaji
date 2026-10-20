@@ -1,0 +1,56 @@
+name: Embroidery Encyclopedia Browser Acceptance
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app.js'
+      - 'assets/embroidery-*'
+      - 'assets/knowledge.js'
+      - 'assets/learning-path.js'
+      - 'assets/stitch-video-store.js'
+      - 'assets/exhibition.js'
+      - 'content/embroidery-*'
+      - 'workers/**'
+      - 'scripts/encyclopedia-*'
+      - 'scripts/validate-embroidery-world.mjs'
+      - '.github/workflows/embroidery-encyclopedia-acceptance.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'app.js'
+      - 'assets/embroidery-*'
+      - 'content/embroidery-*'
+      - 'workers/**'
+      - 'scripts/encyclopedia-*'
+      - 'scripts/validate-embroidery-world.mjs'
+      - '.github/workflows/embroidery-encyclopedia-acceptance.yml'
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install temporary browser test dependency
+        run: npm install --no-save playwright@1.56.1
+      - name: Validate knowledge rights and factual provenance
+        run: npm run validate:embroidery
+      - name: Test existing site and new encyclopedia
+        run: |
+          npm test
+          npm run build
+      - name: Verify real Chrome user journeys and mobile
+        run: node scripts/encyclopedia-acceptance.cjs
+      - name: Preserve screenshots and report for owner acceptance
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: embroidery-encyclopedia-acceptance
+          path: docs/embroidery-encyclopedia/validation/
+          retention-days: 30
+          if-no-files-found: warn
