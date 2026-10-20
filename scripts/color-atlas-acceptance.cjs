@@ -17,7 +17,7 @@ fs.mkdirSync(output,{recursive:true});
   await page.locator('.atlas-scheme').first().waitFor({timeout:30000});
   const total=await page.locator('.atlas-counts').innerText();
   assert(total.includes('228'),total);
-  const unique=parseInt(total.replace(/\D.*$/s,''),10);
+  const unique=Number(total.split('\n')[0].replace(/[^0-9]/g,''));
   assert(unique>=300,total);
   checks.push('Palette page presents >300 different HEX values and 228 six-color compositions');
   await page.screenshot({path:path.join(output,'01-atlas-desktop.png'),fullPage:true});
