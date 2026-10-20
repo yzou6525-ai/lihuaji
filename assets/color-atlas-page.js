@@ -3,7 +3,7 @@ import {palettes as editingPalettes} from './engine.js';
 const escapeHTML=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const goodHex=h=>/^#[0-9A-Fa-f]{6}$/.test(h);
 const safeLink=url=>/^https:\/\//.test(String(url||''))?url:'';
-const sourceName=s=>({'museum-derivative':'克利夫兰艺术博物馆 · CC0 图像取色','radix-derived':'Radix Colors · 二次配色','radix-colors':'Radix Colors · MIT','chinese-colors':'中华传统色开源参考','brand':'梨花季原配色'})[s]||'设计参考';
+const sourceName=s=>({'museum-derivative':'克利夫兰艺术博物馆 · CC0 图像取色','radix-derived':'Radix Colors · 二次配色','radix-colors':'Radix Colors · MIT','chinese-colors':'中华传统色开源参考','brand':'梨花季原配色','world-pattern':'世界馆藏纹样取色','artist-open-access':'艺术家开放作品取色','art-style-original':'艺术风格灵感 · 梨花季原创'})[s]||'设计参考';
 async function readJson(file){
  const response=await fetch('./content/'+file+'.json');
  if(!response.ok)throw Error(file+' 加载失败');
@@ -42,19 +42,24 @@ function saveScheme(s){
 }
 export async function mountColorAtlas(root,{isCurrent=()=>true}={}){
  root.innerHTML='<section role="status" class="atlas-loading"><h1>东方色谱</h1><p>正在整理有出处的色彩档案…</p></section>';
- let design,museum;
- try{[design,museum]=await Promise.all([readJson('color-atlas-design'),readJson('color-atlas-museum')]);}
+ let design,museum,world;
+ try{[design,museum,world]=await Promise.all([readJson('color-atlas-design'),readJson('color-atlas-museum'),readJson('color-atlas-world')]);}
  catch(e){if(isCurrent()&&root.isConnected)root.innerHTML='<article class="card"><h2>色谱暂时未能加载</h2><p>'+escapeHTML(e.message)+'</p><a class="btn" href="#palette">重新加载</a></article>';return;}
  if(!isCurrent()||!root.isConnected)return;
  if(museum.schemes.length!==100||design.schemes.length<100)throw Error('色谱方案数量尚未达到已审定的最低值');
  const originals=editingPalettes.slice(0,4).map((p,i)=>({id:'brand-'+i,name:p.name,colors:p.colors,source:'brand',paletteIndex:i,description:'梨花季保留的原始六色搭配。'}));
  const designSchemes=design.schemes.map((s,i)=>({...s,paletteIndex:i+4}));
  const museumSchemes=museum.schemes.map((s,i)=>({...s,paletteIndex:i+4+designSchemes.length}));
- const schemes=[...originals,...museumSchemes,...designSchemes];
- const colors=[...design.colors,...museum.colors].filter(c=>goodHex(c.hex));
+ const worldSchemes=world.schemes.map((s,i)=>({...s,paletteIndex:i+4+designSchemes.length+museumSchemes.length}));
+ const schemes=[...originals,...worldSchemes,...museumSchemes,...designSchemes];
+ const colors=[...design.colors,...museum.colors,...world.colors].filter(c=>goodHex(c.hex));
+ const regionNames=[...new Set(worldSchemes.filter(x=>x.source==='world-pattern'&&x.region).map(x=>x.region))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
+ const artistNames=[...new Set(worldSchemes.filter(x=>x.source==='artist-open-access'&&x.artist).map(x=>x.artist))].sort();
+ const regionSelect=regionNames.map(n=>'<option value="'+escapeHTML(n)+'">'+escapeHTML(n)+'</option>').join('');
+ const artistSelect=artistNames.map(n=>'<option value="'+escapeHTML(n)+'">'+escapeHTML(n)+'</option>').join('');
  const uniqueHex=new Set(colors.map(c=>c.hex.toUpperCase())).size;
- if(editingPalettes.length!==schemes.length)throw Error('成套配色的选项编号与纹样引擎不一致');
- const statusSource= '<p>馆藏色值由梨花季从 CC0 图像计算取色，<b>不是博物馆官方配色</b>；Radix Colors 与中华传统色开源项目采用 MIT 许可。所有 HEX 都是屏幕数字颜色，不等于真实苏绣丝线色号。</p>';
+ if(editingPalettes.length!==schemes.length||world.stats.schemeCount!==worldSchemes.length)throw Error('色库与纹样引擎的选项编号不一致');
+ const statusSource= '<p>馆藏方案来自经确认 CC0 或 Public Domain 的开放图像；颜色由梨花季计算取样，<b>不是馆方官方色卡</b>。莫兰迪式等艺术风格组合是本站原创搭配，<b>不是画家具体作品的提取色</b>。开源传统色及 Radix 标准色遵循 MIT 许可；屏幕颜色不等于实物绣线色号。</p>';
  root.innerHTML='<div class="atlas-root">'+
   '<header class="atlas-hero"><span class="atlas-kicker">LIHUAJI / COLOUR ATLAS</span><h1>东方色谱</h1><p>从传统色、现代设计色阶与馆藏开放图像中寻找一场颜色的相遇。</p>'+
   '<div class="atlas-counts"><div><b>'+uniqueHex+'</b><span>种不同 HEX</span></div><div><b>'+schemes.length+'</b><span>套六色搭配</span></div><div><b>'+museumSchemes.length+'</b><span>套馆藏取色</span></div></div></header>'+
