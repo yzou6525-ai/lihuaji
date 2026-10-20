@@ -85,9 +85,15 @@ export function mountMotifJourney(root,{patterns=[],loadBasic=async()=>[],loadMu
    });
    const scroller=q('.mg-map-scroll'),active=q('.mg-route-node.selected');
    if(scroller&&active){
-    // Keep the selected stage in the visible inner map, without moving the website.
-    const y=active.offsetTop-scroller.offsetTop-scroller.clientHeight*.6;
+    // Positioned nodes use a chapter as offsetParent (not the scroll viewport).
+    // Measure against the actual viewport so Chapter 1 / Level 1 is visible
+    // immediately on first entry, even though Level 40 is at the top of the DOM.
+    const viewport=scroller.getBoundingClientRect();
+    const target=active.getBoundingClientRect();
+    const y=scroller.scrollTop+(target.top-viewport.top)-scroller.clientHeight*.59;
+    scroller.style.scrollBehavior='auto';
     scroller.scrollTop=Math.max(0,y);
+    scroller.style.scrollBehavior='';
    }
   }else{
    const options=FREE_PAIR_CHOICES.map(n=>'<option value="'+n+'" '+(n===Number(free.pairs)?'selected':'')+'>'+n+'对 · '+n*2+'张牌</option>').join('');
