@@ -94,3 +94,15 @@
 @media(max-width:980px){.encyclopedia-featured{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:510px){.encyclopedia-featured{grid-template-columns:1fr 1fr;gap:7px}.encyclopedia-featured button{min-height:135px;padding:12px 10px;gap:6px}.encyclopedia-featured strong{font-size:13px}.encyclopedia-featured small{font-size:10px}.encyclopedia-featured span{font-size:8px}.encyclopedia-object{display:block}.encyclopedia-object span{display:block}}
 @media(prefers-reduced-motion:reduce){.encyclopedia-featured button{transition:none}.encyclopedia-featured button:hover{transform:none}}
+
+
+/* On-demand official museum image gallery, honoring object-level rights. */
+.encyclopedia-met-preview{margin:10px 0;border:1px solid #D9E2D5;background:linear-gradient(135deg,#F7F8F0,#F3F5EF);padding:12px;border-radius:5px}
+.encyclopedia-met-preview>button{font-size:11px;font-weight:600;min-height:36px;color:#426A51;background:#E8EFE5;padding:7px 12px;border:1px solid #C8D8C7;border-radius:4px}
+.encyclopedia-met-preview>button:not(:disabled):hover{background:#DDEBDA}
+.encyclopedia-met-preview>button:disabled{opacity:.7;cursor:default}
+.encyclopedia-met-preview>div{font-size:11px;color:#829386;line-height:1.7;margin-top:8px}
+.encyclopedia-met-figure{margin:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.encyclopedia-met-figure img{width:auto;max-width:100%;height:auto;max-height:390px;object-fit:contain;background:#EEEDE5;border:1px solid #E2E2D8;box-shadow:0 5px 13px #172E2710}
+.encyclopedia-met-figure figcaption{font-size:10px;color:#708473;line-height:1.6;text-align:center}
+@media(max-width:700px){.encyclopedia-met-preview{padding:10px}.encyclopedia-met-figure img{max-height:280px}}
