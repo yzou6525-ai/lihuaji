@@ -52,7 +52,7 @@ try{
  assert.equal(await page.locator('.mg-level:disabled').count(),38);
  checks.push('Saved progress survives a full browser reload; next level stays unlocked');
  await page.locator('[data-game-mode="free"]').click();
- await page.locator('#motif-game-style option[value="element"]').waitFor();
+ await page.locator('#motif-game-style option[value="element"]').waitFor({state:'attached'});
  await page.locator('#motif-game-style').selectOption('element');
  await page.locator('#motif-game-region').selectOption('中国传统');
  assert((await page.locator('#motif-game-selection-info').innerText()).includes('2 件'));
