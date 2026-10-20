@@ -84,7 +84,7 @@ export function evidenceReply(query,archive,history=[]){
  const comparison=q.includes('苏绣')&&['湘绣','粤绣','蜀绣'].some(x=>q.includes(x));
  const pool=rankKnowledge(archive.records,q,{limit:16});
  const wanted=comparison?['苏绣',...['湘绣','粤绣','蜀绣'].filter(x=>q.includes(x))]:[];
- const picked=comparison?wanted.map(title=>archive.records.find(r=>r.title===title)||archive.records.find(r=>r.title.startsWith(title+':'))).filter(Boolean):pool.slice(0,3);
+ const picked=comparison?wanted.map(title=>archive.records.find(r=>r.title===title)||archive.records.find(r=>r.title.startsWith(title+'：')||r.title.startsWith(title+':'))).filter(Boolean):pool.slice(0,3);
  if(picked.length===0)return {mode:'evidence',answer:'目前已经核验的资料里没有足够依据直接回答这个问题。我不能用猜测替代文献。可以尝试提供具体绣种、时代、针法或馆藏名称。',citations:[],records:[]};
  const lines=picked.map((r,i)=>['（'+(i+1)+'）'+r.title+'：'+r.summary,...r.facts.slice(0,2)].join(' '));
  const prefix='以下是已核验公开资料的检索归纳（不是大语言模型生成），便于你打开原始来源：';
