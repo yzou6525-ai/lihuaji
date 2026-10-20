@@ -32,7 +32,7 @@ fs.mkdirSync(dir,{recursive:true});
   await pd.waitFor();
   await pd.locator('img').waitFor();
   await pd.click();await page.locator('#world-pattern-modal-preview img').waitFor();
-  assert((await page.locator('#modal-body').innerText()).includes('大都会'));
+  assert((await page.locator('#modal-body').innerText()).includes('The Metropolitan Museum of Art'));
   await page.locator('#close-modal').click();
   await page.locator('#pattern-search').fill('日本小袖鹤松波浪纹');
   const refused=page.locator('[data-pattern="worldmotif-met-74539"]');
