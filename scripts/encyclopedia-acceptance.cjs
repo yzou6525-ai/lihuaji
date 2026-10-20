@@ -28,7 +28,7 @@ fs.mkdirSync(out,{recursive:true});
   // Real browser path uses a deterministic response with the same documented Met API schema.
   // No rights assertion is inferred from filenames; every preview requires API verification.
   await page.route('https://collectionapi.metmuseum.org/public/collection/v1/objects/854572',route=>
-   route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({
+   route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({
     objectID:854572,accessionNumber:'2022.147.9',classification:'Textiles-Embroidered',
     isPublicDomain:true,primaryImageSmall:'https://images.metmuseum.org/CRDImages/es/web-large/embroidery-test-image.jpg'
    })}));
@@ -40,7 +40,7 @@ fs.mkdirSync(out,{recursive:true});
   assert((await card.locator('.encyclopedia-met-figure figcaption').innerText()).includes('2022.147.9'));
   const denied=page.locator('[data-global-embroidery="world-met-37629"]');
   await page.route('https://collectionapi.metmuseum.org/public/collection/v1/objects/37629',route=>
-   route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({
+   route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({
     objectID:37629,accessionNumber:'1994.508',classification:'Textiles-Embroidered',
     isPublicDomain:false,primaryImageSmall:'https://images.metmuseum.org/CRDImages/es/web-large/not-allowed.jpg'
    })}));
