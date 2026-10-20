@@ -24,6 +24,9 @@ try{
  await page.locator('#motif-game-start').click();
  await page.locator('#motif-game-phase').getByText('记忆预览').waitFor({timeout:45000});
  assert.equal(await page.locator('.mg-card').count(),6);
+ const initialImages=await page.locator('.mg-card img').evaluateAll(nodes=>nodes.map(x=>({src:x.getAttribute('src'),loaded:x.complete&&x.naturalWidth>0})));
+ assert(initialImages.every(x=>x.loaded),'All six images must preload before memorization');
+ assert(initialImages.some(x=>x.src.includes('assets/basic-elements/')),'Instant first start must include a newly added independent SVG');
  assert.equal(await page.locator('.mg-card.face-up').count(),6);
  assert((await page.locator('#motif-game-clock').innerText()).includes('00:'));
  await page.screenshot({path:path.join(dir,'02-memory-preview.png'),fullPage:true});
