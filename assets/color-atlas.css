@@ -81,3 +81,26 @@
  .atlas-work-figure .atlas-work-img{height:205px;min-height:205px;max-height:205px}
  .atlas-work-facts>div{grid-template-columns:64px minmax(0,1fr)}
 }
+
+/* Local artwork crop studio; visually restrained and keyboard-friendly. */
+.atlas-controls label small{font-size:10px;line-height:1.5;color:#819083}
+.atlas-crop-open{border-color:#94AA9C!important;background:#E8EFE6!important}
+.atlas-crop-dialog{border:1px solid #CBD6CA;border-radius:13px;padding:0;max-width:min(94vw,880px);width:880px;max-height:94vh;color:#34483D;background:#FCFBF7;box-shadow:0 24px 74px #162C2255;overflow-y:auto}
+.atlas-crop-dialog::backdrop{background:#14261ECC;backdrop-filter:blur(3px)}
+.atlas-crop-head{display:flex;align-items:start;justify-content:space-between;gap:12px;padding:23px 26px 13px;border-bottom:1px solid #E7E5DB}
+.atlas-crop-head strong{font:500 24px var(--serif,Georgia,serif);letter-spacing:1px}
+.atlas-crop-head p{font-size:12px;color:#718173;margin:9px 0 0}
+.atlas-crop-head [data-close]{font-size:26px;border:0;background:none;color:#687E70;min-width:38px;min-height:38px}
+.atlas-crop-stage{display:flex;justify-content:center;align-items:center;min-height:180px;background:#EAE7DE;padding:16px;overflow:hidden}
+.atlas-crop-stage canvas{max-width:100%;height:auto;object-fit:contain;display:block;cursor:crosshair;touch-action:none;user-select:none;background:#EEE8DF}
+.atlas-crop-foot{padding:19px 26px 24px}
+.atlas-crop-foot [role=status]{font-size:12px;color:#536F5D}
+.atlas-crop-samples{display:flex;gap:4px;margin:12px 0;min-height:86px}
+.atlas-crop-samples button{flex:1;min-width:0;min-height:86px;display:flex;align-items:end;justify-content:center;border:1px solid #E4E2D8;border-radius:4px;padding:5px 1px;cursor:pointer}
+.atlas-crop-samples button span{background:#FEFEF7E8;color:#283C32;border-radius:3px;padding:3px 4px;font:10px ui-monospace,monospace}
+.atlas-crop-actions{display:flex;flex-wrap:wrap;gap:8px}
+.atlas-crop-actions button{min-height:40px;border:1px solid #A7B9AC;border-radius:5px;padding:10px 14px;background:#F4F8F2;color:#345846}
+.atlas-crop-actions [data-use-local]{background:#325B49;color:white}
+.atlas-crop-actions button:disabled{opacity:.4;cursor:not-allowed}
+.atlas-crop-note{font-size:11px;line-height:1.7;color:#7C857D;margin:12px 0 0}
+@media(max-width:680px){.atlas-crop-head,.atlas-crop-foot{padding:14px}.atlas-crop-stage{padding:8px}.atlas-crop-samples button span{writing-mode:vertical-rl;letter-spacing:.5px}.atlas-crop-samples{min-height:115px}.atlas-crop-samples button{min-height:115px}}
