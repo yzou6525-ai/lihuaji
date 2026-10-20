@@ -22,7 +22,7 @@ function schemeCard(s){
   .filter(([,v])=>v!==undefined&&v!==null&&String(v).trim())
   .map(([label,value])=>'<div><dt>'+escapeHTML(label)+'</dt><dd>'+escapeHTML(value)+'</dd></div>').join(''):'';
  const catalogId=work?.catalogPatternId||work?.workId;
- const libraryLink=['world-pattern','museum-derivative'].includes(s.source)&&/^(?:CMA-[A-Za-z0-9-]+|met-cloud-\\d{3})$/.test(String(catalogId||''))
+ const libraryLink=['world-pattern','museum-derivative'].includes(s.source)&&/^(?:CMA-[A-Za-z0-9-]+|met-cloud-\d{3})$/.test(String(catalogId||''))
   ?'#library/'+encodeURIComponent(catalogId):'';
  return '<article class="atlas-scheme">'+
    (picture?'<figure class="atlas-work-figure"><img class="atlas-work-img" src="./'+escapeHTML(picture)+'" loading="lazy" alt="'+escapeHTML(work.title)+' · 馆藏数字图像"><figcaption>原作数字图像 · 用于颜色参考，并非颜料实测</figcaption></figure>':'')+
@@ -50,7 +50,7 @@ function saveScheme(s){
   artist:s.artist||null,styleFamily:s.styleFamily||null,
   artwork:s.artwork?{
    title:s.artwork.title||null,institution:s.artwork.institution||null,
-   workId:s.artwork.workId||null,accession:s.artwork.accession||null,
+   workId:s.artwork.workId||null,catalogPatternId:s.artwork.catalogPatternId||null,accession:s.artwork.accession||null,
    date:s.artwork.date||null,url:s.artwork.url||null,
    imagePath:s.artwork.imagePath||null,license:s.artwork.license||null,
    rightsPolicy:s.artwork.rightsPolicy||null
