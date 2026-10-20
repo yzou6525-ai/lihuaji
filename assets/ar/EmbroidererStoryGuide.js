@@ -29,8 +29,10 @@ export function createARStoryGuide(THREE,anchor,{reducedMotion=false,root=docume
  const state=panel.querySelector('#embroiderer-tour-state');
  const accessible=()=>typeof window!=='undefined'&&'speechSynthesis'in window&&'SpeechSynthesisUtterance'in window;
  function halt(){
+  const hadVoice=Boolean(voice);
   try{if(accessible())window.speechSynthesis.cancel()}catch{}
-  voice=null;group.userData.speaking=false;if(state)state.textContent='朗读已停止';
+  voice=null;group.userData.speaking=false;
+  if(state&&hadVoice)state.textContent='朗读已停止';
  }
  function refresh(){
   panel.hidden=!open;group.visible=open&&Boolean(current);
