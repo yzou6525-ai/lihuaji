@@ -49,7 +49,7 @@ function home(){
 const libraryState={q:'',kind:'',region:'',page:1};
 function library(){
  const basicCount=patterns.filter(p=>p.collection==='basic').length,archiveCount=patterns.filter(p=>p.collection==='archive').length;
- main.innerHTML=title('灵感图录 · 祥云纹样库',`${patterns.length}份传统纹样，${basicCount}份简易练习与${archiveCount}份复杂参考。沿着花鸟、人物与几何，走近九个文化地区。`)+`<div class="filter-bar"><label>搜索题材或名称<input id="pattern-search" placeholder="花鸟、人物、几何、团花…" value="${esc(libraryState.q)}"></label><label>纹样类型<select id="pattern-kind"><option value="">全部</option><option value="basic">简易${basicCount}份</option><option value="archive">复杂${archiveCount}份</option></select></label><label>文化地区<select id="pattern-region"><option value="">全部地区</option>${[...new Set(patterns.map(x=>x.region))].map(x=>`<option>${esc(x)}</option>`).join('')}</select></label></div><p id="pattern-count" role="status"></p><div id="patterns" class="grid four"></div><div id="pagination" class="row"></div>`;
+ main.innerHTML=title('灵感图录 · 祥云纹样库',`${patterns.length}份原有传统纹样全部保留，并扩充世界各地的馆藏纹样与原始文化出处。沿着花鸟、人物与几何，走近更多文化地区。`)+`<section id="world-motifs" aria-label="世界纹样资料增补"><p class="small">正在载入世界纹样馆藏增补资料…</p></section>`+`<div class="filter-bar"><label>搜索题材或名称<input id="pattern-search" placeholder="花鸟、人物、几何、团花…" value="${esc(libraryState.q)}"></label><label>纹样类型<select id="pattern-kind"><option value="">全部</option><option value="basic">简易${basicCount}份</option><option value="archive">复杂${archiveCount}份</option></select></label><label>文化地区<select id="pattern-region"><option value="">全部地区</option>${[...new Set(patterns.map(x=>x.region))].map(x=>`<option>${esc(x)}</option>`).join('')}</select></label></div><p id="pattern-count" role="status"></p><div id="patterns" class="grid four"></div><div id="pagination" class="row"></div>`;
  $('#pattern-kind').value=libraryState.kind;$('#pattern-region').value=libraryState.region;
  let rows=[],observer;
  const visible=()=>Math.min(rows.length,libraryState.page*24),pageCount=()=>Math.max(1,Math.ceil(rows.length/24));
@@ -66,7 +66,14 @@ function library(){
   libraryState.page=Math.min(libraryState.page,pageCount());$('#patterns').innerHTML=rows.slice(0,visible()).map(patternCard).join('')||'<p>没有匹配结果，请换个关键词。</p>';bindPatterns();updatePager();
  };
  for(const [id,key] of [['pattern-search','q'],['pattern-kind','kind'],['pattern-region','region']])$('#'+id).oninput=e=>{libraryState[key]=e.target.value;libraryState.page=1;render()};
- render();cleanup=()=>observer?.disconnect();
+ render();
+ const worldEpoch=epoch;let worldCleanup=()=>{};
+ void import('./assets/world-motifs-page.js').then(m=>m.mountWorldMotifs($('#world-motifs'),patterns,{
+  isCurrent:()=>worldEpoch===epoch&&Boolean(document.querySelector('#world-motifs'))
+ })).then(dispose=>{if(worldEpoch===epoch)worldCleanup=dispose;else dispose?.();}).catch(error=>{
+  if(worldEpoch!==epoch)return;const host=$('#world-motifs');if(host)host.textContent='全球纹样资料加载暂时失败；原有传统纹样库仍可正常使用。';
+ });
+ cleanup=()=>{observer?.disconnect();worldCleanup?.()};
 }
 function gallery(query=''){
  main.innerHTML=title('梨花绣馆','让工艺走进日常。75件文创资料，2418种规格，慢慢看见一针一线的心意。')+`<div class="gallery-heading"><img src="./assets/ivory/garden.webp" alt="梨花园林概念场景"><p>从眼罩、丝巾到身边的小物，探索传统手艺的当代表达。<br><span class="small">图册仅作文化展示与搭配体验，不提供交易。</span></p></div><label>查找文创<input id="product-search" value="${esc(query)}" placeholder="眼罩、丝巾、手链、团扇…"></label><div id="product-categories" class="catalog-tabs" aria-label="文创分类"></div><p id="product-count" role="status"></p><div id="products" class="grid four"></div><div id="product-pagination" class="row"></div>`;
