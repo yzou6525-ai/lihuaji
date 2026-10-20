@@ -1,8 +1,10 @@
 import {palettes as editingPalettes} from './engine.js';
+import {attachLocalCrop} from './atlas-local-crop.js';
 
 const escapeHTML=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const goodHex=h=>/^#[0-9A-Fa-f]{6}$/.test(h);
 const safeLink=url=>/^https:\/\//.test(String(url||''))?url:'';
+const styleOf=s=>s.styleFamily||(s.source==='artist-open-access'?(s.artist==='Claude Monet'?'印象派 · 馆藏作品':s.artist==='Vincent van Gogh'?'后印象派 · 馆藏作品':''): '');
 const sourceName=s=>({'museum-derivative':'克利夫兰艺术博物馆 · CC0 图像取色','radix-derived':'Radix Colors · 二次配色','radix-colors':'Radix Colors · MIT','chinese-colors':'中华传统色开源参考','brand':'梨花季原配色','world-pattern':'世界馆藏纹样取色','artist-open-access':'艺术家开放作品取色','art-style-original':'艺术风格灵感 · 梨花季原创'})[s]||'设计参考';
 async function readJson(file){
  const response=await fetch('./content/'+file+'.json');
@@ -30,7 +32,8 @@ function schemeCard(s){
    (facts?'<dl class="atlas-work-facts">'+facts+'</dl>':'')+
    '<p>'+escapeHTML(s.description||'数字屏幕设计参考，不等于实物丝线色号。')+'</p>'+
    '<div class="atlas-actions"><button type="button" class="atlas-use" data-use="'+s.paletteIndex+'">用于故事纹样</button>'+
-   '<button type="button" data-export="'+escapeHTML(s.id)+'">导出配色及出处</button>'+
+   '<button type="button" data-export="'+escapeHTML(s.id)+'">导出配色及出处</button>'+ 
+   (picture?'<button type="button" class="atlas-crop-open" data-crop="'+escapeHTML(s.id)+'">框选局部取色</button>':'')+
    (libraryLink?'<a href="'+escapeHTML(libraryLink)+'">在纹样库查看 ↗</a>':'')+
    (origin?'<a href="'+escapeHTML(origin)+'" rel="noopener noreferrer" target="_blank">查看原始出处 ↗</a>':'')+
    '</div></div></article>';
@@ -71,11 +74,15 @@ export async function mountColorAtlas(root,{isCurrent=()=>true}={}){
  const schemes=[...originals,...worldSchemes,...museumSchemes,...designSchemes];
  const colors=[...design.colors,...museum.colors,...world.colors].filter(c=>goodHex(c.hex));
  const regionNames=[...new Set(worldSchemes.filter(x=>x.source==='world-pattern'&&x.region).map(x=>x.region))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
+ const countryNames=[...new Set(schemes.filter(x=>x.country&&x.artwork).map(x=>x.country))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
+ const styleNames=[...new Set(schemes.map(styleOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
  const artistNames=[...new Set(worldSchemes.filter(x=>x.source==='artist-open-access'&&x.artist).map(x=>x.artist))].sort();
  const regionSelect=regionNames.map(n=>'<option value="'+escapeHTML(n)+'">'+escapeHTML(n)+'</option>').join('');
  const artistSelect=artistNames.map(n=>'<option value="'+escapeHTML(n)+'">'+escapeHTML(n)+'</option>').join('');
+ const countrySelect=countryNames.map(n=>'<option value="'+escapeHTML(n)+'">'+escapeHTML(n==='China'?'中国（馆方记录：China）':n)+'</option>').join('');
+ const styleSelect=styleNames.map(n=>'<option value="'+escapeHTML(n)+'">'+escapeHTML(n)+'</option>').join('');
  const uniqueHex=new Set(colors.map(c=>c.hex.toUpperCase())).size;
- if(editingPalettes.length!==schemes.length||world.stats.schemeCount!==worldSchemes.length)throw Error('色库与纹样引擎的选项编号不一致');
+ if((editingPalettes.length!==schemes.length&&editingPalettes.length!==schemes.length+1)||world.stats.schemeCount!==worldSchemes.length)throw Error('色库与纹样引擎的选项编号不一致');
  const statusSource= '<p>馆藏方案来自经确认 CC0 或 Public Domain 的开放图像；颜色由梨花季计算取样，<b>不是馆方官方色卡</b>。莫兰迪式等艺术风格组合是本站原创搭配，<b>不是画家具体作品的提取色</b>。开源传统色及 Radix 标准色遵循 MIT 许可；屏幕颜色不等于实物绣线色号。</p>';
  root.innerHTML='<div class="atlas-root">'+
   '<header class="atlas-hero"><span class="atlas-kicker">LIHUAJI / WORLD ART COLOUR ARCHIVE</span><h1>东方色谱</h1><p>从东方传统色出发，走进世界文化纹样、莫奈与梵高的开放馆藏作品，以及莫兰迪式原创低饱和配色。真实作品都有可追溯的来源。</p>'+
@@ -86,19 +93,21 @@ export async function mountColorAtlas(root,{isCurrent=()=>true}={}){
   '<label>搜索色名、色系、作品<input type="search" id="atlas-query" placeholder="梨花、胭脂、jade、花鸟…"></label>'+
   '<label>资料来源<select id="atlas-source"><option value="all">全部来源</option><option value="artist">艺术家开放作品</option><option value="style">莫兰迪与原创风格</option><option value="world">世界文化纹样</option><option value="museum">全部开放馆藏</option><option value="design">Radix 现代设计色</option><option value="chinese">中华传统色</option><option value="brand">梨花季原有色</option></select></label>'+ 
  '<label>文化地区<select id="atlas-region"><option value="">全部文化地区</option>'+regionSelect+'</select></label>'+ 
- '<label>画家<select id="atlas-artist"><option value="">全部画家</option>'+artistSelect+'</select></label></div>'+
+ '<label>画家<select id="atlas-artist"><option value="">全部画家</option>'+artistSelect+'</select></label>'+
+ '<label>国家／文化归属<select id="atlas-country"><option value="">全部已核实国家</option>'+countrySelect+'</select><small>仅按馆藏资料标明的归属；未注明者不强行归国。</small></label>'+
+ '<label>艺术流派／风格<select id="atlas-style"><option value="">全部流派与风格</option>'+styleSelect+'</select><small>区分真实画作与本站原创风格灵感。</small></label></div>'+
   '<p class="atlas-results" id="atlas-results" role="status"></p><div id="atlas-cards" class="atlas-scheme-grid"></div><div id="atlas-more"></div>'+
   '<footer class="atlas-footer"><h2>取色与许可说明</h2>'+statusSource+
   '<p><a href="https://www.clevelandart.org/open-access" target="_blank" rel="noopener noreferrer">克利夫兰艺术博物馆开放数据</a> · <a href="https://github.com/radix-ui/colors" target="_blank" rel="noopener noreferrer">Radix Colors</a> · <a href="https://github.com/zerosoul/chinese-colors" target="_blank" rel="noopener noreferrer">中华传统色社区</a> · <a href="https://github.com/yzou6525-ai/lihuaji/blob/main/docs/color-atlas/WORLD-SOURCES.md" target="_blank" rel="noopener noreferrer">世界艺术来源审计</a> · <a href="https://github.com/yzou6525-ai/lihuaji/blob/main/docs/color-atlas/SOURCES.md" target="_blank" rel="noopener noreferrer">原有开源色库许可</a></p></footer></div>';
  const querySelector=s=>root.querySelector(s);
- const state={mode:'schemes',query:'',source:'all',region:'',artist:'',page:1};
+ const state={mode:'schemes',query:'',source:'all',region:'',artist:'',country:'',style:'',page:1};
  try{const pending=sessionStorage.getItem('lihuaji:color-atlas-query');if(pending){state.query=pending;querySelector('#atlas-query').value=pending;sessionStorage.removeItem('lihuaji:color-atlas-query');}}catch{}
  const sourceMatch=x=>state.source==='all'||state.source==='museum'&&['museum-derivative','world-pattern','artist-open-access'].includes(x.source)||state.source==='world'&&x.source==='world-pattern'||state.source==='artist'&&x.source==='artist-open-access'||state.source==='style'&&x.source==='art-style-original'||state.source==='chinese'&&x.source==='chinese-colors'||state.source==='brand'&&x.source==='brand'||state.source==='design'&&['radix-derived','radix-colors'].includes(x.source);
  function render(){
   if(!isCurrent()||!root.isConnected)return;
   const data=state.mode==='schemes'?schemes:colors;
   const q=state.query.toLowerCase();
-  const filtered=data.filter(x=>sourceMatch(x)&&(!state.region||x.region===state.region)&&(!state.artist||x.artist===state.artist)&&(!q||[x.name,x.hex,x.group,x.id,x.artwork?.title,x.artwork?.accession,x.artwork?.workId,x.artist,x.region,x.country,x.cultureLabel,x.styleFamily].filter(Boolean).some(v=>String(v).toLowerCase().includes(q))));
+  const filtered=data.filter(x=>sourceMatch(x)&&(!state.region||x.region===state.region)&&(!state.artist||x.artist===state.artist)&&(!state.country||x.country===state.country)&&(!state.style||styleOf(x)===state.style)&&(!q||[x.name,x.hex,x.group,x.id,x.artwork?.title,x.artwork?.accession,x.artwork?.workId,x.artist,x.region,x.country,x.cultureLabel,x.styleFamily].filter(Boolean).some(v=>String(v).toLowerCase().includes(q))));
   const displayed=filtered.slice(0,state.page*24);
   querySelector('#atlas-results').textContent='当前找到 '+filtered.length+' '+(state.mode==='schemes'?'套配色方案':'条单色记录')+'；已显示 '+displayed.length+' 条。'+(state.mode==='colors'?'不同来源可能含相同 HEX。':'');
   const area=querySelector('#atlas-cards');area.className=state.mode==='schemes'?'atlas-scheme-grid':'atlas-color-grid';
@@ -111,10 +120,13 @@ export async function mountColorAtlas(root,{isCurrent=()=>true}={}){
   state.mode=b.dataset.mode;if(state.mode==='schemes'&&state.source==='chinese'){state.source='all';querySelector('#atlas-source').value='all';}root.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));reset();
  }));
  querySelector('#atlas-query').addEventListener('input',e=>{state.query=e.target.value.trim();reset()});
- querySelector('#atlas-source').addEventListener('change',e=>{state.source=e.target.value;state.region='';state.artist='';querySelector('#atlas-region').value='';querySelector('#atlas-artist').value='';if(state.source==='chinese'&&state.mode==='schemes'){state.mode='colors';root.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.mode==='colors')));}reset()});
+ querySelector('#atlas-source').addEventListener('change',e=>{state.source=e.target.value;state.region='';state.artist='';state.country='';state.style='';querySelector('#atlas-region').value='';querySelector('#atlas-artist').value='';querySelector('#atlas-country').value='';querySelector('#atlas-style').value='';if(state.source==='chinese'&&state.mode==='schemes'){state.mode='colors';root.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.mode==='colors')));}reset()});
  querySelector('#atlas-region').addEventListener('change',e=>{state.region=e.target.value;state.artist='';querySelector('#atlas-artist').value='';state.source='world';querySelector('#atlas-source').value='world';reset()});
  querySelector('#atlas-artist').addEventListener('change',e=>{state.artist=e.target.value;state.region='';querySelector('#atlas-region').value='';state.source='artist';querySelector('#atlas-source').value='artist';reset()});
- root.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>{state.mode='schemes';state.source=b.dataset.jump;state.region='';state.artist='';state.query='';querySelector('#atlas-query').value='';querySelector('#atlas-source').value=state.source;querySelector('#atlas-region').value='';querySelector('#atlas-artist').value='';root.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.mode==='schemes')));reset();querySelector('#atlas-results').scrollIntoView({behavior:'smooth',block:'start'});}));
+ querySelector('#atlas-country').addEventListener('change',e=>{state.country=e.target.value;reset()});
+ querySelector('#atlas-style').addEventListener('change',e=>{state.style=e.target.value;if(state.style&&state.source!=='all'){state.source='all';querySelector('#atlas-source').value='all';}reset()});
+ root.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>{state.mode='schemes';state.source=b.dataset.jump;state.region='';state.artist='';state.country='';state.style='';state.query='';querySelector('#atlas-query').value='';querySelector('#atlas-country').value='';querySelector('#atlas-style').value='';querySelector('#atlas-source').value=state.source;querySelector('#atlas-region').value='';querySelector('#atlas-artist').value='';root.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.mode==='schemes')));reset();querySelector('#atlas-results').scrollIntoView({behavior:'smooth',block:'start'});}));
+ attachLocalCrop(root,id=>schemes.find(s=>s.id===id));
  root.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b||!root.contains(b))return;
   if(b.dataset.copy&&goodHex(b.dataset.copy)){
