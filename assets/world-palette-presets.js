@@ -8126,6 +8126,306 @@ export const worldPalettes = [
   "source": "Open image digital extraction"
  },
  {
+  "name": "西汉云气长曲线 A · 馆藏取色",
+  "colors": [
+   "#454545",
+   "#843E23",
+   "#AF441F",
+   "#5E5E5E",
+   "#C1C1C1",
+   "#392319"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "龙下厚重团云 A · 馆藏取色",
+  "colors": [
+   "#CEB99E",
+   "#897873",
+   "#AF9B8C",
+   "#635459",
+   "#F6F4F2",
+   "#9C8B82"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "康熙旋涡云 A · 馆藏取色",
+  "colors": [
+   "#1A1A1A",
+   "#989897",
+   "#BBC4B6",
+   "#60605F",
+   "#3D3E3D",
+   "#7E7E7E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "西汉天界长云气 A · 馆藏取色",
+  "colors": [
+   "#545658",
+   "#313437",
+   "#747779",
+   "#9A9EA0",
+   "#A58D7A",
+   "#CDC4BA"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "康熙浅浮雕独立朵云 A · 馆藏取色",
+  "colors": [
+   "#B4B4B4",
+   "#1C2020",
+   "#97A793",
+   "#4F5B50",
+   "#7B8B78",
+   "#303637"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "扇面横向长云 A · 馆藏取色",
+  "colors": [
+   "#7E7E7E",
+   "#D8D8D8",
+   "#4D4D4D",
+   "#BCBCBC",
+   "#9F9F9F",
+   "#EBEBEB"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "明代低平横向云 A · 馆藏取色",
+  "colors": [
+   "#D6BD93",
+   "#765D44",
+   "#A2835D",
+   "#614933",
+   "#936841",
+   "#C7AD84"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "金元几何化朵云 A · 馆藏取色",
+  "colors": [
+   "#8A8A8A",
+   "#B4B4B4",
+   "#272727",
+   "#4B4B4B",
+   "#646464",
+   "#C9C9C9"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "明代青花独立祥云 A · 馆藏取色",
+  "colors": [
+   "#C2BEBA",
+   "#A9A398",
+   "#273C5F",
+   "#556379",
+   "#7C8896",
+   "#262A39"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "乾隆刻划如意云 A · 馆藏取色",
+  "colors": [
+   "#909092",
+   "#4D4D4D",
+   "#E8E9E9",
+   "#2A2A2A",
+   "#6E6D6D",
+   "#BDBDBC"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "龙身上扬长云 A · 馆藏取色",
+  "colors": [
+   "#A45035",
+   "#DEC1A1",
+   "#987E54",
+   "#BDA484",
+   "#3C5353",
+   "#64675B"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "圆补边缘环绕流云 A · 馆藏取色",
+  "colors": [
+   "#DDDFDA",
+   "#987E72",
+   "#756B60",
+   "#2D2C37",
+   "#A79A92",
+   "#4D4C4E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "花枝间柔软团云 A · 馆藏取色",
+  "colors": [
+   "#CAB595",
+   "#5B583E",
+   "#2F3E35",
+   "#8F7C54",
+   "#6C6946",
+   "#464838"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "云鹤纹细尾祥云 A · 馆藏取色",
+  "colors": [
+   "#7E9F4E",
+   "#9E8F78",
+   "#62782E",
+   "#BA1314",
+   "#C4C1B4",
+   "#5A191C"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "波涛上升卷云 A · 馆藏取色",
+  "colors": [
+   "#686868",
+   "#DCDCDC",
+   "#858585",
+   "#F5F5F5",
+   "#444444",
+   "#BDBDBD"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "白鹭补子团云 A · 馆藏取色",
+  "colors": [
+   "#A2894C",
+   "#CCC1A1",
+   "#6B5649",
+   "#AFC7CE",
+   "#648893",
+   "#3E3C3E"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "缂丝紧凑灵芝云 A · 馆藏取色",
+  "colors": [
+   "#C58E37",
+   "#825D30",
+   "#4F514E",
+   "#F9EDBB",
+   "#A27736",
+   "#ECDCA2"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "清代长尾如意流云 A · 馆藏取色",
+  "colors": [
+   "#A57E01",
+   "#E3EEE2",
+   "#CDCDB0",
+   "#895F01",
+   "#B58901",
+   "#9C6E01"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "蝙蝠间小如意云 A · 馆藏取色",
+  "colors": [
+   "#090909",
+   "#E1E1E1",
+   "#878787",
+   "#5D5D5D",
+   "#383838",
+   "#B2B2B2"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "四合如意云肩瓣 A · 馆藏取色",
+  "colors": [
+   "#848484",
+   "#E2E2E2",
+   "#A7A7A7",
+   "#C0C0C0",
+   "#1E1E1E",
+   "#464646"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "明代细长上扬流云 A · 馆藏取色",
+  "colors": [
+   "#727377",
+   "#86925C",
+   "#B4A66A",
+   "#999963",
+   "#C0AF70",
+   "#656769"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "灵芝形斜向云头 A · 馆藏取色",
+  "colors": [
+   "#9F623C",
+   "#AD8967",
+   "#603F2A",
+   "#AA311A",
+   "#8A8B8D",
+   "#8A4E28"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "明代波浪长云 A · 馆藏取色",
+  "colors": [
+   "#BD8A64",
+   "#B85C36",
+   "#C03A19",
+   "#B0B7C1",
+   "#B77750",
+   "#A8A9AA"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "彩色独立朵云 A · 馆藏取色",
+  "colors": [
+   "#6A5F51",
+   "#A23C38",
+   "#B5B9C3",
+   "#A58676",
+   "#B0A49B",
+   "#433F44"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
+  "name": "明代斜向云带 A · 馆藏取色",
+  "colors": [
+   "#B5842B",
+   "#C39A53",
+   "#986427",
+   "#B8AA93",
+   "#453A2D",
+   "#6F502F"
+  ],
+  "source": "Open image digital extraction"
+ },
+ {
   "name": "莫兰迪式 · 雾灰陶罐",
   "colors": [
    "#C6BFB2",
