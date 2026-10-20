@@ -28,6 +28,11 @@ jobs:
           j=json.loads(pathlib.Path('content/color-atlas-world.json').read_text())
           a=json.loads(pathlib.Path('docs/color-atlas/world-source-audit.json').read_text())
           assert a['totalCatalogRecords']==1088,a['totalCatalogRecords']
+          met=[s for s in j['schemes'] if s['source']=='world-pattern' and s.get('artwork',{}).get('institution')=='The Metropolitan Museum of Art']
+          assert len(met)==25,('Expected exactly 25 distinct Met cloud source works',len(met))
+          assert len({s['artwork']['workId'] for s in met})==25
+          assert all(str(s['artwork'].get('catalogPatternId','')).startswith('met-cloud-') for s in met)
+          assert a['statuses'].get('no-local-image',0)==0,a['statuses']
           assert j['stats']['culturalSchemes']>=80,j['stats']
           assert j['stats']['originalStyleSchemes']==24,j['stats']
           assert len(j['schemes'])==j['stats']['schemeCount']
