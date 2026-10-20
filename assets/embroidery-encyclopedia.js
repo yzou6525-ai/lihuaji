@@ -123,7 +123,7 @@ export async function mountEmbroideryEncyclopedia(root,{initialQuery='',official
      });
      if(!response.ok)throw Error('模型服务暂不可用（HTTP '+response.status+'）');
      const data=await response.json();
-     if(!data.answer||!Array.isArray(data.citations))throw Error('服务返回的数据不完整');
+     if(data.mode!=='ai-rag'||!data.answer||!Array.isArray(data.citations)||!data.citations.length)throw Error('模型没有提供可核验的资料引文');
      reply={answer:String(data.answer).slice(0,4000),citations:data.citations.filter(s=>safeUrl(s.url)).slice(0,8),
       records:Array.isArray(data.usedRecordIds)?data.usedRecordIds.slice(0,8):[]};
      mode='ai';
