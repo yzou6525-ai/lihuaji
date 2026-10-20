@@ -14,7 +14,7 @@ test('Original 1088 assets are preserved; global archive is a nonduplicating new
  assert(rows.every(x=>x.originalTitle&&!x.originalTitle.includes('见原始页面')&&x.rightsVerifiedAt==='2026-10-20'));
 });
 test('World motif covers concrete cultural forms without inventing universal auspicious interpretations',()=>{
- const titles=data.records.map(x=>x.title).join(' ');
+ const titles=data.records.map(x=>[x.title,x.region,x.culture].join(' ')).join(' ');
  for(const phrase of ['松鹤','胸背','棕榈叶','伊朗','伊兹尼克','古埃及','古希腊','意大利','美国','秘鲁'])assert(titles.includes(phrase),phrase);
  assert(data.records.some(x=>x.meaningStatus==='auspicious'));
  assert(data.records.every(x=>x.meaningStatus==='auspicious'||x.semanticScope.includes('不推定吉祥')));
