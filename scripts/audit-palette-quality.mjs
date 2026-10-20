@@ -27,14 +27,31 @@ const distance=(a,b)=>{
  const reverse=b.points.reduce((sum,c)=>sum+Math.min(...a.points.map(x=>delta(c,x))),0)/6;
  return (near(a.points)+reverse)/2;
 };
+// One-to-one palette matching prevents a shared background color from making
+// six materially different artworks appear falsely interchangeable.
+const oneToOneDistance=(a,b)=>{
+ const matrix=a.points.map(p=>b.points.map(q=>delta(p,q)));
+ const dp=new Float64Array(64).fill(Infinity);dp[0]=0;
+ for(let mask=0;mask<63;mask++){
+  if(!Number.isFinite(dp[mask]))continue;
+  let used=0;for(let k=0;k<6;k++)if(mask&(1<<k))used++;
+  for(let j=0;j<6;j++)if(!(mask&(1<<j))){
+   const next=mask|(1<<j),value=dp[mask]+matrix[used][j];
+   if(value<dp[next])dp[next]=value;
+  }
+ }
+ return dp[63]/6;
+};
 const near=[];
 for(let i=0;i<indexed.length;i++)for(let j=i+1;j<indexed.length;j++){
  const a=indexed[i],b=indexed[j];
  if(a.source==='world-pattern'&&b.source==='world-pattern'&&a.artwork?.workId===b.artwork?.workId)continue;
  // Brightness histogram is a cheap, conservative precheck, not the final test.
  if(Math.abs(a.points.reduce((s,x)=>s+x[0],0)/6-b.points.reduce((s,x)=>s+x[0],0)/6)>20)continue;
- const d=distance(a,b);
- if(d<11&&!exact.some(x=>x.firstId===a.id&&x.secondId===b.id))
+ const screeningDistance=distance(a,b);
+ if(screeningDistance>=11)continue;
+ const d=oneToOneDistance(a,b);
+ if(d<10&&!exact.some(x=>x.firstId===a.id&&x.secondId===b.id))
   near.push({idA:a.id,nameA:a.name,idB:b.id,nameB:b.name,sources:[a.source,b.source],distance:Math.round(d*10)/10});
 }
 near.sort((a,b)=>a.distance-b.distance);
@@ -43,7 +60,7 @@ const originalStyles=indexed.filter(x=>x.source==='art-style-original').map(s=>(
  id:s.id,name:s.name,style:s.styleFamily,...visualSpread(s.points),
  reviewState:'algorithm-reviewed; manual designer review still required'
 }));
-const report={date:'2026-10-20',method:'sRGB to CIE Lab; symmetric nearest-neighbor Delta E 1976 approximation; screen-based not psychophysical expert review',bounds:'Only identical or similar visual signatures are reported; no museum record or existing palette is deleted automatically.',
+const report={date:'2026-10-20',method:'sRGB to CIE Lab; screened by symmetric nearest-neighbor and verified by optimal one-to-one CIE Delta E 1976; screen-based not psychophysical expert review',bounds:'Only identical or similar visual signatures are reported; no museum record or existing palette is deleted automatically.',
  count:indexed.length,exactDuplicatePairs:exact.length,nearDuplicatePairs:near.length,weakSeparationCandidates:lowSpread.length,
  exactDuplicates:exact.slice(0,120),nearDuplicateReviewQueue:near.slice(0,120),weakSeparationReviewQueue:lowSpread.slice(0,120),originalStyleReviews:originalStyles,
  protocol:['Check the original picture beside the six colors before removing/merging any color proposal.',
