@@ -4,6 +4,7 @@ on:
     branches: [feature/merge-world-motifs-into-original-library]
     paths:
       - 'scripts/harvest-cma-world-motifs.mjs'
+      - 'scripts/harvest-aic-central.mjs'
       - '.github/workflows/harvest-cma-world-motifs.yml'
 permissions:
   contents: write
@@ -20,15 +21,17 @@ jobs:
           node-version: '22'
       - name: Harvest unique CC0 image-linked official works
         run: node scripts/harvest-cma-world-motifs.mjs
+      - name: Fill Central Asian gap from AIC open public-domain works
+        run: node scripts/harvest-aic-central.mjs
       - name: Check region quotas and source constraints
         run: |
-          node --input-type=module -e "import fs from 'node:fs'; const d=JSON.parse(fs.readFileSync('content/world-motifs-cma.json'));if(d.records.length!==450||Object.values(d.counts).some(n=>n!==50))process.exit(1);console.log(d.counts)"
+          node --input-type=module -e "import fs from 'node:fs'; const a=JSON.parse(fs.readFileSync('content/world-motifs-cma.json'));const b=JSON.parse(fs.readFileSync('content/world-motifs-aic.json'));const counts={...a.counts};for(const r of b.records)counts[r.region]=(counts[r.region]||0)+1;if(a.records.length+b.records.length!==450||Object.values(counts).some(n=>n!==50))process.exit(1);console.log(counts)"
       - name: Commit audited catalogue on feature branch only
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add content/world-motifs-cma.json
+          git add content/world-motifs-cma.json content/world-motifs-aic.json
           if ! git diff --cached --quiet; then
-            git commit -m 'Import 450 museum-image-linked CC0 global motif references'
+            git commit -m 'Import 450 image-rights-checked global museum accession references'
             git push origin HEAD:feature/merge-world-motifs-into-original-library
           fi
