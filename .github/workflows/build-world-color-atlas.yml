@@ -43,6 +43,11 @@ jobs:
           assert j['stats']['culturalSchemes']>=80,j['stats']
           assert j['stats']['originalStyleSchemes']>=65,j['stats']
           assert j['stats']['artistCount']>=12,j['stats']
+          coverage=json.loads(pathlib.Path('docs/color-atlas/artist-world-coverage.json').read_text())
+          assert len(coverage['artists'])==j['stats']['artistCount']
+          assert len(coverage['countryGroups'])>=5
+          assert coverage['stylePaletteCount']>=69
+          assert coverage['culturalMotifCount']==j['stats']['culturalSchemes']
           assert len({s.get('country') for s in j['schemes'] if s['source']=='artist-open-access'})>=5
           assert len(j['schemes'])==j['stats']['schemeCount']
           assert len({s['id'] for s in j['schemes']})==len(j['schemes'])
@@ -60,7 +65,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/color-atlas-world.json assets/world-palette-presets.js docs/color-atlas/world-source-audit.json docs/color-atlas/palette-quality-review.json assets/color-atlas/artworks/
+          git add content/color-atlas-world.json assets/world-palette-presets.js docs/color-atlas/world-source-audit.json docs/color-atlas/palette-quality-review.json docs/color-atlas/artist-world-coverage.json assets/color-atlas/artworks/
           if ! git diff --cached --quiet; then
             git commit -m "Publish audited world-art palette atlas and CC0 artwork source previews"
             git push
