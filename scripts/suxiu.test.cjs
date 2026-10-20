@@ -7,10 +7,16 @@ test('craft data validates, covers every category, original content remains unch
  const [m,v]=await modules;assert(v.validateSuxiu(knowledge,sources).ok);
  for(const category of Object.keys(m.categories))assert(knowledge.some(k=>k.category===category),category);
  const baseline=read('docs/suxiu-knowledge/preservation-baseline.json');
- for(const [file,hash] of Object.entries(baseline.sha256)){if(file==='content/patterns.json'||file==='assets/exhibition.js')continue;let bytes=fs.readFileSync(path.join(root,file));if(baseline.normalizedTextExtensions.includes(path.extname(file)))bytes=Buffer.from(bytes.toString('utf8').replace(/\r\n/g,'\n'));assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),hash,file);}
+ for(const [file,hash] of Object.entries(baseline.sha256)){if(file==='content/patterns.json'||file==='assets/exhibition.js'||['assets/ar-experience.js','assets/ar-experience.html','assets/ar-experience.css'].includes(file))continue;let bytes=fs.readFileSync(path.join(root,file));if(baseline.normalizedTextExtensions.includes(path.extname(file)))bytes=Buffer.from(bytes.toString('utf8').replace(/\r\n/g,'\n'));assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),hash,file);}
  const updatedExhibition=fs.readFileSync(path.join(root,'assets/exhibition.js'),'utf8');
  assert.match(updatedExhibition,/STITCH ARCHIVE','#guide','了解针法知识'/,'Only the intentional learning-route link may leave the protected embroidery exhibit');
  for(const name of ['平绣','乱针绣','打籽绣','套针绣'])assert(updatedExhibition.includes("name:'"+name+"'"),'Original stitch concepts cannot be removed');
+ const arSource=fs.readFileSync(path.join(root,'assets/ar-experience.js'),'utf8');
+ const arHTML=fs.readFileSync(path.join(root,'assets/ar-experience.html'),'utf8');
+ const arCSS=fs.readFileSync(path.join(root,'assets/ar-experience.css'),'utf8');
+ for(const invariant of ['renderer.setAnimationLoop(animate)','function closeInput()','function preview({open=true}','function message(e)','function destroy()','await loadVisual(targetIndex,false)','new THREE.WebGLRenderer','TrackingState','SantaoARAdapter','ar-assets/targets.json'])assert(arSource.includes(invariant),'AR behavior must preserve '+invariant);
+ for(const id of ['stage','camera','preview','sample','cameraStart','plane','stop','layer-tools','santao-controls','target','marker-card','embroiderer-toggle','embroiderer-tour'])assert(arHTML.includes('id="'+id+'"'),'AR element must persist '+id);
+ assert(arCSS.includes('#stage{height:460px')&&arCSS.includes('#santao-controls')&&arCSS.includes('.ar-embroiderer-tour'),'AR original stage and needles plus new guide styles persist');
  assert.equal(read('content/patterns.json').length,1088);assert.equal(read('content/cultural-knowledge.json').length,50);
 });
 test('validation rejects corrupt provenance, nonofficial URLs, missing scope, broken relations and missing standard number',async()=>{
