@@ -1,6 +1,14 @@
 name: Color Atlas Browser Acceptance
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'assets/color-atlas-page.js'
+      - 'assets/color-atlas.css'
+      - 'app.js'
+      - 'scripts/color-atlas-acceptance.cjs'
+      - '.github/workflows/color-atlas-acceptance.yml'
   push:
     branches: [main]
     paths:
@@ -26,6 +34,10 @@ jobs:
         run: npm install --no-save playwright@1.56.1
       - name: Check Chrome on the GitHub runner
         run: google-chrome --version
+      - name: Project unit tests and static build
+        run: |
+          npm test
+          npm run build
       - name: Real browser palette filtering and story handoff
         run: node scripts/color-atlas-acceptance.cjs
       - name: Upload actual browser test screenshots
