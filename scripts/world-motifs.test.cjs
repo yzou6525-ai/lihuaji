@@ -1,0 +1,47 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),data=JSON.parse(fs.readFileSync(path.join(root,'content/world-motifs.json'),'utf8')),baseline=JSON.parse(fs.readFileSync(path.join(root,'content/patterns.json'),'utf8'));
+const modulePromise=import('../assets/world-motifs-page.js');
+test('Original 1088 assets are preserved; global archive is a nonduplicating new accession batch',async()=>{
+ assert.equal(baseline.length,1088);
+ const {validateWorldMotifs}=await modulePromise;
+ const {rows,duplicates}=validateWorldMotifs(data,baseline);
+ assert.equal(data.records.length,25);
+ assert.equal(rows.length+duplicates.length,25);
+ assert.equal(duplicates.length,0,'Curated objects must be new, not re-imported original Met art');
+ const ids=new Set(rows.map(x=>x.museumObjectId));assert.equal(ids.size,25);
+ assert.deepEqual(new Set(rows.map(x=>x.region)),new Set(['东亚邻邦','南亚','波斯与西亚','埃及与地中海','欧洲','美洲']));
+ assert(rows.every(x=>x.sourceUrl==='https://www.metmuseum.org/art/collection/search/'+x.museumObjectId));
+ assert(rows.every(x=>x.originalTitle&&!x.originalTitle.includes('见原始页面')&&x.rightsVerifiedAt==='2026-10-20'));
+});
+test('World motif covers concrete cultural forms without inventing universal auspicious interpretations',()=>{
+ const titles=data.records.map(x=>x.title).join(' ');
+ for(const phrase of ['松鹤','胸背','棕榈叶','伊朗','伊兹尼克','古埃及','古希腊','意大利','美国','秘鲁'])assert(titles.includes(phrase),phrase);
+ assert(data.records.some(x=>x.meaningStatus==='auspicious'));
+ assert(data.records.every(x=>x.meaningStatus==='auspicious'||x.semanticScope.includes('不推定吉祥')));
+ assert(data.records.every(x=>x.review.expertReviewed===false&&x.review.historicalOriginCertified===false));
+ assert(!data.records.some(x=>x.image||x.thumbnail),'Unverified image URLs must not be embedded in source');
+});
+test('A museum image is shown only when official object identity, Public Domain and image domain all match',async()=>{
+ const {verifyMetPatternImage}=await modulePromise,record=data.records.find(x=>x.museumObjectId===66209);
+ const original={objectID:66209,title:record.originalTitle,isPublicDomain:true,primaryImageSmall:'https://images.metmuseum.org/CRDImages/as/web-large/abc.jpg',accessionNumber:'96.14.485',objectDate:'18th–19th century',culture:'Japan'};
+ const verified=verifyMetPatternImage(record,original);
+ assert.equal(verified.ok,true);assert.equal(verified.accession,'96.14.485');
+ for(const bad of [
+  {...original,objectID:66210},{...original,isPublicDomain:false},
+  {...original,primaryImageSmall:'https://evil.invalid/forgery.jpg'},
+  {...original,primaryImageSmall:'http://images.metmuseum.org/CRDImages/as/a.jpg'},
+  {...original,title:''},{...original,primaryImageSmall:''}
+ ])assert.equal(verifyMetPatternImage(record,bad).ok,false);
+});
+test('World motif batch refuses duplicate IDs, foreign source URLs and unreviewed cultural meaning',async()=>{
+ const {validateWorldMotifs}=await modulePromise;
+ const other=structuredClone(data);other.records[0].id=other.records[1].id;
+ assert.throws(()=>validateWorldMotifs(other),/编号|重复/);
+ const forged=structuredClone(data);forged.records[2].sourceUrl='https://not-met.example/motif';
+ assert.throws(()=>validateWorldMotifs(forged),/原始链接/);
+ const judgment=structuredClone(data);judgment.records[4].review.expertReviewed=true;
+ assert.throws(()=>validateWorldMotifs(judgment),/文化意义边界/);
+ const collision=[{sourceUrl:data.records[0].sourceUrl}];
+ const result=validateWorldMotifs(data,collision);
+ assert.equal(result.rows.length,24);assert.equal(result.duplicates.length,1);
+});
