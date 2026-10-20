@@ -312,7 +312,12 @@ def artist_works():
         prior=read_json(OUTPUT).get('schemes',[])
         current={s['id'] for s in worklist}
         for entry in prior:
-            if entry.get('source')!=ARTIST_SOURCE or entry.get('id') in current:
+            # Dedicated expansion worker owns artist-cma-expanded-* records.
+            # Never restore them in the legacy painter source block, or a
+            # second build double-counts 64 valid paintings.
+            if (entry.get('source')!=ARTIST_SOURCE
+                or entry.get('id') in current
+                or str(entry.get('id','')).startswith('artist-cma-expanded-')):
                 continue
             art=entry.get('artwork') or {}
             local=art.get('imagePath','')
