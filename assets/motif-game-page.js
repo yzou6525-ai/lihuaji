@@ -66,16 +66,29 @@ export function mountMotifJourney(root,{patterns=[],loadBasic=async()=>[],loadMu
   if(!live())return;
   const panel=q('#motif-game-setup');if(!panel)return;
   if(mode==='journey'){
-   const chapters=CHAPTERS.map((chapter,i)=>{
-    const stages=LEVELS.slice(i*8,(i+1)*8).map(l=>{
-     const locked=l.number>save.unlocked,stars=save.levels[l.number]?.stars||0;
-     return `<button type="button" class="mg-level ${selectedLevel===l.number?'selected':''}" data-game-level="${l.number}" ${locked?'disabled':''} aria-pressed="${selectedLevel===l.number}" title="${esc(l.title)}"><span class="mg-level-num">${locked?'🔒':String(l.number).padStart(2,'0')}</span><small>${stars?starsDisplay(stars):locked?'未解锁':'待挑战'}</small></button>`;
-    }).join('');
-    return `<section class="mg-chapter"><div class="mg-chapter-intro"><span>CHAPTER ${String(i+1).padStart(2,'0')}</span><h2>${esc(chapter.name)}</h2><p>${esc(chapter.subtitle)} · ${chapter.pairs}对图案</p></div><div class="mg-levels">${stages}</div></section>`;
-   }).join('');
    const stage=LEVELS[selectedLevel-1]||LEVELS[0];
-   panel.innerHTML=`<div class="mg-section-heading"><h2>云绣之旅</h2><p>完成当前关卡即可解锁下一关；每关依据准确率与剩余时间评定一至三星。</p></div><div class="mg-chapters">${chapters}</div><div class="mg-start-bar"><div><span class="mg-eyebrow">即将挑战</span><strong>第${stage.number}关 · ${esc(stage.title)}</strong><small>${stage.pairs}对图案 / 记忆${stage.previewSeconds}秒 / 挑战${stage.timeSeconds}秒</small></div><button type="button" id="motif-game-start" class="primary">进入关卡 →</button></div>`;
-   qa('[data-game-level]').forEach(btn=>btn.onclick=()=>{selectedLevel=Number(btn.dataset.gameLevel);setupPanel()});
+   panel.innerHTML=`<section class="mg-arcade-arena" aria-label="祥云配对挑战闯关地图">
+      <div class="mg-map-column">
+       <div class="mg-map-title"><div><span>ADVENTURE MAP · 山水闯关</span><h2>沿着绣路，一关一关向上</h2></div><div class="mg-map-direction">⇧ 向上探索</div></div>
+       <div class="mg-map-scroll" role="region" aria-label="40关纵向挑战地图，可以滚动浏览" tabindex="0">
+        ${renderVerticalJourney({chapters:CHAPTERS,levels:LEVELS,progress:save,selectedLevel,escapeHtml:esc})}
+       </div>
+       <p class="mg-map-caption">✦ 点亮每一颗星星，解锁前往山顶的新关卡</p>
+      </div>
+      <aside class="mg-mission-card" aria-label="当前关卡和开始挑战按钮">
+       ${currentMission(stage,save,esc)}
+      </aside>
+    </section>`;
+   qa('[data-game-level]').forEach(btn=>btn.onclick=()=>{
+     const target=Number(btn.dataset.gameLevel);if(target>save.unlocked)return;
+     selectedLevel=target;setupPanel();
+   });
+   const scroller=q('.mg-map-scroll'),active=q('.mg-route-node.selected');
+   if(scroller&&active){
+    // Keep the selected stage in the visible inner map, without moving the website.
+    const y=active.offsetTop-scroller.offsetTop-scroller.clientHeight*.6;
+    scroller.scrollTop=Math.max(0,y);
+   }
   }else{
    const options=FREE_PAIR_CHOICES.map(n=>'<option value="'+n+'" '+(n===Number(free.pairs)?'selected':'')+'>'+n+'对 · '+n*2+'张牌</option>').join('');
    panel.innerHTML=`<div class="mg-section-heading"><h2>自由纹样挑战</h2><p>与「祥云纹样库」共用文化地区和风格分类，按自己喜欢的图案出题。</p></div><div class="mg-free-fields">
