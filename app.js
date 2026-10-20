@@ -64,7 +64,8 @@ function blendWorldLibraryRows(entries){
  if(!world.length)return entries;
  const regionOrder=['中亚','东亚邻邦','波斯与西亚','埃及与地中海','欧洲','非洲','南亚','东南亚','美洲'];
  const bins=new Map(regionOrder.map(name=>[name,[]]));
- for(const row of world){if(!bins.has(row.region))bins.set(row.region,[]);bins.get(row.region).push(row)}
+ const sourceRank=row=>row.sourcePlatform==='CMA'?0:row.sourcePlatform==='AIC'?1:2;
+ for(const row of world.slice().sort((a,b)=>sourceRank(a)-sourceRank(b))){if(!bins.has(row.region))bins.set(row.region,[]);bins.get(row.region).push(row)}
  const rotated=[];
  while(rotated.length<world.length){for(const name of bins.keys()){const item=bins.get(name).shift();if(item)rotated.push(item)}}
  const merged=[];let i=0,j=0;
