@@ -13,6 +13,7 @@ on:
       - 'content/embroidery-*'
       - 'workers/**'
       - 'scripts/encyclopedia-*'
+      - 'scripts/learning-paths-acceptance.cjs'
       - 'scripts/validate-embroidery-world.mjs'
       - '.github/workflows/embroidery-encyclopedia-acceptance.yml'
   push:
@@ -46,11 +47,15 @@ jobs:
           npm run build
       - name: Verify real Chrome user journeys and mobile
         run: node scripts/encyclopedia-acceptance.cjs
+      - name: Verify complete five-stage stitch learning migration and persistence
+        run: node scripts/learning-paths-acceptance.cjs
       - name: Preserve screenshots and report for owner acceptance
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: embroidery-encyclopedia-acceptance
-          path: docs/embroidery-encyclopedia/validation/
+          path: |
+            docs/embroidery-encyclopedia/validation/
+            docs/learning-paths/validation/
           retention-days: 30
           if-no-files-found: warn
