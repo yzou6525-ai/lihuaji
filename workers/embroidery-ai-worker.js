@@ -38,10 +38,12 @@ export default {
   if(!request.headers.get('content-type')?.startsWith('application/json'))return resp({error:'JSON required'},415);
   if(Number(request.headers.get('content-length')||'0')>4096)return resp({error:'Too large'},413);
   // Fail closed: never expose a public model without a configured limit.
-  if(!env.AI||!env.RATE_LIMITER)return resp({error:'Model and rate-limit bindings must be configured'},503);
+  if(env.AI_ENABLED!=='true'||!env.AI||!env.RATE_LIMITER||!env.TOTAL_RATE_LIMITER)return resp({error:'AI service not enabled or protective bindings missing'},503);
   const key='visitor:'+String(request.headers.get('cf-connecting-ip')||'unidentified').slice(0,80);
-  const allowed=await env.RATE_LIMITER.limit({key});
-  if(!allowed.success)return resp({error:'访问过于频繁，请稍后再试'},429);
+  const [allowed,globalBudget]=await Promise.all([
+   env.RATE_LIMITER.limit({key}),env.TOTAL_RATE_LIMITER.limit({key:'site-wide-embroidery-inference'})
+  ]);
+  if(!allowed.success||!globalBudget.success)return resp({error:'本次问答额度已达暂时上限，请使用知识库资料检索。',retryAfter:60},429);
   let body;try{body=await request.json()}catch{return resp({error:'Invalid JSON'},400)}
   const question=String(body?.question||'').trim();
   if(question.length<2||question.length>320)return resp({error:'Question length invalid'},400);
