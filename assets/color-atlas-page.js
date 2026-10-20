@@ -16,15 +16,22 @@ function schemeCard(s){
  const work=s.artwork;
  const picture=work&&/^assets\/[\w./-]+$/.test(work.imagePath)&&!work.imagePath.includes('..')?work.imagePath:null;
  const origin=safeLink(s.sourceUrl);
+ const facts=work?[['作品',work.title],['馆藏',work.institution],['创作年代',work.date],['馆藏编号',work.accession],['图片许可',work.license]]
+  .filter(([,v])=>v!==undefined&&v!==null&&String(v).trim())
+  .map(([label,value])=>'<div><dt>'+escapeHTML(label)+'</dt><dd>'+escapeHTML(value)+'</dd></div>').join(''):'';
+ const libraryLink=['world-pattern','museum-derivative'].includes(s.source)&&/^CMA-[A-Za-z0-9-]+$/.test(String(work?.workId||''))
+  ?'#library/'+encodeURIComponent(work.workId):'';
  return '<article class="atlas-scheme">'+
-   (picture?'<img class="atlas-work-img" src="./'+escapeHTML(picture)+'" loading="lazy" alt="'+escapeHTML(work.title)+'馆藏开放图像">':'')+
-   '<div class="atlas-scheme-inner"><small>'+escapeHTML(sourceName(s.source))+'</small><h3>'+escapeHTML(s.name)+'</h3>'+ 
- (s.artist||s.region||s.styleFamily?'<div class="atlas-context">'+escapeHTML([s.artist,s.region,s.styleFamily,s.artwork?.date].filter(Boolean).join(' · '))+'</div>':'')+
+   (picture?'<figure class="atlas-work-figure"><img class="atlas-work-img" src="./'+escapeHTML(picture)+'" loading="lazy" alt="'+escapeHTML(work.title)+' · 馆藏数字图像"><figcaption>原作数字图像 · 用于颜色参考，并非颜料实测</figcaption></figure>':'')+
+   '<div class="atlas-scheme-inner"><small>'+escapeHTML(sourceName(s.source))+'</small><h3>'+escapeHTML(s.name)+'</h3>'+
+   (s.artist||s.region||s.styleFamily?'<div class="atlas-context">'+escapeHTML([s.artist,s.region,s.styleFamily,s.artwork?.date].filter(Boolean).join(' · '))+'</div>':'')+
    swatchBar(s.colors)+
    '<div class="atlas-hex-row">'+s.colors.map(h=>'<button type="button" data-copy="'+escapeHTML(h)+'" title="复制此色">'+escapeHTML(h)+'</button>').join('')+'</div>'+
+   (facts?'<dl class="atlas-work-facts">'+facts+'</dl>':'')+
    '<p>'+escapeHTML(s.description||'数字屏幕设计参考，不等于实物丝线色号。')+'</p>'+
    '<div class="atlas-actions"><button type="button" class="atlas-use" data-use="'+s.paletteIndex+'">用于故事纹样</button>'+
-   '<button type="button" data-export="'+escapeHTML(s.id)+'">导出配色</button>'+
+   '<button type="button" data-export="'+escapeHTML(s.id)+'">导出配色及出处</button>'+
+   (libraryLink?'<a href="'+escapeHTML(libraryLink)+'">在纹样库查看 ↗</a>':'')+
    (origin?'<a href="'+escapeHTML(origin)+'" rel="noopener noreferrer" target="_blank">查看原始出处 ↗</a>':'')+
    '</div></div></article>';
 }
@@ -34,8 +41,17 @@ function colorCard(c){
  '<small>'+escapeHTML(sourceName(c.source))+'</small></div></article>';
 }
 function saveScheme(s){
- const record={name:s.name,colors:s.colors,source:s.source,sourceUrl:s.sourceUrl,region:s.region||null,artist:s.artist||null,styleFamily:s.styleFamily||null,
-  notice:'数字参考色谱；若来自馆藏则仅为本项目对 CC0 图像的计算取色，非博物馆官方色卡；屏幕色不等于真实丝线色。'};
+ const record={name:s.name,colors:s.colors,source:s.source,sourceUrl:s.sourceUrl||null,
+  license:s.license||null,region:s.region||null,country:s.country||null,
+  artist:s.artist||null,styleFamily:s.styleFamily||null,
+  artwork:s.artwork?{
+   title:s.artwork.title||null,institution:s.artwork.institution||null,
+   workId:s.artwork.workId||null,accession:s.artwork.accession||null,
+   date:s.artwork.date||null,url:s.artwork.url||null,
+   imagePath:s.artwork.imagePath||null,license:s.artwork.license||null,
+   rightsPolicy:s.artwork.rightsPolicy||null
+  }:null,
+  notice:'数字屏幕参考色谱；馆藏图片颜色是算法取样，非馆方官方色卡、历史颜料测色或真丝绣线色号。原创风格方案并非具体画家作品的实测色。'};
  const blob=new Blob([JSON.stringify(record,null,2)],{type:'application/json'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download='lihuaji-palette-'+String(s.id).replace(/[^a-z0-9_-]/gi,'-')+'.json';
