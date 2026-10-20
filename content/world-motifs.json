@@ -2,9 +2,10 @@
   "version": 1,
   "batch": "world-motifs-met-20261020",
   "updated": "2026-10-20",
-  "editorialNote": "扩展记录为独立馆藏原作，不直接复写1088条既有目录。每条图像展示必须经大都会博物馆单件API核验 isPublicDomain、objectID 和可信官方图像地址；读不到就展示来源文字，不使用不明版权缩略图。作品所属文化不是馆藏地，装饰并不一概等于吉祥符号。",
+  "editorialNote": "本批共30件独立开放馆藏，包含东亚、东南亚、南亚、中亚、波斯西亚、非洲、埃及地中海、欧洲与美洲九个地区；按来源文化而非博物馆所在地分类，不能将所有花纹解释成中国式祥纹。图片只能在馆方API核验后按 Public Domain 条件显示。",
   "furtherResearch": [
-    "印度尼西亚蜡染、马里Bògòlanfini、尼日利亚约鲁巴珠饰、西亚更多伊兹尼克陶砖、欧洲凯尔特交织、南美安第斯织物、太平洋岛屿纹样及北美原住民实物的授权与文化许可需逐项确认；未纳入本批已上架数量。"
+    "印度尼西亚蜡染、马里Bògòlanfini、尼日利亚约鲁巴珠饰、西亚更多伊兹尼克陶砖、欧洲凯尔特交织、南美安第斯织物、太平洋岛屿纹样及北美原住民实物的授权与文化许可需逐项确认；未纳入本批已上架数量。",
+    "已经增加加纳阿散蒂肯特与乌兹别克苏扎尼，但其仪式、社会意义仍需尊重本地社群语境，不将公有领域图片许可等同于文化商业化许可。"
   ],
   "records": [
     {
@@ -901,6 +902,186 @@
       "collection": "world",
       "batch": "world-motifs-met-20261020",
       "rightsVerifiedAt": "2026-10-20"
+    },
+    {
+      "id": "worldmotif-met-85576",
+      "title": "加纳阿散蒂肯特礼仪织布",
+      "originalTitle": "Man's kente (prestige cloth)",
+      "sourcePlatform": "The Met",
+      "source": "The Metropolitan Museum of Art",
+      "museumObjectId": 85576,
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/85576",
+      "sourceApiUrl": "https://collectionapi.metmuseum.org/public/collection/v1/objects/85576",
+      "region": "非洲",
+      "culture": "加纳·阿散蒂-阿肯文化",
+      "date": "19世纪",
+      "motif": "彩色条带与重复织纹",
+      "tags": [
+        "几何与团花",
+        "边饰与织锦"
+      ],
+      "description": "阿散蒂肯特织物有明确的社会地位与礼仪语境，织纹命名和意义需依具体社群核对。",
+      "meaningStatus": "status",
+      "semanticScope": "只作为装饰／身份／文化纹样参考，不推定吉祥寓意",
+      "imagePolicy": "on-demand-official-api-public-domain-only",
+      "imageStatus": "awaiting-live-api-check",
+      "license": "Public Domain（以馆方逐件实时状态为准）",
+      "licenseUrl": "https://www.metmuseum.org/hubs/open-access",
+      "rightsCheckedFrom": "官方单件藏品网页的 Public Domain 标记；展示图片前仍需独立核验 API 返回状态",
+      "rightsVerifiedAt": "2026-10-20",
+      "collected": "2026-10-20",
+      "review": {
+        "sourceUrlChecked": true,
+        "expertReviewed": false,
+        "historicalOriginCertified": false,
+        "visualMotifLabelEditorial": true
+      },
+      "collection": "world",
+      "batch": "world-motifs-met-20261020"
+    },
+    {
+      "id": "worldmotif-met-37783",
+      "title": "柬埔寨或泰国十二世纪莲花形铜饰",
+      "originalTitle": "Ornament in the Shape of a Lotus Flower",
+      "sourcePlatform": "The Met",
+      "source": "The Metropolitan Museum of Art",
+      "museumObjectId": 37783,
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/37783",
+      "sourceApiUrl": "https://collectionapi.metmuseum.org/public/collection/v1/objects/37783",
+      "region": "东南亚",
+      "culture": "柬埔寨或泰国（馆方未定）",
+      "date": "约12世纪",
+      "motif": "莲花瓣、对称金属纹",
+      "tags": [
+        "花草藤蔓",
+        "几何与团花"
+      ],
+      "description": "馆方以“柬埔寨或泰国”标注文化归属，不武断指定其中某国。",
+      "meaningStatus": "decorative",
+      "semanticScope": "只作为装饰／身份／文化纹样参考，不推定吉祥寓意",
+      "imagePolicy": "on-demand-official-api-public-domain-only",
+      "imageStatus": "awaiting-live-api-check",
+      "license": "Public Domain（以馆方逐件实时状态为准）",
+      "licenseUrl": "https://www.metmuseum.org/hubs/open-access",
+      "rightsCheckedFrom": "官方单件藏品网页的 Public Domain 标记；展示图片前仍需独立核验 API 返回状态",
+      "rightsVerifiedAt": "2026-10-20",
+      "collected": "2026-10-20",
+      "review": {
+        "sourceUrlChecked": true,
+        "expertReviewed": false,
+        "historicalOriginCertified": false,
+        "visualMotifLabelEditorial": true
+      },
+      "collection": "world",
+      "batch": "world-motifs-met-20261020"
+    },
+    {
+      "id": "worldmotif-met-37669",
+      "title": "泰国十八世纪漆金花饰头冠盒",
+      "originalTitle": "Headdress Box",
+      "sourcePlatform": "The Met",
+      "source": "The Metropolitan Museum of Art",
+      "museumObjectId": 37669,
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/37669",
+      "sourceApiUrl": "https://collectionapi.metmuseum.org/public/collection/v1/objects/37669",
+      "region": "东南亚",
+      "culture": "泰国",
+      "date": "18世纪（可能）",
+      "motif": "漆金装饰、头冠盒",
+      "tags": [
+        "边饰与织锦",
+        "花草藤蔓"
+      ],
+      "description": "古代漆器盒为物件纹样参考，不把头冠盒本体当做真实绣品。",
+      "meaningStatus": "decorative",
+      "semanticScope": "只作为装饰／身份／文化纹样参考，不推定吉祥寓意",
+      "imagePolicy": "on-demand-official-api-public-domain-only",
+      "imageStatus": "awaiting-live-api-check",
+      "license": "Public Domain（以馆方逐件实时状态为准）",
+      "licenseUrl": "https://www.metmuseum.org/hubs/open-access",
+      "rightsCheckedFrom": "官方单件藏品网页的 Public Domain 标记；展示图片前仍需独立核验 API 返回状态",
+      "rightsVerifiedAt": "2026-10-20",
+      "collected": "2026-10-20",
+      "review": {
+        "sourceUrlChecked": true,
+        "expertReviewed": false,
+        "historicalOriginCertified": false,
+        "visualMotifLabelEditorial": true
+      },
+      "collection": "world",
+      "batch": "world-motifs-met-20261020"
+    },
+    {
+      "id": "worldmotif-met-37666",
+      "title": "泰国漆金书柜传统装饰",
+      "originalTitle": "Manuscript Storage Cabinet",
+      "sourcePlatform": "The Met",
+      "source": "The Metropolitan Museum of Art",
+      "museumObjectId": 37666,
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/37666",
+      "sourceApiUrl": "https://collectionapi.metmuseum.org/public/collection/v1/objects/37666",
+      "region": "东南亚",
+      "culture": "泰国",
+      "date": "18世纪",
+      "motif": "黑地金彩漆饰",
+      "tags": [
+        "边饰与织锦",
+        "几何与团花"
+      ],
+      "description": "漆金经卷储柜装饰结构，可研究边饰和图案布局；具体宗教寓意需依馆方资料。",
+      "meaningStatus": "decorative",
+      "semanticScope": "只作为装饰／身份／文化纹样参考，不推定吉祥寓意",
+      "imagePolicy": "on-demand-official-api-public-domain-only",
+      "imageStatus": "awaiting-live-api-check",
+      "license": "Public Domain（以馆方逐件实时状态为准）",
+      "licenseUrl": "https://www.metmuseum.org/hubs/open-access",
+      "rightsCheckedFrom": "官方单件藏品网页的 Public Domain 标记；展示图片前仍需独立核验 API 返回状态",
+      "rightsVerifiedAt": "2026-10-20",
+      "collected": "2026-10-20",
+      "review": {
+        "sourceUrlChecked": true,
+        "expertReviewed": false,
+        "historicalOriginCertified": false,
+        "visualMotifLabelEditorial": true
+      },
+      "collection": "world",
+      "batch": "world-motifs-met-20261020"
+    },
+    {
+      "id": "worldmotif-met-447384",
+      "title": "乌兹别克布哈拉苏扎尼花盘卷草绣",
+      "originalTitle": "Cover",
+      "sourcePlatform": "The Met",
+      "source": "The Metropolitan Museum of Art",
+      "museumObjectId": 447384,
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/447384",
+      "sourceApiUrl": "https://collectionapi.metmuseum.org/public/collection/v1/objects/447384",
+      "region": "中亚",
+      "culture": "乌兹别克斯坦·布哈拉（馆方归属）",
+      "date": "19世纪初",
+      "motif": "花盘、棕榈叶、卷枝",
+      "tags": [
+        "花草藤蔓",
+        "边饰与织锦"
+      ],
+      "description": "布哈拉苏扎尼绣品是家庭生活、嫁妆与文化身份的重要物证；绣法与苏绣不是同一传承体系。",
+      "meaningStatus": "cultural",
+      "semanticScope": "只作为装饰／身份／文化纹样参考，不推定吉祥寓意",
+      "imagePolicy": "on-demand-official-api-public-domain-only",
+      "imageStatus": "awaiting-live-api-check",
+      "license": "Public Domain（以馆方逐件实时状态为准）",
+      "licenseUrl": "https://www.metmuseum.org/hubs/open-access",
+      "rightsCheckedFrom": "官方单件藏品网页的 Public Domain 标记；展示图片前仍需独立核验 API 返回状态",
+      "rightsVerifiedAt": "2026-10-20",
+      "collected": "2026-10-20",
+      "review": {
+        "sourceUrlChecked": true,
+        "expertReviewed": false,
+        "historicalOriginCertified": false,
+        "visualMotifLabelEditorial": true
+      },
+      "collection": "world",
+      "batch": "world-motifs-met-20261020"
     }
   ]
 }
