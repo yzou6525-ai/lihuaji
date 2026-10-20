@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updated": "2026-10-20",
-  "notice": "经权威公开网页逐条核对的原创事实摘要。保留85条苏绣专业记录，进一步覆盖中国地方名绣、历史材料和博物馆实物及多国非遗；项目未获得行业专家终审。对象的中国文化归属≠苏绣产地鉴定；外链不等于图片版权授权。",
+  "notice": "共 70 条跨地域刺绣扩展资料，按项目官方及博物馆公开记录编写短摘要。馆藏资料有具体 Object Number、时代、材料与文化归属，不据此推断苏绣制作地；更多领域持续补充。公开目录或 Public Domain 仅针对具体实物/图片，不代表馆方解说文字版权自由。",
   "records": [
     {
       "id": "world-suxiu",
@@ -1723,6 +1723,784 @@
         "rights": "Public Domain on the linked Met collection page",
         "attributionNote": "Regional embroidery school not stated by museum; do not label Su embroidery."
       }
+    },
+    {
+      "id": "world-met-69494",
+      "title": "清代绣片：17世纪末至18世纪初",
+      "section": "museum",
+      "region": "中国·清代",
+      "period": "17世纪末—18世纪初",
+      "summary": "中国清代绣片，馆方年代判断为17世纪末至18世纪初，材质为丝线及丝质底料。",
+      "facts": [
+        {
+          "text": "The Met 官方馆藏名称与索引编号可在原始页面核对：Object Number 42.115.39；Classification 为 Textiles-Embroidered。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/69494"
+        },
+        {
+          "text": "馆方登记材质：丝线绣于丝底；登记年代：17世纪末—18世纪初。这些字段不自动证明某个中国地方刺绣流派。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/69494"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/69494"
+      },
+      "keywords": [
+        "清代绣片",
+        "17世纪末至18世纪初",
+        "丝线绣于丝底",
+        "42.115.39",
+        "刺绣实物",
+        "Met",
+        "馆藏"
+      ],
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "42.115.39",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "根据馆方文化或地域字段记录；未获得地方绣种的独立证据，尤其不可仅凭中国文化归属推断为苏绣。",
+        "medium": "丝线绣于丝底",
+        "apiObjectId": 69494,
+        "usage": "Original museum catalog metadata, linked; no images copied locally."
+      },
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-met-69857",
+      "title": "清代大型绣片：17—18世纪",
+      "section": "museum",
+      "region": "中国",
+      "period": "17—18世纪",
+      "summary": "17至18世纪中国绣片，作品尺寸相对较大，官方只给中国文化归属，不可自行指定苏州产地。",
+      "facts": [
+        {
+          "text": "The Met 官方馆藏名称与索引编号可在原始页面核对：Object Number 46.189；Classification 为 Textiles-Embroidered。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/69857"
+        },
+        {
+          "text": "馆方登记材质：丝线绣于丝底；登记年代：17—18世纪。这些字段不自动证明某个中国地方刺绣流派。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/69857"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/69857"
+      },
+      "keywords": [
+        "清代大型绣片",
+        "17—18世纪",
+        "丝线绣于丝底",
+        "46.189",
+        "刺绣实物",
+        "Met",
+        "馆藏"
+      ],
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "46.189",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "根据馆方文化或地域字段记录；未获得地方绣种的独立证据，尤其不可仅凭中国文化归属推断为苏绣。",
+        "medium": "丝线绣于丝底",
+        "apiObjectId": 69857,
+        "usage": "Original museum catalog metadata, linked; no images copied locally."
+      },
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-met-37629",
+      "title": "印度19世纪多色丝绣披肩",
+      "section": "museum",
+      "region": "印度",
+      "period": "19世纪中叶",
+      "summary": "印度19世纪中叶刺绣披肩，馆方记录为 Shahtoosh 底料与多色丝线刺绣，是材料与服饰流通历史的实物依据。",
+      "facts": [
+        {
+          "text": "The Met 官方馆藏名称与索引编号可在原始页面核对：Object Number 1994.508；Classification 为 Textiles-Embroidered。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/37629"
+        },
+        {
+          "text": "馆方登记材质：Shahtoosh，彩色丝绣；登记年代：19世纪中叶。这些字段不自动证明某个中国地方刺绣流派。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/37629"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/37629"
+      },
+      "keywords": [
+        "印度19世纪多色丝绣披肩",
+        "Shahtoosh，彩色丝绣",
+        "1994.508",
+        "刺绣实物",
+        "Met",
+        "馆藏"
+      ],
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "1994.508",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "根据馆方文化或地域字段记录；未获得地方绣种的独立证据，尤其不可仅凭中国文化归属推断为苏绣。",
+        "medium": "Shahtoosh，彩色丝绣",
+        "apiObjectId": 37629,
+        "usage": "Original museum catalog metadata, linked; no images copied locally."
+      },
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-met-65766",
+      "title": "日本桃山或江户时代刺绣四片",
+      "section": "museum",
+      "region": "日本·桃山或江户时代",
+      "period": "17世纪",
+      "summary": "日本17世纪刺绣四片，馆方将其分期标为桃山或江户，不应强行改写为某一个已确认朝代。",
+      "facts": [
+        {
+          "text": "The Met 官方馆藏名称与索引编号可在原始页面核对：Object Number 91.1.72a–d；Classification 为 Textiles-Embroidered。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/65766"
+        },
+        {
+          "text": "馆方登记材质：刺绣织物；馆方未列具体纤维；登记年代：17世纪。这些字段不自动证明某个中国地方刺绣流派。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/65766"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/65766"
+      },
+      "keywords": [
+        "日本桃山或江户时代刺绣四片",
+        "刺绣织物；馆方未列具体纤维",
+        "91.1.72a–d",
+        "刺绣实物",
+        "Met",
+        "馆藏"
+      ],
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "91.1.72a–d",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "根据馆方文化或地域字段记录；未获得地方绣种的独立证据，尤其不可仅凭中国文化归属推断为苏绣。",
+        "medium": "刺绣织物；馆方未列具体纤维",
+        "apiObjectId": 65766,
+        "usage": "Original museum catalog metadata, linked; no images copied locally."
+      },
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-met-68788",
+      "title": "清代丝线与金属线绣饰片",
+      "section": "museum",
+      "region": "中国·清代",
+      "period": "清代",
+      "summary": "清代绣饰片使用丝线及金属线，适合观察金属线与丝质底料在刺绣类实物中的并用。",
+      "facts": [
+        {
+          "text": "The Met 官方馆藏名称与索引编号可在原始页面核对：Object Number 30.75.667；Classification 为 Textiles-Embroidered。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/68788"
+        },
+        {
+          "text": "馆方登记材质：丝、丝底、金属线；登记年代：清代。这些字段不自动证明某个中国地方刺绣流派。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/68788"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/68788"
+      },
+      "keywords": [
+        "清代丝线与金属线绣饰片",
+        "丝、丝底、金属线",
+        "30.75.667",
+        "刺绣实物",
+        "Met",
+        "馆藏"
+      ],
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "30.75.667",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "根据馆方文化或地域字段记录；未获得地方绣种的独立证据，尤其不可仅凭中国文化归属推断为苏绣。",
+        "medium": "丝、丝底、金属线",
+        "apiObjectId": 68788,
+        "usage": "Original museum catalog metadata, linked; no images copied locally."
+      },
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-met-68580",
+      "title": "清代18世纪丝绣小片",
+      "section": "museum",
+      "region": "中国·清代",
+      "period": "18世纪",
+      "summary": "中国清代18世纪丝绣残片，以博物馆记录的实物时代与材质为核心，不补造针法归属。",
+      "facts": [
+        {
+          "text": "The Met 官方馆藏名称与索引编号可在原始页面核对：Object Number 30.75.101；Classification 为 Textiles-Embroidered。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/68580"
+        },
+        {
+          "text": "馆方登记材质：丝线绣于丝底；登记年代：18世纪。这些字段不自动证明某个中国地方刺绣流派。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/68580"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/68580"
+      },
+      "keywords": [
+        "清代18世纪丝绣小片",
+        "丝线绣于丝底",
+        "30.75.101",
+        "刺绣实物",
+        "Met",
+        "馆藏"
+      ],
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "30.75.101",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "根据馆方文化或地域字段记录；未获得地方绣种的独立证据，尤其不可仅凭中国文化归属推断为苏绣。",
+        "medium": "丝线绣于丝底",
+        "apiObjectId": 68580,
+        "usage": "Original museum catalog metadata, linked; no images copied locally."
+      },
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-met-68783",
+      "title": "清代丝绣片：材料记录",
+      "section": "museum",
+      "region": "中国·清代",
+      "period": "清代",
+      "summary": "清代刺绣类纺织品，馆方仅给出丝质材料，可用于说明单张图片未必足以确认复杂针法。",
+      "facts": [
+        {
+          "text": "The Met 官方馆藏名称与索引编号可在原始页面核对：Object Number 30.75.656；Classification 为 Textiles-Embroidered。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/68783"
+        },
+        {
+          "text": "馆方登记材质：丝；登记年代：清代。这些字段不自动证明某个中国地方刺绣流派。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/68783"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/68783"
+      },
+      "keywords": [
+        "清代丝绣片",
+        "材料记录",
+        "丝",
+        "30.75.656",
+        "刺绣实物",
+        "Met",
+        "馆藏"
+      ],
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "30.75.656",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "根据馆方文化或地域字段记录；未获得地方绣种的独立证据，尤其不可仅凭中国文化归属推断为苏绣。",
+        "medium": "丝",
+        "apiObjectId": 68783,
+        "usage": "Original museum catalog metadata, linked; no images copied locally."
+      },
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-met-68498",
+      "title": "清代19世纪刺绣残片",
+      "section": "museum",
+      "region": "中国·清代",
+      "period": "19世纪",
+      "summary": "19世纪中国刺绣小片，文物记录提供文化、日期与材质，不提供足以认定苏、湘等地方绣种的依据。",
+      "facts": [
+        {
+          "text": "The Met 官方馆藏名称与索引编号可在原始页面核对：Object Number 30.10.42；Classification 为 Textiles-Embroidered。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/68498"
+        },
+        {
+          "text": "馆方登记材质：丝线绣于丝底；登记年代：19世纪。这些字段不自动证明某个中国地方刺绣流派。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/68498"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/68498"
+      },
+      "keywords": [
+        "清代19世纪刺绣残片",
+        "丝线绣于丝底",
+        "30.10.42",
+        "刺绣实物",
+        "Met",
+        "馆藏"
+      ],
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "30.10.42",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "根据馆方文化或地域字段记录；未获得地方绣种的独立证据，尤其不可仅凭中国文化归属推断为苏绣。",
+        "medium": "丝线绣于丝底",
+        "apiObjectId": 68498,
+        "usage": "Original museum catalog metadata, linked; no images copied locally."
+      },
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-met-64391",
+      "title": "清康熙时期丝绣大幅织片",
+      "section": "museum",
+      "region": "中国·清康熙时期",
+      "period": "1662—1722年",
+      "summary": "博物馆将此件丝质刺绣织片定为清代康熙时期，是清代宫廷及社会刺绣研究可进一步核对的实物线索；其用途未据此推定。",
+      "facts": [
+        {
+          "text": "The Met 官方馆藏名称与索引编号可在原始页面核对：Object Number 1972.75；Classification 为 Textiles-Embroidered。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/64391"
+        },
+        {
+          "text": "馆方登记材质：丝；登记年代：1662—1722年。这些字段不自动证明某个中国地方刺绣流派。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/64391"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/64391"
+      },
+      "keywords": [
+        "清康熙时期丝绣大幅织片",
+        "丝",
+        "1972.75",
+        "刺绣实物",
+        "Met",
+        "馆藏"
+      ],
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "1972.75",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "根据馆方文化或地域字段记录；未获得地方绣种的独立证据，尤其不可仅凭中国文化归属推断为苏绣。",
+        "medium": "丝",
+        "apiObjectId": 64391,
+        "usage": "Original museum catalog metadata, linked; no images copied locally."
+      },
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-met-68558",
+      "title": "17世纪中国丝绣面板",
+      "section": "museum",
+      "region": "中国",
+      "period": "17世纪",
+      "summary": "馆藏17世纪中国丝绣面板；年代和作品尺寸为公开资料，不得通过展厅照片直接推断作者或技术流派。",
+      "facts": [
+        {
+          "text": "The Met 官方馆藏名称与索引编号可在原始页面核对：Object Number 30.75.70；Classification 为 Textiles-Embroidered。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/68558"
+        },
+        {
+          "text": "馆方登记材质：丝线绣于丝底；登记年代：17世纪。这些字段不自动证明某个中国地方刺绣流派。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/68558"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/68558"
+      },
+      "keywords": [
+        "17世纪中国丝绣面板",
+        "丝线绣于丝底",
+        "30.75.70",
+        "刺绣实物",
+        "Met",
+        "馆藏"
+      ],
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "30.75.70",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "根据馆方文化或地域字段记录；未获得地方绣种的独立证据，尤其不可仅凭中国文化归属推断为苏绣。",
+        "medium": "丝线绣于丝底",
+        "apiObjectId": 68558,
+        "usage": "Original museum catalog metadata, linked; no images copied locally."
+      },
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-met-65770",
+      "title": "日本明治时期刺绣带饰三段",
+      "section": "museum",
+      "region": "日本·明治时代",
+      "period": "19世纪末",
+      "summary": "日本明治时期晚19世纪刺绣腰带片三段，馆方名称 Three Sections of Sash (Hirao)，展现服饰构件的绣饰用途。",
+      "facts": [
+        {
+          "text": "The Met 官方馆藏名称与索引编号可在原始页面核对：Object Number 91.1.75a–c；Classification 为 Textiles-Embroidered。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/65770"
+        },
+        {
+          "text": "馆方登记材质：丝、刺绣；登记年代：19世纪末。这些字段不自动证明某个中国地方刺绣流派。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/65770"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/65770"
+      },
+      "keywords": [
+        "日本明治时期刺绣带饰三段",
+        "丝、刺绣",
+        "91.1.75a–c",
+        "刺绣实物",
+        "Met",
+        "馆藏"
+      ],
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "91.1.75a–c",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "根据馆方文化或地域字段记录；未获得地方绣种的独立证据，尤其不可仅凭中国文化归属推断为苏绣。",
+        "medium": "丝、刺绣",
+        "apiObjectId": 65770,
+        "usage": "Original museum catalog metadata, linked; no images copied locally."
+      },
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-met-68790",
+      "title": "清代金属线包边刺绣片",
+      "section": "museum",
+      "region": "中国·清代",
+      "period": "清代",
+      "summary": "清代绣饰片，馆藏材料明确提到丝底及金属线包边，可比较金属材料在不同绣饰构造里的角色。",
+      "facts": [
+        {
+          "text": "The Met 官方馆藏名称与索引编号可在原始页面核对：Object Number 30.75.669；Classification 为 Textiles-Embroidered。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/68790"
+        },
+        {
+          "text": "馆方登记材质：丝、丝底、金属线包边；登记年代：清代。这些字段不自动证明某个中国地方刺绣流派。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/68790"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/68790"
+      },
+      "keywords": [
+        "清代金属线包边刺绣片",
+        "丝、丝底、金属线包边",
+        "30.75.669",
+        "刺绣实物",
+        "Met",
+        "馆藏"
+      ],
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "30.75.669",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "根据馆方文化或地域字段记录；未获得地方绣种的独立证据，尤其不可仅凭中国文化归属推断为苏绣。",
+        "medium": "丝、丝底、金属线包边",
+        "apiObjectId": 68790,
+        "usage": "Original museum catalog metadata, linked; no images copied locally."
+      },
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-met-70252",
+      "title": "清代19世纪圆形纹章绣片",
+      "section": "museum",
+      "region": "中国·清代",
+      "period": "19世纪",
+      "summary": "清代19世纪刺绣类圆形纹章实物，馆方称 Medallion，当前资料并不足以指定象征图案的全部意义。",
+      "facts": [
+        {
+          "text": "The Met 官方馆藏名称与索引编号可在原始页面核对：Object Number 60.3.3a, b；Classification 为 Textiles-Embroidered。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/70252"
+        },
+        {
+          "text": "馆方登记材质：丝；登记年代：19世纪。这些字段不自动证明某个中国地方刺绣流派。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/70252"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/70252"
+      },
+      "keywords": [
+        "清代19世纪圆形纹章绣片",
+        "丝",
+        "60.3.3a, b",
+        "刺绣实物",
+        "Met",
+        "馆藏"
+      ],
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "60.3.3a, b",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "根据馆方文化或地域字段记录；未获得地方绣种的独立证据，尤其不可仅凭中国文化归属推断为苏绣。",
+        "medium": "丝",
+        "apiObjectId": 70252,
+        "usage": "Original museum catalog metadata, linked; no images copied locally."
+      },
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-met-68895",
+      "title": "清代18—19世纪丝绣团纹",
+      "section": "museum",
+      "region": "中国·清代",
+      "period": "18世纪末—19世纪初",
+      "summary": "中国清代绣制团纹，年代横跨18世纪末至19世纪初，展示了博物馆对年代范围的审慎判定。",
+      "facts": [
+        {
+          "text": "The Met 官方馆藏名称与索引编号可在原始页面核对：Object Number 30.75.917；Classification 为 Textiles-Embroidered。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/68895"
+        },
+        {
+          "text": "馆方登记材质：丝线绣于丝底；登记年代：18世纪末—19世纪初。这些字段不自动证明某个中国地方刺绣流派。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/68895"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/68895"
+      },
+      "keywords": [
+        "清代18—19世纪丝绣团纹",
+        "丝线绣于丝底",
+        "30.75.917",
+        "刺绣实物",
+        "Met",
+        "馆藏"
+      ],
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "30.75.917",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "根据馆方文化或地域字段记录；未获得地方绣种的独立证据，尤其不可仅凭中国文化归属推断为苏绣。",
+        "medium": "丝线绣于丝底",
+        "apiObjectId": 68895,
+        "usage": "Original museum catalog metadata, linked; no images copied locally."
+      },
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-met-69497",
+      "title": "清代康熙前后丝质绣片",
+      "section": "museum",
+      "region": "中国·清代",
+      "period": "17世纪末—18世纪初",
+      "summary": "这件中国丝绣片被馆方定为17世纪末至18世纪初，不可将其具体制作工坊、地理流派与作者推定为已知。",
+      "facts": [
+        {
+          "text": "The Met 官方馆藏名称与索引编号可在原始页面核对：Object Number 42.115.42；Classification 为 Textiles-Embroidered。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/69497"
+        },
+        {
+          "text": "馆方登记材质：丝；登记年代：17世纪末—18世纪初。这些字段不自动证明某个中国地方刺绣流派。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/69497"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/69497"
+      },
+      "keywords": [
+        "清代康熙前后丝质绣片",
+        "丝",
+        "42.115.42",
+        "刺绣实物",
+        "Met",
+        "馆藏"
+      ],
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "42.115.42",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "根据馆方文化或地域字段记录；未获得地方绣种的独立证据，尤其不可仅凭中国文化归属推断为苏绣。",
+        "medium": "丝",
+        "apiObjectId": 69497,
+        "usage": "Original museum catalog metadata, linked; no images copied locally."
+      },
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-met-854572",
+      "title": "印度孟加拉外销刺绣床罩 Colcha",
+      "section": "museum",
+      "region": "印度·西孟加拉；欧洲市场",
+      "period": "约1675—1700年",
+      "summary": "17世纪晚期在印度西孟加拉制作、面向欧洲市场的 Colcha 床罩，馆方说明其图案与南亚、波斯、欧洲文化往来有关。",
+      "facts": [
+        {
+          "text": "The Met 官方馆藏名称与索引编号可在原始页面核对：Object Number 2022.147.9；Classification 为 Textiles-Embroidered。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/854572"
+        },
+        {
+          "text": "馆方登记材质：棉底丝线刺绣；登记年代：约1675—1700年。这些字段不自动证明某个中国地方刺绣流派。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/854572"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/854572"
+      },
+      "keywords": [
+        "印度孟加拉外销刺绣床罩",
+        "Colcha",
+        "棉底丝线刺绣",
+        "2022.147.9",
+        "刺绣实物",
+        "Met",
+        "馆藏"
+      ],
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "2022.147.9",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "根据馆方文化或地域字段记录；未获得地方绣种的独立证据，尤其不可仅凭中国文化归属推断为苏绣。",
+        "medium": "棉底丝线刺绣",
+        "apiObjectId": 854572,
+        "usage": "Original museum catalog metadata, linked; no images copied locally."
+      },
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-met-65953",
+      "title": "日本江户时期18世纪刺绣残片",
+      "section": "museum",
+      "region": "日本·江户时代",
+      "period": "18世纪",
+      "summary": "日本江户时代18世纪绣片，以丝线绣在棉质底料上，是比较丝底和棉底材料的一个实物例证。",
+      "facts": [
+        {
+          "text": "The Met 官方馆藏名称与索引编号可在原始页面核对：Object Number 96.14.228；Classification 为 Textiles-Embroidered。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/65953"
+        },
+        {
+          "text": "馆方登记材质：丝线绣于棉底；登记年代：18世纪。这些字段不自动证明某个中国地方刺绣流派。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/65953"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/65953"
+      },
+      "keywords": [
+        "日本江户时期18世纪刺绣残片",
+        "丝线绣于棉底",
+        "96.14.228",
+        "刺绣实物",
+        "Met",
+        "馆藏"
+      ],
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "96.14.228",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "根据馆方文化或地域字段记录；未获得地方绣种的独立证据，尤其不可仅凭中国文化归属推断为苏绣。",
+        "medium": "丝线绣于棉底",
+        "apiObjectId": 65953,
+        "usage": "Original museum catalog metadata, linked; no images copied locally."
+      },
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
+    },
+    {
+      "id": "world-met-446662",
+      "title": "印度18世纪丝线绣亚麻罩布",
+      "section": "museum",
+      "region": "印度",
+      "period": "18世纪",
+      "summary": "18世纪印度制作的罩布，馆方记录为亚麻底、丝线刺绣；所在伊斯兰艺术馆藏部门不能直接等同制作宗教归属。",
+      "facts": [
+        {
+          "text": "The Met 官方馆藏名称与索引编号可在原始页面核对：Object Number 14.102.484；Classification 为 Textiles-Embroidered。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/446662"
+        },
+        {
+          "text": "馆方登记材质：亚麻底、丝绣；登记年代：18世纪。这些字段不自动证明某个中国地方刺绣流派。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/446662"
+        }
+      ],
+      "source": {
+        "title": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/446662"
+      },
+      "keywords": [
+        "印度18世纪丝线绣亚麻罩布",
+        "亚麻底、丝绣",
+        "14.102.484",
+        "刺绣实物",
+        "Met",
+        "馆藏"
+      ],
+      "museum": {
+        "institution": "The Metropolitan Museum of Art",
+        "objectNumber": "14.102.484",
+        "classification": "Textiles-Embroidered",
+        "rights": "Public Domain on the linked Met collection page",
+        "attributionNote": "根据馆方文化或地域字段记录；未获得地方绣种的独立证据，尤其不可仅凭中国文化归属推断为苏绣。",
+        "medium": "亚麻底、丝绣",
+        "apiObjectId": 446662,
+        "usage": "Original museum catalog metadata, linked; no images copied locally."
+      },
+      "reviewStatus": "source-paraphrased-not-expert-reviewed",
+      "copyright": "original-short-summary-no-rehosted-media",
+      "verified": true
     }
   ]
 }
