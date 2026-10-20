@@ -1,10 +1,11 @@
 import {additionalPalettes} from './palette-presets.js';
 import {museumPalettes} from './museum-palette-presets.js';
+import {worldPalettes} from './world-palette-presets.js';
 export const motifs=[
  {name:'梨花',meaning:'纯净与相守',category:'花卉',key:'pear'}, {name:'牡丹',meaning:'富贵吉祥',category:'花卉',key:'peony'}, {name:'莲花',meaning:'清廉高洁',category:'花卉',key:'lotus'}, {name:'梅花',meaning:'坚韧报春',category:'花卉',key:'plum'}, {name:'兰草',meaning:'高雅品格',category:'花卉',key:'orchid'}, {name:'竹叶',meaning:'节节高升',category:'草木',key:'bamboo'}, {name:'锦鲤',meaning:'年年有余',category:'瑞兽',key:'fish'}, {name:'蝴蝶',meaning:'美好相伴',category:'瑞兽',key:'butterfly'}, {name:'蝙蝠',meaning:'福气临门',category:'瑞兽',key:'bat'}, {name:'祥云',meaning:'祥瑞如意',category:'吉纹',key:'cloud'}, {name:'石榴',meaning:'多子多福',category:'草木',key:'fruit'}, {name:'如意',meaning:'称心如意',category:'吉纹',key:'ruyi'}
 ];
 const originalPalettes=[{name:'梨白 · 苔绿',colors:['#f5eee0','#d6c69b','#9da985','#527d66','#294f43','#b9935a']},{name:'海棠 · 胭脂',colors:['#f8e8dd','#e8b4ad','#c7787b','#984d62','#677e67','#b5a171']},{name:'青瓷 · 烟蓝',colors:['#e4eee5','#b7cfc4','#83adb4','#4e788b','#2e515e','#b7a071']},{name:'秋桂 · 金棕',colors:['#f5e5b9','#dbbd70','#b98b43','#846143','#576850','#324d43']}];
-export const palettes=[...originalPalettes,...additionalPalettes,...museumPalettes];
+export const palettes=[...originalPalettes,...additionalPalettes,...museumPalettes,...worldPalettes];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 export function rng(seed){let s=Number(seed)||1;return ()=>((s=(s*1664525+1013904223)>>>0)/4294967296);}
 export function motifSVG(index=0,variant=1,palette=0,{transparent=false}={}){const m=motifs[index%motifs.length],p=palettes[palette%palettes.length].colors,R=rng(variant*77+index*901),parts=[];
