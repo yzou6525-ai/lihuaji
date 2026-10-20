@@ -2,6 +2,7 @@ import {lessons,knowledge,retrieve} from './assets/knowledge.js';
 import {categories as suxiuCategories,scopes as suxiuScopes} from './assets/suxiu-knowledge-store.js';
 import {icon,primaryNav,routeIcons,activeSection} from './assets/ui.js';
 import {homeMarkup,stitchArchive,palette as brandPalette} from './assets/exhibition.js?v=library-visibility-20261020';
+import {REGION_GROUPS,STYLE_GROUPS,canonicalRegion,filteredMotifs,matchesMotifStyle} from './assets/library-filter-model.js?v=20261021';
 import {getStorySession,recordAction,exportSession} from './assets/story-session.js';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const asset=p=>'./assets/'+p, main=$('#main');let site,patterns,products,cleanup=()=>{},epoch=0;let worldLibraryRows=[],basicElementRows=[],libraryItems=[];const worldImageCache=new Map();let worldMotifVerifier=null,worldCmaVerifier=null,worldAicVerifier=null;const catalogData=new Map(),catalogLoads=new Map(),storeKey='lihuaji.pages.progress.v1';let progress={days:[],best:0};try{progress={...progress,...JSON.parse(localStorage.getItem(storeKey)||'{}')}}catch{}
@@ -60,6 +61,34 @@ function home(){
  });
 }
 const libraryState={q:'',kind:'',region:'',page:1};
+function renderRegionOptions(items){
+ const counts=new Map();
+ for(const row of items)counts.set(canonicalRegion(row),(counts.get(canonicalRegion(row))||0)+1);
+ let options='<option value="">全部文化地区（'+items.length.toLocaleString('zh-CN')+'）</option>';
+ const accounted=new Set();
+ for(const group of REGION_GROUPS){
+  const present=group.regions.filter(region=>(counts.get(region)||0)>0);
+  if(!present.length)continue;
+  options+='<optgroup label="'+esc(group.label)+'">'+present.map(region=>{accounted.add(region);return '<option value="'+esc(region)+'">'+esc(region)+' · '+counts.get(region).toLocaleString('zh-CN')+'</option>'}).join('')+'</optgroup>';
+ }
+ const remaining=[...counts.keys()].filter(region=>!accounted.has(region));
+ if(remaining.length)options+='<optgroup label="其他待细分">'+remaining.map(region=>'<option value="'+esc(region)+'">'+esc(region)+' · '+counts.get(region).toLocaleString('zh-CN')+'</option>').join('')+'</optgroup>';
+ return options;
+}
+function renderStyleOptions(items){
+ let html='<option value="">全部纹样风格（'+items.length.toLocaleString('zh-CN')+'）</option>';
+ for(const group of STYLE_GROUPS){
+  const listed=group.styles.map(style=>({...style,n:items.filter(item=>matchesMotifStyle(item,style.value)).length})).filter(style=>style.n>0);
+  if(!listed.length)continue;
+  html+='<optgroup label="'+esc(group.label)+'">'+listed.map(style=>'<option value="'+esc(style.value)+'">'+esc(style.label)+' · '+style.n.toLocaleString('zh-CN')+'</option>').join('')+'</optgroup>';
+ }
+ return html;
+}
+function mountLibraryFilterStyle(){
+ if(document.querySelector('link[data-library-filters]'))return;
+ const link=document.createElement('link');link.rel='stylesheet';link.href='./assets/library-filters.css?v=20261021';link.dataset.libraryFilters='';
+ document.head.append(link);
+}
 function blendWorldLibraryRows(entries){
  const basics=entries.filter(x=>x.isBasicElement),originals=entries.filter(x=>!x.isWorldMotif&&!x.isBasicElement),world=entries.filter(x=>x.isWorldMotif);
  if(!world.length)return entries;
@@ -76,7 +105,8 @@ function blendWorldLibraryRows(entries){
 function library(){
  const basicCount=patterns.filter(p=>p.collection==='basic').length,archiveCount=patterns.filter(p=>p.collection==='archive').length;
  libraryItems=[...patterns,...worldLibraryRows,...basicElementRows];
- main.innerHTML=title('灵感图录 · 祥云纹样库',`${patterns.length}份原有传统纹样全部保留，并持续纳入世界各地可溯源的馆藏纹样参考。`)+`<div class="filter-bar"><label>搜索题材或名称<input id="pattern-search" placeholder="花鸟、人物、几何、团花…" value="${esc(libraryState.q)}"></label><label>纹样类型<select id="pattern-kind"><option value="">全部</option><option value="basic">简易${basicCount}份</option><option value="archive">复杂${archiveCount}份</option></select></label><label>文化地区<select id="pattern-region"><option value="">全部地区</option>${[...new Set(libraryItems.map(x=>x.region))].map(x=>`<option>${esc(x)}</option>`).join('')}</select></label></div><p id="pattern-count" role="status"></p><div id="patterns" class="grid four"></div><div id="pagination" class="row"></div>`;
+ mountLibraryFilterStyle();
+ main.innerHTML=title('灵感图录 · 祥云纹样库',`${patterns.length}份原有传统纹样全部保留，并持续纳入世界各地可溯源的馆藏纹样参考。`)+`<div class="filter-bar library-filter-bar" id="library-filters" role="search" aria-label="筛选祥云纹样"><div class="library-filter-header"><div><span class="library-filter-kicker">PATTERN INDEX / 图录检索</span><h2>从一枚纹样，找到创作灵感</h2><p>按名称检索，再按文化地区和装饰风格逐步缩小范围。</p></div><span class="library-filter-decoration" aria-hidden="true">纹 · 样</span></div><label class="library-filter-field library-search-field"><span class="library-filter-label">搜索题材或名称</span><input id="pattern-search" type="search" autocomplete="off" placeholder="例如：莲花、祥云、蝴蝶、八角星…" value="${esc(libraryState.q)}"><small>可搜索中文名称、馆藏名称、母题或编号</small></label><label class="library-filter-field library-region-field"><span class="library-filter-label">文化地区</span><select id="pattern-region" aria-label="按文化地区筛选">${renderRegionOptions(libraryItems)}</select><small>按原始文化归属整理，保留跨区域来源</small></label><label class="library-filter-field library-style-field"><span class="library-filter-label">纹样风格</span><select id="pattern-kind" aria-label="按纹样风格筛选">${renderStyleOptions(libraryItems)}</select><small>独立元素、花草、几何、边饰等</small></label><div class="library-filter-footer"><div class="library-filter-hints"><span>试试搜索</span>${['莲花','云纹','鱼纹','几何'].map(q=>'<button type="button" class="library-search-suggestion" data-library-query="'+esc(q)+'">'+esc(q)+'</button>').join('')}</div><button type="button" id="library-filter-reset" class="library-filter-reset" aria-label="清除所有筛选">清空筛选</button></div></div><p id="pattern-count" role="status" aria-live="polite"></p><div id="patterns" class="grid four"></div><div id="pagination" class="row"></div>`;
  $('#pattern-kind').value=libraryState.kind;$('#pattern-region').value=libraryState.region;
  let rows=[],observer,previewCleanup=()=>{};
  const visible=()=>Math.min(rows.length,libraryState.page*24),pageCount=()=>Math.max(1,Math.ceil(rows.length/24));
@@ -89,12 +119,15 @@ function library(){
  const loadNext=scroll=>{if(libraryState.page>=pageCount())return;const start=visible();libraryState.page++;$('#patterns').insertAdjacentHTML('beforeend',rows.slice(start,visible()).map(patternCard).join(''));bindPatterns();previewCleanup();previewCleanup=fillWorldPreviews($('#patterns'));updatePager();if(scroll)$('#pattern-count').scrollIntoView()};
  const render=()=>{
   const q=libraryState.q.trim().toLowerCase();
-  rows=libraryItems.filter(p=>(!libraryState.kind||p.collection===libraryState.kind)&&(!libraryState.region||p.region===libraryState.region)&&(!q||[p.id,p.title,p.originalTitle,p.region,p.culture,p.motif,p.description,p.source,p.sourcePlatform,p.museumObjectId,p.accession,p.date,p.technique,p.batch,p.searchTerms,JSON.stringify(p.tags||[])].join(' ').toLowerCase().includes(q))).sort((a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured))||(b.sortWeight||0)-(a.sortWeight||0));
+  rows=filteredMotifs(libraryItems,{keyword:q,region:libraryState.region,style:libraryState.kind}).sort((a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured))||(b.sortWeight||0)-(a.sortWeight||0));
   // Default gallery view interleaves accession-backed new world sources and original works without adding any extra tabs or layouts.
   if(!q&&!libraryState.kind&&!libraryState.region)rows=blendWorldLibraryRows(rows);
+  const reset=$('#library-filter-reset');if(reset)reset.disabled=!q&&!libraryState.kind&&!libraryState.region;
   libraryState.page=Math.min(libraryState.page,pageCount());$('#patterns').innerHTML=rows.slice(0,visible()).map(patternCard).join('')||'<p>没有匹配结果，请换个关键词。</p>';bindPatterns();previewCleanup();previewCleanup=fillWorldPreviews($('#patterns'));updatePager();
  };
  for(const [id,key] of [['pattern-search','q'],['pattern-kind','kind'],['pattern-region','region']])$('#'+id).oninput=e=>{libraryState[key]=e.target.value;libraryState.page=1;render()};
+ $('#library-filter-reset').onclick=()=>{libraryState.q='';libraryState.kind='';libraryState.region='';libraryState.page=1;$('#pattern-search').value='';$('#pattern-region').value='';$('#pattern-kind').value='';render();$('#pattern-search').focus()};
+ main.querySelectorAll('[data-library-query]').forEach(button=>button.onclick=()=>{libraryState.q=button.dataset.libraryQuery;libraryState.page=1;$('#pattern-search').value=libraryState.q;render()});
  render();
  const worldEpoch=epoch;
  void Promise.all([
@@ -118,11 +151,9 @@ function library(){
   libraryItems=[...patterns,...worldLibraryRows,...basicElementRows];
   const caption=main.querySelector('.page-title .sub');
   if(caption)caption.textContent='纹样库共 '+libraryItems.length.toLocaleString('zh-CN')+' 条：原有传统纹样 '+patterns.length.toLocaleString('zh-CN')+' 份、世界馆藏参考 '+worldLibraryRows.length.toLocaleString('zh-CN')+' 件、方案B新增独立基础SVG元素 '+basicElementRows.length+' 件（1000件规划目标，当前为首批教学简化重绘）；保留三个原有筛选，馆藏原图按官方许可核验。';
-  const select=$('#pattern-region');if(!select)return;const selected=select.value;
-  select.innerHTML='<option value="">全部地区</option>'+[...new Set(libraryItems.map(x=>x.region))].map(x=>`<option>${esc(x)}</option>`).join('');
-  select.value=selected;
-  const kind=$('#pattern-kind option[value="archive"]');if(kind)kind.textContent='复杂'+(archiveCount+worldLibraryRows.length)+'份';
-  const basicKind=$('#pattern-kind option[value="basic"]');if(basicKind)basicKind.textContent='简易'+(basicCount+basicElementRows.length)+'份';
+  const select=$('#pattern-region');if(!select)return;
+  select.innerHTML=renderRegionOptions(libraryItems);select.value=libraryState.region;
+  const styleSelect=$('#pattern-kind');styleSelect.innerHTML=renderStyleOptions(libraryItems);styleSelect.value=libraryState.kind;
   render();
  }).catch(error=>{console.warn('全球馆藏数据需要重新核验，原始1088条资料不受影响',error)});
 
