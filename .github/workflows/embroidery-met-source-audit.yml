@@ -1,0 +1,36 @@
+name: Verify Embroidery Museum Catalog Against The Met API
+on:
+  workflow_dispatch:
+    inputs:
+      max_objects:
+        description: 'Maximum museum object records to check (0 = all)'
+        type: number
+        required: false
+        default: 0
+permissions:
+  contents: read
+jobs:
+  source-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run independent accession and CC0 status check
+        env:
+          MAX_OBJECTS: ${{ inputs.max_objects || 0 }}
+        run: |
+          if [ "$MAX_OBJECTS" = "0" ]; then
+            python scripts/verify-embroidery-met-api.py --strict
+          else
+            python scripts/verify-embroidery-met-api.py --max "$MAX_OBJECTS" --strict
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: met-embroidery-provenance-audit
+          path: docs/embroidery-encyclopedia/validation/met-api-audit.json
+          retention-days: 30
+          if-no-files-found: error
