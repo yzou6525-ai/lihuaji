@@ -14,7 +14,13 @@
  <div class="mode-row"><div class="modes" role="group" aria-label="赏析模式"><button data-view="appreciate" aria-pressed="true">赏纹</button><button data-view="explain" aria-pressed="false">解绣</button><button data-view="craft" aria-pressed="false">看针</button></div><button id="toggle-layers" disabled>展开六层</button></div>
  <p id="view-help">六层共用中心轴。识别后逐层展开；按“收拢六层”可复位。预览时拖动只调整观察角度。</p><div id="layer-list" hidden aria-label="选择图层"></div><aside id="craft-info" hidden aria-live="polite"></aside>
  </section>
- <div class="controls" aria-busy="true"><button id="preview" disabled>3D 预览</button><button id="sample" disabled>用示例图片验证识别</button><button id="cameraStart" disabled>开启摄像头扫描</button><button id="plane" disabled>检测平面 AR 支持…</button><button id="stop" disabled>关闭摄像头</button></div>
+ <section id="embroiderer-tour" class="ar-embroiderer-tour" aria-label="绣娘 · 空间导览" hidden>
+  <div class="ar-embroiderer-heading"><span class="ar-embroiderer-mark" aria-hidden="true">绣</span><div><p>LIHUAJI / SPATIAL GUIDE</p><h2 id="embroiderer-tour-head">数字纹样导览</h2></div></div>
+  <p id="embroiderer-tour-desc"></p><p id="embroiderer-tour-provenance" class="ar-embroiderer-provenance"></p>
+  <div class="ar-embroiderer-actions"><button type="button" id="embroiderer-tour-listen">朗读导览</button><button type="button" id="embroiderer-tour-stop">停止</button><a id="embroiderer-tour-link" href="../#guide" target="_top">进入有出处的刺绣百科 ↗</a></div>
+  <small id="embroiderer-tour-state" role="status" aria-live="polite">这是可开关的数字讲解与三维空间标识原型，并非真人级 3D 绣娘。导览文字由本站整理，不会上传摄像头画面。</small>
+ </section>
+ <div class="controls" aria-busy="true"><button type="button" id="embroiderer-toggle" aria-expanded="false" aria-controls="embroiderer-tour" aria-pressed="false">绣娘 · 空间导览</button><button id="preview" disabled>3D 预览</button><button id="sample" disabled>用示例图片验证识别</button><button id="cameraStart" disabled>开启摄像头扫描</button><button id="plane" disabled>检测平面 AR 支持…</button><button id="stop" disabled>关闭摄像头</button></div>
  <label id="standalone-consent" class="consent" hidden><input id="camera-consent" type="checkbox">同意本次在设备内使用相机，不上传画面。</label>
  <p id="privacy">摄像头画面只在本机内存处理，不上传、不自动保存。扫描前请先同意使用摄像头。</p>
  <details id="marker-card"><summary>查看与下载识别卡</summary><div class="marker-layout"><img id="marker" alt="当前纹样识别卡" width="240" height="240"><div><h2>让纹样，在眼前层层展开</h2><p>将这张完整识别卡打印，或用另一块屏幕打开，再用手机对准。保持光线均匀，让整张图留在画面里。</p><a id="marker-download" class="button" download>下载识别卡</a><p id="credit" class="small"></p></div></div></details>
