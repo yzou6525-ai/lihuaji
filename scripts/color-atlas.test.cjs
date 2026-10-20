@@ -113,3 +113,17 @@ test('Cultural motif catalogue exposes only editorial—not historical—regiona
  assert(originals.filter(s=>s.referenceUrl).length>=45);
  assert(originals.every(s=>!s.artwork),'Editorial styles must not contain falsely attributed museum paintings');
 });
+
+test('Rebuild-safe official artist expansion cannot duplicate restored CMA paintings',()=>{
+ const artists=world.schemes.filter(s=>s.source==='artist-open-access');
+ const expanded=artists.filter(s=>s.id.startsWith('artist-cma-expanded-'));
+ assert(artists.length>=74,'Painter count must survive reruns and temporary official API outages');
+ assert(expanded.length>=64,'The enriched CMA archive must not disappear on second build');
+ assert.equal(new Set(artists.map(s=>s.id)).size,artists.length);
+ assert.equal(new Set(expanded.map(s=>s.artwork.workId)).size,expanded.length,
+   'Each opened museum object must be counted once, even when offline fallback is active');
+ assert(artists.every(s=>s.artwork?.license==='CC0'||s.artwork?.license==='Public Domain'),
+   'Do not weaken museum source-image rights policy on rebuild');
+ assert.equal(world.stats.artistSchemes,artists.length);
+ assert.equal(world.stats.artistCount,new Set(artists.map(s=>s.artist)).size);
+});
