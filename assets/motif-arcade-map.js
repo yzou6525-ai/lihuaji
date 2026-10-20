@@ -59,7 +59,7 @@ export function renderVerticalJourney({chapters,levels,progress,selectedLevel,es
        <span class="mg-scenery mg-scenery-bird" aria-hidden="true">⌁</span>
      </div>
     </section>`;
- }).reverse().join('');
+ }).join('');
  // The image is decorative only: the actual game buttons remain accessible.
  return `<div class="mg-chapters mg-vertical-journey">${scene}</div>`;
 }
