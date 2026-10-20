@@ -82,10 +82,10 @@ export async function mountColorAtlas(root,{isCurrent=()=>true}={}){
  }
  const reset=()=>{state.page=1;render()};
  root.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
-  state.mode=b.dataset.mode;root.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));reset();
+  state.mode=b.dataset.mode;if(state.mode==='schemes'&&state.source==='chinese'){state.source='all';querySelector('#atlas-source').value='all';}root.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));reset();
  }));
  querySelector('#atlas-query').addEventListener('input',e=>{state.query=e.target.value.trim();reset()});
- querySelector('#atlas-source').addEventListener('change',e=>{state.source=e.target.value;reset()});
+ querySelector('#atlas-source').addEventListener('change',e=>{state.source=e.target.value;if(state.source==='chinese'&&state.mode==='schemes'){state.mode='colors';root.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.mode==='colors')));}reset()});
  root.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b||!root.contains(b))return;
   if(b.dataset.copy&&goodHex(b.dataset.copy)){
