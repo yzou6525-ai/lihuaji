@@ -18,6 +18,9 @@ try{
  await page.waitForFunction(()=>Boolean(document.querySelector('link[data-world-scene]')?.sheet));
  assert(await page.locator('.world-canvas').evaluate(node=>node.getBoundingClientRect().height>=500));
  assert(await page.locator('.world-silk-thread').count()===1);
+ assert(await page.locator('.world-viewport').evaluate(el=>el.scrollWidth>=el.clientWidth));
+ const scene=await page.locator('.world-landscape').evaluate(el=>({width:el.naturalWidth,height:el.naturalHeight}));
+ assert(scene.width>=1400&&scene.height>=800,'SVG landscape has the correct world viewBox');
  await page.screenshot({path:path.join(dir,'00-embroidered-world-panorama.png'),fullPage:true});
  const brandTokens=await page.locator('#motif-game-park').evaluate(el=>{
   const style=getComputedStyle(el);
@@ -39,7 +42,22 @@ try{
   await page.locator('#park-playing').waitFor({timeout:65000});
   assert.equal(await page.locator('#park-playing').getAttribute('data-park-mode'),mode);
  }
- await enter('match3');
+ await page.locator('[data-park-open="match3"]').click();
+ await page.locator('#park-game-selection').waitFor();
+ await page.waitForFunction(()=>Boolean(document.querySelector('link[data-world-scene]')?.sheet));
+ assert.equal(await page.locator('.world-stage-node').count(),20,'First garden has real scrolling stage nodes');
+ assert.equal(await page.locator('.park-level-grid').count(),0,'No button matrix in the primary game');
+ const focus=await page.locator('.world-garden-viewport').evaluate(el=>{
+  const node=el.querySelector('.world-stage-node.chosen'),a=node.getBoundingClientRect(),b=el.getBoundingClientRect();
+  return {visible:a.top>=b.top-15&&a.bottom<=b.bottom+15,scrollTop:el.scrollTop,mapHeight:el.scrollHeight,viewportHeight:el.clientHeight}
+ });
+ assert(focus.visible,'New users must actually see the current challenge inside garden map');
+ assert(focus.mapHeight>focus.viewportHeight*1.5);
+ await page.screenshot({path:path.join(dir,'01-embroidered-garden-first-stage.png'),fullPage:true});
+ assert(await page.locator('#park-start').isEnabled());
+ await page.locator('#park-start').click();
+ await page.locator('#park-playing').waitFor({timeout:65000});
+ assert.equal(await page.locator('#park-playing').getAttribute('data-park-mode'),'match3');
  assert.equal(await page.locator('.world-match-battle').count(),1,'Real match battle must live in scenic chapter');
  assert.equal(await page.locator('#world-match-mission').count(),1);
  assert.equal(await page.locator('.world-match-track').count(),1);
@@ -141,6 +159,11 @@ try{
  assert.equal(await page.locator('.mg-route-node').count(),40);
  await page.locator('#park-memory-return').click();
  await page.setViewportSize({width:390,height:844});
+ const mobileWorld=await page.locator('.world-viewport').evaluate(el=>{
+  const before=el.scrollLeft;el.scrollLeft=200;return {before,after:el.scrollLeft,range:el.scrollWidth-el.clientWidth}
+ });
+ assert(mobileWorld.range>150,'Mobile users must be able to pan through a wider game world');
+ assert(mobileWorld.after>mobileWorld.before,'Mobile game panorama must actually scroll sideways');
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
  await page.screenshot({path:path.join(dir,'03-mobile-six-games.png'),fullPage:true});
  assert.deepEqual(errors,[]);
