@@ -317,6 +317,8 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
    const tile=event.target.closest('[data-match-tile]');
    if(!tile || event.button!==0 || !state)return;
    swipeOrigin={id:event.pointerId,from:Number(tile.dataset.matchTile),x:event.clientX,y:event.clientY};
+   // Keep the drag bound to this grid even if the pointer crosses tiles or the viewport.
+   grid.setPointerCapture?.(event.pointerId);
   });
   grid.addEventListener('pointerup',event=>{
    if(!swipeOrigin||swipeOrigin.id!==event.pointerId||!state)return;
