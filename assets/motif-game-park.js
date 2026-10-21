@@ -32,7 +32,7 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
  if(!document.querySelector('link[data-world-scene]')){const scene=document.createElement('link');scene.rel='stylesheet';scene.href='./assets/embroidered-world.css?v=wayfinding-20261021';scene.dataset.worldScene='';document.head.append(scene)}
  if(!document.querySelector('link[data-pear-garden-stage]')){const art=document.createElement('link');art.rel='stylesheet';art.href='./assets/pear-garden-stage.css?v=scene2-font-20261021';art.dataset.pearGardenStage='';art.addEventListener('load',()=>{requestAnimationFrame(()=>{if(active()&&selectedMode==='match3'&&q('#park-game-selection'))focusGardenNode()})},{once:true});document.head.append(art)}
  if(!document.querySelector('link[data-pear-match-scene]')){
-  const scene=document.createElement('link');scene.rel='stylesheet';scene.href='./assets/pear-match-experience.css?v=20261021-silk-motifs';scene.dataset.pearMatchScene='';document.head.append(scene);
+  const scene=document.createElement('link');scene.rel='stylesheet';scene.href='./assets/pear-match-experience.css?v=20261021-workshop-depth';scene.dataset.pearMatchScene='';document.head.append(scene);
  }
  if(!document.querySelector('link[data-motif-park-brand]')){
   const brand=document.createElement('link');brand.rel='stylesheet';brand.href='./assets/motif-park-brand.css?v=20261021-b2';brand.dataset.motifParkBrand='';document.head.append(brand);
@@ -217,7 +217,7 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
   }catch(err){if(active()&&q('#park-feedback'))note(err.message)}
  }
  function playShell(m,body,tip){
-  root.innerHTML='<section class="motif-park park-playing'+(m==='match3'?' world-match-battle':'')+'" id="park-playing" data-park-mode="'+m+'">'+header(PARK_MODES.find(x=>x.id===m).name,'第 '+level+' 关 · '+tip)+'<div class="park-scoreboard"><div>第 <b>'+level+'</b> 关</div><div>战绩 <b id="park-points">0</b></div><div id="park-detail"></div></div><p class="park-instructions" id="park-instructions">'+esc(tip)+'</p>'+body+'<p class="park-feedback" id="park-feedback" role="status" hidden></p></section>';
+  root.innerHTML='<section class="motif-park park-playing'+(m==='match3'?' world-match-battle':'')+'" id="park-playing" data-park-mode="'+m+'">'+(m==='match3'?'<div class="world-match-garden-depth" aria-hidden="true"><img src="./assets/pear-match-workshop-depth.svg" alt="" decoding="async"></div><div class="world-match-garden-foreground" aria-hidden="true"><img src="./assets/pear-match-silk-foreground.svg" alt="" decoding="async"></div>':'')+header(PARK_MODES.find(x=>x.id===m).name,'第 '+level+' 关 · '+tip)+'<div class="park-scoreboard"><div>第 <b>'+level+'</b> 关</div><div>战绩 <b id="park-points">0</b></div><div id="park-detail"></div></div><p class="park-instructions" id="park-instructions">'+esc(tip)+'</p>'+body+'<p class="park-feedback" id="park-feedback" role="status" hidden></p></section>';
   q('#park-back').onclick=selection;
  }
  function end(won,score,message,stars){
