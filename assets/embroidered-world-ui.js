@@ -49,6 +49,8 @@ export function gardenMarkup({save,level,available,styleOptions='',regionOptions
   </button>`;
  }).join('');
  const route=stagePoints.map(([x,y],i)=>(i?'L':'M')+x+' '+y).join(' ');
+ const completedStages=stagePoints.filter((_,i)=>save.results?.match3?.[i+1]?.stars>0).length;
+ const routeCompleted=Math.min(100,Math.floor(completedStages/stagePoints.length*100));
  const selectedWin=save.results?.match3?.[level];
  return `<section class="motif-park world-garden-screen park-selection" id="park-game-selection">
   <div class="world-garden-top"><button type="button" id="park-back" class="world-return">← 返回绣境地图</button>
@@ -58,12 +60,13 @@ export function gardenMarkup({save,level,available,styleOptions='',regionOptions
   <div class="world-garden-viewport" role="region" tabindex="0" aria-label="春绣启程20关场景地图">
    <div class="world-garden-canvas">
     <div class="world-garden-art" aria-hidden="true"></div>
-    <svg class="world-garden-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${route}" class="world-garden-route-base"/><path d="${route}" class="world-garden-route-needle"/></svg>
+    <svg class="world-garden-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${route}" class="world-garden-route-base"/><path d="${route}" class="world-garden-route-needle"/><path d="${route}" class="world-garden-route-lit" pathLength="100" style="stroke-dasharray:${routeCompleted} 100"/></svg>
     <div class="world-garden-intro"><span>PEAR BLOSSOM · CHAPTER I</span><h2>梨花绣田</h2><p>沿一根绣线前行，点亮花田里的每一关。</p></div>
     <span class="world-garden-prop world-garden-prop-one">✿</span>
     <span class="world-garden-prop world-garden-prop-two">✦</span>
     ${levels}
     <span class="world-garden-chapter-label">✿ 01—10 · 春绣初识</span><span class="world-garden-upper-label">✦ 11—20 · 锦纹进阶</span>
+    <span class="world-garden-water-mark" aria-hidden="true">苏绣 · 一针一线</span>
    </div>
   </div>
   <aside class="world-mission" aria-label="当前关卡任务">
