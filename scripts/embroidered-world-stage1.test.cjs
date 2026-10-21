@@ -135,3 +135,22 @@ test('Wide-screen art direction keeps real playfield, missions and short instrum
  assert(art.includes('grid-template-columns:repeat(6,minmax(0,1fr))!important'));
  assert(art.includes('@media (max-width:780px)'),'Mobile must remain its own responsive layout');
 });
+
+test('Twenty-two original teaching studies have separate, non-destructive embroidery game sprites',()=>{
+ const catalog=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../content/basic-elements-v1.json'),'utf8'));
+ assert.equal(catalog.records.length,22);
+ const game=fs.readFileSync(path.resolve(__dirname,'../assets/motif-game-park.js'),'utf8');
+ assert(game.includes('prepareMatchSprites(chosen)'),'Digital stitch derivatives must be wired to real playable match tiles');
+ assert(game.includes('return await asyncImage(threadImage)?{...row,gameImage:threadImage}:row'),'Preload failure must fall back to the original study');
+ for(const item of catalog.records){
+  const original=fs.readFileSync(path.resolve(__dirname,'..',item.image),'utf8');
+  const gameFile=path.resolve(__dirname,'../assets/game-stitched-motifs/'+item.id+'.svg');
+  assert(fs.existsSync(gameFile),'Missing separate game thread derivative: '+item.id);
+  const silk=fs.readFileSync(gameFile,'utf8');
+  assert(silk.includes('viewBox="0 0 200 200"'),'Stable vector dimensions: '+item.id);
+  assert(silk.includes('stroke="url(#')||silk.includes('stroke="url(#thread)"'),'Visible embroidery thread layer: '+item.id);
+  assert(silk.includes('stroke-dasharray'),'Thread stitches must be individually marked: '+item.id);
+  assert(!/<script|<foreignObject|<image/i.test(silk),'Sprites are independent safe vector art: '+item.id);
+  assert(original.includes('<svg'),'Original asset is retained in the catalog: '+item.id);
+ }
+});
