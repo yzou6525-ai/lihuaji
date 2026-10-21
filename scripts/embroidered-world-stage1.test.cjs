@@ -119,6 +119,7 @@ test('Match-three battle uses real separate carving art, independent UI controls
  assert(file.includes("grid.addEventListener('pointerdown'"));
  assert(file.includes("grid.addEventListener('pointerup'"));
  assert(!file.includes("grid.setPointerCapture"),'Never hijack native tile clicks by capturing all pointers on the grid');
+ assert(file.includes('origin.tile.setPointerCapture'),'Capture only true tile dragging to preserve pointerup even after keyboard focus');
  assert(file.includes("grid.addEventListener('pointerup'"),'Handle swipe end on stable game board');
  assert(!file.includes("ignoreClickUntil"),'Legitimate rapid tile clicks must never be throttled');
  assert(file.includes('swallowGestureClick'),'Suppress only drag-generated synthetic click, not later real taps');
