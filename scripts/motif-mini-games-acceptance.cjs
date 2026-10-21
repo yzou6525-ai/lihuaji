@@ -275,6 +275,10 @@ try{
  assert.equal(await page.locator('[data-match-tile]').count(),64,'Advanced chapter should use real 8x8 board');
  assert.equal(await page.locator('#park-match-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),8);
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Advanced 8x8 board must fit 390px phone');
+ assert(await page.locator('#bottom-nav').evaluate(el=>getComputedStyle(el).display==='none'),
+  'While a phone game is active, the fixed website dock must not cover the playable board');
+ const mobileTileWidth=await page.locator('[data-match-tile]').first().evaluate(el=>el.getBoundingClientRect().width);
+ assert(mobileTileWidth>=28,'Advanced 8x8 phone board must keep individual tappable tiles');
  await page.screenshot({path:path.join(dir,'07-advanced-8x8-mobile.png'),fullPage:true});
  steps.push('Advanced difficulty genuinely escalates to 7x7 and 8x8, mobile layout stays usable');
  assert.deepEqual(errors,[]);
