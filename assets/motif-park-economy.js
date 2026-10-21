@@ -14,12 +14,18 @@ export function normalizeParkStore(value){
  const out=newParkStore();
  if(!value||typeof value!=='object'||!Array.isArray(value.events))return out;
  const inv=Object.fromEntries(STORE_ITEMS.map(x=>[x.id,0]));
- for(const raw of value.events.slice(0,20000)){
+ for(const [index,raw] of value.events.slice(0,20000).entries()){
   const item=byId(raw?.item),kind=raw?.kind;
   if(!item||!(kind==='buy'||kind==='use'))continue;
   if(kind==='use'&&inv[item.id]===0)continue;
   inv[item.id]+=kind==='buy'?1:-1;
-  out.events.push({kind,item:item.id});
+  // Preserve original ledger on disk and assign stable IDs to pre-cloud events.
+  // New buys/uses carry unique IDs so two offline clients can dedupe without
+  // generating duplicate refunds during cloud merge.
+  const id=typeof raw.id==='string'&&/^[a-zA-Z0-9:_-]{6,110}$/.test(raw.id)
+   ?raw.id:'legacy:'+index+':'+kind+':'+item.id;
+  const at=Number.isSafeInteger(raw.at)&&raw.at>0?raw.at:0;
+  out.events.push({kind,item:item.id,id,at});
  }
  return out;
 }
@@ -44,16 +50,22 @@ export function parkInventory(store,itemId){
  return normalizeParkStore(store).events.reduce((sum,entry)=>
   entry.item!==itemId?sum:sum+(entry.kind==='buy'?1:-1),0);
 }
+let operationCounter=0;
+function newOperationId(){
+ operationCounter++;
+ const random=globalThis.crypto?.randomUUID?.();
+ return 'op_'+(random||Date.now().toString(36)+'_'+operationCounter+'_'+Math.random().toString(36).slice(2,14));
+}
 export function purchaseParkItem(store,save,itemId,memorySave=null){
  const item=byId(itemId);if(!item)throw Error('未知道具');
  const next=normalizeParkStore(store);
  if(earnedParkPoints(save,memorySave)-spentParkPoints(next)<item.cost)throw Error('绣点不足，完成真实关卡后再来兑换');
- next.events.push({kind:'buy',item:item.id});
+ next.events.push({kind:'buy',item:item.id,id:newOperationId(),at:Date.now()});
  return next;
 }
 export function consumeParkItem(store,itemId){
  const next=normalizeParkStore(store);
  if(!byId(itemId)||parkInventory(next,itemId)<1)throw Error('没有可用的道具');
- next.events.push({kind:'use',item:itemId});
+ next.events.push({kind:'use',item:itemId,id:newOperationId(),at:Date.now()});
  return next;
 }
