@@ -128,7 +128,7 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
   if(q('#park-next'))q('#park-next').onclick=()=>{level++;void startGame()};
  }
  function motifGuide(rows,kind){
-  const how=kind==='match3'?['点选一枚纹样','点击相邻图案交换位置','连成三枚相同纹样即消除']:
+  const how=kind==='match3'?['先点选一枚纹样','再点击相邻图案交换位置','连成三枚相同纹样即消除']:
    ['先选中一枚纹样','再找另一枚相同图案','连线转弯不超过两次即可消除'];
   return '<aside class="park-game-guide"><span class="park-guide-kicker">玩法说明 / HOW TO PLAY</span><ol>'+how.map((x,i)=>'<li><b>'+String(i+1).padStart(2,'0')+'</b> '+x+'</li>').join('')+'</ol><div class="park-guide-reference"><strong>本局纹样图鉴</strong><div class="park-guide-swatches">'+rows.map((r,i)=>'<span title="'+esc(r.title)+'"><img src="'+esc(r.gameImage)+'" alt="'+esc(r.title)+'"><small>'+String(i+1).padStart(2,'0')+'</small></span>').join('')+'</div></div><p>相同编号代表同一种纹样。所有图像均来自本地图录的独立元素。</p></aside>';
  }
