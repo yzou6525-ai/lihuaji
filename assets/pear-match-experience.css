@@ -1,0 +1,155 @@
+/* 梨花季·绣境奇遇 / Match-three Act I
+   Scoped, interactive Suzhou embroidery game scene — not a static screenshot.
+   The carved frame is a standalone SVG and NEVER captures tile input. */
+.motif-park.world-match-battle{--match-wood:#74533c;--match-linen:#f7f0e2;--match-gold:#c6aa78;--match-ink:#3f5a4f;
+ width:min(97vw,1480px);max-width:none;margin:0 auto 24px;position:relative;isolation:isolate;
+ padding:18px 24px 30px!important;background:
+ linear-gradient(95deg,#f8f6ef7a,#f8f6ef20 44%,#f8f6ef99),
+ url('./pear-garden-scene.svg') center 37%/cover no-repeat!important;
+ box-shadow:0 19px 45px #30493622;overflow:hidden;border:1px solid #d6c6aa!important}
+.world-match-battle::before{position:absolute;inset:0;content:'';z-index:-1;pointer-events:none;
+ background:linear-gradient(0deg,#f8f6ef9c,transparent 22%,transparent 75%,#f8f6efc4)!important}
+.world-match-battle .park-play-heading{display:flex;align-items:center;gap:14px;margin:0 0 8px;position:relative;z-index:3}
+.world-match-battle .park-play-heading .park-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 12px}
+.world-match-battle .park-play-heading .park-heading h2{font:normal 26px/1.4 var(--serif);letter-spacing:.06em;color:#453c2f}
+.world-match-battle .park-play-heading .park-heading p{font-size:11px;max-width:570px}
+.world-match-battle .park-back{background:#faf4e9eb!important;color:#534434!important;
+ border:1px solid #c5ad86!important;border-radius:18px!important;box-shadow:0 3px 9px #3f503c25!important;font:normal 12px var(--serif)}
+.world-match-battle .park-scoreboard{margin:6px 0 15px!important;display:flex;justify-content:flex-end;gap:13px;
+ border:0!important;background:none!important;box-shadow:none!important;padding:0!important}
+.world-match-battle .park-scoreboard>div{background:#fdf8eddf;border:1px solid #d7bea0;border-radius:22px;
+ padding:7px 15px;color:#675c4e;font-size:12px;box-shadow:0 3px 9px #48584221}
+.world-match-battle .park-scoreboard b{color:#a55340!important;font-size:18px}
+.world-match-battle .park-instructions{position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+ clip-path:inset(50%);overflow:hidden;border:0}
+.world-match-experience{display:grid;grid-template-columns:minmax(178px,.78fr) minmax(370px,1.65fr) minmax(199px,.81fr);
+ grid-template-areas:'story board mission' 'guide guide guide';gap:17px;align-items:start;position:relative;z-index:2}
+.world-match-story{grid-area:story;position:relative;min-width:0;padding:22px 17px 16px;
+ border-left:2px solid #b9a17e;background:linear-gradient(100deg,#f9f5e7f2,#f8f6e5c9 73%,transparent);
+ color:#564c3a}
+.world-match-story .world-match-chapter{font-size:11px;letter-spacing:.14em;color:#8a7253}
+.world-match-story h3{font:normal clamp(27px,2.6vw,40px)/1.3 var(--serif);letter-spacing:.06em;color:#443929;margin:9px 0 3px}
+.world-match-story h4{font:normal 19px/1.5 var(--serif);color:#526e5b;margin:0 0 14px}
+.world-match-story p{font-size:13px;line-height:1.9;color:#675e50;max-width:255px;margin:0}
+.world-match-story .world-match-story-art{width:100%;max-width:225px;display:block;object-fit:contain;
+ filter:drop-shadow(0 9px 6px #485f4540);margin:11px auto -5px}
+.world-match-story .world-match-seal{display:inline-block;margin-top:4px;letter-spacing:.15em;
+ font:normal 11px var(--serif);color:#a86a55;border-top:1px solid #cbb797;padding-top:7px}
+.world-match-stage{grid-area:board;position:relative;min-width:0;margin:0!important;padding:38px 33px 41px!important;
+ background:linear-gradient(130deg,#fff9ecc9,#e1d3bdc6)!important;
+ border:0!important;border-radius:5px!important;box-shadow:0 12px 30px #354b3f3d!important;isolation:isolate}
+.world-match-wood-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;
+ pointer-events:none;z-index:0;filter:drop-shadow(0 6px 7px #4b392c55);user-select:none}
+.world-match-stage .park-board-overline{position:relative;z-index:2;margin:0 12px 3px;
+ font:normal 11px/1.5 var(--serif);letter-spacing:.05em;color:#61533c;display:flex;justify-content:space-between;gap:7px}
+.world-match-stage #park-match-grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(var(--garden-grid-size,6),minmax(0,1fr));
+ aspect-ratio:1;max-width:none;width:100%;height:auto;margin:6px auto!important;padding:8px!important;
+ border:2px solid #e6d2a8!important;outline:1px solid #94785d;outline-offset:2px;border-radius:3px!important;
+ gap:5px!important;background:linear-gradient(135deg,#e6decb,#f8f2e6 45%,#ded3be)!important;
+ box-shadow:inset 0 2px 10px #6a4a3d44,0 0 0 2px #a88c68!important}
+.world-match-stage .park-match-tile{position:relative;border:1px solid #d8c8ad!important;border-radius:7px!important;
+ padding:3px!important;min-width:0;min-height:0;overflow:hidden;touch-action:none;
+ background:linear-gradient(138deg,#fffef8 0%,#f7f0e6 58%,#e4d8c4)!important;
+ box-shadow:0 2px 4px #55493832,inset 0 0 0 1px #fffdfa!important;
+ transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.world-match-stage .park-match-tile:before{content:'';position:absolute;inset:3px;pointer-events:none;
+ border:1px solid #bdad8c55;border-radius:5px}
+.world-match-stage .park-match-tile img{width:100%;height:100%;object-fit:contain;
+ filter:drop-shadow(0 1px 1px #594f4255) saturate(.96)}
+.world-match-stage .park-match-tile .park-piece-paper{width:100%;height:100%;display:grid;place-items:center;min-width:0;min-height:0}
+.world-match-stage .park-match-tile .park-piece-mark{position:absolute;right:4px;bottom:3px;font-size:9px;
+ color:#7b7969;line-height:1;background:#fbf8eacf;border-radius:2px;padding:1px 2px}
+.world-match-stage .park-match-tile.picked{transform:translateY(-2px) scale(1.03)!important;
+ box-shadow:0 0 0 2px #d7a760,0 0 12px #fff3c1!important;background:#fff9ec!important;z-index:3}
+.world-match-stage .park-match-tile.park-hint{outline:2px solid #c08e52;outline-offset:-2px;
+ animation:worldMatchHint 1s ease-in-out infinite}
+.world-match-stage .park-match-tile:focus-visible{outline:3px solid #c95a4a;outline-offset:1px;z-index:4}
+.world-match-stage .park-match-grid.world-resolved .park-match-tile{animation:worldMatchStitch .35s both}
+.world-match-stage .park-match-grid.world-no-match{animation:worldMatchNope .22s ease-out}
+.world-match-stage .park-board-help{position:relative;z-index:2;display:flex;gap:10px;align-items:center;
+ margin:8px 14px 0;flex-wrap:wrap}
+.world-match-stage .park-board-help button{padding:6px 13px!important;border:1px solid #af926a!important;
+ background:#f6ecd9!important;color:#5a5447!important;font:normal 12px var(--serif);
+ border-radius:4px!important;box-shadow:none!important;white-space:nowrap}
+.world-match-stage .park-board-help span{font:normal 11px/1.55 var(--serif);color:#665f4e}
+.world-match-effect{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);
+ z-index:8;pointer-events:none;white-space:nowrap;font:normal 25px/1.5 var(--serif);
+ color:#9d5440;text-shadow:0 2px 5px #fffcf6,0 0 12px #fffcf6;animation:worldMatchPraise .8s ease-out both}
+.world-match-effect:empty{display:none}
+.world-match-task{grid-area:mission;position:relative;padding:26px 19px 20px;min-width:0;color:#564a3d;
+ border:2px solid #bb9f76;border-radius:18px 18px 7px 7px;
+ background:linear-gradient(160deg,#fffaf0fa,#f7efdfed 72%,#e7dbc7f1);
+ box-shadow:0 7px 24px #344b3d30,inset 0 0 0 3px #fffaf0,inset 0 0 0 5px #caba9d}
+.world-match-task:before{content:'✿';position:absolute;top:-18px;left:50%;transform:translateX(-50%);
+ display:grid;place-items:center;background:#e9ddc5;color:#af8956;border:2px solid #ab8a62;
+ width:38px;height:34px;border-radius:50%;font-size:19px}
+.world-match-task .world-match-task-chapter{display:block;text-align:center;font:normal 14px var(--serif);
+ color:#5d5a48;margin:7px 0 6px}
+.world-match-task h3{text-align:center;font:normal 21px/1.5 var(--serif);margin:0 0 13px;color:#4e4135}
+.world-match-task #world-match-mission{border-top:1px solid #d3c0a7;border-bottom:1px solid #d3c0a7;padding:11px 0}
+.world-match-task .world-match-head,.world-match-task .world-match-scoring{display:grid;grid-template-columns:1fr;
+ gap:5px;text-align:center;font-size:12px;color:#6f6252}
+.world-match-task .world-match-scoring b{font-size:22px;color:#a95640}
+.world-match-task .world-match-track{margin:12px 0;height:14px;border-radius:10px}
+.world-match-task .world-match-track>span{background:linear-gradient(90deg,#c5a575,#5b8770);border-radius:10px}
+.world-match-task .world-match-goal-foot{margin-top:13px;display:block;text-align:center;font:normal 12px/1.8 var(--serif);color:#84755f}
+.world-match-task .world-match-star-decor{text-align:center;letter-spacing:.18em;color:#bc9561;font-size:22px;margin-top:12px}
+.world-match-experience .park-game-guide{grid-area:guide;display:grid;grid-template-columns:1fr 1.4fr;
+ gap:12px 22px;align-items:start;background:linear-gradient(120deg,#faf7eeef,#f5eddfed)!important;
+ border:1px solid #d1bb96!important;border-radius:9px!important;box-shadow:0 5px 12px #37543d22!important;padding:14px 23px!important}
+.world-match-experience .park-game-guide>ol{grid-column:1;grid-row:2;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0;padding:0}
+.world-match-experience .park-game-guide>ol li{list-style:none;font-size:12px;max-width:180px}
+.world-match-experience .park-game-guide .park-guide-reference{grid-column:2;grid-row:1/3;border-left:1px solid #d7c4a9;padding-left:20px}
+.world-match-experience .park-game-guide>p{grid-column:1/-1;margin:0;color:#847866;font-size:10px}
+.world-match-experience .park-game-guide .park-guide-swatches{display:flex;gap:8px;flex-wrap:wrap}
+@keyframes worldMatchStitch{from{transform:translateY(-7px) scale(.92);opacity:.55}to{transform:translateY(0) scale(1);opacity:1}}
+@keyframes worldMatchNope{0%,100%{transform:translateX(0)}33%{transform:translateX(-4px)}67%{transform:translateX(4px)}}
+@keyframes worldMatchHint{50%{box-shadow:0 0 0 3px #ebc38b,0 0 18px #f9d79a!important}}
+@keyframes worldMatchPraise{0%{opacity:0;transform:translate(-50%,-18%) scale(.7)}
+ 20%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-135%) scale(1.1)}}
+@media(max-width:1120px){
+ .world-match-experience{grid-template-columns:minmax(0,1fr) minmax(350px,1.65fr);
+ grid-template-areas:'story board' 'mission board' 'guide guide'}
+ .world-match-story .world-match-story-art{display:none}
+ .world-match-story{padding:15px}
+ .world-match-story h3{font-size:28px}
+ .world-match-task{padding:18px 15px}
+}
+@media(max-width:780px){
+ .motif-park.world-match-battle{width:100%;padding:10px 9px 23px!important}
+ .world-match-experience{grid-template-columns:minmax(0,1fr);grid-template-areas:'story' 'mission' 'board' 'guide';gap:12px}
+ .world-match-story{padding:10px 15px;background:#faf6ebea}
+ .world-match-story h3{font-size:24px;margin:3px 0}
+ .world-match-story h4{font-size:14px;margin:0 0 3px}
+ .world-match-story p,.world-match-story .world-match-seal{display:none}
+ .world-match-task{padding:11px 16px 9px;border-radius:9px}
+ .world-match-task:before{display:none}
+ .world-match-task .world-match-task-chapter,.world-match-task h3{text-align:left;display:inline;margin:0 11px 0 0;font-size:13px}
+ .world-match-task #world-match-mission{padding:5px 0;border-bottom:0}
+ .world-match-task .world-match-head,.world-match-task .world-match-scoring{display:flex;justify-content:space-between;font-size:11px}
+ .world-match-task .world-match-track{margin:6px 0;height:10px}
+ .world-match-task .world-match-goal-foot,.world-match-task .world-match-star-decor{display:none}
+ .world-match-stage{padding:30px 25px 32px!important}
+ .world-match-experience .park-game-guide{display:block;padding:12px 15px!important}
+ .world-match-experience .park-game-guide .park-guide-reference{border-left:0;padding-left:0}
+ .world-match-experience .park-game-guide>ol{display:flex;margin:7px 0}
+ .world-match-battle .park-play-heading .park-heading{display:none}
+ .world-match-battle .park-scoreboard{justify-content:center;gap:7px;margin:3px 0 10px!important}
+ .world-match-battle .park-scoreboard>div{padding:5px 8px;font-size:11px}
+}
+@media(max-width:420px){
+ .world-match-stage{padding:24px 21px 27px!important}
+ .world-match-stage #park-match-grid{padding:4px!important;gap:3px!important}
+ .world-match-stage .park-match-tile{padding:2px!important;border-radius:4px!important}
+ .world-match-stage .park-match-tile:before{inset:1px}
+ .world-match-stage .park-match-tile .park-piece-mark{font-size:7px;right:1px;bottom:1px}
+ .world-match-stage .park-board-overline{font-size:9px;margin:0 2px}
+ .world-match-stage .park-board-help{margin:7px 1px 0}
+ .world-match-task .world-match-scoring b{font-size:15px}
+ .world-match-story h3{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){
+ .world-match-stage .park-match-grid.world-resolved .park-match-tile,
+ .world-match-stage .park-match-grid.world-no-match,
+ .world-match-effect,.world-match-stage .park-match-tile.park-hint{animation:none!important}
+}
