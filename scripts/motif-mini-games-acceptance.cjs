@@ -7,6 +7,14 @@ try{
  browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
  const page=await browser.newPage({viewport:{width:1360,height:900},acceptDownloads:true});
  page.setDefaultTimeout(50000);page.on('pageerror',e=>errors.push(e.stack||e.message));
+ const assetFailures=[];
+ page.on('response',response=>{
+  const pathname=new URL(response.url()).pathname;
+  // Assert first-party game art only: external museum references may fail gracefully.
+  if(response.status()>=400&&/\/assets\/(?:world-|pear-|game-stitched-motifs\/|basic-elements\/|motif-game-|embroidered-world)/.test(pathname)){
+   assetFailures.push({status:response.status(),path:pathname});
+  }
+ });
  await page.goto(local.base+'#game',{waitUntil:'domcontentloaded'});
  await page.locator('#motif-game-park').waitFor();
  assert.equal(await page.locator('[data-park-open]').count(),6);
@@ -226,6 +234,9 @@ try{
  await page.locator('#park-next').click();
  await page.locator('#park-game-selection').waitFor();
  assert.equal(await page.locator('.world-stage-node.chosen').getAttribute('data-park-level'),'2','Winning flows back to next playable spot on illustrated map');
+ const firstWin=await page.evaluate(()=>JSON.parse(localStorage.getItem('lihuaji.motif-park.v1')));
+ assert(firstWin?.results?.match3?.[1]?.stars>=1,'First victory must persist a real saved star grade immediately');
+ steps.push('First victory: persistent star grade recorded before the user navigates anywhere');
  const routeProgress=await page.locator('.world-garden-route-lit').getAttribute('style');
  assert(routeProgress.includes('5 100'),'Successful first stage visibly lights one twentieth of silk road');
  await page.locator('#park-back').click();
@@ -297,6 +308,20 @@ try{
  await page.locator('[data-park-open="match3"]').click();
  await page.locator('[data-park-level="2"]').waitFor();assert(await page.locator('[data-park-level="2"]').isEnabled());
  assert.equal(await page.locator('.world-stage-node').count(),20,'All existing twenty Match3 stages remain accessible within the scenic garden');
+ const reopenedBest=await page.evaluate(()=>JSON.parse(localStorage.getItem('lihuaji.motif-park.v1'))?.results?.match3?.[1]);
+ assert(reopenedBest?.stars>=1,'Refresh must preserve earned stars, not only an unlocked button');
+ assert.equal(reopenedBest.stars,firstWin.results.match3[1].stars,'Reload must not change previously won grade');
+ // A fresh browser profile starts at stage one; saved achievements never cross profiles.
+ const visitor=await browser.newContext({viewport:{width:390,height:844}});
+ const visitorPage=await visitor.newPage();
+ await visitorPage.goto(local.base+'#game',{waitUntil:'domcontentloaded'});
+ await visitorPage.locator('[data-park-open="match3"]').waitFor();
+ assert.equal(await visitorPage.evaluate(()=>localStorage.getItem('lihuaji.motif-park.v1')),null,'Another browser profile must not inherit progress');
+ await visitorPage.locator('[data-park-open="match3"]').click();
+ await visitorPage.locator('[data-park-level="2"]').waitFor();
+ assert.equal(await visitorPage.locator('[data-park-level="2"]').isEnabled(),false,'Fresh player must not inherit previously unlocked levels');
+ await visitor.close();
+ steps.push('Reload preserves real stars; an independent browser profile keeps separate local progress');
  assert.equal(await page.locator('.park-level-grid').count(),0,'Match3 must have a winding garden instead of rectangular level matrix');
  await page.screenshot({path:path.join(dir,'06-embroidered-garden-stages.png'),fullPage:true});
  await page.locator('#park-back').click();
@@ -351,9 +376,34 @@ try{
  assert.equal(await page.locator('#park-match-grid').getAttribute('aria-busy'),'false');
  assert.equal(await page.locator('.world-match-thread-trails').count(),0,'Reduced-motion play skips all ornamental thread overlays');
  steps.push('390px mobile: reduced-motion accessibility still swaps, clears and refills a real 8x8 board');
+ // CDP dispatches real browser touch gestures, rather than emulating two desktop clicks.
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.locator('#park-match-hint').click();
+ const touchPair=await page.locator('.park-match-tile.park-hint').evaluateAll(nodes=>nodes.map(el=>Number(el.dataset.matchTile)));
+ assert.equal(touchPair.length,2,'An additional legal 8x8 touch move must exist');
+ await page.locator('[data-match-tile="'+touchPair[0]+'"]').scrollIntoViewIfNeeded();
+ const [touchStart,touchEnd]=await Promise.all(touchPair.map(i=>page.locator('[data-match-tile="'+i+'"]').boundingBox()));
+ assert(touchStart&&touchEnd,'Touch swipe tiles need real nonzero screen positions');
+ const mid=rect=>({x:rect.x+rect.width/2,y:rect.y+rect.height/2});
+ const a=mid(touchStart),b=mid(touchEnd),beforeTouch=Number(await page.locator('#park-points').textContent());
+ const cdp=await page.context().newCDPSession(page);
+ await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:a.x,y:a.y,id:1}]});
+ for(let i=1;i<=6;i++)await cdp.send('Input.dispatchTouchEvent',{
+  type:'touchMove',touchPoints:[{x:a.x+(b.x-a.x)*i/6,y:a.y+(b.y-a.y)*i/6,id:1}]
+ });
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ await page.waitForFunction(previous=>Number(document.querySelector('#park-points')?.textContent)>previous&&document.querySelector('#park-match-grid')?.dataset.matchPhase==='idle',beforeTouch,{timeout:12000});
+ await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:false});
+ await cdp.detach();
+ const afterTouchMoves=await page.locator('#park-detail').innerText();
+ assert(/剩余\s*20\s*步/.test(afterTouchMoves),'A genuine phone swipe must consume exactly one additional step');
+ await page.screenshot({path:path.join(dir,'08-mobile-real-touch-swipe.png'),fullPage:true});
+ steps.push('390px mobile: Chrome-emulated real touch drag scores, animates and uses precisely one step');
 
  steps.push('Advanced difficulty genuinely escalates to 7x7 and 8x8, mobile layout stays usable');
  assert.deepEqual(errors,[]);
+ assert.deepEqual(assetFailures,[],'Essential first-party game images, scripts and CSS must never return HTTP errors');
  steps.push('Scores stored separately from original 40 memory levels, next mini-game level unlocks, and 390px mobile is overflow-free');
  const report={ok:true,steps,errors};fs.writeFileSync(path.join(dir,'report.json'),JSON.stringify(report,null,2));
  console.log('PARK_ALL_SIX_GAMES_PASSED',JSON.stringify(report));
