@@ -51,9 +51,12 @@ export function createCloudAccountController({storage=localStorage,session=sessi
   if(!Array.isArray(rows))throw Error('云端响应异常');
   const target=rows[0] ? normalizeCloudSave(rows[0].data) : blankCloudSave();
   const guest=owner()?fromJson(storage,GUEST_KEY)||blankCloudSave():snapshotFromStorage(storage);
-  let joined=target;
+  const oldAccount=fromJson(storage,ACCOUNT_PREFIX+identity);
+  const previous=oldAccount?mergeCloudSave(target,oldAccount):{ok:true,save:target};
+  if(!previous.ok)throw Error(previous.reason);
+  let joined=previous.save;
   if(importGuest&&hasGuestProgress(guest)){
-   const result=mergeCloudSave(target,guest);
+   const result=mergeCloudSave(joined,guest);
    if(!result.ok)throw Error(result.reason);
    joined=result.save;
   }
@@ -182,7 +185,8 @@ export function createCloudAccountController({storage=localStorage,session=sessi
  }
  return {
   get current(){return current},get available(){return !!api},get error(){return apiError},
-  get status(){return notice},init,signIn,signUp,signOut,syncNow,removeRemoteSave,
+  get status(){return notice},checkConfiguration:async()=>{try{await readyApi();return true}catch{return false}},
+  init,signIn,signUp,signOut,syncNow,removeRemoteSave,
   hasGuestProgress:()=>hasGuestProgress(fromJson(storage,GUEST_KEY)||snapshotFromStorage(storage))
  };
 }
