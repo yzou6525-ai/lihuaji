@@ -105,3 +105,22 @@ test('Match-three difficulty escalates from 6-by-6 through 7-by-7 to 8-by-8 whil
   assert.equal(board.length,width*width);assert(hasMatch3Move(board,width));assert.equal(findThree(board,width).length,0);
  }
 });
+
+test('Match-three battle uses real separate carving art, independent UI controls and touch gestures',()=>{
+ const file=fs.readFileSync(path.resolve(__dirname,'../assets/motif-game-park.js'),'utf8');
+ const css=fs.readFileSync(path.resolve(__dirname,'../assets/pear-match-experience.css'),'utf8');
+ const frame=fs.readFileSync(path.resolve(__dirname,'../assets/pear-match-carved-frame.svg'),'utf8');
+ assert(frame.startsWith('<svg '),'Woodwork is real standalone SVG');
+ assert(frame.includes('viewBox="0 0 900 900"'));
+ for(const name of ['world-match-experience','world-match-story','world-match-task','world-match-wood-frame','world-match-effect']){
+  assert(file.includes(name),'Missing independent interactive scene layer: '+name);
+ }
+ assert(file.includes("grid.addEventListener('pointerdown'"));
+ assert(file.includes("grid.addEventListener('pointerup'"));
+ assert(file.includes("ignoreClickUntil"),'Synthetic click from a swipe should not apply two moves');
+ assert(file.includes("if(s.score>=s.goal)"),'Keep score-based actual completion');
+ assert(css.includes('touch-action:none'),'Tile touch gestures must be operable on phones');
+ assert(css.includes('@media(max-width:420px)'),'8×8 match tiles must fit narrow phones');
+ assert(file.includes("rewardGained=gardenRewardGain"),'Use only real point differences');
+ assert(file.includes("world-result-ledger"),'Victory requires honest goals and score');
+});
