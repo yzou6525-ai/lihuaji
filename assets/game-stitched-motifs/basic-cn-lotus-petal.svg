@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="独立教学纹样的数字丝绣风格化版本"><title>basic cn lotus petal · 数字绣线效果（教学衍生视觉）</title><defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="独立教学纹样的数字丝绣风格化版本"><title>basic cn lotus petal · 数字绣线效果（教学衍生视觉）</title><defs>
  <radialGradient id="linen"><stop stop-color="#fffdfa" stop-opacity=".93"/><stop offset=".62" stop-color="#f4e9d7" stop-opacity=".48"/><stop offset="1" stop-color="#dbc8ae" stop-opacity="0"/></radialGradient>
  <linearGradient id="thread" x1="0" y1="0" x2="1" y2=".9"><stop stop-color="#824c48"/><stop offset=".19" stop-color="#c17d79"/><stop offset=".42" stop-color="#e7b7a8"/><stop offset=".67" stop-color="#c17d79"/><stop offset="1" stop-color="#824c48"/></linearGradient>
  <pattern id="weave" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M0 .6h7M.6 0v7" stroke="#c2ac88" stroke-width=".5" opacity=".25"/></pattern>
