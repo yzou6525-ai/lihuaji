@@ -71,14 +71,35 @@ fs.mkdirSync(out,{recursive:true});
    await page.locator('#park-back').click();
    await page.locator('#motif-game-park').waitFor();
   }
+  // A separate local browser fixture unlocks 40 memory stages only for testing:
+  // it does not grant real rewards or mutate the user's original cloud/library data.
+  await page.evaluate(()=>{
+   const levels={};
+   for(let i=1;i<40;i++)levels[i]={stars:2,score:600+i,seconds:25,moves:9};
+   localStorage.setItem('lihuaji.motif-journey.v2',JSON.stringify({version:2,unlocked:40,levels,lastFree:null}));
+  });
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('#motif-game-park').waitFor();
   await page.locator('[data-park-open="memory"]').click();
   await page.locator('.mg-route-node').first().waitFor({timeout:65000});
   assert.equal(await page.locator('.mg-route-node').count(),40);
-  summary.checked.push({mode:'memory',levels:40,routeNodes:40});
-  assert.equal(summary.checked.length,86,'All 85 new stages and one original 40-stage memory route');
+  for(let level=1;level<=40;level++){
+   await page.locator('[data-game-level="'+level+'"]').click();
+   await page.locator('#motif-game-start').click();
+   await page.locator('#motif-game-playing').waitFor({timeout:65000});
+   const cards=await page.locator('[data-game-card]').count();
+   const expectedPairs=[3,4,6,8,10][Math.floor((level-1)/8)];
+   assert.equal(cards,expectedPairs*2,'Original memory stage '+level+' must load its actual paired deck');
+   const loaded=await page.locator('[data-game-card] img').evaluateAll(imgs=>imgs.every(img=>img.complete&&img.naturalWidth>0));
+   assert(loaded,'Original memory stage '+level+' cannot render a broken motif asset');
+   summary.checked.push({mode:'memory',level,cards});
+   await page.locator('#motif-game-exit').click();
+   await page.locator('#motif-game-home').waitFor();
+  }
+  assert.equal(summary.checked.length,125,'Every single one of the 125 levels must start actual gameplay');
   assert.equal(summary.errors.length,0,JSON.stringify(summary.errors));
   summary.ok=true;
-  console.log('EVERY_GAME_LEVEL_STARTS',JSON.stringify({newStages:85,memoryRoute:40,modes:6}));
+  console.log('EVERY_GAME_LEVEL_STARTS',JSON.stringify({newStages:85,memoryStages:40,actualPlayableStages:125,modes:6}));
  }catch(error){console.error('GAME_LEVEL_COVERAGE_FAILED',error.stack);summary.errors.push(error.stack);process.exitCode=1}
  finally{
   fs.writeFileSync(path.join(out,'all-levels-report.json'),JSON.stringify(summary,null,2));
