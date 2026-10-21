@@ -28,6 +28,9 @@ function selectorOptions(items){return items.map(x=>'<option value="'+esc(x.valu
 export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadMuseum=async()=>[],verifyMuseum=async()=>({ok:false}),onLegacyScore=()=>{},isCurrent=()=>true}={}){
  const css=document.createElement('link');
  if(!document.querySelector('link[data-motif-park]')){css.rel='stylesheet';css.href='./assets/motif-game-park.css?v=20261021';css.dataset.motifPark='';document.head.append(css)}
+ if(!document.querySelector('link[data-motif-park-brand]')){
+  const brand=document.createElement('link');brand.rel='stylesheet';brand.href='./assets/motif-park-brand.css?v=20261021-b2';brand.dataset.motifParkBrand='';document.head.append(brand);
+ }
  let disposed=false,disposeMemory=null,sprites=normalizePlayable(patterns),basic=[],save=readSave(),selectedMode='',level=1,opts={region:'',style:'',keyword:''},state=null,interval=null,activeImage=null;
  const active=()=>!disposed&&isCurrent();
  const clear=()=>{clearInterval(interval);interval=null;state=null;if(disposeMemory){disposeMemory();disposeMemory=null}};
