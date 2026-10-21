@@ -148,6 +148,7 @@ test('Twenty-two original teaching studies have separate, non-destructive embroi
   assert(fs.existsSync(gameFile),'Missing separate game thread derivative: '+item.id);
   const silk=fs.readFileSync(gameFile,'utf8');
   assert(silk.includes('viewBox="0 0 200 200"'),'Stable vector dimensions: '+item.id);
+  assert(silk.includes('width="200" height="200"'),'Explicit square intrinsic SVG size prevents browser letterboxing: '+item.id);
   assert(silk.includes('stroke="url(#')||silk.includes('stroke="url(#thread)"'),'Visible embroidery thread layer: '+item.id);
   assert(silk.includes('stroke-dasharray'),'Thread stitches must be individually marked: '+item.id);
   assert(!/<script|<foreignObject|<image/i.test(silk),'Sprites are independent safe vector art: '+item.id);
