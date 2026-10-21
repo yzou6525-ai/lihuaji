@@ -15,6 +15,15 @@ test('The approved game-world interaction uses six real landmarks, not six gener
  assert.equal((view.match(/class="world-landmark-motif"/g)||[]).length,6,'Each landmark is an independent motif layer');
  assert.equal((view.match(/data-world-pan="/g)||[]).length,2,'World exploration provides two genuine camera controls');
  assert(view.includes('world-pan-status'));
+ assert.equal((view.match(/class="world-landmark-building"/g)||[]).length,6,'All six venues have independent building illustrations');
+ assert.equal((view.match(/class="world-landmark-sign"/g)||[]).length,6,'Landmark text and gameplay target remain independently controllable');
+ for(const id of ['match3','link','jigsaw','color','studio','memory']){
+  assert(view.includes('world-venue-'+id+'.svg'));
+  const raw=fs.readFileSync(path.resolve(__dirname,'../assets/world-venue-'+id+'.svg'),'utf8');
+  assert(raw.includes('viewBox="0 0 400 310"'));
+  assert(raw.includes('aria-label='));
+ }
+ assert(view.includes('world-foreground-decor.svg'));
  assert(view.includes('aria-label="向右探索地图"'));
 });
 test('Match-three garden is a scenic route containing all 20 original progress levels',async()=>{
