@@ -150,3 +150,5 @@
  .world-result .park-heading h2{font-size:28px}
 }
 @media(prefers-reduced-motion:reduce){.world-shell *,.world-garden-screen *,.world-match-battle *{transition:none!important;animation:none!important}}
+
+.world-earned-reward{display:block;margin:12px auto 2px!important;padding:9px 18px;background:#F7F0DE;border:1px solid #D8C8A2;color:#3F5A4F;font-size:15px;letter-spacing:.02em}
