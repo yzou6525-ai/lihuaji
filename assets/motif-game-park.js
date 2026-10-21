@@ -66,7 +66,13 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
   showReferenceHeader();
   const {mountFriendDuel}=await import('./friend-duel-ui.js?v=20261022-live-lobby');
   if(!active())return;
-  disposeMemory=mountFriendDuel(q('#park-duel'),{onBack:home});
+  disposeMemory=mountFriendDuel(q('#park-duel'),{onBack:()=>{
+   const url=new URL(location.href);
+   if(url.searchParams.has('friendRoom')){
+    url.searchParams.delete('friendRoom');history.replaceState(null,'',url);
+   }
+   home();
+  }});
  }
  function home(){
   clear();selectedMode='';
