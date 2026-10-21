@@ -23,13 +23,15 @@ export function normalizeParkStore(value){
  }
  return out;
 }
+export function earnedMemoryPoints(memorySave){
+ const memory=sanitizeSave(memorySave);
+ return Object.values(memory.levels).reduce((sum,result)=>sum+20+result.stars*10,0);
+}
 export function earnedParkPoints(save,memorySave=null){
  const clean=normalizeParkSave(save);
  const newGames=PARK_MODES.filter(m=>m.id!=='memory').reduce((total,mode)=>
   total+Object.values(clean.results[mode.id]||{}).reduce((sum,result)=>sum+20+result.stars*10,0),0);
- const originalMemory=sanitizeSave(memorySave);
- const memoryPoints=Object.values(originalMemory.levels).reduce((sum,result)=>sum+20+result.stars*10,0);
- return newGames+memoryPoints;
+ return newGames+earnedMemoryPoints(memorySave);
 }
 export function spentParkPoints(store){
  return normalizeParkStore(store).events.reduce((sum,entry)=>sum+(entry.kind==='buy'?byId(entry.item).cost:0),0);
