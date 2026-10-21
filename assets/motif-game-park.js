@@ -1,0 +1,268 @@
+import {REGION_GROUPS,STYLE_GROUPS,canonicalRegion} from './library-filter-model.js';
+import {normalizePlayable,filterPlayable} from './motif-game-engine.js';
+import {PARK_MODES,PARK_SAVE_KEY,PAINTS,pickDifferent,newParkSave,normalizeParkSave,unlockedParkLevel,saveParkWin,findThree,hasMatch3Move,createMatch3,swapThree,createLinkBoard,linkPath,createJigsaw,swapPuzzle,puzzleSolved,paintTargets,paintComplete,canFinishComposition} from './motif-minigames-engine.js';
+import {mountMotifJourney} from './motif-game-page.js?v=20261021-arcade-map2';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hex=PAINTS;
+const marker=i=>i===0?'金':'木';
+const $=(root,selector)=>root.querySelector(selector);
+const all=(root,selector)=>[...root.querySelectorAll(selector)];
+function readSave(){try{return normalizeParkSave(JSON.parse(localStorage.getItem(PARK_SAVE_KEY)||'null'))}catch{return newParkSave()}}
+function saveProgress(save){try{localStorage.setItem(PARK_SAVE_KEY,JSON.stringify(save))}catch{}}
+const asyncImage=url=>new Promise(resolve=>{const image=new Image();const t=setTimeout(()=>resolve(false),7000);image.onload=()=>{clearTimeout(t);resolve(image.naturalWidth>0)};image.onerror=()=>{clearTimeout(t);resolve(false)};image.src=url});
+const title=(text,sub)=>'<div class="park-heading"><span>PEAR BLOSSOM · PATTERN GAME WORLD</span><h2>'+esc(text)+'</h2><p>'+esc(sub)+'</p></div>';
+function selectorOptions(items){return items.map(x=>'<option value="'+esc(x.value)+'">'+esc(x.label)+'</option>').join('')}
+export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadMuseum=async()=>[],verifyMuseum=async()=>({ok:false}),onLegacyScore=()=>{},isCurrent=()=>true}={}){
+ const css=document.createElement('link');
+ if(!document.querySelector('link[data-motif-park]')){css.rel='stylesheet';css.href='./assets/motif-game-park.css?v=20261021';css.dataset.motifPark='';document.head.append(css)}
+ let disposed=false,disposeMemory=null,sprites=normalizePlayable(patterns),basic=[],save=readSave(),selectedMode='',level=1,opts={region:'',style:'',keyword:''},state=null,interval=null,activeImage=null;
+ const active=()=>!disposed&&isCurrent();
+ const clear=()=>{clearInterval(interval);interval=null;state=null;if(disposeMemory){disposeMemory();disposeMemory=null}};
+ const q=selector=>$(root,selector);
+ const qa=selector=>all(root,selector);
+ const click=(selector,callback)=>{qa(selector).forEach(el=>el.addEventListener('click',event=>callback(el,event)))};
+ const header=(name,desc)=>'<div class="park-play-heading"><button type="button" class="park-back" id="park-back">← 返回游戏大厅</button>'+title(name,desc)+'</div>';
+ const note=text=>{const node=q('#park-feedback');if(node){node.textContent=text;node.hidden=!text}};
+ const summary=()=>Object.values(save.results).reduce((sum,levels)=>sum+Object.keys(levels).length,0);
+ function home(){
+  clear();selectedMode='';
+  root.innerHTML='<section class="motif-park" id="motif-game-park"><div class="park-hero"><div class="park-hero-name"><span>✿ PEAR BLOSSOM · MINI GAMES</span><h1>全球纹样<span>奇遇乐园</span></h1><p>六种玩法，一座纹样世界。挑选你喜欢的冒险，和莲花、祥云、枝叶一起闯关。</p></div><div class="park-trophy"><b>✦ '+summary()+'</b><span>新玩法通关记录</span><small>与原记忆40关存档分别保留</small></div></div><div class="park-section-title"><h2>选择你的游戏</h2><p>真正不同的玩法 · 逐关解锁 · 无需登录</p></div><div class="park-games">'+PARK_MODES.map((m,i)=>'<button type="button" class="park-game-card park-game-'+m.id+'" data-park-open="'+m.id+'"><span class="park-game-illustration" aria-hidden="true"><i>'+esc(m.symbol)+'</i><em>'+esc(m.skill)+'</em></span><strong>'+esc(m.name)+'</strong><span>'+esc(m.subtitle)+'</span><span class="park-game-footer">'+(m.id==='memory'?'经典40关':m.levels+'关挑战')+' <b>开始玩 →</b></span></button>').join('')+'</div><p class="park-disclosure">真实素材取自已收录的本地纹样与22件原创SVG教学重绘。填色和组合属于现代创作练习，并不等同于历史原纹样或苏绣针法认证。已有记忆40关完整保留。</p></section>';
+  click('[data-park-open]',el=>{selectedMode=el.dataset.parkOpen;level=unlockedParkLevel(save,selectedMode);selection()});
+ }
+ function choices(){
+  const usable=(selectedMode==='color'||selectedMode==='studio')?basic:sprites;
+  return filterPlayable(usable,opts);
+ }
+ function selection(){
+  clear();if(!active())return;
+  const m=PARK_MODES.find(x=>x.id===selectedMode);
+  if(!m)return home();
+  if(m.id==='memory')return startMemory();
+  const unlocked=unlockedParkLevel(save,m.id);
+  level=Math.max(1,Math.min(level,unlocked));
+  const styles=[{value:'',label:'全部纹样风格'},...STYLE_GROUPS.flatMap(g=>g.styles.map(x=>({value:x.value,label:x.label})))];
+  const regions=[{value:'',label:'全部文化地区'},...REGION_GROUPS.flatMap(g=>g.regions.map(x=>({value:x,label:x})))];
+  const selector='<div class="park-filters"><label>文化地区<select id="park-region">'+selectorOptions(regions)+'</select></label><label>纹样风格<select id="park-style">'+selectorOptions(styles)+'</select></label><label>搜索题材或名称<input type="search" id="park-query" placeholder="莲花、鱼纹、云纹…" value="'+esc(opts.keyword)+'"></label></div>';
+  root.innerHTML='<section class="motif-park park-selection" id="park-game-selection">'+header(m.name,m.subtitle)+'<div class="park-select-hero"><span class="park-big-icon">'+esc(m.symbol)+'</span><div><strong>'+esc(m.name)+'</strong><p>选一关，再从已收录纹样中挑选题材，开始全新游戏。</p></div></div><div class="park-level-heading">闯关地图 <small>已解锁至第'+unlocked+'关</small></div><div class="park-level-grid">'+Array.from({length:m.levels},(_,i)=>{const n=i+1,done=save.results[m.id]?.[n];return '<button type="button" data-park-level="'+n+'" '+(n>unlocked?'disabled':'')+' class="park-level-node '+(n===level?'chosen':'')+'"><b>'+(n>unlocked?'✦':n)+'</b><small>'+(done?'★'.repeat(done.stars):n>unlocked?'未解锁':'GO')+'</small></button>'}).join('')+'</div>'+selector+'<div class="park-start-tray"><div><strong>第 <span id="park-selected-level">'+level+'</span> 关</strong><p id="park-count-info">正在读取图库…</p></div><button type="button" class="park-main-action" id="park-start">▶ 开始挑战</button></div><p class="park-feedback" id="park-feedback" role="status" hidden></p></section>';
+  q('#park-region').value=opts.region;
+  q('#park-style').value=opts.style;
+  q('#park-query').value=opts.keyword;
+  q('#park-back').onclick=home;
+  click('[data-park-level]',el=>{level=Number(el.dataset.parkLevel);selection()});
+  for(const [selector,key] of [['#park-region','region'],['#park-style','style'],['#park-query','keyword']]){
+   q(selector).addEventListener('input',e=>{opts[key]=e.target.value;availability()});
+  }
+  function availability(){
+   const list=choices(),needed=m.id==='match3'?6:m.id==='link'?8:m.id==='jigsaw'?1:m.id==='color'?1:3;
+   q('#park-count-info').textContent='本轮可用纹样 '+list.length+' 种 · '+(list.length>=needed?'可以开始':'至少需要 '+needed+' 种，请放宽筛选');
+   q('#park-start').disabled=list.length<needed;
+  }
+  availability();q('#park-start').onclick=()=>void startGame();
+ }
+ function startMemory(){
+  clear();root.innerHTML='<section class="motif-park"><div class="park-memory-nav"><button type="button" id="park-memory-return">← 回到游戏乐园</button><span>经典40关 · 云绣记忆之旅</span></div><div id="park-memory-inner"></div></section>';
+  q('#park-memory-return').onclick=home;
+  disposeMemory=mountMotifJourney(q('#park-memory-inner'),{patterns,loadBasic,loadMuseum,verifyMuseum,onLegacyScore,isCurrent:active});
+ }
+ async function chooseLoaded(items,count){
+  const chosen=[];for(const row of pickDifferent(items,items.length)){
+   if(!active()||!q('#park-loading'))return null;
+   if(await asyncImage(row.gameImage))chosen.push(row);
+   if(chosen.length>=count)break;
+  }
+  if(chosen.length<count)throw Error('这组筛选的纹样图片无法全部加载，请换个地区或题材。');
+  return chosen;
+ }
+ async function startGame(){
+  clear();const m=PARK_MODES.find(x=>x.id===selectedMode);
+  const list=choices(),needed=m.id==='match3'?6:m.id==='link'?8:m.id==='jigsaw'?1:m.id==='color'?1:3;
+  root.innerHTML='<section class="motif-park" id="park-loading">'+header(m.name,'正在预载本关清晰纹样，图片准备好后才开始。')+'<p class="park-loading">✿ 正在准备纹样，请勿关闭页面…</p><p class="park-feedback" id="park-feedback" role="status"></p><button id="park-cancel">返回选关</button></section>';
+  q('#park-back').onclick=selection;q('#park-cancel').onclick=selection;
+  try{
+   const chosen=await chooseLoaded(list,needed);
+   if(!chosen||!active()||!q('#park-loading'))return;
+   if(m.id==='match3')renderMatch(chosen);
+   if(m.id==='link')renderLink(chosen);
+   if(m.id==='jigsaw')renderJigsaw(chosen[0]);
+   if(m.id==='color')await renderColor(chosen[0]);
+   if(m.id==='studio')renderStudio(chosen);
+  }catch(err){if(active()&&q('#park-feedback'))note(err.message)}
+ }
+ function playShell(m,body,tip){
+  root.innerHTML='<section class="motif-park park-playing" id="park-playing" data-park-mode="'+m+'">'+header(PARK_MODES.find(x=>x.id===m).name,'第 '+level+' 关 · '+tip)+'<div class="park-scoreboard"><div>第 <b>'+level+'</b> 关</div><div>战绩 <b id="park-points">0</b></div><div id="park-detail"></div></div><p class="park-instructions" id="park-instructions">'+esc(tip)+'</p>'+body+'<p class="park-feedback" id="park-feedback" role="status" hidden></p></section>';
+  q('#park-back').onclick=selection;
+ }
+ function end(won,score,message,stars){
+  const mode=selectedMode;
+  clear();
+  let unlocked=unlockedParkLevel(save,mode);
+  if(won){
+   const next=saveParkWin(save,mode,level,Math.max(0,Math.round(score)),stars);
+   save=next;saveProgress(save);unlocked=unlockedParkLevel(save,mode);
+  }
+  root.innerHTML='<section class="motif-park park-result" id="park-result">'+title(won?'闯关成功！':'再试一次吧',message)+'<div class="park-win-symbol">'+(won?'✿':'✧')+'</div><div class="park-result-stars">'+(won?'★'.repeat(stars)+'☆'.repeat(3-stars):'☆☆☆')+'</div><p>第'+level+'关 · 战绩 '+Math.round(score)+' 分</p><div class="park-result-actions"><button id="park-retry" class="park-main-action">↻ 再玩一次</button>'+(won&&level<unlocked?'<button id="park-next" class="park-main-action">下一关 →</button>':'')+'<button id="park-map">返回选关</button><button id="park-hub">全部游戏</button></div><p class="park-disclosure">成绩已保存在本机浏览器，玩法共用纹样库但独立记录关卡。</p></section>';
+  q('#park-retry').onclick=()=>void startGame();q('#park-map').onclick=selection;q('#park-hub').onclick=home;
+  if(q('#park-next'))q('#park-next').onclick=()=>{level++;void startGame()};
+ }
+ function renderMatch(rows){
+  const width=6,types=rows.length,goal=420+level*70,turns=Math.max(17,24-Math.floor(level/3));
+  state={board:createMatch3({width,types}),chosen:-1,moves:turns,score:0,goal,rows};
+  playShell('match3','<div class="park-match-grid" id="park-match-grid"></div>','交换相邻两块相同纹样，连成3个或更多即可消除。');
+  function draw(){
+   if(!state)return;const s=state;
+   q('#park-points').textContent=s.score;
+   q('#park-detail').innerHTML='剩余 <b>'+s.moves+'</b> 步 · 目标 <b>'+s.goal+'</b>';
+   q('#park-match-grid').innerHTML=s.board.map((v,i)=>'<button type="button" class="park-match-tile '+(s.chosen===i?'picked':'')+'" data-match-tile="'+i+'" aria-label="第'+(i+1)+'格，'+esc(s.rows[v].title)+'"><img src="'+esc(s.rows[v].gameImage)+'" alt=""></button>').join('');
+   click('[data-match-tile]',el=>{
+    const n=Number(el.dataset.matchTile);if(s.chosen<0){s.chosen=n;draw();return}
+    const before=s.chosen;s.chosen=-1;
+    const out=swapThree(s.board,before,n,width,types);
+    if(!out.valid){note('请交换相邻格子，并使至少三个相同纹样连成一线。');draw();return}
+    s.board=out.board;s.moves--;s.score+=out.removed*36+Math.max(0,out.chains-1)*110;
+    if(s.score>=s.goal){end(true,s.score,'纹样连锁消除成功！',s.moves>=turns*.5?3:s.moves>=turns*.2?2:1);return}
+    if(s.moves<=0){end(false,s.score,'步数耗尽，试试制造更多连锁反应。',0);return}
+    draw();note('消除了 '+out.removed+' 格 · 连锁 '+out.chains+' 次！');
+   });
+  }draw();
+ }
+ function renderLink(rows){
+  const width=6,board=createLinkBoard(width,8),timer=Math.max(125,230-level*4);
+  state={board,selected:-1,pairs:0,score:0,seconds:timer,rows,width};
+  playShell('link','<div class="park-link-grid" id="park-link-grid"></div>','选中两个相同的纹样，连接线转弯不超过两次即可消除。');
+  function draw(){
+   if(!state)return;const s=state;
+   q('#park-points').textContent=s.score;q('#park-detail').innerHTML='已消 <b>'+s.pairs+'/18</b> 对 · 剩余 <b id="park-link-time">'+s.seconds+'</b> 秒';
+   q('#park-link-grid').innerHTML=s.board.map((v,i)=>v===null?'<span class="park-link-empty"></span>':'<button type="button" class="park-link-tile '+(s.selected===i?'picked':'')+'" data-link-tile="'+i+'"><img src="'+esc(s.rows[v].gameImage)+'" alt="'+esc(s.rows[v].title)+'"></button>').join('');
+   click('[data-link-tile]',el=>{
+    const n=Number(el.dataset.linkTile);if(s.selected<0){s.selected=n;draw();return}
+    const a=s.selected;s.selected=-1;
+    const route=linkPath(s.board,a,n,width);
+    if(!route){draw();note('这两块纹样无法在两次转弯内连接，请再试一次。');return}
+    s.board[a]=null;s.board[n]=null;s.pairs++;s.score+=90+Math.max(0,3-route.length)*4;
+    if(s.pairs===18){end(true,s.score+s.seconds*4,'全部纹样已成功连接！',s.seconds>=timer*.55?3:s.seconds>=timer*.25?2:1);return}
+    draw();note('连接成功！已消除 '+s.pairs+' / 18 对');
+   });
+  }draw();
+  interval=setInterval(()=>{if(!active()||!state)return;
+   state.seconds--;const span=q('#park-link-time');if(span)span.textContent=state.seconds;
+   if(state.seconds<=0)end(false,state.score,'时间结束，继续练习观察路径。',0);
+  },1000);
+ }
+ function renderJigsaw(row){
+  const size=level<=5?3:level<=12?4:5,original=createJigsaw(size);
+  state={slots:original,selected:-1,moves:0,size,row};
+  const img=esc(row.gameImage);
+  playShell('jigsaw','<div class="park-jigsaw-layout"><div class="park-jigsaw-grid" id="park-jigsaw-grid" style="--piece-count:'+size+'"></div><aside class="park-jigsaw-reference"><span>原始绣样参考</span><img src="'+img+'" alt="'+esc(row.title)+'"><small>'+esc(row.title)+'</small></aside></div>','点击两块拼图交换位置；桌面端也可拖动交换。');
+  function swap(a,b){
+   if(a===b)return;state.slots=swapPuzzle(state.slots,a,b);state.moves++;
+   if(puzzleSolved(state.slots)){end(true,Math.max(100,1200-state.moves*22),'完整绣样复原成功！',state.moves<=size*size*2?3:state.moves<=size*size*4?2:1);return}
+   draw();
+  }
+  function draw(){
+   if(!state)return;const s=state;
+   q('#park-points').textContent=Math.max(0,1200-s.moves*22);q('#park-detail').innerHTML='交换次数 <b>'+s.moves+'</b>';
+   q('#park-jigsaw-grid').innerHTML=s.slots.map((piece,slot)=>{
+    const x=piece%size,y=Math.floor(piece/size),pct=size<=1?0:100/(size-1);
+    return '<button type="button" draggable="true" data-jigsaw-slot="'+slot+'" class="park-jigsaw-tile '+(s.selected===slot?'picked':'')+'" style="background-image:url(&quot;'+img+'&quot;);background-size:'+(size*100)+'% '+(size*100)+'%;background-position:'+(x*pct)+'% '+(y*pct)+'%" aria-label="第'+(slot+1)+'格拼图"></button>';
+   }).join('');
+   click('[data-jigsaw-slot]',el=>{const i=Number(el.dataset.jigsawSlot);if(s.selected<0){s.selected=i;draw()}else{const a=s.selected;s.selected=-1;swap(a,i)}});
+   qa('[data-jigsaw-slot]').forEach(el=>{
+    el.ondragstart=e=>{e.dataTransfer.setData('text/plain',el.dataset.jigsawSlot)};
+    el.ondragover=e=>e.preventDefault();
+    el.ondrop=e=>{e.preventDefault();const source=Number(e.dataTransfer.getData('text/plain'));if(Number.isInteger(source))swap(source,Number(el.dataset.jigsawSlot))};
+   });
+  }draw();
+ }
+ async function renderColor(row){
+  // Whitelisted vector primitives from our own bundled independent SVG drawings.
+  // This intentionally avoids modifying or republishing external museum artwork.
+  const res=await fetch(row.gameImage),xml=await res.text();if(!active()||!q('#park-loading'))return;
+  if(!res.ok||/<script|<foreignObject|\\bon\\w+\\s*=|<image/i.test(xml))throw Error('纹样矢量图校验失败');
+  const parsed=new DOMParser().parseFromString(xml,'image/svg+xml');
+  const source=parsed.querySelector('svg'),nodes=[...parsed.querySelectorAll('path,circle,ellipse,polygon,rect')].slice(0,18);
+  if(!source||nodes.length<2)throw Error('这件纹样暂不适合分区填色，请换一张');
+  const targets=paintTargets(nodes.length);state={row,targets,answers:Array(nodes.length).fill(-1),selectedColor:0,mistakes:0};
+  playShell('color','<div class="park-color-layout"><div class="park-color-work"><h3>请将编号对应的颜色填入线描纹样</h3><div id="park-color-canvas" class="park-color-canvas"></div></div><aside><div class="park-color-preview"><img src="'+esc(row.gameImage)+'" alt="'+esc(row.title)+'"><span>原始简化线描 · '+esc(row.title)+'</span></div><div class="park-palette" id="park-color-palette"></div><p class="park-color-hint">选中颜色，再点击图中相应编号的区域。底稿为现代教学SVG重绘，并非馆藏原图。</p></aside></div>','给图案不同部位填上对应色彩，完成属于你的绣纹配色。');
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox',source.getAttribute('viewBox')||'0 0 200 200');svg.setAttribute('role','img');svg.setAttribute('aria-label',row.title+' 可点击填色纹样');
+  nodes.forEach((node,i)=>{
+   const copy=document.createElementNS(svg.namespaceURI,node.tagName.toLowerCase());
+   for(const attr of ['d','cx','cy','r','rx','ry','x','y','width','height','points'])if(node.hasAttribute(attr))copy.setAttribute(attr,node.getAttribute(attr));
+   copy.setAttribute('fill','#fffef6');copy.setAttribute('stroke','#516c5c');copy.setAttribute('stroke-width','3');copy.setAttribute('stroke-linejoin','round');copy.setAttribute('stroke-linecap','round');copy.setAttribute('data-paint-part',String(i));copy.style.cursor='pointer';
+   svg.append(copy);
+   copy.addEventListener('click',()=>paint(i));
+  });
+  q('#park-color-canvas').append(svg);
+  const labels=[];
+  function draw(){
+   if(!state)return;const s=state;q('#park-points').textContent=s.answers.filter(x=>x>=0).length*100;
+   q('#park-detail').innerHTML='已填色 <b>'+s.answers.filter(x=>x>=0).length+'/'+s.targets.length+'</b> 处';
+   q('#park-color-palette').innerHTML=PAINTS.map((color,i)=>'<button type="button" data-color-choice="'+i+'" class="'+(s.selectedColor===i?'selected':'')+'" style="--paint-color:'+color+'" aria-label="第'+(i+1)+'号颜料"><b>'+(i+1)+'</b></button>').join('');
+   click('[data-color-choice]',el=>{s.selectedColor=Number(el.dataset.colorChoice);draw()});
+   labels.forEach((label,i)=>{label.textContent=s.answers[i]>=0?'':String(s.targets[i]+1)});
+  }
+  function paint(i){
+   const s=state;if(!s||s.answers[i]>=0)return;
+   if(s.selectedColor!==s.targets[i]){s.mistakes++;note('请使用第 '+(s.targets[i]+1)+' 号颜料填这一处。');return}
+   s.answers[i]=s.selectedColor;svg.querySelector('[data-paint-part="'+i+'"]').setAttribute('fill',PAINTS[s.selectedColor]);draw();
+   if(paintComplete(s.answers,s.targets))end(true,Math.max(100,s.targets.length*100-s.mistakes*20),'纹样上色成功！色彩来自梨花季原创教学色卡。',s.mistakes<=2?3:s.mistakes<=6?2:1);
+  }
+  requestAnimationFrame(()=>{if(!state||!q('#park-color-canvas'))return;[...svg.children].forEach((child,i)=>{let box;try{box=child.getBBox()}catch{return}
+   const t=document.createElementNS(svg.namespaceURI,'text');t.setAttribute('x',box.x+box.width/2);t.setAttribute('y',box.y+box.height/2+3);t.setAttribute('text-anchor','middle');t.setAttribute('font-size','12');t.setAttribute('font-weight','700');t.setAttribute('pointer-events','none');t.setAttribute('fill','#597261');t.textContent=String(targets[i]+1);svg.append(t);labels.push(t);
+  });draw()});
+ }
+ function renderStudio(rows){
+  state={rows,items:[],selected:-1};
+  const thumb=row=>'<img src="'+esc(row.gameImage)+'" alt="">';
+  playShell('studio','<div class="park-studio-layout"><aside class="park-studio-tools"><h3>绣纹素材盒</h3><p>点击添加到绣样中</p><div class="park-studio-catalog">'+rows.map((row,i)=>'<button type="button" data-studio-add="'+i+'" title="'+esc(row.title)+'">'+thumb(row)+'<span>'+esc(row.title)+'</span></button>').join('')+'</div><p class="park-color-hint">素材仅来自独立SVG教学重绘；组合为现代原创设计。</p></aside><div class="park-studio-work"><div class="park-studio-stage" id="park-studio-stage" aria-label="可编辑绣纹创作画布"></div><div class="park-studio-controls"><button id="park-studio-rotate">↻ 旋转30°</button><button id="park-studio-grow">＋ 放大</button><button id="park-studio-shrink">－ 缩小</button><button id="park-studio-remove">移除</button></div><div class="park-studio-actions"><button class="park-main-action" id="park-studio-finish">✿ 完成绣样</button><button id="park-studio-download">下载PNG作品</button></div></div></div>','点击添加纹样，拖动摆放；组合至少3个元素且包含2种不同纹样才能完成。');
+  const stage=q('#park-studio-stage');
+  function refresh(){
+   const s=state;if(!s)return;
+   stage.innerHTML=s.items.map((item,i)=>'<button class="park-studio-item '+(i===s.selected?'selected':'')+'" data-studio-item="'+i+'" style="left:'+(item.x*100)+'%;top:'+(item.y*100)+'%;width:'+(item.size*100)+'%;transform:translate(-50%,-50%) rotate('+item.angle+'deg)" aria-label="'+esc(item.title)+'，拖动改变位置"><img src="'+esc(item.src)+'" draggable="false" alt=""></button>').join('');
+   q('#park-points').textContent=s.items.length*100;
+   q('#park-detail').innerHTML='已放置 <b>'+s.items.length+'</b> 件元素';
+   let drag=null;
+   qa('[data-studio-item]').forEach(el=>{
+    el.onpointerdown=e=>{const i=Number(el.dataset.studioItem);s.selected=i;drag={i,x:e.clientX,y:e.clientY,moved:false};el.setPointerCapture?.(e.pointerId);};
+    el.onpointermove=e=>{if(!drag||!s.items[drag.i])return;const rect=stage.getBoundingClientRect(),it=s.items[drag.i];if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>2)drag.moved=true;
+     it.x=Math.min(.95,Math.max(.05,it.x+(e.clientX-drag.x)/rect.width));it.y=Math.min(.95,Math.max(.05,it.y+(e.clientY-drag.y)/rect.height));drag.x=e.clientX;drag.y=e.clientY;
+     el.style.left=it.x*100+'%';el.style.top=it.y*100+'%';
+    };
+    el.onpointerup=()=>{drag=null;refresh()};
+    el.onclick=()=>{s.selected=Number(el.dataset.studioItem);refresh()};
+   });
+  }
+  click('[data-studio-add]',el=>{
+   const row=rows[Number(el.dataset.studioAdd)],n=state.items.length;
+   if(n>=16){note('一幅绣样最多可摆放16件元素。');return}
+   state.items.push({id:row.id,title:row.title,src:row.gameImage,x:.28+(n%4)*.14,y:.28+Math.floor(n/4)*.13,size:.26,angle:0});state.selected=n;refresh()
+  });
+  q('#park-studio-rotate').onclick=()=>modify(it=>{it.angle=(it.angle+30)%360});
+  q('#park-studio-grow').onclick=()=>modify(it=>{it.size=Math.min(.65,it.size+.05)});
+  q('#park-studio-shrink').onclick=()=>modify(it=>{it.size=Math.max(.12,it.size-.05)});
+  q('#park-studio-remove').onclick=()=>{if(state.selected<0)return;state.items.splice(state.selected,1);state.selected=Math.min(state.selected,state.items.length-1);refresh()};
+  function modify(fn){if(state.selected<0){note('请先选中画布中的一枚纹样');return}fn(state.items[state.selected]);refresh()}
+  q('#park-studio-download').onclick=()=>void exportComposition();
+  q('#park-studio-finish').onclick=()=>{
+   if(!canFinishComposition(state.items)){note('请先摆放至少3件纹样，且使用2种以上不同元素。');return}
+   const variety=new Set(state.items.map(x=>x.id)).size,score=state.items.length*120+variety*90;
+   end(true,score,'你完成了属于自己的现代创意绣样！',variety>=3&&state.items.length>=5?3:variety>=2&&state.items.length>=4?2:1);
+  };
+  async function exportComposition(){
+   if(!state?.items.length){note('请先往画布里添加纹样');return}
+   const c=document.createElement('canvas');c.width=1000;c.height=1000;const ctx=c.getContext('2d');
+   ctx.fillStyle='#fbf9ee';ctx.fillRect(0,0,1000,1000);
+   for(const item of state.items){
+    const img=new Image();await new Promise(resolve=>{img.onload=resolve;img.onerror=resolve;img.src=item.src});
+    if(!img.naturalWidth)continue;
+    ctx.save();ctx.translate(item.x*1000,item.y*1000);ctx.rotate(item.angle*Math.PI/180);const size=item.size*1000;ctx.drawImage(img,-size/2,-size/2,size,size);ctx.restore();
+   }
+   ctx.fillStyle='#597463';ctx.textAlign='center';ctx.font='24px serif';ctx.fillText('梨花季 · 原创纹样组合练习',500,965);
+   c.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='lihuaji-motif-composition.png';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)},'image/png');
+  }
+  refresh();
+ }
+ void (async()=>{try{const basics=await loadBasic();if(!active())return;basic=normalizePlayable([],basics);sprites=normalizePlayable(patterns,basics);if(q('#park-game-selection'))selection()}catch(err){console.warn('独立SVG加载不完整；经典图录仍可使用',err)}})();
+ home();
+ return ()=>{disposed=true;clear()};
+}
