@@ -1,4 +1,4 @@
-const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const templates=import('../assets/embroidered-world-ui.js');
 const engine=import('../assets/motif-minigames-engine.js');
 test('The approved game-world interaction uses six real landmarks, not six generic cards',async()=>{
@@ -38,9 +38,9 @@ test('Match-three progress and stars use real stage score, no simulated rewards'
  assert(html.includes('560'));
 });
 test('Original six-location illustrations and world style files are part of app and brand',()=>{
- const world=fs.readFileSync(new URL('../assets/embroidery-world-map.svg',import.meta.url),'utf8');
- const styles=fs.readFileSync(new URL('../assets/embroidered-world.css',import.meta.url),'utf8');
- const host=fs.readFileSync(new URL('../assets/motif-game-park.js',import.meta.url),'utf8');
+ const world=fs.readFileSync(path.resolve(__dirname,'../assets/embroidery-world-map.svg'),'utf8');
+ const styles=fs.readFileSync(path.resolve(__dirname,'../assets/embroidered-world.css'),'utf8');
+ const host=fs.readFileSync(path.resolve(__dirname,'../assets/motif-game-park.js'),'utf8');
  assert(world.includes('viewBox="0 0 1400 800"'));
  assert(world.includes('url(#water)'));
  assert(world.includes('roof'));
