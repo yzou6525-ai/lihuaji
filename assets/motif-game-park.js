@@ -31,6 +31,9 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
  if(!document.querySelector('link[data-motif-park]')){css.rel='stylesheet';css.href='./assets/motif-game-park.css?v=20261021';css.dataset.motifPark='';document.head.append(css)}
  if(!document.querySelector('link[data-world-scene]')){const scene=document.createElement('link');scene.rel='stylesheet';scene.href='./assets/embroidered-world.css?v=wayfinding-20261021';scene.dataset.worldScene='';document.head.append(scene)}
  if(!document.querySelector('link[data-pear-garden-stage]')){const art=document.createElement('link');art.rel='stylesheet';art.href='./assets/pear-garden-stage.css?v=scene2-font-20261021';art.dataset.pearGardenStage='';art.addEventListener('load',()=>{requestAnimationFrame(()=>{if(active()&&selectedMode==='match3'&&q('#park-game-selection'))focusGardenNode()})},{once:true});document.head.append(art)}
+ if(!document.querySelector('link[data-pear-match-scene]')){
+  const scene=document.createElement('link');scene.rel='stylesheet';scene.href='./assets/pear-match-experience.css?v=20261021-act1-battle';scene.dataset.pearMatchScene='';document.head.append(scene);
+ }
  if(!document.querySelector('link[data-motif-park-brand]')){
   const brand=document.createElement('link');brand.rel='stylesheet';brand.href='./assets/motif-park-brand.css?v=20261021-b2';brand.dataset.motifParkBrand='';document.head.append(brand);
  }
@@ -224,14 +227,68 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
  }
  function renderMatch(rows){
   const width=level<=3?6:level<=7?7:8,types=rows.length,goal=420+level*70,turns=Math.max(17,24-Math.floor(level/3));
-  state={board:createMatch3({width,types}),chosen:-1,moves:turns,score:0,goal,rows};
-  playShell('match3','<div id="world-match-mission">'+missionProgress(level,0,turns,goal)+'</div><div class="park-game-layout"><div class="park-game-center"><div class="park-board-overline"><span>消除棋盘 / MATCH THREE</span><span>点选 → 邻格交换</span></div><div class="park-match-grid" id="park-match-grid" style="--garden-grid-size:'+width+'"></div><div class="park-board-help"><button type="button" id="park-match-hint">提示一步</button><span id="park-hint-text">三枚同纹样连成横线或竖线即可消除</span></div></div>'+motifGuide(rows,'match3')+'</div>','先选一枚纹样，再选相邻一枚交换，连成三个同纹样即可消除。');
+  state={board:createMatch3({width,types}),chosen:-1,moves:turns,score:0,goal,rows,lastEffect:null,animateNext:false};
+  const chapter='<aside class="world-match-story" aria-label="梨花绣田场景简介">'+
+   '<span class="world-match-chapter">第一章 · 春绣启程</span><h3>梨花绣田</h3><h4>纹样消消乐</h4>'+
+   '<p>以锦为田，以纹为花。沿梨花绣线，将相同纹样串成一幅春日锦绣。</p>'+
+   '<img class="world-match-story-art" src="./assets/world-venue-match3.svg" alt="" aria-hidden="true">'+
+   '<span class="world-match-seal">一针一线 · 绣见东方</span></aside>';
+  const board='<div class="park-game-center world-match-stage">'+
+   '<img class="world-match-wood-frame" src="./assets/pear-match-carved-frame.svg" alt="" aria-hidden="true">'+
+   '<div class="park-board-overline"><span>绣纹棋盘 · MATCH THREE</span><span>轻触或滑动交换</span></div>'+
+   '<div class="park-match-grid" id="park-match-grid" aria-label="消消乐可交互纹样棋盘" style="--garden-grid-size:'+width+'"></div>'+
+   '<div class="world-match-effect" id="world-match-effect" aria-live="polite" aria-atomic="true"></div>'+
+   '<div class="park-board-help"><button type="button" id="park-match-hint">丝线提示</button>'+
+   '<span id="park-hint-text">横竖三枚同纹 · 绣线相连即可消除</span></div></div>';
+  const mission='<aside class="world-match-task" aria-label="真实关卡目标">'+
+   '<span class="world-match-task-chapter">梨花绣田 · 第'+level+'关</span><h3>本关任务</h3>'+
+   '<div id="world-match-mission">'+missionProgress(level,0,turns,goal)+'</div>'+
+   '<div class="world-match-star-decor" aria-hidden="true">☆ ☆ ☆</div>'+
+   '<span class="world-match-goal-foot">每一步皆有绣迹 · 达标解锁下一关</span></aside>';
+  playShell('match3','<div class="world-match-experience">'+chapter+board+mission+motifGuide(rows,'match3')+'</div>',
+   '先选一枚纹样，再选相邻的一枚交换。可在手机棋盘上滑动相邻纹样，三枚同纹即可消除。');
+
+  let swipeOrigin=null,ignoreClickUntil=0;
+  function attemptSwap(a,b){
+   const s=state;if(!s)return false;
+   s.chosen=-1;
+   const out=swapThree(s.board,a,b,width,types);
+   if(!out.valid){
+    draw();q('#park-match-grid')?.classList.add('world-no-match');
+    note('这一步没有形成三连。试着交换两枚相邻的纹样，或使用丝线提示。');
+    return false;
+   }
+   s.board=out.board;
+   s.moves--;
+   s.score+=out.removed*36+Math.max(0,out.chains-1)*110;
+   s.lastEffect={removed:out.removed,chains:out.chains};
+   s.animateNext=true;
+   if(s.score>=s.goal){
+    end(true,s.score,'纹样连锁消除成功！',s.moves>=turns*.5?3:s.moves>=turns*.2?2:1);
+    return true;
+   }
+   if(s.moves<=0){end(false,s.score,'步数耗尽，试试制造更多连锁反应。',0);return true}
+   draw();note('绣线消除了 '+out.removed+' 格 · 连锁 '+out.chains+' 次！');
+   return true;
+  }
   function draw(){
-   if(!state)return;const s=state;
+   if(!state)return;
+   const s=state;
    q('#park-points').textContent=s.score;
    q('#park-detail').innerHTML='剩余 <b>'+s.moves+'</b> 步 · 目标 <b>'+s.goal+'</b>';
    if(q('#world-match-mission'))q('#world-match-mission').innerHTML=missionProgress(level,s.score,s.moves,s.goal);
-   q('#park-match-grid').innerHTML=s.board.map((v,i)=>'<button type="button" class="park-match-tile motif-variant-'+v+' '+(s.chosen===i?'picked':'')+'" data-match-tile="'+i+'" aria-label="第'+(i+1)+'格，'+esc(s.rows[v].title)+'" title="'+esc(s.rows[v].title)+'"><span class="park-piece-paper"><img src="'+esc(s.rows[v].gameImage)+'" alt=""></span><small class="park-piece-mark">'+String(v+1).padStart(2,'0')+'</small></button>').join('');
+   const grid=q('#park-match-grid');
+   grid.innerHTML=s.board.map((v,i)=>'<button type="button" class="park-match-tile motif-variant-'+v+' '+(s.chosen===i?'picked':'')+'" data-match-tile="'+i+'" aria-label="第'+(i+1)+'格，'+esc(s.rows[v].title)+'" title="'+esc(s.rows[v].title)+'"><span class="park-piece-paper"><img src="'+esc(s.rows[v].gameImage)+'" alt=""></span><small class="park-piece-mark">'+String(v+1).padStart(2,'0')+'</small></button>').join('');
+   grid.classList.toggle('world-resolved',s.animateNext);
+   s.animateNext=false;
+   if(s.lastEffect){
+    const effect=q('#world-match-effect');
+    if(effect){
+     effect.textContent='绣纹 +'+s.lastEffect.removed+(s.lastEffect.chains>1?' · 连锁 ×'+s.lastEffect.chains:'');
+     effect.style.animation='none';void effect.offsetWidth;effect.style.animation='';
+    }
+    s.lastEffect=null;
+   }
    q('#park-match-hint').onclick=()=>{
     let best=null;const w=width;
     outer:for(let i=0;i<s.board.length;i++)for(const j of [i+1,i+w]){
@@ -239,20 +296,42 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
      const candidate=s.board.slice();[candidate[i],candidate[j]]=[candidate[j],candidate[i]];
      if(findThree(candidate,w).length){best=[i,j];break outer}
     }
-    if(best){best.forEach(i=>q('[data-match-tile="'+i+'"]')?.classList.add('park-hint'));q('#park-hint-text').textContent='试试交换两枚高亮纹样'}
+    if(best){best.forEach(i=>q('[data-match-tile="'+i+'"]')?.classList.add('park-hint'));q('#park-hint-text').textContent='试试交换两枚高亮的绣纹牌'}
    };
    click('[data-match-tile]',el=>{
-    const n=Number(el.dataset.matchTile);if(s.chosen<0){s.chosen=n;draw();return}
-    const before=s.chosen;s.chosen=-1;
-    const out=swapThree(s.board,before,n,width,types);
-    if(!out.valid){draw();note('这一步尚未形成三连，参照右边纹样图鉴或者点「提示一步」试试。');return}
-    s.board=out.board;s.moves--;s.score+=out.removed*36+Math.max(0,out.chains-1)*110;
-    if(s.score>=s.goal){end(true,s.score,'纹样连锁消除成功！',s.moves>=turns*.5?3:s.moves>=turns*.2?2:1);return}
-    if(s.moves<=0){end(false,s.score,'步数耗尽，试试制造更多连锁反应。',0);return}
-    draw();note('消除了 '+out.removed+' 格 · 连锁 '+out.chains+' 次！');
+    // A swipe produces a synthetic click on some mobile browsers; never apply it twice.
+    if(performance.now()<ignoreClickUntil)return;
+    const n=Number(el.dataset.matchTile);
+    if(s.chosen<0){s.chosen=n;draw();return}
+    const before=s.chosen;
+    attemptSwap(before,n);
    });
-  }draw();
- }
+  }
+  draw();
+  const grid=q('#park-match-grid');
+  // The tiles may be redrawn after every turn; gesture handling remains on this stable parent.
+  grid.addEventListener('pointerdown',event=>{
+   const tile=event.target.closest('[data-match-tile]');
+   if(!tile || event.button!==0 || !state)return;
+   swipeOrigin={id:event.pointerId,from:Number(tile.dataset.matchTile),x:event.clientX,y:event.clientY};
+  });
+  grid.addEventListener('pointerup',event=>{
+   if(!swipeOrigin||swipeOrigin.id!==event.pointerId||!state)return;
+   const origin=swipeOrigin;swipeOrigin=null;
+   const dx=event.clientX-origin.x,dy=event.clientY-origin.y;
+   if(Math.max(Math.abs(dx),Math.abs(dy))<18)return; // A short tap stays a normal button click.
+   const offset=Math.abs(dx)>=Math.abs(dy)?(dx>0?1:-1):(dy>0?width:-width);
+   const target=origin.from+offset;
+   ignoreClickUntil=performance.now()+350;
+   event.preventDefault();
+   if(target<0||target>=width*width||Math.abs(Math.floor(origin.from/width)-Math.floor(target/width))+Math.abs(origin.from%width-target%width)!==1){
+    note('请沿行或列向相邻纹样滑动。');
+    return;
+   }
+   attemptSwap(origin.from,target);
+  });
+  grid.addEventListener('pointercancel',()=>{swipeOrigin=null});
+ } 
  function renderLink(rows){
   const width=6,board=createLinkBoard(width,8),timer=Math.max(125,230-level*4);
   state={board,selected:-1,pairs:0,score:0,seconds:timer,rows,width};
