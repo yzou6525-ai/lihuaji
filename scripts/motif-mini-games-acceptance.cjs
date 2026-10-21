@@ -91,6 +91,17 @@ try{
  assert.equal(await page.locator('.world-match-wood-frame').count(),1,'Carved embroidery board frame is a separate scene layer');
  const frameLoaded=await page.locator('.world-match-wood-frame').evaluate(img=>img.complete&&img.naturalWidth>0);
  assert(frameLoaded,'The woodwork SVG must actually render in Chrome');
+ assert.equal(await page.locator('.world-match-garden-depth img').count(),1,'Workshop architecture must be an independent SVG layer');
+ assert.equal(await page.locator('.world-match-garden-foreground img').count(),1,'Pear blossom foreground must be an independent SVG layer');
+ await page.waitForFunction(()=>[...document.querySelectorAll('.world-match-garden-depth img,.world-match-garden-foreground img')].every(img=>img.complete&&img.naturalWidth===1440&&img.naturalHeight===860));
+ const sceneLayers=await page.locator('.world-match-battle').evaluate(el=>({
+  near:getComputedStyle(el.querySelector('.world-match-garden-foreground')).pointerEvents,
+  far:getComputedStyle(el.querySelector('.world-match-garden-depth')).pointerEvents,
+  tileTop:document.elementFromPoint(...(()=>{const box=el.querySelector('[data-match-tile]').getBoundingClientRect();return [box.x+box.width/2,box.y+box.height/2]})())?.closest('[data-match-tile]')!==null
+ }));
+ assert(sceneLayers.near==='none'&&sceneLayers.far==='none','Decorations must never intercept any click');
+ assert(sceneLayers.tileTop,'Actual tiles must remain pointer-hit-testable through every art layer');
+
  assert.equal(await page.locator('#world-match-mission').count(),1);
  assert.equal(await page.locator('.world-match-track').count(),1);
  await page.locator('.park-match-tile').first().waitFor();
