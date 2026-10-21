@@ -46,7 +46,7 @@ test('Original six-location illustrations and world style files are part of app 
  assert(world.includes('roof'));
  assert(styles.includes('#F8F6EF'));
  assert(styles.includes('#C95A4A'));
- assert(host.includes("import {worldMarkup,gardenMarkup,missionProgress}"));
+ assert(host.includes("import {worldMarkup,gardenMarkup,missionProgress,gardenRewardTotal,gardenRewardGain}"));
 });
 
 test('Flower points are idempotently earned from saved best stars, never farmed by retries',async()=>{
