@@ -15,13 +15,13 @@ try{
  assert.equal(await page.locator('.park-cover-main').count(),6);
  const art=await page.locator('.park-cover-main').evaluateAll(nodes=>nodes.map(img=>({ok:img.complete&&img.naturalWidth>0,src:img.getAttribute('src')})));
  assert(art.every(x=>x.ok),'All six cover images must be real accessible local SVGs');
- const colors=await page.locator('#motif-game-park').evaluate(el=>{
+ const brandTokens=await page.locator('#motif-game-park').evaluate(el=>{
   const style=getComputedStyle(el);
   return {paper:style.getPropertyValue('--park-paper').trim(),celadon:style.getPropertyValue('--park-celadon').trim(),ink:style.getPropertyValue('--park-ink').trim(),cinnabar:style.getPropertyValue('--park-cinnabar').trim(),cardShadow:getComputedStyle(el.querySelector('.park-game-card')).boxShadow}
  });
- assert.equal(colors.paper,'#F8F6EF');assert.equal(colors.celadon,'#C8D6C9');
- assert.equal(colors.ink,'#3F5A4F');assert.equal(colors.cinnabar,'#C95A4A');
- assert.equal(colors.cardShadow,'none','No candy-like beveled covers');
+ assert.equal(brandTokens.paper,'#F8F6EF');assert.equal(brandTokens.celadon,'#C8D6C9');
+ assert.equal(brandTokens.ink,'#3F5A4F');assert.equal(brandTokens.cinnabar,'#C95A4A');
+ assert.equal(brandTokens.cardShadow,'none','No candy-like beveled covers');
  for(const name of ['match3','link','jigsaw','color','studio','memory'])assert.equal(await page.locator('[data-park-open="'+name+'"]').count(),1);
  await page.screenshot({path:path.join(dir,'01-six-games-hub.png'),fullPage:true});
  steps.push('Six real game cards lead into the original memory map and five distinct games');
