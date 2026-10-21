@@ -3,6 +3,7 @@ import {blankCloudSave,normalizeCloudSave,mergeCloudSave,hasGuestProgress,
  snapshotFromStorage,installStorageSnapshot,encodeSnapshot} from './cloud-save-model.js';
 const GUEST_KEY='lihuaji.cloud.guest.v1',OWNER_KEY='lihuaji.cloud.active-owner.v1';
 const ACCOUNT_PREFIX='lihuaji.cloud.backup.';
+const REMOTE_DELETED_PREFIX='lihuaji.cloud.deleted.';
 function fromJson(storage,key){try{return JSON.parse(storage.getItem(key)||'null')}catch{return null}}
 function strictUser(value){if(!/^[0-9a-f-]{36}$/i.test(value||''))throw Error('不合法的用户身份');return value}
 const waitLogin=()=>new Error('请先登录，再同步云端进度');
@@ -45,6 +46,14 @@ export function createCloudAccountController({storage=localStorage,session=sessi
  async function authenticate(data,{importGuest=false}={}){
   const identity=strictUser(data.user?.id);
   if(!data.access_token||!data.refresh_token)throw Error('身份认证没有返回有效会话');
+  if(storage.getItem(REMOTE_DELETED_PREFIX+identity)==='1'){
+   if(importGuest)throw Error('该账号已删除云存档并暂停同步，请先手动恢复云同步后再导入访客进度');
+   stashActive();restoreBackup(ACCOUNT_PREFIX+identity);
+   storage.setItem(OWNER_KEY,identity);setSession(data);
+   current={...data.user,id:identity};
+   emit('云存档已删除，同步已暂停；本机旧存档仅在此设备保留');
+   refreshPage();return {user:current,paused:true};
+  }
   const backend=await readyApi();
   // Network and permission checks complete before changing existing guest files.
   const rows=await backend.listSave(identity,data.access_token);
@@ -123,6 +132,10 @@ export function createCloudAccountController({storage=localStorage,session=sessi
     restoreBackup(ACCOUNT_PREFIX+id);
     storage.setItem(OWNER_KEY,id);
    }
+   if(storage.getItem(REMOTE_DELETED_PREFIX+id)==='1'){
+    emit('云存档已删除并暂停同步；本机备份保留，需要手动恢复才能重新上传');
+    return {loggedIn:true,user:current,paused:true};
+   }
    const savedCloud=await backend.listSave(id,creds.access_token);
    if(savedCloud?.length){
     const result=mergeCloudSave(savedCloud[0].data,snapshotFromStorage(storage));
@@ -137,12 +150,19 @@ export function createCloudAccountController({storage=localStorage,session=sessi
   }catch(error){
    apiError=error.message;
    if(error.status===401){session.removeItem(CLOUD_AUTH_SESSION_KEY);restoreGuest();current=null}
-   else emit('当前无法验证云端连接，保留本机进度：'+error.message);
+   else{
+    // If no identity was validated, isolate the previous account's local save
+    // from a guest. Retain its backup until authentication is available.
+    if(!current&&owner())restoreGuest();
+    emit('当前无法验证云端连接，保留本机进度：'+error.message);
+   }
    return {loggedIn:!!current,offline:true,error:apiError};
   }
  }
  async function syncNow(){
   if(!current)throw waitLogin();
+  if(storage.getItem(REMOTE_DELETED_PREFIX+current.id)==='1')
+   throw Error('该账号已删除云存档，自动同步已暂停；请在账号页面明确恢复后再上传');
   if(syncing){pending=true;return syncing}
   syncing=(async()=>{
    const backend=await readyApi();
@@ -180,13 +200,33 @@ export function createCloudAccountController({storage=localStorage,session=sessi
  }
  async function removeRemoteSave(){
   if(!current)throw waitLogin();
-  await (await readyApi()).deleteSave(current.id,sessionData().access_token);
-  emit('当前账号云存档已删除，本机副本仍保留');
+  // A pending upload must settle BEFORE a deletion, otherwise it can re-create
+  // the cloud row after the user has explicitly requested removal.
+  const id=current.id;
+  storage.setItem(REMOTE_DELETED_PREFIX+id,'1');
+  try{
+   if(syncing)await syncing.catch(()=>{});
+   await (await readyApi()).deleteSave(id,sessionData().access_token);
+  }catch(error){
+   storage.removeItem(REMOTE_DELETED_PREFIX+id);
+   throw error;
+  }
+  snapshotBackup(ACCOUNT_PREFIX+id);
+  emit('当前账号云存档已删除并暂停同步，本机副本保留，只有明确重新开启才会上传');
+ }
+ async function resumeRemoteSave(){
+  if(!current)throw waitLogin();
+  const id=current.id;
+  if(storage.getItem(REMOTE_DELETED_PREFIX+id)!=='1')return syncNow();
+  storage.removeItem(REMOTE_DELETED_PREFIX+id);
+  try{return await syncNow()}
+  catch(error){storage.setItem(REMOTE_DELETED_PREFIX+id,'1');throw error}
  }
  return {
   get current(){return current},get available(){return !!api},get error(){return apiError},
+  get paused(){return !!current&&storage.getItem(REMOTE_DELETED_PREFIX+current.id)==='1'},
   get status(){return notice},checkConfiguration:async()=>{try{await readyApi();return true}catch{return false}},
-  init,signIn,signUp,signOut,syncNow,removeRemoteSave,
+  init,signIn,signUp,signOut,syncNow,removeRemoteSave,resumeRemoteSave,
   hasGuestProgress:()=>hasGuestProgress(fromJson(storage,GUEST_KEY)||snapshotFromStorage(storage))
  };
 }
