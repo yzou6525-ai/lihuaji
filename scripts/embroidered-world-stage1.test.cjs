@@ -12,6 +12,10 @@ test('The approved game-world interaction uses six real landmarks, not six gener
  assert(view.includes('东方染坊'));
  assert(view.includes('可横向探索'));
  assert(!view.includes('park-game-card'),'Must not fall back to old web card grid');
+ assert.equal((view.match(/class="world-landmark-motif"/g)||[]).length,6,'Each landmark is an independent motif layer');
+ assert.equal((view.match(/data-world-pan="/g)||[]).length,2,'World exploration provides two genuine camera controls');
+ assert(view.includes('world-pan-status'));
+ assert(view.includes('aria-label="向右探索地图"'));
 });
 test('Match-three garden is a scenic route containing all 20 original progress levels',async()=>{
  const {gardenMarkup,WORLD_STAGE_POINTS}=await templates;
