@@ -480,9 +480,18 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
    swallowGestureClick=false;
    const tile=event.target.closest('[data-match-tile]');
    if(!tile || event.button!==0 || !state || state.animating)return;
-   swipeOrigin={id:event.pointerId,from:Number(tile.dataset.matchTile),x:event.clientX,y:event.clientY};
-   // Do not capture ordinary taps: their native click must still reach the tile button.
-   // Both adjacent tiles bubble pointerup through this stable grid for drag handling.
+   swipeOrigin={id:event.pointerId,from:Number(tile.dataset.matchTile),x:event.clientX,y:event.clientY,tile,captured:false};
+   // Ordinary taps stay native buttons. Capture only after a real move crosses
+   // the drag threshold, so releasing above another tile (or outside the board)
+   // cannot lose pointerup; this also works after keyboard re-rendering.
+  });
+  grid.addEventListener('pointermove',event=>{
+   const origin=swipeOrigin;
+   if(!origin||origin.id!==event.pointerId||origin.captured||!state||state.animating)return;
+   if(Math.max(Math.abs(event.clientX-origin.x),Math.abs(event.clientY-origin.y))<12)return;
+   if(origin.tile?.isConnected&&origin.tile.setPointerCapture){
+    try{origin.tile.setPointerCapture(event.pointerId);origin.captured=true}catch{}
+   }
   });
   grid.addEventListener('pointerup',event=>{
    if(!swipeOrigin||swipeOrigin.id!==event.pointerId||!state||state.animating)return;
