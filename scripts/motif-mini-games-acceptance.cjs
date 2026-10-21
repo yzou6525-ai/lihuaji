@@ -15,6 +15,16 @@ try{
  assert.equal(await page.locator('.park-game-card').count(),0,'Do not revert to six rectangular web cards');
  await page.locator('.world-landscape').waitFor();
  assert.equal(await page.locator('#world-immersive-toggle').count(),1,'Optional fullscreen is a real map control');
+ const fullscreenSupported=await page.evaluate(()=>Boolean(document.fullscreenEnabled&&document.querySelector('#motif-game-park')?.requestFullscreen));
+ if(fullscreenSupported){
+  await page.locator('#world-immersive-toggle').click();
+  await page.waitForFunction(()=>document.fullscreenElement?.id==='motif-game-park');
+  assert.equal(await page.locator('#world-immersive-toggle').getAttribute('aria-pressed'),'true');
+  await page.locator('#world-immersive-toggle').click();
+  await page.waitForFunction(()=>document.fullscreenElement===null);
+  assert.equal(await page.locator('#world-immersive-toggle').getAttribute('aria-pressed'),'false');
+ }
+
  assert.equal(await page.locator('.world-venue-illustration').count(),6,'Six separate 2.5D venue assets retain their live game buttons');
  await page.waitForFunction(()=>[...document.querySelectorAll('.world-venue-illustration')].every(img=>img.complete&&img.naturalWidth>0));
  const clickableVenues=await page.locator('.world-landmark').evaluateAll(nodes=>nodes.every(el=>!!el.dataset.parkOpen && getComputedStyle(el).pointerEvents!=='none'));
