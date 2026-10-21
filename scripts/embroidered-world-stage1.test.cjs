@@ -182,3 +182,13 @@ test('Thread trails and awarded stars remain purely decorative and derived from 
  assert(game.includes("i<stars?'is-earned':'is-unearned'"),'Stars must reflect existing verdict, not decorative score');
  assert(art.includes('prefers-reduced-motion:reduce'),'Optional motion must be removable');
 });
+
+test('Mobile Match3 is compact without sacrificing accessible instructions or native keyboard control',()=>{
+ const game=fs.readFileSync(path.resolve(__dirname,'../assets/motif-game-park.js'),'utf8');
+ const style=fs.readFileSync(path.resolve(__dirname,'../assets/pear-match-experience.css'),'utf8');
+ assert(game.includes("grid.addEventListener('keydown'"),'Arrow and Escape keyboard navigation must remain attached to stable parent');
+ assert(game.includes("focus({preventScroll:true})"),'Selection redraw must restore native keyboard focus');
+ assert(game.includes('class="world-match-mobile-how"'),'Native details disclosure must be rendered for mobile');
+ assert(style.includes("body:has(#park-playing[data-park-mode=\"match3\"]) #site-header"),'Hide only battle-site chrome on phones');
+ assert(style.includes(".world-match-mobile-how summary"),'Phone instructions are still operable on demand');
+});
