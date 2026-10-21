@@ -1,0 +1,29 @@
+name: Verify Public Six-Game Pattern Park
+on:
+  push:
+    branches: [verify/live-six-game-park-20261021]
+    paths:
+      - 'scripts/verify-live-six-game-park.cjs'
+      - '.github/workflows/verify-live-six-game-park.yml'
+permissions:
+  contents: read
+jobs:
+  public-chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - name: Actually win all five mini-games on public Pages
+        run: node scripts/verify-live-six-game-park.cjs
+      - name: Keep public acceptance record and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-public-pattern-game-park
+          path: docs/game-park/live-validation/
+          retention-days: 30
+          if-no-files-found: warn
