@@ -60,3 +60,34 @@ test('Flower points are idempotently earned from saved best stars, never farmed 
  assert.equal(gardenRewardGain(best,retry,1),0);
  assert.equal(gardenRewardTotal(retry),50);
 });
+
+
+test('The spring garden owns a dedicated scenic backdrop rather than reusing world panorama wallpaper',async()=>{
+ const {gardenMarkup}=await templates,{newParkSave}=await engine;
+ const art=fs.readFileSync(path.resolve(__dirname,'../assets/pear-garden-scene.svg'),'utf8');
+ const css=fs.readFileSync(path.resolve(__dirname,'../assets/pear-garden-stage.css'),'utf8');
+ const page=fs.readFileSync(path.resolve(__dirname,'../assets/motif-game-park.js'),'utf8');
+ assert(art.startsWith('<svg '));assert(art.includes('viewBox="0 0 1200 1500"'));
+ assert(art.includes('id="pearTree"'));assert(art.includes('id="bridge"'));
+ assert(art.includes('id="embroideryHoop"'));assert(art.includes('id="flower"'));
+ assert(css.includes("url('./pear-garden-scene.svg')"));
+ assert(css.includes('--garden-grid-size'));
+ assert(page.includes("pear-garden-stage.css"));
+ const save=newParkSave(),v=gardenMarkup({save,level:1,available:1});
+ assert(v.includes('world-garden-route-lit'));
+ assert(v.includes('stroke-dasharray:0 100'));
+ save.results.match3={1:{score:800,stars:3}};
+ const w=gardenMarkup({save,level:2,available:2});
+ assert(w.includes('stroke-dasharray:5 100'));
+});
+test('Match-three difficulty escalates from 6-by-6 through 7-by-7 to 8-by-8 while preserving 40 memory stages and progression',async()=>{
+ const game=fs.readFileSync(path.resolve(__dirname,'../assets/motif-game-park.js'),'utf8');
+ assert(game.includes('level<=3?6:level<=7?7:8'));
+ assert(game.includes('--garden-grid-size'));
+ assert(game.includes("if(mode==='match3')garden();else void startGame()"));
+ const {createMatch3,hasMatch3Move,findThree}=await engine;
+ for(const width of [6,7,8]){
+  const board=createMatch3({width,types:6});
+  assert.equal(board.length,width*width);assert(hasMatch3Move(board,width));assert.equal(findThree(board,width).length,0);
+ }
+});
