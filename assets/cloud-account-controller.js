@@ -11,6 +11,9 @@ export function createCloudAccountController({storage=localStorage,session=sessi
  configUrl='./content/cloud-config.json',request=fetch,refreshPage=()=>location.reload()}={}){
  let api=null,current=null,apiError='',syncing=null,pending=false,notice='';
  const owner=()=>storage.getItem(OWNER_KEY);
+ function assertOwnership(){
+  if(current&&owner()!==current.id)throw Error('另一个浏览器标签页已经切换账号，请刷新此页面后再继续');
+ }
  const sessionData=()=>fromJson(session,CLOUD_AUTH_SESSION_KEY);
  function setSession(data){
   session.setItem(CLOUD_AUTH_SESSION_KEY,JSON.stringify({
@@ -161,6 +164,7 @@ export function createCloudAccountController({storage=localStorage,session=sessi
  }
  async function syncNow(){
   if(!current)throw waitLogin();
+  assertOwnership();
   if(storage.getItem(REMOTE_DELETED_PREFIX+current.id)==='1')
    throw Error('该账号已删除云存档，自动同步已暂停；请在账号页面明确恢复后再上传');
   if(syncing){pending=true;return syncing}
@@ -170,7 +174,7 @@ export function createCloudAccountController({storage=localStorage,session=sessi
    const actor=current.id;
    const before=snapshotFromStorage(storage);
    const merged=await writeCloud(backend,actor,creds.access_token,before);
-   if(current?.id!==actor)throw Error('账号已变更，本次同步已取消');
+   if(current?.id!==actor||owner()!==actor)throw Error('账号已变更，本次同步已取消');
    const latest=snapshotFromStorage(storage);
    // A move can finish while network requests are pending; never roll it back.
    const verify=mergeCloudSave(merged,latest);
@@ -191,6 +195,10 @@ export function createCloudAccountController({storage=localStorage,session=sessi
  }
  async function signOut({localOnly=false}={}){
   if(!current)return;
+  if(owner()!==current.id){
+   // A different tab has switched account. Never backup its save under this identity.
+   current=null;session.removeItem(CLOUD_AUTH_SESSION_KEY);refreshPage();return;
+  }
   if(!localOnly){
    const creds=sessionData();await (await readyApi()).signOut(creds.access_token);
   }
@@ -200,6 +208,7 @@ export function createCloudAccountController({storage=localStorage,session=sessi
  }
  async function removeRemoteSave(){
   if(!current)throw waitLogin();
+  assertOwnership();
   // A pending upload must settle BEFORE a deletion, otherwise it can re-create
   // the cloud row after the user has explicitly requested removal.
   const id=current.id;
@@ -216,6 +225,7 @@ export function createCloudAccountController({storage=localStorage,session=sessi
  }
  async function resumeRemoteSave(){
   if(!current)throw waitLogin();
+  assertOwnership();
   const id=current.id;
   if(storage.getItem(REMOTE_DELETED_PREFIX+id)!=='1')return syncNow();
   storage.removeItem(REMOTE_DELETED_PREFIX+id);
