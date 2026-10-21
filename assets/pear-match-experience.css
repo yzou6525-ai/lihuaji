@@ -415,3 +415,16 @@
  .world-match-battle .world-match-experience .park-game-guide>ol li{font-size:11px}
  .world-match-battle .world-match-experience .park-game-guide>p{font-size:10px;margin:5px 0 0}
 }
+
+
+/* Game-only mobile navigation: the website's fixed dock otherwise sits on top
+   of rows 5–8 of the real 8×8 board. The in-game Back control stays available. */
+@media (max-width:760px){
+ body:has(#park-playing[data-park-mode="match3"]) #bottom-nav{
+  display:none!important;
+ }
+ /* No fixed dock means the board may use the whole viewport without obscured tiles. */
+ body:has(#park-playing[data-park-mode="match3"]) .world-match-stage .park-match-tile{
+  scroll-margin-bottom:18px;
+ }
+}
