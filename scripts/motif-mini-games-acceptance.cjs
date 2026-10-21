@@ -134,8 +134,16 @@ try{
  await page.locator('#park-match-hint').click();
  await page.evaluate(()=>{
   window.__matchStagesObserved=[];
+  window.__threadTrailMetrics={maxEdges:0,maxFlowers:0,blocked:false};
   const board=document.querySelector('#park-match-grid');
   const observer=new MutationObserver(()=>{
+   const trails=board.querySelector('.world-match-thread-trails');
+   if(trails){
+    const metrics=window.__threadTrailMetrics;
+    metrics.maxEdges=Math.max(metrics.maxEdges,trails.querySelectorAll('.world-match-thread-stitch path').length);
+    metrics.maxFlowers=Math.max(metrics.maxFlowers,trails.querySelectorAll('.world-match-thread-petals g').length);
+    metrics.blocked||=getComputedStyle(trails).pointerEvents!=='none';
+   }
    const phase=board.dataset.matchPhase;
    if(phase && window.__matchStagesObserved.at(-1)!==phase)window.__matchStagesObserved.push(phase);
   });
@@ -170,6 +178,11 @@ try{
  console.log('MATCH_GESTURE_STATE',JSON.stringify({afterSwipeSelection,score:await page.locator('#park-points').count()?await page.locator('#park-points').textContent():null}));
  await page.waitForFunction(()=>document.querySelector('#park-match-grid')?.dataset.matchPhase==='idle'||document.querySelector('#park-result'),null,{timeout:12000});
  const observed=await page.evaluate(()=>window.__matchStagesObserved||[]);
+ const silkMetrics=await page.evaluate(()=>window.__threadTrailMetrics);
+ assert(silkMetrics.maxEdges>=2,'At least two authentic stitch segments must link three actually matched motif tiles: '+JSON.stringify(silkMetrics));
+ assert(silkMetrics.maxFlowers>=3,'Matched tiles must emit restrained pear-flower glints: '+JSON.stringify(silkMetrics));
+ assert(!silkMetrics.blocked,'Floss trail SVG must never intercept a tile press');
+ steps.push('Visual silk feedback: real match indices produce ≥2 stitch lines, ≥3 flower glints, with no input overlay');
  for(const phase of ['swap','match','clear','fall','idle'])assert(observed.includes(phase),'Real match animation phase was not displayed: '+phase+'; saw '+observed.join(','));
  const boardIdle=await page.locator('#park-match-grid').getAttribute('aria-busy');
  assert.equal(boardIdle,'false','Board must unlock after all actual gravity stages');
@@ -199,6 +212,11 @@ try{
  assert.equal(await page.locator('.world-result-ledger').count(),1,'Real victory totals are presented on a separate embroidery ledger');
  const victoryLedger=await page.locator('.world-result-ledger').innerText();
  assert(victoryLedger.includes('实际得分')&&victoryLedger.includes('星级评定')&&victoryLedger.includes('本次绣点'));
+ const displayed=await page.locator('.world-result-star-set').getAttribute('aria-label');
+ const earned=await page.locator('.world-result-star.is-earned').count();
+ assert.equal(await page.locator('.world-result-star').count(),3,'Ceremony must always represent exactly three possible stars');
+ assert.equal(displayed,'获得 '+earned+' 颗星','Displayed reward animation must equal the real star verdict');
+ assert(earned>=1&&earned<=3,'Victory animation must award only real grade stars');
  steps.push('Match-three: actual legal adjacent swaps, cascades and winning point target');
  await page.screenshot({path:path.join(dir,'02-match3-result.png'),fullPage:true});
  await page.locator('.world-result').screenshot({path:path.join(dir,'02a-match3-victory-scene.png')});
@@ -328,6 +346,7 @@ try{
  const phoneRemaining=await page.locator('#park-detail').innerText();
  assert(/剩余\s*21\s*步/.test(phoneRemaining),'Reduced-motion 8x8 game should apply exactly one real move');
  assert.equal(await page.locator('#park-match-grid').getAttribute('aria-busy'),'false');
+ assert.equal(await page.locator('.world-match-thread-trails').count(),0,'Reduced-motion play skips all ornamental thread overlays');
  steps.push('390px mobile: reduced-motion accessibility still swaps, clears and refills a real 8x8 board');
 
  steps.push('Advanced difficulty genuinely escalates to 7x7 and 8x8, mobile layout stays usable');
