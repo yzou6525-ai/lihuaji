@@ -130,7 +130,7 @@ test('Two real browser profiles exchange private saved progress through authenti
  assert.equal(sessionA.getItem('lihuaji.cloud.auth.session.v1'),null,'Remote session is revoked in device A');
  await a.signIn('second@example.com','password456');
  assert.equal(a.current.id,uid(2));
- assert.equal(snapshotFromStorage(guestA).park.results.match3[1],undefined,'Second user has no first-account stages');
+ assert.equal(snapshotFromStorage(guestA).park.results.match3?.[1],undefined,'Second user has no first-account stages');
  await a.signOut();
  await a.signIn('first@example.com','password123');
  assert.equal(snapshotFromStorage(guestA).park.results.match3[2].stars,2,'Re-logging restores first account records');
