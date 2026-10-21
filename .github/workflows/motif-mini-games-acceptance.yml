@@ -11,6 +11,9 @@ on:
       - 'assets/motif-game-park.js'
       - 'assets/motif-game-park.css'
       - 'scripts/motif-mini-games*'
+      - 'scripts/motif-all-levels-smoke.cjs'
+      - 'assets/motif-park-economy.js'
+      - 'scripts/motif-park-economy.test.cjs'
       - 'package.json'
       - '.github/workflows/motif-mini-games-acceptance.yml'
   push:
@@ -21,6 +24,9 @@ on:
       - 'assets/motif-game-park.js'
       - 'assets/motif-game-park.css'
       - 'scripts/motif-mini-games*'
+      - 'scripts/motif-all-levels-smoke.cjs'
+      - 'assets/motif-park-economy.js'
+      - 'scripts/motif-park-economy.test.cjs'
       - 'package.json'
   workflow_dispatch:
 permissions:
@@ -43,6 +49,8 @@ jobs:
           npm run build
       - name: Play and win each of five new games in Chrome
         run: node scripts/motif-mini-games-acceptance.cjs
+      - name: Open all 85 individual new levels and verify 40 memory map nodes
+        run: node scripts/motif-all-levels-smoke.cjs
       - name: Upload game park and mobile screenshots
         if: always()
         uses: actions/upload-artifact@v4
