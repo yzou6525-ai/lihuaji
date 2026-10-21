@@ -662,3 +662,60 @@ body[data-page="game"] .motif-park.world-garden-screen .world-garden-canvas{
   max-width:580px;margin-inline:auto
  }
 }
+
+
+/* The uploaded memory reference depicts the REAL 40-level board, not its
+   selection map. Preserve that map separately and reskin active card gameplay. */
+@media(min-width:901px){
+ #park-memory-inner .motif-game.mg-arcade-playing{
+  width:100%;max-width:none;min-height:680px;
+  padding:28px 22px!important;margin:0!important;
+  display:grid;grid-template-columns:minmax(220px,27%) minmax(450px,1fr);
+  grid-template-rows:auto auto auto auto;
+  gap:14px 24px;align-items:start;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:linear-gradient(100deg,#fffcf0c0,transparent 40%),
+   url("./pear-garden-scene.svg") center/cover no-repeat!important;
+ }
+ #park-memory-inner .mg-arcade-playing .mg-play-top{
+  grid-area:1/1/2/2;display:block!important;padding:14px 18px!important;
+  border:2px double #ccac7c;background:#fff9e8db;
+  border-radius:9px;box-shadow:0 9px 18px #62463035
+ }
+ #park-memory-inner .mg-arcade-playing .mg-play-top h2{
+  font:normal 36px/1.4 var(--park-serif)!important;color:#33271f!important
+ }
+ #park-memory-inner .mg-arcade-playing .mg-play-stats{
+  display:flex;flex-direction:column;gap:8px;margin:10px 0 0!important
+ }
+ #park-memory-inner .mg-arcade-playing .mg-play-stats>div{
+  display:flex;justify-content:space-between;gap:9px;
+  border:1px solid #d7bb94;background:#fdf7eae8;border-radius:7px!important;
+  box-shadow:0 3px 6px #563a2441
+ }
+ #park-memory-inner .mg-arcade-playing .mg-play-stats strong{
+  color:#a35c3c!important;font:normal 23px Georgia,serif!important
+ }
+ #park-memory-inner .mg-arcade-playing .mg-arcade-instructions{
+  grid-area:2/1/3/2;text-align:left;padding:15px 18px!important;
+  background:#fff9e8eb!important;border:2px double #cda978!important;
+  color:#684b34!important;font:normal 15px/1.8 var(--park-serif)!important
+ }
+ #park-memory-inner .mg-arcade-playing .mg-arcade-board{
+  grid-area:1/2/4/3;width:min(100%,580px);max-width:580px!important;
+  min-height:0;place-self:center!important;padding:17px!important;
+  background:linear-gradient(#f6ecdaed,#e4d2bbec)!important;
+  border:14px ridge #8b6544!important;border-radius:12px!important;
+  box-shadow:inset 0 0 0 4px #e9d9be,0 10px 24px #37281b8a!important
+ }
+ #park-memory-inner .mg-arcade-playing button.mg-card{
+  background:linear-gradient(135deg,#fef9ee,#ead9c4)!important;
+  border:3px double #d0ad79!important;border-radius:6px!important;
+  box-shadow:0 3px 5px #5d463e5b!important
+ }
+ #park-memory-inner .mg-arcade-playing button.mg-card.face-up{
+  background:linear-gradient(#fffaf0,#f0e3d0)!important;border-color:#c3a26e!important
+ }
+ #park-memory-inner .mg-arcade-playing .mg-play-actions{grid-area:3/1/4/2}
+ #park-memory-inner .mg-arcade-playing .mg-note{grid-area:4/1/5/3}
+}
