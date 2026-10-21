@@ -7,7 +7,7 @@ const fmtTime=seconds=>{const n=Math.max(0,Math.ceil(seconds));return String(Mat
 const capName=name=>String(name||'').slice(0,42);
 const DEFAULT_FREE={region:'',style:'element',keyword:'',pairs:3};
 function readSave(){try{return sanitizeSave(JSON.parse(localStorage.getItem(GAME_SAVE_KEY)||'null'))}catch{return emptySave()}}
-function saveProgress(save){try{localStorage.setItem(GAME_SAVE_KEY,JSON.stringify(save))}catch{}}
+function saveProgress(save){try{localStorage.setItem(GAME_SAVE_KEY,JSON.stringify(save));window.dispatchEvent(new Event('lihuaji:save-changed'))}catch{}}
 function loadImage(src,timeout=9000){return new Promise(resolve=>{const image=new Image();let done=false;const finish=ok=>{if(done)return;done=true;clearTimeout(t);image.onload=null;image.onerror=null;resolve(ok)};const t=setTimeout(()=>finish(false),timeout);image.onload=()=>finish(image.naturalWidth>0);image.onerror=()=>finish(false);image.src=src;if(image.complete)finish(image.naturalWidth>0)})}
 export function mountMotifJourney(root,{patterns=[],loadBasic=async()=>[],loadMuseum=async()=>[],verifyMuseum=async()=>({ok:false}),onLegacyScore=()=>{},isCurrent=()=>true}={}){
  const link=document.createElement('link');if(!document.querySelector('link[data-motif-game]')){link.rel='stylesheet';link.href='./assets/motif-game.css?v=20261021';link.dataset.motifGame='';document.head.append(link)}
