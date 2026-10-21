@@ -17,14 +17,14 @@ const stagePoints=[
  [23,19],[39,25],[57,19],[74,25],[86,15],
  [82,34],[64,35],[50,38],[34,26],[18,15]
 ];
-export function worldMarkup({cleared=0,score=0}={}){
+export function worldMarkup({cleared=0,score=0,blossoms=0}={}){
  const stops=WORLD_SITES.map((site,i)=>`<button type="button" class="world-landmark world-site-${site.id}${i===0?' world-landmark-featured':''}" data-park-open="${site.id}" style="--x:${site.x}%;--y:${site.y}%;" aria-label="进入${site.name}，${site.game}">
   <span class="world-landmark-number">${site.num}</span><span class="world-landmark-title">${site.name}</span>
   <small>${site.note}</small><span class="world-landmark-enter">进入绣境 ↗</span>
  </button>`).join('');
  return `<section class="motif-park world-shell" id="motif-game-park" aria-label="梨花季六大游戏世界">
   <header class="world-navbar"><div class="world-navbar-brand"><span class="world-brand-seal">梨</span><strong>梨花季 · 绣境奇遇</strong><small>一针一线，绣见东方美</small></div>
-   <div class="world-navbar-status"><span>✿ 六大绣境</span><span>已通关 <b>${cleared}</b> 关</span><span>最佳战绩 <b>${score}</b></span></div>
+   <div class="world-navbar-status"><span>✿ 六大绣境</span><span>已通关 <b>${cleared}</b> 关</span><span>最佳战绩 <b>${score}</b></span><span>绣点 <b>${blossoms}</b></span></div>
   </header>
   <div class="world-viewport" tabindex="0" aria-label="可横向探索的六大绣境地图">
    <div class="world-canvas">
@@ -87,5 +87,13 @@ export function missionProgress(level,score,moves,goal){
  return `<div class="world-match-head"><span>梨花绣田 · 第${level}关</span><span>目标 ${goal} 分</span></div>
  <div class="world-match-track" aria-label="本关目标进度 ${next}%"><span style="width:${next}%"></span></div>
  <div class="world-match-scoring"><span>已得 <b>${score}</b> 分</span><span>剩余 <b>${moves}</b> 步</span></div>`;
+}
+export function rewardForStars(stars){return Number.isInteger(stars)&&stars>=1&&stars<=3?20+stars*10:0}
+export function gardenRewardTotal(save){
+ const levels=save?.results?.match3||{};
+ return Object.values(levels).reduce((sum,result)=>sum+rewardForStars(result?.stars),0);
+}
+export function gardenRewardGain(before,after,level){
+ return rewardForStars(after?.results?.match3?.[level]?.stars)-rewardForStars(before?.results?.match3?.[level]?.stars);
 }
 export const WORLD_STAGE_POINTS=stagePoints.map(x=>x.slice());
