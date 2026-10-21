@@ -364,9 +364,37 @@ try{
  assert.equal(await page.locator('.park-level-grid').count(),0,'Match3 must have a winding garden instead of rectangular level matrix');
  await page.screenshot({path:path.join(dir,'06-embroidered-garden-stages.png'),fullPage:true});
  await page.locator('#park-back').click();
+ const walletBeforeMemory=Number((await page.locator('.world-navbar-status').innerText()).match(/可用绣点\s*(\d+)/)?.[1]);
+ assert(Number.isInteger(walletBeforeMemory),'Unified wallet must be visible in the game world');
  await page.locator('[data-park-open="memory"]').click();await page.locator('#motif-game-home').waitFor();
  assert.equal(await page.locator('.mg-route-node').count(),40);
+ await page.locator('#motif-game-start').click();
+ await page.locator('#motif-game-skip').waitFor({timeout:65000});
+ // Play a real original memory round: the stage is first constructed from
+ // real prepared motifs; the browser pairs the same loaded motif image URLs.
+ const pairs=await page.locator('[data-game-card]').evaluateAll(buttons=>{
+  const grouped={};
+  for(const btn of buttons){
+   const src=btn.querySelector('img')?.getAttribute('src')||'';
+   (grouped[src]||=[]).push(Number(btn.dataset.gameCard));
+  }
+  return Object.values(grouped);
+ });
+ assert.equal(pairs.length,3,'Original level one must contain three genuine motif pairs');
+ assert(pairs.every(pair=>pair.length===2),'Every memory motif must have exactly one match');
+ await page.locator('#motif-game-skip').click();
+ for(const pair of pairs){
+  for(const index of pair)await page.locator('[data-game-card="'+index+'"]').click();
+ }
+ await page.locator('#motif-game-result').waitFor();
+ assert.match(await page.locator('#motif-memory-earned-points').innerText(),/绣点\s*\+50/,'Original 40-stage game must award actual best-star credits');
+ const recordedMemory=await page.evaluate(()=>JSON.parse(localStorage.getItem('lihuaji.motif-journey.v2')));
+ assert.equal(recordedMemory.levels[1].stars,3);
+ await page.locator('#motif-game-back').click();
  await page.locator('#park-memory-return').click();
+ const walletAfterMemory=Number((await page.locator('.world-navbar-status').innerText()).match(/可用绣点\s*(\d+)/)?.[1]);
+ assert.equal(walletAfterMemory-walletBeforeMemory,50,'Original memory victory must immediately credit exactly fifty spendable points');
+ steps.push('Original 40-stage memory: truly complete level one, save three stars and credit fifty unified points');
  await page.setViewportSize({width:390,height:844});
  const mobileWorld=await page.locator('.world-viewport').evaluate(el=>{
   const before=el.scrollLeft;el.scrollLeft=200;return {before,after:el.scrollLeft,range:el.scrollWidth-el.clientWidth}
