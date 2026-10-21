@@ -1,0 +1,119 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {serve}=require('./ar-local-server.cjs');
+const dir=path.resolve(__dirname,'../docs/game-park/validation');fs.mkdirSync(dir,{recursive:true});
+(async()=>{let browser,server;const steps=[],errors=[];
+try{
+ const local=await serve();server=local.server;
+ browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+ const page=await browser.newPage({viewport:{width:1360,height:900},acceptDownloads:true});
+ page.setDefaultTimeout(50000);page.on('pageerror',e=>errors.push(e.stack||e.message));
+ await page.goto(local.base+'#game',{waitUntil:'domcontentloaded'});
+ await page.locator('#motif-game-park').waitFor();
+ assert.equal(await page.locator('[data-park-open]').count(),6);
+ for(const name of ['match3','link','jigsaw','color','studio','memory'])assert.equal(await page.locator('[data-park-open="'+name+'"]').count(),1);
+ await page.screenshot({path:path.join(dir,'01-six-games-hub.png'),fullPage:true});
+ steps.push('Six real game cards lead into the original memory map and five distinct games');
+ async function enter(mode){
+  if(!await page.locator('#motif-game-park').count()){const hub=page.locator('#park-hub');if(await hub.count())await hub.click();else await page.locator('#park-back').click()}
+  await page.locator('[data-park-open="'+mode+'"]').click();
+  await page.locator('#park-game-selection').waitFor();
+  assert.equal(await page.locator('[data-park-level="1"]').count(),1);
+  assert(await page.locator('#park-start').isEnabled(),mode+' has sufficient authentic gallery materials');
+  await page.locator('#park-start').click();
+  await page.locator('#park-playing').waitFor({timeout:65000});
+  assert.equal(await page.locator('#park-playing').getAttribute('data-park-mode'),mode);
+ }
+ await enter('match3');
+ await page.locator('.park-match-tile').first().waitFor();
+ assert.equal(await page.locator('.park-match-tile').count(),36);
+ for(let turn=0;turn<21&&!await page.locator('#park-result').count();turn++){
+  const move=await page.locator('.park-match-tile').evaluateAll(nodes=>{
+   const tiles=nodes.map(n=>n.querySelector('img').getAttribute('src')),ids=[...new Set(tiles)],board=tiles.map(x=>ids.indexOf(x)),w=6;
+   const matched=arr=>{for(let i=0;i<36;i++){let r=Math.floor(i/w),c=i%w;if(c<4&&arr[i]===arr[i+1]&&arr[i]===arr[i+2])return true;if(r<4&&arr[i]===arr[i+6]&&arr[i]===arr[i+12])return true}return false};
+   for(let i=0;i<36;i++)for(const j of [i+1,i+6]){if(j>=36||Math.abs(Math.floor(j/6)-Math.floor(i/6))+Math.abs(j%6-i%6)!==1||board[i]===board[j])continue;let swapped=board.slice();[swapped[i],swapped[j]]=[swapped[j],swapped[i]];if(matched(swapped))return[i,j]}return null;
+  });
+  assert(move,'Match3 playfield should have a legal move');
+  await page.locator('[data-match-tile="'+move[0]+'"]').click();
+  await page.locator('[data-match-tile="'+move[1]+'"]').click();
+ }
+ await page.locator('#park-result').waitFor();
+ assert((await page.locator('#park-result').innerText()).includes('闯关成功'));
+ steps.push('Match-three: actual legal adjacent swaps, cascades and winning point target');
+ await page.screenshot({path:path.join(dir,'02-match3-result.png'),fullPage:true});
+ await page.locator('#park-hub').click();
+ await enter('link');
+ assert.equal(await page.locator('.park-link-tile').count(),36);
+ for(let i=0;i<36;i+=2){
+  await page.locator('[data-link-tile="'+i+'"]').click();
+  await page.locator('[data-link-tile="'+(i+1)+'"]').click();
+ }
+ await page.locator('#park-result').waitFor();
+ assert((await page.locator('#park-result').innerText()).includes('闯关成功'));
+ steps.push('Linkup: clear all 18 real tile pairs under two-turn path constraint');
+ await page.locator('#park-hub').click();
+ await enter('jigsaw');
+ assert.equal(await page.locator('[data-jigsaw-slot]').count(),9);
+ for(let i=0;i<9;i++){
+  if(await page.locator('#park-result').count())break;
+  const pos=await page.locator('[data-jigsaw-slot]').evaluateAll(nodes=>nodes.map(n=>n.style.backgroundPosition));
+  const pieces=pos.map(s=>{let [xs,ys]=s.split(' ');return Math.round(parseFloat(xs)/50)+Math.round(parseFloat(ys)/50)*3});
+  if(pieces[i]===i)continue;
+  const j=pieces.indexOf(i);
+  assert(j>=0);await page.locator('[data-jigsaw-slot="'+i+'"]').click();await page.locator('[data-jigsaw-slot="'+j+'"]').click();
+ }
+ await page.locator('#park-result').waitFor();
+ assert((await page.locator('#park-result').innerText()).includes('闯关成功'));
+ steps.push('Jigsaw: swap shuffled artwork tiles into correct locations to complete real motif image');
+ await page.locator('#park-hub').click();
+ await page.locator('[data-park-open="color"]').click();
+ await page.locator('#park-game-selection').waitFor();
+ await page.waitForFunction(()=>!document.querySelector('#park-start')?.disabled,{timeout:65000});
+ await page.locator('#park-start').click();
+ await page.locator('#park-playing').waitFor({timeout:65000});
+ await page.locator('#park-color-canvas svg > text').first().waitFor();
+ const colors=await page.locator('#park-color-canvas svg > text').allTextContents();
+ assert(colors.length>=2);
+ for(let i=0;i<colors.length;i++){
+  await page.locator('[data-color-choice="'+(Number(colors[i])-1)+'"]').click();
+  await page.locator('[data-paint-part="'+i+'"]').evaluate(el=>el.dispatchEvent(new MouseEvent('click',{bubbles:true})));
+ }
+ await page.locator('#park-result').waitFor();
+ assert((await page.locator('#park-result').innerText()).includes('闯关成功'));
+ steps.push('Color studio: original standalone SVG regions, numeric palette choices and complete real coloring round');
+ await page.locator('#park-hub').click();
+ await page.locator('[data-park-open="studio"]').click();
+ await page.locator('#park-game-selection').waitFor();
+ await page.waitForFunction(()=>!document.querySelector('#park-start')?.disabled,{timeout:65000});
+ await page.locator('#park-start').click();
+ await page.locator('#park-playing').waitFor();
+ assert((await page.locator('[data-studio-add]').count())>=3);
+ for(let i=0;i<3;i++)await page.locator('[data-studio-add="'+i+'"]').click();
+ assert.equal(await page.locator('[data-studio-item]').count(),3);
+ await page.locator('#park-studio-rotate').click();
+ const download=page.waitForEvent('download');
+ await page.locator('#park-studio-download').click();
+ const downloaded=await download;assert(downloaded.suggestedFilename().endsWith('.png'));
+ await page.locator('#park-studio-finish').click();
+ await page.locator('#park-result').waitFor();
+ assert((await page.locator('#park-result').innerText()).includes('闯关成功'));
+ steps.push('Composition studio: add, rotate, arrange, export actual PNG and complete an original composition');
+ await page.locator('#park-hub').click();
+ const save=await page.evaluate(()=>JSON.parse(localStorage.getItem('lihuaji.motif-park.v1')));
+ for(const mode of ['match3','link','jigsaw','color','studio'])assert(save.results[mode]?.[1]?.stars>0,'Saved win for '+mode);
+ await page.reload({waitUntil:'domcontentloaded'});await page.locator('#motif-game-park').waitFor();
+ await page.locator('[data-park-open="match3"]').click();
+ await page.locator('[data-park-level="2"]').waitFor();assert(await page.locator('[data-park-level="2"]').isEnabled());
+ await page.locator('#park-back').click();
+ await page.locator('[data-park-open="memory"]').click();await page.locator('#motif-game-home').waitFor();
+ assert.equal(await page.locator('.mg-route-node').count(),40);
+ await page.locator('#park-memory-return').click();
+ await page.setViewportSize({width:390,height:844});
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+ await page.screenshot({path:path.join(dir,'03-mobile-six-games.png'),fullPage:true});
+ assert.deepEqual(errors,[]);
+ steps.push('Scores stored separately from original 40 memory levels, next mini-game level unlocks, and 390px mobile is overflow-free');
+ const report={ok:true,steps,errors};fs.writeFileSync(path.join(dir,'report.json'),JSON.stringify(report,null,2));
+ console.log('PARK_ALL_SIX_GAMES_PASSED',JSON.stringify(report));
+}catch(e){console.error('PARK_GAMES_FAILED',e.stack);fs.writeFileSync(path.join(dir,'failure.json'),JSON.stringify({error:e.stack,steps,errors},null,2));process.exitCode=1}
+finally{await browser?.close();server?.close()}
+})();

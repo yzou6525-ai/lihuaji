@@ -14,6 +14,9 @@ try{
  const image=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/lxcAAAAASUVORK5CYII=','base64');
  for(const domain of ['https://openaccess-cdn.clevelandart.org/**','https://www.artic.edu/iiif/2/**'])await page.route(domain,route=>route.fulfill({status:200,contentType:'image/png',body:image}));
  await page.goto(local.base+'#game',{waitUntil:'domcontentloaded'});
+ await page.locator('#motif-game-park').waitFor();
+ assert.equal(await page.locator('[data-park-open]').count(),6,'Six fully selectable games open in a real game park');
+ await page.locator('[data-park-open="memory"]').click();
  await page.locator('#motif-game-home').waitFor();
  assert.equal(await page.locator('.mg-level').count(),40);
  assert.equal(await page.locator('.mg-chapter').count(),5);
@@ -63,6 +66,8 @@ try{
  await page.locator('#motif-game-back').click();
  assert.equal(await page.locator('.mg-level:disabled').count(),38);
  await page.reload({waitUntil:'domcontentloaded'});
+ await page.locator('#motif-game-park').waitFor();
+ await page.locator('[data-park-open="memory"]').click();
  await page.locator('#motif-game-home').waitFor();
  assert.equal(await page.locator('.mg-level:disabled').count(),38);
  checks.push('Saved progress survives a full browser reload; next level stays unlocked');

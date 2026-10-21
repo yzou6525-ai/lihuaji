@@ -23,7 +23,7 @@ test('Chinese cloud categories and requested search aliases are indexed',()=>{
 test('Catalog retains featured priority and the V2 game includes licensed, curated patterns alongside new SVGs',async()=>{
  const source=fs.readFileSync(path.join(root,'app.js'),'utf8');
  assert(source.includes('Number(Boolean(b.featured))-Number(Boolean(a.featured))'));
- assert(source.includes("import('./assets/motif-game-page.js"));
+ assert(source.includes("import('./assets/motif-game-park.js"));
  const {normalizePlayable}=await import('../assets/motif-game-engine.js');
  const basic=read('content/basic-elements-v1.json').records;
  const playable=normalizePlayable(catalog,basic);

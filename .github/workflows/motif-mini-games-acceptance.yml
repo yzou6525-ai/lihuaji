@@ -1,0 +1,48 @@
+name: Six Motif Mini-Games Browser Acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app.js'
+      - 'assets/motif-minigames-engine.js'
+      - 'assets/motif-game-park.js'
+      - 'assets/motif-game-park.css'
+      - 'scripts/motif-mini-games*'
+      - 'package.json'
+      - '.github/workflows/motif-mini-games-acceptance.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'app.js'
+      - 'assets/motif-minigames-engine.js'
+      - 'assets/motif-game-park.js'
+      - 'assets/motif-game-park.css'
+      - 'scripts/motif-mini-games*'
+      - 'package.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  six-modes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - name: Validate all old modules and independent game rules
+        run: |
+          npm test
+          npm run build
+      - name: Play and win each of five new games in Chrome
+        run: node scripts/motif-mini-games-acceptance.cjs
+      - name: Upload game park and mobile screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: six-motif-mini-games-acceptance
+          path: docs/game-park/validation/
+          retention-days: 30
+          if-no-files-found: warn
