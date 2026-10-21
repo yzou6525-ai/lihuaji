@@ -87,7 +87,7 @@ try{
  }
  await page.locator('#park-result').waitFor();
  assert((await page.locator('#park-result').innerText()).includes('闯关成功'));
- assert((await page.locator('#park-result').innerText()).includes('本关奖励 +'));
+ assert((await page.locator('#park-result').innerText()).includes('绣点 +'),'Victory must disclose the actual earned points');
  steps.push('Match-three: actual legal adjacent swaps, cascades and winning point target');
  await page.screenshot({path:path.join(dir,'02-match3-result.png'),fullPage:true});
  await page.locator('#park-next').click();
