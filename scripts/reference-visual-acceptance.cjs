@@ -63,7 +63,7 @@ const {serve}=require('./ar-local-server.cjs');
   await page.locator('#motif-game-home').waitFor({timeout:20000});
   await capture('05-memory-adventure');
   // Memory is a nested, real game; preserve its independent 40-stage navigation.
-  assert.equal(await page.locator('[data-mg-level]').count()>0,true);
+  assert.equal(await page.locator('[data-game-level]').count()>0,true);
   await page.locator('#park-memory-return').click();
   assert.deepEqual(report.errors,[],'No front-end JavaScript errors across screenshot screens');
   report.ok=true;
