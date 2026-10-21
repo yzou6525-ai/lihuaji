@@ -30,7 +30,7 @@ export function worldMarkup({cleared=0,score=0,blossoms=0}={}){
  </button>`).join('');
  return `<section class="motif-park world-shell" id="motif-game-park" aria-label="梨花季六大游戏世界">
   <header class="world-navbar"><div class="world-navbar-brand"><span class="world-brand-seal">梨</span><strong>梨花季 · 绣境奇遇</strong><small>一针一线，绣见东方美</small></div>
-   <div class="world-navbar-status"><span>✿ 六大绣境</span><span>已通关 <b>${cleared}</b> 关</span><span>最佳战绩 <b>${score}</b></span><span>绣点 <b>${blossoms}</b></span><button type="button" id="world-immersive-toggle" class="world-immersive-toggle" aria-pressed="false">⛶ 全屏绣境</button></div>
+   <div class="world-navbar-status"><span>✿ 六大绣境</span><span>已通关 <b>${cleared}</b> 关</span><span>最佳战绩 <b>${score}</b></span><span>可用绣点 <b>${blossoms}</b></span><button type="button" id="park-shop-open" class="world-shop-entry" aria-label="打开真正可兑换与使用道具的绣点商店">绣点商店 · 兑换道具</button><button type="button" id="world-immersive-toggle" class="world-immersive-toggle" aria-pressed="false">⛶ 全屏绣境</button></div>
   </header>
   <div class="world-map-frame"><div class="world-viewport" tabindex="0" aria-label="可横向探索的六大绣境地图">
    <div class="world-canvas">
