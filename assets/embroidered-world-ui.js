@@ -30,7 +30,7 @@ export function worldMarkup({cleared=0,score=0,blossoms=0}={}){
  </button>`).join('');
  return `<section class="motif-park world-shell" id="motif-game-park" aria-label="梨花季六大游戏世界">
   <header class="world-navbar"><div class="world-navbar-brand"><span class="world-brand-seal">梨</span><strong>梨花季 · 绣境奇遇</strong><small>一针一线，绣见东方美</small></div>
-   <div class="world-navbar-status"><span>✿ 六大绣境</span><span>已通关 <b>${cleared}</b> 关</span><span>最佳战绩 <b>${score}</b></span><span>可用绣点 <b>${blossoms}</b></span><button type="button" id="park-shop-open" class="world-shop-entry" aria-label="打开真正可兑换与使用道具的绣点商店">绣点商店 · 兑换道具</button><button type="button" id="world-immersive-toggle" class="world-immersive-toggle" aria-pressed="false">⛶ 全屏绣境</button></div>
+   <div class="world-navbar-status"><span>✿ 六大绣境</span><span>已通关 <b>${cleared}</b> 关</span><span>最佳战绩 <b>${score}</b></span><span>可用绣点 <b>${blossoms}</b></span><button type="button" id="park-shop-open" class="world-shop-entry" aria-label="打开真正可兑换与使用道具的绣点商店">绣点商店 · 兑换道具</button><button type="button" id="world-duel-open" class="world-shop-entry" aria-label="打开好友实时对战房间">好友对战 · 创建房间</button><button type="button" id="world-immersive-toggle" class="world-immersive-toggle" aria-pressed="false">⛶ 全屏绣境</button></div>
   </header>
   <div class="world-map-frame"><div class="world-viewport" tabindex="0" aria-label="可横向探索的六大绣境地图">
    <div class="world-canvas">
@@ -78,7 +78,17 @@ export function gardenMarkup({save,level,available,styleOptions='',regionOptions
     <span class="world-garden-water-mark" aria-hidden="true">苏绣 · 一针一线</span>
    </div>
   </div>
-  <aside class="world-mission" aria-label="当前关卡任务">
+  <aside class="ref-chapter-progress" aria-label="章节进度">
+    <h3>❖ 章节进度</h3>
+    <div class="ref-progress-numbers">${stagePoints.slice(0,10).filter((_,i)=>save.results?.match3?.[i+1]?.stars).length} / 10 · 全章20关</div>
+    <div class="ref-progress-track"><span style="width:${stagePoints.slice(0,10).filter((_,i)=>save.results?.match3?.[i+1]?.stars).length*10}%"></span></div>
+    <div class="ref-progress-rewards">
+     <span><img alt="" src="./assets/basic-elements/basic-fr-flower.svg">梨花纹样</span>
+     <span><img alt="" src="./assets/basic-elements/basic-cn-lotus-petal.svg">莲花纹样</span>
+     <span><img alt="" src="./assets/basic-elements/basic-sy-eightstar.svg">吉祥纹样</span>
+    </div>
+   </aside>
+<aside class="world-mission" aria-label="当前关卡任务">
    <div class="world-mission-heading"><small>YOUR NEXT CHALLENGE / 当前关卡</small><span class="world-mission-label">第 ${String(level).padStart(2,'0')} 关</span></div>
    <div class="world-mission-content"><div><h3>纹样消消乐</h3><p>两枚相邻纹样交换，连成三枚即可消除</p></div>
    <div class="world-mission-stars">${selectedWin?'★'.repeat(selectedWin.stars)+'☆'.repeat(3-selectedWin.stars):'☆☆☆'}</div></div>
@@ -91,7 +101,16 @@ export function gardenMarkup({save,level,available,styleOptions='',regionOptions
      <label>搜索题材或名称<input id="park-query" type="search" value="${safe(keyword)}" placeholder="莲花、祥云、鱼纹…"/></label>
    </div></details>
   </aside>
-  <p class="park-feedback" id="park-feedback" role="status" hidden></p>
+  <aside class="ref-chapter-rewards" aria-label="章节星级里程碑">
+    <strong>❖ 章节奖励</strong>
+    <div class="ref-reward-track">
+     <span><img alt="" src="./assets/basic-elements/basic-cn-lotus-bloom.svg">★ 3</span>
+     <span><img alt="" src="./assets/basic-elements/basic-iq-diamond.svg">★ 6</span>
+     <span><img alt="" src="./assets/basic-elements/basic-fr-flower.svg">★ 9</span>
+     <span><img alt="" src="./assets/basic-elements/basic-it-tendril.svg">★ 10</span>
+    </div>
+   </aside>
+<p class="park-feedback" id="park-feedback" role="status" hidden></p>
  </section>`;
 }
 export function missionProgress(level,score,moves,goal){
