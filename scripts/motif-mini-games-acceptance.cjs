@@ -113,7 +113,7 @@ try{
  await page.waitForFunction(()=>Boolean(document.querySelector('#park-result'))||Number(document.querySelector('#park-points')?.textContent)>0);
  if(await page.locator('#park-playing').count()){
   const remaining=await page.locator('#park-detail').innerText();
-  assert(remaining.includes('22'),'One real swipe should use exactly one step at stage one, not two');
+  assert(/剩余\s*23\s*步/.test(remaining),'One real swipe should use exactly one step (24 → 23)');
  }
  steps.push('Match-three: native pointer drag exchanges a legitimate adjacent pair and consumes exactly one step');
 
