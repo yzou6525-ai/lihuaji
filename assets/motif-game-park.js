@@ -38,7 +38,7 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
   const scene=document.createElement('link');scene.rel='stylesheet';scene.href='./assets/pear-match-experience.css?v=20261021-silk-relief';scene.dataset.pearMatchScene='';document.head.append(scene);
  }
  if(!document.querySelector('link[data-motif-park-brand]')){
-  const brand=document.createElement('link');brand.rel='stylesheet';brand.href='./assets/motif-park-brand.css?v=20261021-b2';brand.dataset.motifParkBrand='';document.head.append(brand);
+  const brand=document.createElement('link');brand.rel='stylesheet';brand.href='./assets/motif-park-brand.css?v=20261021-functional-store';brand.dataset.motifParkBrand='';document.head.append(brand);
  }
  let disposed=false,disposeMemory=null,sprites=normalizePlayable(patterns),basic=[],save=readSave(),store=readStore(),selectedMode='',level=1,opts={region:'',style:'',keyword:''},state=null,interval=null,activeImage=null,fullscreenCleanup=null;
  const active=()=>!disposed&&isCurrent();
