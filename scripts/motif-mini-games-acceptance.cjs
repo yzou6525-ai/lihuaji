@@ -44,6 +44,12 @@ try{
  }
  await page.locator('[data-park-open="match3"]').click();
  await page.locator('#park-game-selection').waitFor();
+ await page.waitForFunction(()=>Boolean(document.querySelector('link[data-pear-garden-stage]')?.sheet));
+ const gardenArt=await page.locator('.world-garden-art').evaluate(el=>getComputedStyle(el).backgroundImage);
+ assert(gardenArt.includes('pear-garden-scene.svg'),'Garden stage requires unique original orchard art rather than tiled world map');
+ const artLoaded=await page.evaluate(()=>new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(img.naturalWidth>=1200&&img.naturalHeight>=1500);img.onerror=()=>resolve(false);img.src='./assets/pear-garden-scene.svg'}));
+ assert(artLoaded,'2.5D bespoke pear scene must load in the actual browser');
+ await page.screenshot({path:path.join(dir,'06-pear-garden-dedicated-scene.png'),fullPage:true});
  await page.waitForFunction(()=>Boolean(document.querySelector('link[data-world-scene]')?.sheet));
  assert.equal(await page.locator('.world-stage-node').count(),20,'First garden has real scrolling stage nodes');
  assert.equal(await page.locator('.park-level-grid').count(),0,'No button matrix in the primary game');
@@ -84,7 +90,12 @@ try{
  assert((await page.locator('#park-result').innerText()).includes('本关奖励 +'));
  steps.push('Match-three: actual legal adjacent swaps, cascades and winning point target');
  await page.screenshot({path:path.join(dir,'02-match3-result.png'),fullPage:true});
- await page.locator('#park-hub').click();
+ await page.locator('#park-next').click();
+ await page.locator('#park-game-selection').waitFor();
+ assert.equal(await page.locator('.world-stage-node.chosen').getAttribute('data-park-level'),'2','Winning flows back to next playable spot on illustrated map');
+ const routeProgress=await page.locator('.world-garden-route-lit').getAttribute('style');
+ assert(routeProgress.includes('5 100'),'Successful first stage visibly lights one twentieth of silk road');
+ await page.locator('#park-back').click();
  await enter('link');
  assert.equal(await page.locator('.park-link-tile').count(),36);
  assert.equal(await page.locator('.park-guide-swatches img').count(),8);
