@@ -49,7 +49,7 @@ jobs:
           npm run build
       - name: Play and win each of five new games in Chrome
         run: node scripts/motif-mini-games-acceptance.cjs
-      - name: Open all 85 individual new levels and verify 40 memory map nodes
+      - name: Open all 125 individual levels and validate real control hit targets
         run: node scripts/motif-all-levels-smoke.cjs
       - name: Upload game park and mobile screenshots
         if: always()
