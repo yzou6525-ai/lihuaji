@@ -161,10 +161,13 @@ try{
  await page.waitForTimeout(120); // full-page screenshot may have scrolled the board out of view
  const [startBounds,endBounds]=await Promise.all(dragTiles.map(i=>page.locator('[data-match-tile="'+i+'"]').boundingBox()));
  assert(startBounds&&endBounds);
+ const liveSilkSnapshot=page.locator('.world-match-thread-trails').waitFor({state:'visible',timeout:12000})
+  .then(()=>page.locator('.world-match-battle').screenshot({path:path.join(dir,'04c-live-stitch-removal-frame.png')}));
  await page.mouse.move(startBounds.x+startBounds.width/2,startBounds.y+startBounds.height/2);
  await page.mouse.down();
  await page.mouse.move(endBounds.x+endBounds.width/2,endBounds.y+endBounds.height/2,{steps:7});
  await page.mouse.up();
+ await liveSilkSnapshot;
  const moved=await page.waitForFunction(()=>Boolean(document.querySelector('#park-result'))||Number(document.querySelector('#park-points')?.textContent)>0,null,{timeout:8000}).then(()=>true).catch(()=>false);
  if(!moved){const debug=await page.evaluate(()=>({score:document.querySelector('#park-points')?.textContent,
   remaining:document.querySelector('#park-detail')?.textContent,viewport:{h:innerHeight,w:innerWidth},
