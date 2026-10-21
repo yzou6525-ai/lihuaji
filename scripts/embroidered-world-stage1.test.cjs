@@ -136,6 +136,21 @@ test('Wide-screen art direction keeps real playfield, missions and short instrum
  assert(art.includes('@media (max-width:780px)'),'Mobile must remain its own responsive layout');
 });
 
+test('Act I game-stage architecture and blossoms are independently layered rather than a clickable static wallpaper',()=>{
+ const game=fs.readFileSync(path.resolve(__dirname,'../assets/motif-game-park.js'),'utf8');
+ const css=fs.readFileSync(path.resolve(__dirname,'../assets/pear-match-experience.css'),'utf8');
+ for(const [className,artFile] of [
+  ['world-match-garden-depth','pear-match-workshop-depth.svg'],
+  ['world-match-garden-foreground','pear-match-silk-foreground.svg']
+ ]){
+  assert(game.includes(className)&&game.includes(artFile),'Real game stage must mount '+className);
+  const svg=fs.readFileSync(path.resolve(__dirname,'../assets/'+artFile),'utf8');
+  assert(svg.includes('width="1440" height="860"'),'Scene art must fit its full 16:9 viewport');
+  assert(svg.startsWith('<svg')&&!/<script|<foreignObject|<image/i.test(svg),'Scene art must be safe original SVG');
+ }
+ assert(css.includes('pointer-events:none'),'Noninteractive scene decorations must never block controls');
+ assert(css.includes('@media(max-width:780px)'),'Mobile must simplify overlays instead of squeezing 16:9 art');
+});
 test('Twenty-two original teaching studies have separate, non-destructive embroidery game sprites',()=>{
  const catalog=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../content/basic-elements-v1.json'),'utf8'));
  assert.equal(catalog.records.length,22);
