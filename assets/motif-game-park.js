@@ -32,7 +32,7 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
  if(!document.querySelector('link[data-world-scene]')){const scene=document.createElement('link');scene.rel='stylesheet';scene.href='./assets/embroidered-world.css?v=wayfinding-20261021';scene.dataset.worldScene='';document.head.append(scene)}
  if(!document.querySelector('link[data-pear-garden-stage]')){const art=document.createElement('link');art.rel='stylesheet';art.href='./assets/pear-garden-stage.css?v=scene2-font-20261021';art.dataset.pearGardenStage='';art.addEventListener('load',()=>{requestAnimationFrame(()=>{if(active()&&selectedMode==='match3'&&q('#park-game-selection'))focusGardenNode()})},{once:true});document.head.append(art)}
  if(!document.querySelector('link[data-pear-match-scene]')){
-  const scene=document.createElement('link');scene.rel='stylesheet';scene.href='./assets/pear-match-experience.css?v=20261021-act1-battle';scene.dataset.pearMatchScene='';document.head.append(scene);
+  const scene=document.createElement('link');scene.rel='stylesheet';scene.href='./assets/pear-match-experience.css?v=20261021-stage16x9';scene.dataset.pearMatchScene='';document.head.append(scene);
  }
  if(!document.querySelector('link[data-motif-park-brand]')){
   const brand=document.createElement('link');brand.rel='stylesheet';brand.href='./assets/motif-park-brand.css?v=20261021-b2';brand.dataset.motifParkBrand='';document.head.append(brand);
