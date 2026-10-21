@@ -23,9 +23,9 @@ const marker=i=>i===0?'金':'木';
 const $=(root,selector)=>root.querySelector(selector);
 const all=(root,selector)=>[...root.querySelectorAll(selector)];
 function readSave(){try{return normalizeParkSave(JSON.parse(localStorage.getItem(PARK_SAVE_KEY)||'null'))}catch{return newParkSave()}}
-function saveProgress(save){try{localStorage.setItem(PARK_SAVE_KEY,JSON.stringify(save))}catch{}}
+function saveProgress(save){try{localStorage.setItem(PARK_SAVE_KEY,JSON.stringify(save));window.dispatchEvent(new Event('lihuaji:save-changed'))}catch{}}
 function readStore(){try{return normalizeParkStore(JSON.parse(localStorage.getItem(PARK_STORE_KEY)||'null'))}catch{return newParkStore()}}
-function saveStore(store){try{localStorage.setItem(PARK_STORE_KEY,JSON.stringify(store))}catch{}}
+function saveStore(store){try{localStorage.setItem(PARK_STORE_KEY,JSON.stringify(store));window.dispatchEvent(new Event('lihuaji:save-changed'))}catch{}}
 function readMemorySave(){try{return JSON.parse(localStorage.getItem('lihuaji.motif-journey.v2')||'null')}catch{return null}}
 const asyncImage=url=>new Promise(resolve=>{const image=new Image();const t=setTimeout(()=>resolve(false),7000);image.onload=()=>{clearTimeout(t);resolve(image.naturalWidth>0)};image.onerror=()=>{clearTimeout(t);resolve(false)};image.src=url});
 const title=(text,sub)=>'<div class="park-heading"><span>PEAR BLOSSOM · PATTERN GAME WORLD</span><h2>'+esc(text)+'</h2><p>'+esc(sub)+'</p></div>';
