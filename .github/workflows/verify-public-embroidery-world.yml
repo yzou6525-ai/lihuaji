@@ -1,0 +1,29 @@
+name: Verify Public Embroidery World First Act
+on:
+  push:
+    branches: [verify/embroidered-world-public-stage1-20261021]
+    paths:
+      - 'scripts/verify-public-embroidery-world.cjs'
+      - '.github/workflows/verify-public-embroidery-world.yml'
+permissions:
+  contents: read
+jobs:
+  public-chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - name: Complete public world-to-garden-to-game-to-victory acceptance
+        run: node scripts/verify-public-embroidery-world.cjs
+      - name: Upload real browser screenshots and validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-embroidered-game-world-stage1
+          path: docs/game-park/public-world-stage1/
+          retention-days: 30
+          if-no-files-found: warn
