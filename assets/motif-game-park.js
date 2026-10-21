@@ -30,6 +30,7 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
  const css=document.createElement('link');
  if(!document.querySelector('link[data-motif-park]')){css.rel='stylesheet';css.href='./assets/motif-game-park.css?v=20261021';css.dataset.motifPark='';document.head.append(css)}
  if(!document.querySelector('link[data-world-scene]')){const scene=document.createElement('link');scene.rel='stylesheet';scene.href='./assets/embroidered-world.css?v=stage1-20261021';scene.dataset.worldScene='';document.head.append(scene)}
+ if(!document.querySelector('link[data-pear-garden-stage]')){const art=document.createElement('link');art.rel='stylesheet';art.href='./assets/pear-garden-stage.css?v=scene2-20261021';art.dataset.pearGardenStage='';art.addEventListener('load',()=>{requestAnimationFrame(()=>{if(active()&&selectedMode==='match3'&&q('#park-game-selection'))focusGardenNode()})},{once:true});document.head.append(art)}
  if(!document.querySelector('link[data-motif-park-brand]')){
   const brand=document.createElement('link');brand.rel='stylesheet';brand.href='./assets/motif-park-brand.css?v=20261021-b2';brand.dataset.motifParkBrand='';document.head.append(brand);
  }
@@ -65,6 +66,14 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
    view.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){view.scrollLeft+=(e.key==='ArrowRight'?180:-180);e.preventDefault()}});
   }
  }
+ function focusGardenNode(){
+  const view=q('.world-garden-viewport'),node=q('.world-stage-node.chosen');
+  if(!view||!node||!view.clientHeight)return;
+  const outer=view.getBoundingClientRect(),box=node.getBoundingClientRect();
+  view.style.scrollBehavior='auto';
+  view.scrollTop=Math.max(0,view.scrollTop+box.top-outer.top-view.clientHeight*.48);
+  view.style.scrollBehavior='';
+ }
  function garden(){
   clear();if(!active())return;
   const unlocked=unlockedParkLevel(save,'match3');
@@ -88,11 +97,8 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
   for(const [selector,key] of [['#park-region','region'],['#park-style','style'],['#park-query','keyword']])q(selector).addEventListener('input',e=>{opts[key]=e.target.value;availability()});
   availability();
   q('#park-start').onclick=()=>void startGame();
-  const view=q('.world-garden-viewport'),node=q('.world-stage-node.chosen');
-  if(view&&node){const outer=view.getBoundingClientRect(),box=node.getBoundingClientRect();
-   view.scrollTop=Math.max(0,view.scrollTop+box.top-outer.top-view.clientHeight*.48);
-   requestAnimationFrame(()=>{if(active()&&q('.world-garden-viewport')===view){const o=view.getBoundingClientRect(),n=node.getBoundingClientRect();view.scrollTop=Math.max(0,view.scrollTop+n.top-o.top-view.clientHeight*.48)}});
-  }
+  focusGardenNode();
+  requestAnimationFrame(()=>{if(active()&&q('#park-game-selection'))focusGardenNode()});
  }
  function choices(){
   const eligible=(selectedMode==='color'||selectedMode==='studio')?basic:sprites;
@@ -174,9 +180,9 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
    if(mode==='match3')rewardGained=gardenRewardGain(save,next,level);
    save=next;saveProgress(save);unlocked=unlockedParkLevel(save,mode);
   }
-  root.innerHTML='<section class="motif-park park-result'+(mode==='match3'?' world-result':'')+'" id="park-result">'+title(won?'闯关成功！':'再试一次吧',mode==='match3'?(won?'梨花绣田的绣线又点亮一段 · '+message:'在梨花绣田再试一次 · '+message):message)+'<div class="park-win-symbol">'+(won?'✿':'✧')+'</div><div class="park-result-stars">'+(won?'★'.repeat(stars)+'☆'.repeat(3-stars):'☆☆☆')+'</div><p>第'+level+'关 · 战绩 '+Math.round(score)+' 分</p>'+(won&&mode==='match3'?'<p class="world-earned-reward">✿ 本关奖励 +'+rewardGained+' 绣点 · 当前累计 '+gardenRewardTotal(save)+' 绣点</p>':'')+'<div class="park-result-actions"><button id="park-retry" class="park-main-action">↻ 再玩一次</button>'+(won&&level<unlocked?'<button id="park-next" class="park-main-action">下一关 →</button>':'')+'<button id="park-map">返回选关</button><button id="park-hub">全部游戏</button></div><p class="park-disclosure">成绩已保存在本机浏览器，玩法共用纹样库但独立记录关卡。</p></section>';
+  root.innerHTML='<section class="motif-park park-result'+(mode==='match3'?' world-result':'')+'" id="park-result">'+title(won?'闯关成功！':'再试一次吧',mode==='match3'?(won?'梨花绣田的绣线又点亮一段 · '+message:'在梨花绣田再试一次 · '+message):message)+'<div class="park-win-symbol">'+(won?'✿':'✧')+'</div><div class="park-result-stars">'+(won?'★'.repeat(stars)+'☆'.repeat(3-stars):'☆☆☆')+'</div><div class="world-result-score"><span>第 '+String(level).padStart(2,'0')+' 关</span><strong>'+Math.round(score)+'</strong><span>本关得分</span></div>'+(won&&mode==='match3'?'<div class="world-earned-reward" role="status"><span class="world-reward-petal" aria-hidden="true">✿</span><strong>绣点 +'+rewardGained+'</strong><small>本关奖励 · 累计 '+gardenRewardTotal(save)+' 绣点</small></div>':'')+'<div class="park-result-actions"><button id="park-retry" class="park-main-action">↻ 再玩一次</button>'+(won&&level<unlocked?'<button id="park-next" class="park-main-action">'+(mode==='match3'?'点亮下一关 →':'下一关 →')+'</button>':'')+'<button id="park-map">返回选关</button><button id="park-hub">全部游戏</button></div><p class="park-disclosure">成绩已保存在本机浏览器，玩法共用纹样库但独立记录关卡。</p></section>';
   q('#park-retry').onclick=()=>void startGame();q('#park-map').onclick=selection;q('#park-hub').onclick=home;
-  if(q('#park-next'))q('#park-next').onclick=()=>{level++;void startGame()};
+  if(q('#park-next'))q('#park-next').onclick=()=>{level++;if(mode==='match3')garden();else void startGame()};
  }
  function motifGuide(rows,kind){
   const how=kind==='match3'?['先点选一枚纹样','再点击相邻图案交换位置','连成三枚相同纹样即消除']:
@@ -184,9 +190,9 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
   return '<aside class="park-game-guide"><span class="park-guide-kicker">玩法说明 / HOW TO PLAY</span><ol>'+how.map((x,i)=>'<li><b>'+String(i+1).padStart(2,'0')+'</b> '+x+'</li>').join('')+'</ol><div class="park-guide-reference"><strong>本局纹样图鉴</strong><div class="park-guide-swatches">'+rows.map((r,i)=>'<span title="'+esc(r.title)+'"><img src="'+esc(r.gameImage)+'" alt="'+esc(r.title)+'"><small>'+String(i+1).padStart(2,'0')+'</small></span>').join('')+'</div></div><p>相同编号代表同一种纹样。所有图像均来自本地图录的独立元素。</p></aside>';
  }
  function renderMatch(rows){
-  const width=6,types=rows.length,goal=420+level*70,turns=Math.max(17,24-Math.floor(level/3));
+  const width=level<=3?6:level<=7?7:8,types=rows.length,goal=420+level*70,turns=Math.max(17,24-Math.floor(level/3));
   state={board:createMatch3({width,types}),chosen:-1,moves:turns,score:0,goal,rows};
-  playShell('match3','<div id="world-match-mission">'+missionProgress(level,0,turns,goal)+'</div><div class="park-game-layout"><div class="park-game-center"><div class="park-board-overline"><span>消除棋盘 / MATCH THREE</span><span>点选 → 邻格交换</span></div><div class="park-match-grid" id="park-match-grid"></div><div class="park-board-help"><button type="button" id="park-match-hint">提示一步</button><span id="park-hint-text">三枚同纹样连成横线或竖线即可消除</span></div></div>'+motifGuide(rows,'match3')+'</div>','先选一枚纹样，再选相邻一枚交换，连成三个同纹样即可消除。');
+  playShell('match3','<div id="world-match-mission">'+missionProgress(level,0,turns,goal)+'</div><div class="park-game-layout"><div class="park-game-center"><div class="park-board-overline"><span>消除棋盘 / MATCH THREE</span><span>点选 → 邻格交换</span></div><div class="park-match-grid" id="park-match-grid" style="--garden-grid-size:'+width+'"></div><div class="park-board-help"><button type="button" id="park-match-hint">提示一步</button><span id="park-hint-text">三枚同纹样连成横线或竖线即可消除</span></div></div>'+motifGuide(rows,'match3')+'</div>','先选一枚纹样，再选相邻一枚交换，连成三个同纹样即可消除。');
   function draw(){
    if(!state)return;const s=state;
    q('#park-points').textContent=s.score;
