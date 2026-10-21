@@ -21,7 +21,7 @@ export function createCloudApi(config,{request=fetch}={}){
   // Only user JWTs belong in the Authorization header.
   if(body!==undefined)headers['Content-Type']='application/json';
   let response;
-  try{response=await request(u,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store'})}
+  try{response=await request(u,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',signal:AbortSignal.timeout(10000)})}
   catch{throw new CloudApiError('无法连接云服务器，请检查网络并重试')}
   let data=null;const raw=await response.text().catch(()=> '');
   try{data=raw?JSON.parse(raw):null}catch{}
