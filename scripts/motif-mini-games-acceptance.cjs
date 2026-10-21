@@ -95,6 +95,13 @@ try{
  assert.equal(await page.locator('.world-match-track').count(),1);
  await page.locator('.park-match-tile').first().waitFor();
  assert.equal(await page.locator('.park-match-tile').count(),36);
+ const spritePaths=await page.locator('.park-match-tile img').evaluateAll(nodes=>[...new Set(nodes.map(n=>n.getAttribute('src')))]);
+ assert.equal(spritePaths.length,6,'Six distinct traceable source motifs per game');
+ assert(spritePaths.every(x=>x.includes('/game-stitched-motifs/')),'All six default Match3 sprites must use original SVG-derived stitched layers');
+ await page.waitForFunction(()=>[...document.querySelectorAll('.park-match-tile img')].every(img=>img.complete&&img.naturalWidth>0));
+ const sampleSprite=await page.locator('.park-match-tile img').first().evaluate(img=>({w:img.naturalWidth,h:img.naturalHeight}));
+ assert(sampleSprite.w>=200&&sampleSprite.h>=200,'Stitched motif must remain a full-resolution independent SVG');
+
  assert.equal(await page.locator('.park-guide-reference .park-guide-swatches img').count(),6);
  const motifTileMetrics=await page.locator('.world-match-experience .park-guide-swatches span').evaluateAll(items=>items.map(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height})));
  assert.equal(motifTileMetrics.length,6);
