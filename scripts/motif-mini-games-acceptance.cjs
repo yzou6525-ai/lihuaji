@@ -138,6 +138,17 @@ try{
  assert(battleMetrics.tileWidth>=48,'Widescreen motif tokens must remain readable and clickable');
  assert(battleMetrics.width/battleMetrics.height>=1.43,'Scene must have a landscape composition: '+JSON.stringify(battleMetrics));
  assert.equal(await page.locator('.park-piece-mark').count(),36);
+ // Native keyboard access must survive tile rerenders after selection.
+ await page.locator('[data-match-tile="0"]').focus();
+ await page.keyboard.press('Enter');
+ assert.equal(await page.locator('.park-match-tile.picked').count(),1,'Keyboard Enter must select one actual motif');
+ assert.equal(await page.evaluate(()=>document.activeElement?.dataset.matchTile),'0','Repainting the selection must not lose keyboard focus');
+ await page.keyboard.press('ArrowRight');
+ assert.equal(await page.evaluate(()=>document.activeElement?.dataset.matchTile),'1','Right arrow must focus the adjacent motif');
+ await page.keyboard.press('Escape');
+ assert.equal(await page.locator('.park-match-tile.picked').count(),0,'Escape must clear an unfinished swap');
+ assert.equal(await page.evaluate(()=>document.activeElement?.dataset.matchTile),'1','Canceling selection must preserve keyboard focus');
+ steps.push('Keyboard: Enter selects a true tile, arrow keys navigate, Escape cancels and focus survives DOM repaint');
  assert((await page.locator('.park-game-guide').innerText()).includes('先'));
  await page.locator('#park-match-hint').click();
  await page.evaluate(()=>{
@@ -356,6 +367,23 @@ try{
  await page.locator('#park-start').click();
  await page.locator('[data-match-tile]').first().waitFor({timeout:65000});
  assert.equal(await page.locator('[data-match-tile]').count(),64,'Advanced chapter should use real 8x8 board');
+ const mobileScene=await page.locator('#park-match-grid').evaluate(grid=>{
+  const section=grid.closest('.world-match-battle');
+  return {boardTop:grid.getBoundingClientRect().top+window.scrollY,
+    boardHeight:grid.getBoundingClientRect().height,
+    siteHeader:getComputedStyle(document.querySelector('#site-header')).display,
+    guideRules:!!section?.querySelector('.world-match-mobile-how'),
+    docWidth:document.documentElement.scrollWidth};
+ });
+ assert(mobileScene.boardTop<530,'Active mobile game must reach its playable board near the first screen: '+JSON.stringify(mobileScene));
+ assert.equal(mobileScene.siteHeader,'none','Live phone game should hide redundant site header without hiding in-game back button');
+ assert.equal(mobileScene.guideRules,true,'Mobile instructions must remain available on demand');
+ const mobileHow=page.locator('.world-match-mobile-how');
+ await mobileHow.locator('summary').click();
+ assert.equal(await mobileHow.evaluate(el=>el.open),true,'Touch players must be able to reveal instructions');
+ await mobileHow.locator('summary').click();
+ assert.equal(await mobileHow.evaluate(el=>el.open),false,'Instructions can collapse to prioritise the game board');
+ steps.push('390px mobile: actual 8x8 board is above the fold, original site header hidden, rules accessible on demand');
  assert.equal(await page.locator('#park-match-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),8);
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Advanced 8x8 board must fit 390px phone');
  assert(await page.locator('#bottom-nav').evaluate(el=>getComputedStyle(el).display==='none'),
