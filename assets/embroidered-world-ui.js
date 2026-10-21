@@ -24,8 +24,9 @@ const stagePoints=[
 ];
 export function worldMarkup({cleared=0,score=0,blossoms=0}={}){
  const stops=WORLD_SITES.map((site,i)=>`<button type="button" class="world-landmark world-site-${site.id}${i===0?' world-landmark-featured':''}" data-park-open="${site.id}" style="--x:${site.x}%;--y:${site.y}%;" aria-label="进入${site.name}，${site.game}">
-  <span class="world-landmark-number">${site.num}</span><span class="world-landmark-motif" aria-hidden="true"><img src="./assets/basic-elements/${WORLD_MOTIFS[site.id]}.svg" alt="" loading="lazy"></span><span class="world-landmark-title">${site.name}</span>
-  <small>${site.note}</small><span class="world-landmark-enter">进入绣境 ↗</span>
+  <span class="world-landmark-building" aria-hidden="true"><img class="world-venue-illustration" src="./assets/world-venue-${site.id}.svg" alt="" decoding="async"></span>
+  <span class="world-landmark-sign"><span class="world-landmark-number">${site.num}</span><span class="world-landmark-motif" aria-hidden="true"><img src="./assets/basic-elements/${WORLD_MOTIFS[site.id]}.svg" alt="" loading="lazy"></span><span class="world-landmark-title">${site.name}</span>
+  <small>${site.note}</small><span class="world-landmark-enter">进入绣境 ↗</span></span>
  </button>`).join('');
  return `<section class="motif-park world-shell" id="motif-game-park" aria-label="梨花季六大游戏世界">
   <header class="world-navbar"><div class="world-navbar-brand"><span class="world-brand-seal">梨</span><strong>梨花季 · 绣境奇遇</strong><small>一针一线，绣见东方美</small></div>
@@ -34,6 +35,7 @@ export function worldMarkup({cleared=0,score=0,blossoms=0}={}){
   <div class="world-map-frame"><div class="world-viewport" tabindex="0" aria-label="可横向探索的六大绣境地图">
    <div class="world-canvas">
     <img class="world-landscape" src="./assets/embroidery-world-map.svg" alt="由梨花、绣坊、染坊、山水、桥梁构成的东方刺绣世界"/>
+    <img class="world-foreground-props" src="./assets/world-foreground-decor.svg" alt="" aria-hidden="true" decoding="async"/>
     <svg class="world-silk-road" viewBox="0 0 1400 800" preserveAspectRatio="none" aria-hidden="true"><path d="${mapPath}" class="world-silk-shadow"/><path d="${mapPath}" class="world-silk-thread"/></svg>
     <div class="world-intro"><span>CHAPTER 01 / EXPLORATION</span><h1>第一章 · 春绣启程</h1><p>循梨花而行，赴一场东方绣艺奇遇。</p></div>
     ${stops}
