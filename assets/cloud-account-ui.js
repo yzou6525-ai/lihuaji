@@ -28,8 +28,16 @@ export async function mountCloudAccountPanel(root,account,{requestReload=()=>loc
   if(account.current){
    sub.textContent='当前账号 '+account.current.email+'。进度将加密传输到受此账号权限保护的数据库。';
    node('strong','已登录 · '+account.current.email,controls,{class:'cloud-user-label'});
-   const sync=node('button','立即同步云端',controls,{type:'button',id:'cloud-sync-now'});
-   sync.onclick=()=>busy(async()=>{await account.syncNow();say('云端已同步；刷新页面可查看来自其他设备的新关卡')});
+   if(account.paused){
+    node('p','该账号已删除云存档，已暂停所有自动上传。本机进度保留，只有你明确点击恢复才会重新创建云存档。',controls,{role:'status'});
+    const resume=node('button','确认重新开启云存档并上传本机进度',controls,{type:'button',id:'cloud-resume-remote'});
+    resume.onclick=()=>{if(confirm('确定重新开启当前账号的云存档并上传本机备份吗？'))busy(async()=>{
+     await account.resumeRemoteSave();say('云存档已重新开启并完成同步');await display();
+    })};
+   }else{
+    const sync=node('button','立即同步云端',controls,{type:'button',id:'cloud-sync-now'});
+    sync.onclick=()=>busy(async()=>{await account.syncNow();say('云端已同步；刷新页面可查看来自其他设备的新关卡')});
+   }
    const exportButton=node('button','导出本机存档备份',controls,{type:'button',id:'cloud-export-backup'});
    exportButton.onclick=()=>{
     const data=JSON.stringify({exportedAt:new Date().toISOString(),save:snapshotFromStorage(localStorage)},null,2);
@@ -47,8 +55,8 @@ export async function mountCloudAccountPanel(root,account,{requestReload=()=>loc
    };
    const deleteButton=node('button','删除我的云存档（不删除账号）',controls,{type:'button',id:'cloud-delete-save'});
    deleteButton.onclick=()=>{
-    if(confirm('这会删除当前账号的云端游戏存档；本机备份会保留。确定删除吗？'))
-     busy(async()=>{await account.removeRemoteSave();say('云端存档已删除，本机数据未删除')});
+    if(confirm('这会删除当前账号的云端游戏存档并停止所有自动同步，本机备份保留。确定删除吗？'))
+     busy(async()=>{await account.removeRemoteSave();say('云存档已删除，自动同步已暂停');await display()});
    };
    say(account.status||'已登录。成绩变化会自动同步，也可以立即手动同步。');
    return;
