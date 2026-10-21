@@ -297,6 +297,9 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
    s.score+=out.removed*36+Math.max(0,out.chains-1)*110;
    s.lastEffect={removed:out.removed,chains:out.chains};
    draw();
+   if(!window.matchMedia?.('(pointer:coarse)')?.matches){
+    q('[data-match-tile="'+b+'"]')?.focus({preventScroll:true});
+   }
    if(s.score>=s.goal){
     end(true,s.score,'纹样连锁消除成功！',s.moves>=turns*.5?3:s.moves>=turns*.2?2:1);
     return true;
@@ -385,13 +388,38 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
    click('[data-match-tile]',el=>{
     if(s.animating)return;
     const n=Number(el.dataset.matchTile);
-    if(s.chosen<0){s.chosen=n;draw();return}
+    if(s.chosen<0){
+     s.chosen=n;draw();
+     // Rebuilding the real board replaces its buttons; preserve keyboard focus.
+     q('[data-match-tile="'+n+'"]')?.focus({preventScroll:true});
+     return;
+    }
     const before=s.chosen;
     attemptSwap(before,n);
    });
   }
   draw();
   const grid=q('#park-match-grid');
+  // Native keyboard arrows navigate the woven grid, Enter/Space still activate
+  // the buttons, and Escape cancels selection. No hidden fake board is needed.
+  grid.addEventListener('keydown',event=>{
+   const tile=event.target.closest('[data-match-tile]');
+   if(!tile||state?.animating)return;
+   const index=Number(tile.dataset.matchTile);
+   if(event.key==='Escape'){
+    event.preventDefault();
+    state.chosen=-1;
+    draw();
+    q('[data-match-tile="'+index+'"]')?.focus({preventScroll:true});
+    return;
+   }
+   const moves={ArrowLeft:-1,ArrowRight:1,ArrowUp:-width,ArrowDown:width};
+   if(!(event.key in moves))return;
+   const next=index+moves[event.key];
+   if(next<0||next>=width*width||!((Math.abs(Math.floor(index/width)-Math.floor(next/width))+Math.abs(index%width-next%width))===1))return;
+   event.preventDefault();
+   q('[data-match-tile="'+next+'"]')?.focus({preventScroll:true});
+  });
   // A drag may generate one follow-on click. Ignore ONLY that click, never later rapid clicks.
   // New real pointerdown clears this flag, and keyboard clicks (detail=0) are unaffected.
   grid.addEventListener('click',event=>{
