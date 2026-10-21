@@ -11,17 +11,24 @@ try{
  await page.locator('#motif-game-park').waitFor();
  assert.equal(await page.locator('[data-park-open]').count(),6);
  await page.waitForFunction(()=>Boolean(document.querySelector('link[data-motif-park-brand]')?.sheet));
- assert.equal(await page.locator('.park-cover').count(),6,'Every game cover has a real motif folio');
- assert.equal(await page.locator('.park-cover-main').count(),6);
- const art=await page.locator('.park-cover-main').evaluateAll(nodes=>nodes.map(img=>({ok:img.complete&&img.naturalWidth>0,src:img.getAttribute('src')})));
- assert(art.every(x=>x.ok),'All six cover images must be real accessible local SVGs');
+ assert.equal(await page.locator('.world-landmark').count(),6,'Six venues must be embedded in one scenic map');
+ assert.equal(await page.locator('.park-game-card').count(),0,'Do not revert to six rectangular web cards');
+ await page.locator('.world-landscape').waitFor();
+ await page.waitForFunction(()=>{const img=document.querySelector('.world-landscape');return img?.complete&&img.naturalWidth>0});
+ await page.waitForFunction(()=>Boolean(document.querySelector('link[data-world-scene]')?.sheet));
+ assert(await page.locator('.world-canvas').evaluate(node=>node.getBoundingClientRect().height>=500));
+ assert(await page.locator('.world-silk-thread').count()===1);
+ assert(await page.locator('.world-viewport').evaluate(el=>el.scrollWidth>=el.clientWidth));
+ const scene=await page.locator('.world-landscape').evaluate(el=>({width:el.naturalWidth,height:el.naturalHeight}));
+ assert(scene.width>0&&scene.height>0,'Illustrated world image must actually load');
+ await page.screenshot({path:path.join(dir,'00-embroidered-world-panorama.png'),fullPage:true});
  const brandTokens=await page.locator('#motif-game-park').evaluate(el=>{
   const style=getComputedStyle(el);
-  return {paper:style.getPropertyValue('--park-paper').trim(),celadon:style.getPropertyValue('--park-celadon').trim(),ink:style.getPropertyValue('--park-ink').trim(),cinnabar:style.getPropertyValue('--park-cinnabar').trim(),cardShadow:getComputedStyle(el.querySelector('.park-game-card')).boxShadow}
+  return {paper:style.getPropertyValue('--park-paper').trim(),celadon:style.getPropertyValue('--park-celadon').trim(),ink:style.getPropertyValue('--park-ink').trim(),cinnabar:style.getPropertyValue('--park-cinnabar').trim(),cardShadow:getComputedStyle(el.querySelector('.world-landmark')).boxShadow}
  });
  assert.equal(brandTokens.paper,'#F8F6EF');assert.equal(brandTokens.celadon,'#C8D6C9');
  assert.equal(brandTokens.ink,'#3F5A4F');assert.equal(brandTokens.cinnabar,'#C95A4A');
- assert.equal(brandTokens.cardShadow,'none','No candy-like beveled covers');
+ assert(brandTokens.cardShadow!=='none','Landmarks need grounded interactive depth without cartoon beveled cards');
  for(const name of ['match3','link','jigsaw','color','studio','memory'])assert.equal(await page.locator('[data-park-open="'+name+'"]').count(),1);
  await page.screenshot({path:path.join(dir,'01-six-games-hub.png'),fullPage:true});
  steps.push('Six real game cards lead into the original memory map and five distinct games');
@@ -35,7 +42,25 @@ try{
   await page.locator('#park-playing').waitFor({timeout:65000});
   assert.equal(await page.locator('#park-playing').getAttribute('data-park-mode'),mode);
  }
- await enter('match3');
+ await page.locator('[data-park-open="match3"]').click();
+ await page.locator('#park-game-selection').waitFor();
+ await page.waitForFunction(()=>Boolean(document.querySelector('link[data-world-scene]')?.sheet));
+ assert.equal(await page.locator('.world-stage-node').count(),20,'First garden has real scrolling stage nodes');
+ assert.equal(await page.locator('.park-level-grid').count(),0,'No button matrix in the primary game');
+ const focus=await page.locator('.world-garden-viewport').evaluate(el=>{
+  const node=el.querySelector('.world-stage-node.chosen'),a=node.getBoundingClientRect(),b=el.getBoundingClientRect();
+  return {visible:a.top>=b.top-15&&a.bottom<=b.bottom+15,scrollTop:el.scrollTop,mapHeight:el.scrollHeight,viewportHeight:el.clientHeight}
+ });
+ assert(focus.visible,'New users must actually see the current challenge inside garden map');
+ assert(focus.mapHeight>focus.viewportHeight*1.5);
+ await page.screenshot({path:path.join(dir,'01-embroidered-garden-first-stage.png'),fullPage:true});
+ assert(await page.locator('#park-start').isEnabled());
+ await page.locator('#park-start').click();
+ await page.locator('#park-playing').waitFor({timeout:65000});
+ assert.equal(await page.locator('#park-playing').getAttribute('data-park-mode'),'match3');
+ assert.equal(await page.locator('.world-match-battle').count(),1,'Real match battle must live in scenic chapter');
+ assert.equal(await page.locator('#world-match-mission').count(),1);
+ assert.equal(await page.locator('.world-match-track').count(),1);
  await page.locator('.park-match-tile').first().waitFor();
  assert.equal(await page.locator('.park-match-tile').count(),36);
  assert.equal(await page.locator('.park-guide-reference .park-guide-swatches img').count(),6);
@@ -56,6 +81,7 @@ try{
  }
  await page.locator('#park-result').waitFor();
  assert((await page.locator('#park-result').innerText()).includes('闯关成功'));
+ assert((await page.locator('#park-result').innerText()).includes('本关奖励 +'));
  steps.push('Match-three: actual legal adjacent swaps, cascades and winning point target');
  await page.screenshot({path:path.join(dir,'02-match3-result.png'),fullPage:true});
  await page.locator('#park-hub').click();
@@ -126,11 +152,19 @@ try{
  await page.reload({waitUntil:'domcontentloaded'});await page.locator('#motif-game-park').waitFor();
  await page.locator('[data-park-open="match3"]').click();
  await page.locator('[data-park-level="2"]').waitFor();assert(await page.locator('[data-park-level="2"]').isEnabled());
+ assert.equal(await page.locator('.world-stage-node').count(),20,'All existing twenty Match3 stages remain accessible within the scenic garden');
+ assert.equal(await page.locator('.park-level-grid').count(),0,'Match3 must have a winding garden instead of rectangular level matrix');
+ await page.screenshot({path:path.join(dir,'06-embroidered-garden-stages.png'),fullPage:true});
  await page.locator('#park-back').click();
  await page.locator('[data-park-open="memory"]').click();await page.locator('#motif-game-home').waitFor();
  assert.equal(await page.locator('.mg-route-node').count(),40);
  await page.locator('#park-memory-return').click();
  await page.setViewportSize({width:390,height:844});
+ const mobileWorld=await page.locator('.world-viewport').evaluate(el=>{
+  const before=el.scrollLeft;el.scrollLeft=200;return {before,after:el.scrollLeft,range:el.scrollWidth-el.clientWidth}
+ });
+ assert(mobileWorld.range>150,'Mobile users must be able to pan through a wider game world');
+ assert(mobileWorld.after>mobileWorld.before,'Mobile game panorama must actually scroll sideways');
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
  await page.screenshot({path:path.join(dir,'03-mobile-six-games.png'),fullPage:true});
  assert.deepEqual(errors,[]);
