@@ -3,8 +3,8 @@
 .motif-park.world-shell,.motif-park.world-garden-screen{--world-ivory:#F8F6EF;--world-pear:#EDE9DF;--world-celadon:#C8D6C9;--world-mountain:#7B9480;--world-ink:#3F5A4F;--world-cinnabar:#C95A4A;--world-gold:#D8C8A2;max-width:1320px;width:100%;position:relative;margin:0 auto 35px;color:var(--world-ink);font-family:inherit}
 .world-navbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px;background:#F8F6EF;min-height:67px;padding:10px 23px;border:1px solid #DEDCD1;border-bottom:0}
 .world-navbar-brand{display:flex;align-items:center;gap:13px}
-.world-brand-seal{display:grid;place-items:center;width:35px;height:35px;border:1px solid #A97868;color:#B15D4D;font:normal 21px 'Songti SC','SimSun',serif}
-.world-navbar-brand strong{font:normal clamp(20px,2.4vw,29px)/1.5 'Songti SC','SimSun',serif;letter-spacing:.12em;color:#3F5A4F}
+.world-brand-seal{display:grid;place-items:center;width:35px;height:35px;border:1px solid #A97868;color:#B15D4D;font:normal 21px var(--serif)}
+.world-navbar-brand strong{font:normal clamp(20px,2.4vw,29px)/1.5 var(--serif);letter-spacing:.12em;color:#3F5A4F}
 .world-navbar-brand small{font-size:11px;letter-spacing:.1em;color:#7B9480;padding-left:13px;border-left:1px solid #CECCC0}
 .world-navbar-status{display:flex;align-items:center;gap:8px}
 .world-navbar-status>span{background:#F6F3EC;padding:7px 12px;border:1px solid #DDDBD0;border-radius:20px;color:#6B7F70;font-size:11px;white-space:nowrap}
@@ -18,25 +18,25 @@
 .world-silk-thread{fill:none;stroke:#FEF9E8;stroke-width:4;stroke-dasharray:12 3;stroke-linecap:round;filter:drop-shadow(0 0 4px #FFF9E3);opacity:.96}
 .world-intro{position:absolute;z-index:4;left:5%;top:6%;max-width:335px;background:#FAF7EBC9;backdrop-filter:blur(4px);padding:12px 18px;border-left:2px solid #3F5A4F;pointer-events:none}
 .world-intro span,.world-corner-stamp span{font:normal 10px Georgia,serif;color:#708778;letter-spacing:.14em}
-.world-intro h1{font:normal clamp(22px,3vw,39px)/1.5 'Songti SC','SimSun',serif;color:#385449;white-space:nowrap;margin:3px 0}
+.world-intro h1{font:normal clamp(22px,3vw,39px)/1.5 var(--serif);color:#385449;white-space:nowrap;margin:3px 0}
 .world-intro p{font-size:12px;margin:1px 0;color:#728777}
 .world-landmark{position:absolute;z-index:6;left:var(--x);top:var(--y);transform:translate(-50%,-85%);width:clamp(118px,11vw,170px);min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:12px 8px 9px;border:1px solid #CBB89A!important;border-radius:4px!important;background:linear-gradient(#FBF8EDEB,#F0EAD8D8)!important;box-shadow:0 3px 16px #31493745,0 1px 0 #FFFAEC inset!important;color:#344D43!important;text-shadow:none!important;transition:transform .18s ease,background .18s}
 .world-landmark:before{content:'';position:absolute;top:-9px;left:50%;width:13px;height:13px;border-radius:50%;background:#FEF9E8;border:3px solid #BE9465;transform:translateX(-50%);box-shadow:0 0 0 4px #FFF8E6AD}
 .world-landmark:after{content:'';position:absolute;top:100%;left:50%;width:1px;height:24px;background:#F8F4E3;box-shadow:0 0 2px #4E6B51}
 .world-landmark:hover,.world-landmark:focus-visible{transform:translate(-50%,-94%) scale(1.035);background:#FFFDF4!important;outline:3px solid #B47C60;outline-offset:3px;z-index:15}
 .world-landmark-number{position:absolute;left:-14px;top:-18px;display:grid;place-items:center;width:32px;height:32px;border:2px solid #F4E7C7;border-radius:12px;transform:rotate(45deg);background:#785E49;color:#FFF8E6;font:normal 18px Georgia,serif}
-.world-landmark-title{font:normal clamp(17px,1.8vw,24px)/1.4 'Songti SC','SimSun',serif;color:#3F5A4F}
+.world-landmark-title{font:normal clamp(17px,1.8vw,24px)/1.4 var(--serif);color:#3F5A4F}
 .world-landmark small{font-size:11px;color:#6F8572}
 .world-landmark-enter{font-size:10px;color:#B05B47;letter-spacing:.04em;margin-top:5px}
 .world-landmark-featured{border:2px solid #BC8868!important;box-shadow:0 5px 21px #966F4590!important;z-index:12}
-.world-corner-stamp{z-index:3;position:absolute;bottom:5%;left:3%;color:#526958;font:normal 17px/1.7 'Songti SC',serif;letter-spacing:.15em;text-shadow:0 2px 0 #FFFBF7}
+.world-corner-stamp{z-index:3;position:absolute;bottom:5%;left:3%;color:#526958;font:normal 17px/1.7 var(--serif);letter-spacing:.15em;text-shadow:0 2px 0 #FFFBF7}
 .world-corner-stamp span{display:block}
 .world-bottom-bar{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 21px;border:1px solid #E1DED3;border-top:0;background:#F8F6EF;color:#758575;font-size:11px}
 .world-bottom-bar b{font-size:17px;color:#C95A4A;vertical-align:middle}
 .world-screen-note{margin:12px 0;color:#8E988C;font-size:10px;line-height:1.6}
 .world-garden-top{display:flex;align-items:center;gap:18px;min-height:70px;padding:10px 20px;border:1px solid #D8D7CD;background:#F8F6EF}
 .world-return{padding:8px 12px!important;white-space:nowrap;border:1px solid #D8D7CD!important;background:#F9F7F1!important;border-radius:3px!important;box-shadow:none!important;color:#3F5A4F!important;font-size:12px}
-.world-garden-heading{font:normal 23px 'Songti SC',serif;color:#3F5A4F;margin-right:auto}
+.world-garden-heading{font:normal 23px var(--serif);color:#3F5A4F;margin-right:auto}
 .world-garden-heading small{font:normal 11px sans-serif;color:#7B9480;padding-left:12px}
 .world-garden-progress{font-size:11px;color:#718977;white-space:nowrap}
 .world-garden-viewport{position:relative;max-height:690px;overflow-y:auto;overflow-x:hidden;border:1px solid #C9D6C8;background:#E6ECE4;scrollbar-width:thin;scrollbar-color:#A0B3A1 #E7ECE3;overscroll-behavior:contain}
@@ -49,11 +49,11 @@
 .world-garden-route-needle{fill:none;stroke:#FFF6D8;stroke-width:.75;stroke-dasharray:1.2 1;stroke-linecap:round}
 .world-garden-intro{position:absolute;z-index:3;top:3%;left:6%;padding:17px 23px;background:#F8F6EFEA;border-left:3px solid #3F5A4F;max-width:335px}
 .world-garden-intro span{font:normal 10px Georgia,serif;letter-spacing:.15em;color:#7B9480}
-.world-garden-intro h2{font:normal 35px/1.4 'Songti SC',serif;color:#3F5A4F;margin:4px 0}
+.world-garden-intro h2{font:normal 35px/1.4 var(--serif);color:#3F5A4F;margin:4px 0}
 .world-garden-intro p{font-size:12px;color:#647867;margin:4px 0}
 .world-garden-prop{position:absolute;color:#FFF7E1A8;font-size:95px;z-index:2;pointer-events:none}
 .world-garden-prop-one{top:58%;left:2%}.world-garden-prop-two{top:17%;right:11%}
-.world-garden-chapter-label,.world-garden-upper-label{position:absolute;z-index:3;font:normal 19px 'Songti SC',serif;color:#456454;background:#F8F6EFCC;border:1px solid #D8D9C9;padding:10px 13px}
+.world-garden-chapter-label,.world-garden-upper-label{position:absolute;z-index:3;font:normal 19px var(--serif);color:#456454;background:#F8F6EFCC;border:1px solid #D8D9C9;padding:10px 13px}
 .world-garden-chapter-label{bottom:13%;right:7%}.world-garden-upper-label{top:11%;right:7%}
 .world-stage-node{position:absolute;z-index:5;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;width:69px;height:85px;min-width:0;min-height:0;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;overflow:visible}
 .world-stage-marker{width:58px;height:58px;display:grid;place-items:center;border:3px solid #FFF5E4;border-radius:50%;background:radial-gradient(circle at 30% 20%,#FCFAED,#C8D6C9 72%);box-shadow:0 3px 0 #839B81,0 8px 13px #304E3E60;color:#3F5A4F;font:normal 23px Georgia,serif;transition:transform .17s}
@@ -68,14 +68,14 @@
 .world-stage-node:focus-visible{outline:2px solid #C95A4A;outline-offset:4px}
 .world-mission{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px 22px;align-items:center;padding:22px 27px;background:#F8F6EF;border:1px solid #D5D5C7;border-top:0;box-shadow:0 3px 12px #3D56381A}
 .world-mission-heading small{display:block;font:normal 10px Georgia,serif;color:#7B9480;letter-spacing:.1em;margin-bottom:5px}
-.world-mission-label{font:normal 26px 'Songti SC',serif;color:#3F5A4F}
-.world-mission-content h3{margin:0;font:normal 22px/1.4 'Songti SC',serif;color:#3F5A4F}
+.world-mission-label{font:normal 26px var(--serif);color:#3F5A4F}
+.world-mission-content h3{margin:0;font:normal 22px/1.4 var(--serif);color:#3F5A4F}
 .world-mission-content p{font-size:11px;color:#788D7B;margin:3px 0}
 .world-mission-stars{color:#BC9561;font-size:19px;letter-spacing:.1em}
 .world-mission-goals{display:flex;gap:12px;font-size:11px;color:#67806E;margin-top:9px;flex-wrap:wrap}
 .world-mission-goals span{padding:6px 12px;border:1px solid #DBDDD2;background:#F3F3EA}
 .world-mission-goals b{color:#3F5A4F}
-.world-mission-play{grid-column:3;grid-row:1/3;width:180px;min-height:67px!important;background:#3F5A4F!important;border:1px solid #3F5A4F!important;border-radius:4px!important;color:#F8F6EF!important;font:normal 21px 'Songti SC',serif;box-shadow:none!important;text-align:center}
+.world-mission-play{grid-column:3;grid-row:1/3;width:180px;min-height:67px!important;background:#3F5A4F!important;border:1px solid #3F5A4F!important;border-radius:4px!important;color:#F8F6EF!important;font:normal 21px var(--serif);box-shadow:none!important;text-align:center}
 .world-mission-play span{padding-left:9px}
 .world-mission-play:hover{background:#31483D!important}
 .world-mission-play:disabled{opacity:.5}
@@ -94,7 +94,7 @@
 .world-match-battle .park-scoreboard{background:#F8F6EFD9}
 .world-match-battle .park-heading h2{font-size:36px}
 .world-match-battle .park-instructions{border-left-color:#C95A4A}
-.world-match-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font:normal 12px/1.6 'Songti SC',serif;color:#526F5A;margin:8px 0}
+.world-match-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font:normal 12px/1.6 var(--serif);color:#526F5A;margin:8px 0}
 .world-match-track{width:100%;height:13px;border:1px solid #BEAA83;background:#F7F1DB;overflow:hidden}
 .world-match-track>span{display:block;height:100%;background:linear-gradient(90deg,#8AA895,#3F5A4F);transition:width .25s}
 .world-match-scoring{display:flex;justify-content:space-between;gap:9px;margin:9px 0 13px;font-size:12px;color:#586E60}
@@ -180,6 +180,6 @@
 .world-pan-button:disabled{opacity:.32;cursor:default}
 .world-pan-status{position:absolute;z-index:18;bottom:12px;left:50%;transform:translateX(-50%);
  padding:6px 16px;color:#3F5A4F;background:#fbf8ede8;border:1px solid #c9bda5;border-radius:20px;
- font:normal 12px/1.5 'Songti SC','SimSun',serif;white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px #354a3630}
+ font:normal 12px/1.5 var(--serif);white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px #354a3630}
 @media(max-width:650px){.world-landmark{width:137px}.world-landmark-title{font-size:19px}.world-pan-button{width:35px;height:52px;font-size:28px!important}.world-pan-status{font-size:10px;padding:5px 12px}}
 @media(prefers-reduced-motion:reduce){.world-pan-button,.world-landmark{transition:none!important}}
