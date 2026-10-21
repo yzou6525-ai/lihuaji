@@ -19,10 +19,10 @@ try{
  if(fullscreenSupported){
   await page.locator('#world-immersive-toggle').click();
   await page.waitForFunction(()=>document.fullscreenElement?.id==='motif-game-park');
-  assert.equal(await page.locator('#world-immersive-toggle').getAttribute('aria-pressed'),'true');
+  await page.waitForFunction(()=>document.querySelector('#world-immersive-toggle')?.getAttribute('aria-pressed')==='true');
   await page.locator('#world-immersive-toggle').click();
   await page.waitForFunction(()=>document.fullscreenElement===null);
-  assert.equal(await page.locator('#world-immersive-toggle').getAttribute('aria-pressed'),'false');
+  await page.waitForFunction(()=>document.querySelector('#world-immersive-toggle')?.getAttribute('aria-pressed')==='false');
  }
 
  assert.equal(await page.locator('.world-venue-illustration').count(),6,'Six separate 2.5D venue assets retain their live game buttons');
