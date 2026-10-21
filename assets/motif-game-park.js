@@ -2,7 +2,7 @@ import {REGION_GROUPS,STYLE_GROUPS,canonicalRegion} from './library-filter-model
 import {normalizePlayable,filterPlayable} from './motif-game-engine.js';
 import {PARK_MODES,PARK_SAVE_KEY,PAINTS,pickDifferent,newParkSave,normalizeParkSave,unlockedParkLevel,saveParkWin,findThree,hasMatch3Move,createMatch3,swapThree,createLinkBoard,linkPath,createJigsaw,swapPuzzle,puzzleSolved,paintTargets,paintComplete,canFinishComposition} from './motif-minigames-engine.js';
 import {mountMotifJourney} from './motif-game-page.js?v=20261021-arcade-map2';
-import {worldMarkup,gardenMarkup,missionProgress} from './embroidered-world-ui.js?v=stage1-20261021';
+import {worldMarkup,gardenMarkup,missionProgress,gardenRewardTotal,gardenRewardGain} from './embroidered-world-ui.js?v=stage1-20261021';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hex=PAINTS;
 const COVER_ART={
@@ -44,7 +44,7 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
  const summary=()=>Object.values(save.results).reduce((sum,levels)=>sum+Object.keys(levels).length,0);
  function home(){
   clear();selectedMode='';
-  root.innerHTML=worldMarkup({cleared:summary(),score:Math.max(0,...Object.values(save.results).flatMap(x=>Object.values(x).map(y=>y.score||0)))});
+  root.innerHTML=worldMarkup({cleared:summary(),score:Math.max(0,...Object.values(save.results).flatMap(x=>Object.values(x).map(y=>y.score||0))),blossoms:gardenRewardTotal(save)});
   click('[data-park-open]',el=>{
    selectedMode=el.dataset.parkOpen;level=unlockedParkLevel(save,selectedMode);
    selection();
@@ -168,12 +168,13 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
  function end(won,score,message,stars){
   const mode=selectedMode;
   clear();
-  let unlocked=unlockedParkLevel(save,mode);
+  let unlocked=unlockedParkLevel(save,mode),rewardGained=0;
   if(won){
    const next=saveParkWin(save,mode,level,Math.max(0,Math.round(score)),stars);
+   if(mode==='match3')rewardGained=gardenRewardGain(save,next,level);
    save=next;saveProgress(save);unlocked=unlockedParkLevel(save,mode);
   }
-  root.innerHTML='<section class="motif-park park-result'+(mode==='match3'?' world-result':'')+'" id="park-result">'+title(won?'闯关成功！':'再试一次吧',mode==='match3'?(won?'梨花绣田的绣线又点亮一段 · '+message:'在梨花绣田再试一次 · '+message):message)+'<div class="park-win-symbol">'+(won?'✿':'✧')+'</div><div class="park-result-stars">'+(won?'★'.repeat(stars)+'☆'.repeat(3-stars):'☆☆☆')+'</div><p>第'+level+'关 · 战绩 '+Math.round(score)+' 分</p><div class="park-result-actions"><button id="park-retry" class="park-main-action">↻ 再玩一次</button>'+(won&&level<unlocked?'<button id="park-next" class="park-main-action">下一关 →</button>':'')+'<button id="park-map">返回选关</button><button id="park-hub">全部游戏</button></div><p class="park-disclosure">成绩已保存在本机浏览器，玩法共用纹样库但独立记录关卡。</p></section>';
+  root.innerHTML='<section class="motif-park park-result'+(mode==='match3'?' world-result':'')+'" id="park-result">'+title(won?'闯关成功！':'再试一次吧',mode==='match3'?(won?'梨花绣田的绣线又点亮一段 · '+message:'在梨花绣田再试一次 · '+message):message)+'<div class="park-win-symbol">'+(won?'✿':'✧')+'</div><div class="park-result-stars">'+(won?'★'.repeat(stars)+'☆'.repeat(3-stars):'☆☆☆')+'</div><p>第'+level+'关 · 战绩 '+Math.round(score)+' 分</p>'+(won&&mode==='match3'?'<p class="world-earned-reward">✿ 本关奖励 +'+rewardGained+' 绣点 · 当前累计 '+gardenRewardTotal(save)+' 绣点</p>':'')+'<div class="park-result-actions"><button id="park-retry" class="park-main-action">↻ 再玩一次</button>'+(won&&level<unlocked?'<button id="park-next" class="park-main-action">下一关 →</button>':'')+'<button id="park-map">返回选关</button><button id="park-hub">全部游戏</button></div><p class="park-disclosure">成绩已保存在本机浏览器，玩法共用纹样库但独立记录关卡。</p></section>';
   q('#park-retry').onclick=()=>void startGame();q('#park-map').onclick=selection;q('#park-hub').onclick=home;
   if(q('#park-next'))q('#park-next').onclick=()=>{level++;void startGame()};
  }
