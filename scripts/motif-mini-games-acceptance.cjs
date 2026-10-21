@@ -178,6 +178,30 @@ try{
  assert(mobileWorld.after>mobileWorld.before,'Mobile game panorama must actually scroll sideways');
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
  await page.screenshot({path:path.join(dir,'03-mobile-six-games.png'),fullPage:true});
+ // In an isolated browser acceptance session, seed prior passed records to
+ // exercise stages 4 and 8 without grinding through seven real runs.
+ await page.evaluate(()=>{
+  const key='lihuaji.motif-park.v1',data=JSON.parse(localStorage.getItem(key));
+  for(let n=2;n<=7;n++)data.results.match3[n]={score:800+n*100,stars:2};
+  localStorage.setItem(key,JSON.stringify(data));
+ });
+ await page.reload({waitUntil:'domcontentloaded'});
+ await page.locator('#motif-game-park').waitFor();
+ await page.locator('[data-park-open="match3"]').click();
+ await page.locator('[data-park-level="4"]').click();
+ await page.locator('#park-start').click();
+ await page.locator('[data-match-tile]').first().waitFor({timeout:65000});
+ assert.equal(await page.locator('[data-match-tile]').count(),49,'Intermediate chapter should use actual 7x7 board');
+ assert.equal(await page.locator('#park-match-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),7);
+ await page.locator('#park-back').click();
+ await page.locator('[data-park-level="8"]').click();
+ await page.locator('#park-start').click();
+ await page.locator('[data-match-tile]').first().waitFor({timeout:65000});
+ assert.equal(await page.locator('[data-match-tile]').count(),64,'Advanced chapter should use real 8x8 board');
+ assert.equal(await page.locator('#park-match-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),8);
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Advanced 8x8 board must fit 390px phone');
+ await page.screenshot({path:path.join(dir,'07-advanced-8x8-mobile.png'),fullPage:true});
+ steps.push('Advanced difficulty genuinely escalates to 7x7 and 8x8, mobile layout stays usable');
  assert.deepEqual(errors,[]);
  steps.push('Scores stored separately from original 40 memory levels, next mini-game level unlocks, and 390px mobile is overflow-free');
  const report={ok:true,steps,errors};fs.writeFileSync(path.join(dir,'report.json'),JSON.stringify(report,null,2));
