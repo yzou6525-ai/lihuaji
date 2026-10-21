@@ -183,3 +183,6 @@
  font:normal 12px/1.5 var(--serif);white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px #354a3630}
 @media(max-width:650px){.world-landmark{width:137px}.world-landmark-title{font-size:19px}.world-pan-button{width:35px;height:52px;font-size:28px!important}.world-pan-status{font-size:10px;padding:5px 12px}}
 @media(prefers-reduced-motion:reduce){.world-pan-button,.world-landmark{transition:none!important}}
+
+/* The bundled Lihua Serif covers scene labels in headless Chromium as well as desktop/mobile. */
+.motif-park.world-shell,.motif-park.world-garden-screen,.motif-park.world-match-battle,.motif-park.world-result{font-family:var(--serif)}
