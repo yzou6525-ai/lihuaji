@@ -52,6 +52,22 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
   });
   const view=q('.world-viewport');
   if(view){
+   // Scene navigation moves the real scrollable world; there are no decorative fake entries.
+   const panStatus=q('#world-pan-status');
+   const updatePan=()=>{
+    const max=Math.max(0,view.scrollWidth-view.clientWidth);
+    const percent=max?Math.round(view.scrollLeft/max*100):100;
+    if(panStatus)panStatus.textContent=max?'绣境探索 '+percent+'%':'六大绣境 · 尽收眼底';
+    qa('[data-world-pan]').forEach(btn=>{
+     btn.disabled=max<=1||(Number(btn.dataset.worldPan)<0?view.scrollLeft<2:view.scrollLeft>=max-2);
+    });
+   };
+   click('[data-world-pan]',el=>{
+    const amount=Number(el.dataset.worldPan)*Math.max(250,view.clientWidth*.68);
+    view.scrollBy({left:amount,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+   });
+   view.addEventListener('scroll',updatePan,{passive:true});
+   requestAnimationFrame(updatePan);
    let pointer=null;
    view.addEventListener('pointerdown',e=>{
     if(e.target.closest('button'))return;
