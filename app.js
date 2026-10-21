@@ -171,7 +171,7 @@ async function create(id){const storySession=id==='story'?getStorySession():null
 function shuffle(rows){const a=[...rows];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 async function game(){
  const gameEpoch=epoch;
- const {mountMotifJourney}=await import('./assets/motif-game-page.js?v=20261021-arcade-map2');
+ const {mountMotifGamePark}=await import('./assets/motif-game-park.js?v=20261021-sixgames1');
  if(gameEpoch!==epoch)return;
  let archivePromise=null;
  const getArchive=()=>{
@@ -190,7 +190,7 @@ async function game(){
   }).catch(e=>{archivePromise=null;throw e});
   return archivePromise;
  };
- const dispose=mountMotifJourney(main,{
+ const dispose=mountMotifGamePark(main,{
   patterns,
   loadBasic:async()=>{
    const [basic,archive]=await Promise.all([import('./assets/basic-elements-page.js?v=20261020'),getArchive()]);
