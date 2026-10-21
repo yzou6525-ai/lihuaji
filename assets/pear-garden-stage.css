@@ -114,3 +114,22 @@
  .motif-park.world-match-battle .park-match-grid{padding:5px;outline-offset:-7px;border-width:3px}
 }
 @media(prefers-reduced-motion:reduce){.world-garden-screen .world-stage-node *,.world-match-battle *{transition:none!important}}
+
+.world-garden-screen .world-garden-route-lit{fill:none;stroke:#fff6dc;stroke-width:2;
+ stroke-linecap:round;filter:drop-shadow(0 0 3px #e0b975);opacity:.97}
+.world-garden-screen .world-garden-water-mark{position:absolute;bottom:3%;left:4%;z-index:3;
+ padding:7px 12px;color:#698675;border-top:1px solid #f8f6ef80;
+ font:normal 11px/1.5 'Songti SC',serif;letter-spacing:.15em;
+ background:#f8f6efad}
+.world-match-battle #park-match-grid{grid-template-columns:repeat(var(--garden-grid-size,6),minmax(0,1fr))}
+.world-result .world-result-score{display:flex;flex-direction:column;align-items:center;gap:2px;
+ margin:12px 0;font-size:13px;color:#6e8574}
+.world-result .world-result-score strong{font:normal 50px/1.1 Georgia,serif;color:#3F5A4F;
+ font-variant-numeric:tabular-nums}
+.world-result .world-earned-reward{display:flex;flex-direction:column;align-items:center;gap:6px;
+ padding:13px 24px;background:#faf5e8ed;border:1px solid #d8c8a2;
+ color:#456454;font-size:14px}
+.world-result .world-earned-reward strong{font:normal 20px 'Songti SC',serif;color:#3F5A4F}
+.world-result .world-earned-reward small{font-size:11px;color:#81927e}
+.world-result .world-reward-petal{font-size:30px;line-height:1;color:#C95A4A}
+@media(max-width:620px){.world-result .world-result-score strong{font-size:37px}}
