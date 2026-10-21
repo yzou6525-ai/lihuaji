@@ -197,3 +197,8 @@ body[data-page="game"] #main{max-width:1200px}
  .motif-game .mg-mission-icons span{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.motif-game .mg-node-glow,.motif-game .mg-node-arrow,.motif-game .mg-result-stars{animation:none!important}.motif-game .mg-map-scroll{scroll-behavior:auto}}
+
+/* Accessibility hit target: current-challenge arrow is decorative and must
+   never cover a neighboring stage button (e.g. levels 5 → 6). */
+.motif-game .mg-node-arrow{pointer-events:none!important}
+.motif-game .mg-node-glow{pointer-events:none}
