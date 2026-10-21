@@ -127,3 +127,11 @@ test('Match-three battle uses real separate carving art, independent UI controls
  assert(file.includes("rewardGained=gardenRewardGain"),'Use only real point differences');
  assert(file.includes("world-result-ledger"),'Victory requires honest goals and score');
 });
+
+test('Wide-screen art direction keeps real playfield, missions and short instrument strip',()=>{
+ const art=fs.readFileSync(path.resolve(__dirname,'../assets/pear-match-experience.css'),'utf8');
+ assert(art.includes('Art pass 03: wide-screen GAME SURFACE'));
+ assert(art.includes('grid-template-areas:\'story board mission\' \'guide guide guide\''));
+ assert(art.includes('grid-template-columns:repeat(6,minmax(0,1fr))!important'));
+ assert(art.includes('@media (max-width:780px)'),'Mobile must remain its own responsive layout');
+});
