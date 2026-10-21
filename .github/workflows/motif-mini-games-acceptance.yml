@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'app.js'
+      - 'assets/embroidered-world-*.js'
+      - 'assets/embroidered-world.css'
+      - 'assets/embroidery-world-map.svg'
       - 'assets/motif-minigames-engine.js'
       - 'assets/motif-game-park.js'
       - 'assets/motif-game-park.css'
