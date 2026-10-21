@@ -4,6 +4,7 @@ import {PARK_MODES,PARK_SAVE_KEY,PAINTS,pickDifferent,newParkSave,normalizeParkS
 import {mountMotifJourney} from './motif-game-page.js?v=20261021-unified-wallet';
 import {worldMarkup,gardenMarkup,missionProgress} from './embroidered-world-ui.js?v=wayfinding-20261021';
 import {PARK_STORE_KEY,STORE_ITEMS,newParkStore,normalizeParkStore,earnedParkPoints,parkPointBalance,parkInventory,purchaseParkItem,consumeParkItem} from './motif-park-economy.js?v=20261021-unified-reward';
+import {mountReferenceHeader} from './reference-ui.js?v=20261022-art-reference';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hex=PAINTS;
 const COVER_ART={
@@ -41,6 +42,11 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
  if(!document.querySelector('link[data-motif-park-brand]')){
   const brand=document.createElement('link');brand.rel='stylesheet';brand.href='./assets/motif-park-brand.css?v=20261021-functional-store';brand.dataset.motifParkBrand='';document.head.append(brand);
  }
+ if(!document.querySelector('link[data-reference-visual]')){
+  const style=document.createElement('link');style.rel='stylesheet';
+  style.href='./assets/reference-visuals.css?v=20261022-reference-v1';
+  style.dataset.referenceVisual='';document.head.append(style);
+ }
  let disposed=false,disposeMemory=null,sprites=normalizePlayable(patterns),basic=[],save=readSave(),store=readStore(),selectedMode='',level=1,opts={region:'',style:'',keyword:''},state=null,interval=null,activeImage=null,fullscreenCleanup=null;
  const active=()=>!disposed&&isCurrent();
  const clear=()=>{if(fullscreenCleanup){fullscreenCleanup();fullscreenCleanup=null}clearInterval(interval);interval=null;state=null;if(disposeMemory){disposeMemory();disposeMemory=null}};
@@ -50,10 +56,25 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
  const header=(name,desc)=>'<div class="park-play-heading"><button type="button" class="park-back" id="park-back">← 返回游戏大厅</button>'+title(name,desc)+'</div>';
  const note=text=>{const node=q('#park-feedback');if(node){node.textContent=text;node.hidden=!text}};
  const summary=()=>Object.values(save.results).reduce((sum,levels)=>sum+Object.keys(levels).length,0)+Object.keys(readMemorySave()?.levels||{}).length;
+ const showReferenceHeader=()=>mountReferenceHeader(root,{
+  points:parkPointBalance(save,store,readMemorySave()),cleared:summary(),
+  onHome:home,onShop:shop,onDuel:duel
+ });
+ async function duel(){
+  clear();
+  root.innerHTML='<section class="motif-park ref-duel-screen" id="park-duel"></section>';
+  showReferenceHeader();
+  const {mountFriendDuel}=await import('./friend-duel-ui.js?v=20261022-live-lobby');
+  if(!active())return;
+  disposeMemory=mountFriendDuel(q('#park-duel'),{onBack:home});
+ }
  function home(){
   clear();selectedMode='';
   root.innerHTML=worldMarkup({cleared:summary(),score:Math.max(0,...Object.values(save.results).flatMap(x=>Object.values(x).map(y=>y.score||0))),blossoms:parkPointBalance(save,store,readMemorySave())});
   q('#park-shop-open').onclick=shop;
+  if(q('#world-duel-open'))q('#world-duel-open').onclick=()=>void duel();
+  const invitedRoom=new URLSearchParams(location.search).get('friendRoom');
+  if(invitedRoom&&/^[a-f0-9-]{36}$/i.test(invitedRoom)){void duel();return;}
   // Optional native fullscreen: hides the surrounding website chrome without faking a game screen.
   const immersive=q('#world-immersive-toggle'),shell=q('#motif-game-park');
   if(immersive&&shell){
@@ -125,7 +146,7 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
     '</article>').join('')+'</div>'+
    '<p id="park-shop-status" class="park-shop-status" role="status">道具兑换后进入本机库存；在指定游戏的棋盘中点击使用才消耗库存。</p>'+
    '<p class="park-shop-disclosure">本商店是真实本地积分兑换，不提供现金充值、账号云同步或在线交易。</p></section>';
-  q('#park-shop-back').onclick=home;
+  showReferenceHeader();q('#park-shop-back').onclick=home;
   click('[data-shop-buy]',el=>{
    try{
     const next=purchaseParkItem(store,save,el.dataset.shopBuy,readMemorySave());
@@ -159,7 +180,8 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
   const regions=[{value:'',label:'全部文化地区'},...REGION_GROUPS.flatMap(g=>g.regions.map(x=>({value:x,label:x})))];
   root.innerHTML=gardenMarkup({save,level,available:unlocked,
    styleOptions:selectorOptions(styles),regionOptions:selectorOptions(regions),keyword:opts.keyword,region:opts.region,style:opts.style});
-  q('#park-region').value=opts.region;q('#park-style').value=opts.style;q('#park-query').value=opts.keyword;
+  showReferenceHeader();
+   q('#park-region').value=opts.region;q('#park-style').value=opts.style;q('#park-query').value=opts.keyword;
   q('#park-back').onclick=home;
   click('[data-park-level]',el=>{
    const n=Number(el.dataset.parkLevel);if(n>unlocked)return;
@@ -200,7 +222,7 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
   const regions=[{value:'',label:'全部文化地区'},...REGION_GROUPS.flatMap(g=>g.regions.map(x=>({value:x,label:x})))];
   const selector='<div class="park-filters"><label>文化地区<select id="park-region">'+selectorOptions(regions)+'</select></label><label>纹样风格<select id="park-style">'+selectorOptions(styles)+'</select></label><label>搜索题材或名称<input type="search" id="park-query" placeholder="莲花、鱼纹、云纹…" value="'+esc(opts.keyword)+'"></label></div>';
   root.innerHTML='<section class="motif-park park-selection" id="park-game-selection">'+header(m.name,m.subtitle)+'<div class="park-select-hero"><span class="park-big-icon">'+esc(m.symbol)+'</span><div><strong>'+esc(m.name)+'</strong><p>选一关，再从已收录纹样中挑选题材，开始全新游戏。</p></div></div><div class="park-level-heading">闯关地图 <small>已解锁至第'+unlocked+'关</small></div><div class="park-level-grid">'+Array.from({length:m.levels},(_,i)=>{const n=i+1,done=save.results[m.id]?.[n];return '<button type="button" data-park-level="'+n+'" '+(n>unlocked?'disabled':'')+' class="park-level-node '+(n===level?'chosen':'')+'"><b>'+(n>unlocked?'✦':n)+'</b><small>'+(done?'★'.repeat(done.stars):n>unlocked?'未解锁':'GO')+'</small></button>'}).join('')+'</div>'+selector+'<div class="park-start-tray"><div><strong>第 <span id="park-selected-level">'+level+'</span> 关</strong><p id="park-count-info">正在读取图库…</p></div><button type="button" class="park-main-action" id="park-start">▶ 开始挑战</button></div><p class="park-feedback" id="park-feedback" role="status" hidden></p></section>';
-  q('#park-region').value=opts.region;
+  showReferenceHeader();q('#park-region').value=opts.region;
   q('#park-style').value=opts.style;
   q('#park-query').value=opts.keyword;
   q('#park-back').onclick=home;
@@ -217,7 +239,7 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
  }
  function startMemory(){
   clear();root.innerHTML='<section class="motif-park"><div class="park-memory-nav"><button type="button" id="park-memory-return">← 回到游戏乐园</button><span>经典40关 · 云绣记忆之旅</span></div><div id="park-memory-inner"></div></section>';
-  q('#park-memory-return').onclick=home;
+  showReferenceHeader();q('#park-memory-return').onclick=home;
   disposeMemory=mountMotifJourney(q('#park-memory-inner'),{patterns,loadBasic,loadMuseum,verifyMuseum,onLegacyScore,isCurrent:active});
  }
  async function chooseLoaded(items,count){
@@ -259,7 +281,7 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
  }
  function playShell(m,body,tip){
   root.innerHTML='<section class="motif-park park-playing'+(m==='match3'?' world-match-battle':'')+'" id="park-playing" data-park-mode="'+m+'">'+(m==='match3'?'<div class="world-match-garden-depth" aria-hidden="true"><img src="./assets/pear-match-workshop-depth.svg" alt="" decoding="async"></div><div class="world-match-garden-foreground" aria-hidden="true"><img src="./assets/pear-match-silk-foreground.svg" alt="" decoding="async"></div>':'')+header(PARK_MODES.find(x=>x.id===m).name,'第 '+level+' 关 · '+tip)+'<div class="park-scoreboard"><div>第 <b>'+level+'</b> 关</div><div>战绩 <b id="park-points">0</b></div><div id="park-detail"></div></div><p class="park-instructions" id="park-instructions">'+esc(tip)+'</p>'+body+'<p class="park-feedback" id="park-feedback" role="status" hidden></p></section>';
-  q('#park-back').onclick=selection;
+  showReferenceHeader();q('#park-back').onclick=selection;
  }
  function end(won,score,message,stars){
   const mode=selectedMode;
@@ -275,7 +297,7 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
   const matchStageArt=mode==='match3'?'<div class="world-result-side-art" aria-hidden="true"><img src="./assets/world-venue-match3.svg" alt=""></div>':'';
   const matchLedger=mode==='match3'?'<aside class="world-result-ledger" aria-label="真实关卡结果"><h3>绣境战绩</h3><dl><div><dt>目标分数</dt><dd>'+(420+level*70)+'</dd></div><div><dt>实际得分</dt><dd>'+Math.round(score)+'</dd></div><div><dt>星级评定</dt><dd>'+stars+' / 3</dd></div><div><dt>本次绣点</dt><dd>+'+rewardGained+'</dd></div></dl>'+(won&&score>previousBest?'<strong class="world-result-record">✿ 本关最佳成绩</strong>':'')+'</aside>':'';
   root.innerHTML='<section class="motif-park park-result'+(mode==='match3'?' world-result':'')+'" id="park-result">'+title(won?'闯关成功！':'再试一次吧',mode==='match3'?(won?'梨花绣田的绣线又点亮一段 · '+message:'在梨花绣田再试一次 · '+message):message)+matchStageArt+'<div class="park-win-symbol">'+(won?'✿':'✧')+'</div><div class="park-result-stars">'+displayedStars+'</div><div class="world-result-score"><span>第 '+String(level).padStart(2,'0')+' 关</span><strong>'+Math.round(score)+'</strong><span>本关得分</span></div>'+(won?'<div class="world-earned-reward" role="status"><span class="world-reward-petal" aria-hidden="true">✿</span><strong>绣点 +'+rewardGained+'</strong><small>本关奖励 · 可用 '+parkPointBalance(save,store,readMemorySave())+' 绣点</small></div>':'')+matchLedger+'<div class="park-result-actions"><button id="park-retry" class="park-main-action">↻ 再玩一次</button>'+(won&&level<unlocked?'<button id="park-next" class="park-main-action">'+(mode==='match3'?'点亮下一关 →':'下一关 →')+'</button>':'')+'<button id="park-map">返回选关</button><button id="park-hub">全部游戏</button></div><p class="park-disclosure">成绩已保存在本机浏览器，玩法共用纹样库但独立记录关卡。</p></section>';
-  q('#park-retry').onclick=()=>void startGame();q('#park-map').onclick=selection;q('#park-hub').onclick=home;
+  showReferenceHeader();q('#park-retry').onclick=()=>void startGame();q('#park-map').onclick=selection;q('#park-hub').onclick=home;
   if(q('#park-next'))q('#park-next').onclick=()=>{level++;if(mode==='match3')garden();else void startGame()};
  }
  function motifGuide(rows,kind){
