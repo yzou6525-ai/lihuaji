@@ -581,3 +581,23 @@ body[data-page="game"] .motif-park.ref-duel-screen{
  .ref-duel-screen .ref-duel-friend{order:4}
  .ref-duel-screen .ref-duel-feedback{order:5}
 }
+
+
+/* Preserve true 20-stage navigation while the visible frame matches chapter
+   reference 4. The two ten-stage chapters remain accessible by touch/scroll. */
+body[data-page="game"] .motif-park.world-garden-screen .world-garden-viewport{
+ height:min(680px,calc(100svh - 185px));max-height:695px!important;
+ min-height:410px!important;overflow-y:auto!important;overflow-x:hidden!important;
+ scrollbar-width:thin;scrollbar-color:#b3916b #f6e9d4;
+}
+body[data-page="game"] .motif-park.world-garden-screen .world-garden-canvas{
+ height:1530px!important;min-height:1530px!important;overflow:hidden!important;
+}
+@media(max-width:620px){
+ body[data-page="game"] .motif-park.world-garden-screen .world-garden-viewport{
+  height:500px;min-height:450px!important;max-height:510px!important
+ }
+ body[data-page="game"] .motif-park.world-garden-screen .world-garden-canvas{
+  height:1290px!important;min-height:1290px!important
+ }
+}
