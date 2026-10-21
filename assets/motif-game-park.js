@@ -288,7 +288,7 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
      s.board=frame.board;s.phase=frame.phase;s.phaseIndices=frame.indices;s.phaseChain=frame.chain;
      s.swapFrom=frame.phase==='swap'?[a,b]:null;
      draw();
-     await wait(({swap:125,match:140,clear:105,fall:170,reshuffle:200})[frame.phase]||100);
+     await wait(({swap:125,match:240,clear:105,fall:170,reshuffle:200})[frame.phase]||100);
     }
    }
    if(!stillHere())return false;
