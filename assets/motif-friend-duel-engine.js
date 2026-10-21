@@ -6,7 +6,7 @@ import {createMatch3,findThree,adjacent,hasMatch3Move,swapThreeStages} from './m
 export const DUEL_RULES=Object.freeze({width:6,types:6,seconds:120});
 const MAX_SEED=4294967295;
 function requireIdentity(value,label){
- if(typeof value!=='string'||!^[A-Za-z0-9_-]{4,128}$/.test(value))throw Error(label+'身份无效');
+ if(typeof value!=='string'||!/^[A-Za-z0-9_-]{4,128}$/.test(value))throw Error(label+'身份无效');
  return value;
 }
 function requireNow(now){if(!Number.isSafeInteger(now)||now<0)throw Error('服务器时间无效');return now}
