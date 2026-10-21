@@ -601,3 +601,64 @@ body[data-page="game"] .motif-park.world-garden-screen .world-garden-canvas{
   height:1290px!important;min-height:1290px!important
  }
 }
+
+
+/* Desktop fidelity: chapter/game boards fit the 1672x941 photographic
+   compositions. No clipping of a complete playable board by the footer. */
+@media(min-width:901px){
+ .park-playing[data-park-mode="link"] .park-game-center{
+  width:100%;max-width:850px;justify-self:center;
+  padding:12px 18px!important;
+ }
+ .park-playing[data-park-mode="link"] #park-link-grid{
+  width:min(100%,560px)!important;max-width:560px!important;
+  margin:7px auto!important;padding:9px!important;
+  gap:6px!important;border:3px double #ae8b60!important;border-radius:6px!important
+ }
+ .park-playing[data-park-mode="link"] .park-link-tile{
+  aspect-ratio:1;min-height:0!important;padding:4px!important
+ }
+ .park-playing[data-park-mode="link"] .park-game-guide{
+  padding:9px 15px!important
+ }
+ .park-playing[data-park-mode="link"] .park-game-guide ol{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px
+ }
+ .park-playing[data-park-mode="link"] .park-game-guide p:last-child{display:none}
+ .park-playing[data-park-mode="link"] .park-guide-reference{margin-top:5px}
+ .park-playing[data-park-mode="link"] .park-guide-swatches{gap:7px!important}
+ .park-playing:not(.world-match-battle) .park-scoreboard{
+  padding:25px 15px!important;display:flex!important;
+  flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;gap:13px!important
+ }
+ .park-playing:not(.world-match-battle) .park-scoreboard>div{
+  display:block!important;width:100%;text-align:center!important;
+  white-space:normal!important;line-height:1.8!important;
+  padding:10px 6px!important;border-bottom:1px solid #dec6a5!important;
+  color:#654b32!important
+ }
+ .park-playing:not(.world-match-battle) .park-scoreboard b{font-size:27px!important}
+ .park-playing[data-park-mode="link"] .park-scoreboard:before{
+  content:"第　" attr(data-no) "　关";
+  display:block;font:normal 20px var(--park-serif);text-align:center;color:#71523c
+ }
+ .park-playing:not(.world-match-battle) .park-instructions{
+  padding:17px 7px!important;max-width:260px!important
+ }
+ .park-playing:not(.world-match-battle) .park-play-heading .park-heading{
+  margin-top:24px;max-width:300px
+ }
+ .park-playing:not(.world-match-battle) .park-play-heading .park-heading h2{
+  font-size:39px
+ }
+ .park-playing:not(.world-match-battle) .park-play-heading .park-heading>span{
+  display:block;margin-bottom:15px;color:#b18052!important
+ }
+ .park-playing:not(.world-match-battle) .park-jigsaw-layout{
+  align-self:start
+ }
+ .park-playing[data-park-mode="studio"] .park-studio-stage{
+  max-width:580px;margin-inline:auto
+ }
+}
