@@ -117,7 +117,8 @@ test('Match-three battle uses real separate carving art, independent UI controls
  }
  assert(file.includes("grid.addEventListener('pointerdown'"));
  assert(file.includes("grid.addEventListener('pointerup'"));
- assert(file.includes("ignoreClickUntil"),'Synthetic click from a swipe should not apply two moves');
+ assert(file.includes("grid.setPointerCapture"),'Capture swipe on the stable board instead of blocking rapid clicks');
+ assert(!file.includes("ignoreClickUntil"),'Legitimate rapid tile clicks must never be throttled');
  assert(file.includes("if(s.score>=s.goal)"),'Keep score-based actual completion');
  assert(css.includes('touch-action:none'),'Tile touch gestures must be operable on phones');
  assert(css.includes('@media(max-width:420px)'),'8×8 match tiles must fit narrow phones');
