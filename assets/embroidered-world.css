@@ -249,3 +249,21 @@
 .world-shell .world-navbar-brand strong,.world-shell .world-pan-status{
  font-family:'Noto Serif CJK SC','Source Han Serif SC','Songti SC','SimSun','Microsoft YaHei','Noto Sans CJK SC',serif
 }
+
+/* Real optional fullscreen mode, scoped exclusively to the world map. */
+.world-shell .world-immersive-toggle{padding:8px 15px!important;margin-left:4px;color:#514c40!important;
+ background:linear-gradient(#fffaf0,#f0e7d6)!important;border:1px solid #baa484!important;
+ border-radius:20px!important;box-shadow:0 2px 5px #52614b15!important;font:normal 12px/1.4 'Noto Serif CJK SC','SimSun',serif!important;cursor:pointer}
+.world-shell .world-immersive-toggle:hover{background:#fffdf7!important;border-color:#ad8664!important}
+.world-shell .world-immersive-toggle:focus-visible{outline:2px solid #C95A4A;outline-offset:3px}
+.world-shell .world-immersive-toggle[hidden]{display:none!important}
+#motif-game-park:fullscreen{width:100vw!important;height:100vh!important;max-width:none!important;
+ top:0;left:0!important;transform:none!important;margin:0!important;padding:0;display:flex;flex-direction:column;
+ background:#f8f6ef;overflow:hidden}
+#motif-game-park:fullscreen .world-navbar{flex:none}
+#motif-game-park:fullscreen .world-map-frame{flex:1;min-height:0;display:flex;flex-direction:column}
+#motif-game-park:fullscreen .world-viewport{flex:1;min-height:0;height:100%;max-height:none}
+#motif-game-park:fullscreen .world-canvas{min-height:100%;height:100%;width:max(100%,1250px)}
+#motif-game-park:fullscreen .world-bottom-bar{flex:none}
+#motif-game-park:fullscreen .world-screen-note{display:none}
+@media(max-width:700px){.world-shell .world-immersive-toggle{font-size:11px!important;padding:6px 9px!important}}
