@@ -251,7 +251,7 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
   playShell('match3','<div class="world-match-experience">'+chapter+board+mission+motifGuide(rows,'match3')+'</div>',
    '先选一枚纹样，再选相邻的一枚交换。可在手机棋盘上滑动相邻纹样，三枚同纹即可消除。');
 
-  let swipeOrigin=null,ignoreClickUntil=0;
+  let swipeOrigin=null;
   function attemptSwap(a,b){
    const s=state;if(!s)return false;
    s.chosen=-1;
@@ -302,8 +302,6 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
     if(best){best.forEach(i=>q('[data-match-tile="'+i+'"]')?.classList.add('park-hint'));q('#park-hint-text').textContent='试试交换两枚高亮的绣纹牌'}
    };
    click('[data-match-tile]',el=>{
-    // A swipe produces a synthetic click on some mobile browsers; never apply it twice.
-    if(performance.now()<ignoreClickUntil)return;
     const n=Number(el.dataset.matchTile);
     if(s.chosen<0){s.chosen=n;draw();return}
     const before=s.chosen;
@@ -327,7 +325,7 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
    if(Math.max(Math.abs(dx),Math.abs(dy))<18)return; // A short tap stays a normal button click.
    const offset=Math.abs(dx)>=Math.abs(dy)?(dx>0?1:-1):(dy>0?width:-width);
    const target=origin.from+offset;
-   ignoreClickUntil=performance.now()+350;
+   // Pointer capture delivers the drag-end click to the stable grid, not a live tile.
    event.preventDefault();
    if(target<0||target>=width*width||Math.abs(Math.floor(origin.from/width)-Math.floor(target/width))+Math.abs(origin.from%width-target%width)!==1){
     note('请沿行或列向相邻纹样滑动。');
