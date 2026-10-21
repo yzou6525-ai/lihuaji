@@ -134,18 +134,25 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
  function shop(){
   clear();
   const memory=readMemorySave(),money=parkPointBalance(save,store,memory);
+   const comingSoon=[
+    ['灵感放大镜','basic-cn-lotus-bloom','识别可行的消除方向，尚在开发'],
+    ['三连翻牌','basic-fr-flower','记忆挑战中翻开多枚绣牌，尚在开发'],
+    ['换位如意','basic-iq-diamond','重新调整相邻纹样位置，尚在开发']
+   ].map(([name,art,note])=>'<article class="park-shop-product ref-shop-preview">'+
+    '<h3>'+name+'</h3><span class="ref-shop-art" aria-hidden="true"><img src="./assets/basic-elements/'+art+'.svg" alt=""></span>'+
+    '<p>'+note+'</p><span>功能尚未开放 · 不扣绣点</span><button type="button" disabled>敬请期待</button></article>').join('');
   root.innerHTML='<section class="motif-park park-selection park-functional-shop" id="park-functional-shop">'+
    '<div class="park-play-heading"><button type="button" class="park-back" id="park-shop-back">← 返回六大绣境</button>'+
-   title('绣点道具商店','真实通关赚取 · 兑换即扣点 · 游戏中才会消耗')+'</div>'+
+   title('积分商店','以绣为礼 · 收集灵感之物 · 真实关卡绣点兑换')+'</div>'+
    '<div class="park-shop-ledger"><strong>可用绣点 <b id="park-shop-balance">'+money+'</b></strong>'+
    '<small>累计六款游戏通关获得 '+earnedParkPoints(save,memory)+' 点 · 仅存于当前浏览器，非可充值货币</small></div>'+
    '<div class="park-shop-catalog">'+STORE_ITEMS.map(item=>'<article class="park-shop-product">'+
-    '<h3>'+esc(item.label)+'</h3><p>'+esc(item.description)+'</p>'+
+    '<h3>'+esc(item.label)+'</h3><span class="ref-shop-art" aria-hidden="true"><img src="./assets/basic-elements/'+(item.id==='extra-moves'?'basic-cn-lotus-petal':'basic-fr-flower')+'.svg" alt=""></span><p>'+esc(item.description)+'</p>'+
     '<span>适用：'+(item.mode==='match3'?'梨花绣田':'云水连廊')+' · 持有 <b data-shop-count="'+item.id+'">'+parkInventory(store,item.id)+'</b></span>'+
     '<button type="button" data-shop-buy="'+item.id+'" '+(money<item.cost?'disabled':'')+' aria-label="花费'+item.cost+'绣点兑换'+esc(item.label)+'">兑换 · '+item.cost+' 绣点</button>'+
-    '</article>').join('')+'</div>'+
+    '</article>').join('')+comingSoon+'</div>'+
    '<p id="park-shop-status" class="park-shop-status" role="status">道具兑换后进入本机库存；在指定游戏的棋盘中点击使用才消耗库存。</p>'+
-   '<p class="park-shop-disclosure">本商店是真实本地积分兑换，不提供现金充值、账号云同步或在线交易。</p></section>';
+   '<p class="park-shop-disclosure">当前积分只来自真实关卡成绩；登录账号后可尝试云端同步。未开放道具不会扣除积分，不提供现金充值。</p></section>';
   showReferenceHeader();q('#park-shop-back').onclick=home;
   click('[data-shop-buy]',el=>{
    try{
