@@ -24,7 +24,7 @@ export function createCloudAccountController({storage=localStorage,session=sessi
  async function readyApi(){
   if(api)return api;
   let response;
-  try{response=await request(configUrl,{cache:'no-store'})}
+  try{response=await request(configUrl,{cache:'no-store',signal:AbortSignal.timeout(5000)})}
   catch{apiError='无法读取云端配置';throw Error(apiError)}
   if(!response.ok){apiError='云存档服务尚未配置';throw Error(apiError)}
   const settings=validateCloudConfig(await response.json());
