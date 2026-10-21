@@ -4,6 +4,19 @@ import {PARK_MODES,PARK_SAVE_KEY,PAINTS,pickDifferent,newParkSave,normalizeParkS
 import {mountMotifJourney} from './motif-game-page.js?v=20261021-arcade-map2';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hex=PAINTS;
+const COVER_ART={
+match3:['basic-cn-lotus-bloom','basic-fr-flower','三枚同纹 · 连成一线','01','纹样消除'],
+link:['basic-sy-eightstar','basic-iq-diamond','两枚同纹 · 寻线相连','02','纹样寻线'],
+jigsaw:['basic-np-lotus-stem','basic-it-tendril','移换碎片 · 还原绣图','03','纹样复原'],
+color:['basic-cn-lotus-petal','basic-fr-flower','依照编号 · 分区设色','04','东方设色'],
+studio:['basic-in-scroll-vine','basic-cn-lotus-bloom','一花一叶 · 自由排布','05','绣样创作'],
+memory:['basic-kr-single-crane','basic-cn-lotus-petal','短暂记忆 · 翻面寻对','06','记忆探寻']
+};
+function cover(mode){
+ const [a,b,caption,num,category]=COVER_ART[mode],base='./assets/basic-elements/';
+ return '<span class="park-cover" aria-hidden="true"><span class="park-cover-ref">NO.'+num+' / '+category+'</span><span class="park-cover-art"><span class="park-cover-underlay"></span><img class="park-cover-main" src="'+base+a+'.svg" alt=""><img class="park-cover-secondary" src="'+base+b+'.svg" alt=""></span><span class="park-cover-caption">'+caption+'</span></span>';
+}
+
 const marker=i=>i===0?'金':'木';
 const $=(root,selector)=>root.querySelector(selector);
 const all=(root,selector)=>[...root.querySelectorAll(selector)];
@@ -26,12 +39,19 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
  const summary=()=>Object.values(save.results).reduce((sum,levels)=>sum+Object.keys(levels).length,0);
  function home(){
   clear();selectedMode='';
-  root.innerHTML='<section class="motif-park" id="motif-game-park"><div class="park-hero"><div class="park-hero-name"><span>✿ PEAR BLOSSOM · MINI GAMES</span><h1>全球纹样<span>奇遇乐园</span></h1><p>六种玩法，一座纹样世界。挑选你喜欢的冒险，和莲花、祥云、枝叶一起闯关。</p></div><div class="park-trophy"><b>✦ '+summary()+'</b><span>新玩法通关记录</span><small>与原记忆40关存档分别保留</small></div></div><div class="park-section-title"><h2>选择你的游戏</h2><p>真正不同的玩法 · 逐关解锁 · 无需登录</p></div><div class="park-games">'+PARK_MODES.map((m,i)=>'<button type="button" class="park-game-card park-game-'+m.id+'" data-park-open="'+m.id+'"><span class="park-game-illustration" aria-hidden="true"><i>'+esc(m.symbol)+'</i><em>'+esc(m.skill)+'</em></span><strong>'+esc(m.name)+'</strong><span>'+esc(m.subtitle)+'</span><span class="park-game-footer">'+(m.id==='memory'?'经典40关':m.levels+'关挑战')+' <b>开始玩 →</b></span></button>').join('')+'</div><p class="park-disclosure">真实素材取自已收录的本地纹样与22件原创SVG教学重绘。填色和组合属于现代创作练习，并不等同于历史原纹样或苏绣针法认证。已有记忆40关完整保留。</p></section>';
+  root.innerHTML='<section class="motif-park" id="motif-game-park"><div class="park-hero"><div class="park-hero-name"><span>✿ PEAR BLOSSOM · MINI GAMES</span><h1>全球纹样<span>奇遇乐园</span></h1><p>六种玩法，一座纹样世界。挑选你喜欢的冒险，和莲花、祥云、枝叶一起闯关。</p></div><div class="park-trophy"><b>✦ '+summary()+'</b><span>新玩法通关记录</span><small>与原记忆40关存档分别保留</small></div></div><div class="park-section-title"><h2>选择你的游戏</h2><p>真正不同的玩法 · 逐关解锁 · 无需登录</p></div><div class="park-games">'+PARK_MODES.map((m,i)=>'<button type="button" class="park-game-card park-game-'+m.id+'" data-park-open="'+m.id+'">'+cover(m.id)+'<strong>'+esc(m.name)+'</strong><span>'+esc(m.subtitle)+'</span><span class="park-game-footer">'+(m.id==='memory'?'经典40关':m.levels+'关挑战')+' <b>开始玩 →</b></span></button>').join('')+'</div><p class="park-disclosure">真实素材取自已收录的本地纹样与22件原创SVG教学重绘。填色和组合属于现代创作练习，并不等同于历史原纹样或苏绣针法认证。已有记忆40关完整保留。</p></section>';
   click('[data-park-open]',el=>{selectedMode=el.dataset.parkOpen;level=unlockedParkLevel(save,selectedMode);selection()});
  }
  function choices(){
-  const usable=(selectedMode==='color'||selectedMode==='studio')?basic:sprites;
-  return filterPlayable(usable,opts);
+  const eligible=(selectedMode==='color'||selectedMode==='studio')?basic:sprites;
+  const matching=filterPlayable(eligible,opts);
+  // Compact board pieces must be instantly recognizable. The local stand-alone
+  // SVG studies are clearer than whole historic artworks on a 6×6 game board.
+  if((selectedMode==='match3'||selectedMode==='link')&&!opts.region&&!opts.keyword&&!opts.style){
+   const illustrated=matching.filter(row=>row.isBasicElement);
+   if(illustrated.length>=8)return illustrated;
+  }
+  return matching;
  }
  function selection(){
   clear();if(!active())return;
