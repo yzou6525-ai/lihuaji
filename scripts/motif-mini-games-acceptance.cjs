@@ -99,6 +99,13 @@ try{
  assert.equal(await page.locator('.world-match-wood-frame').count(),1,'Carved embroidery board frame is a separate scene layer');
  const frameLoaded=await page.locator('.world-match-wood-frame').evaluate(img=>img.complete&&img.naturalWidth>0);
  assert(frameLoaded,'The woodwork SVG must actually render in Chrome');
+ const textileLayer=await page.locator('.park-match-tile .park-piece-paper').first().evaluate(el=>getComputedStyle(el,'::before').backgroundImage);
+ assert(textileLayer.includes('pear-match-silk-weave.svg'),'Each interactive tile should wear its own independent woven textile texture');
+ const fabricLoaded=await page.evaluate(()=>new Promise(resolve=>{
+  const img=new Image();img.onload=()=>resolve(img.naturalWidth===192&&img.naturalHeight===192);
+  img.onerror=()=>resolve(false);img.src='./assets/pear-match-silk-weave.svg';
+ }));
+ assert(fabricLoaded,'Fabric material must load at intrinsic 192x192 rather than becoming a blank overlay');
  assert.equal(await page.locator('#park-match-grid').getAttribute('data-match-phase'),'idle');
  assert.equal(await page.locator('#park-match-grid').getAttribute('aria-busy'),'false');
  assert.equal(await page.locator('.world-match-garden-depth img').count(),1,'Workshop architecture must be an independent SVG layer');
