@@ -231,12 +231,20 @@ try{
  await page.mouse.down();
  await page.mouse.move(nextRects[1].x+nextRects[1].width/2,nextRects[1].y+nextRects[1].height/2,{steps:7});
  await page.mouse.up();
- const hybridPassed=await page.waitForFunction(oldScore=>Number(document.querySelector('#park-points')?.textContent)>oldScore&&
-  (document.querySelector('#park-match-grid')?.dataset.matchPhase==='idle'||document.querySelector('#park-result')),
-  pointsBeforeHybrid,{timeout:12000}).then(()=>true).catch(()=>false);
- if(!hybridPassed){
+ const hybridPassed=await page.waitForFunction(oldScore=>{
+   const result=document.querySelector('#park-result');
+   if(result){
+    // Completing a genuine second cascade can win instantly, unmounting play HUD.
+    return Number(result.querySelector('.world-result-score strong')?.textContent)>oldScore;
+   }
+   return Number(document.querySelector('#park-points')?.textContent)>oldScore &&
+    document.querySelector('#park-match-grid')?.dataset.matchPhase==='idle';
+  },pointsBeforeHybrid,{timeout:12000}).then(()=>true).catch(()=>false);
+  if(!hybridPassed){
    const hitState=await page.evaluate(ids=>({
     scroll:{x:scrollX,y:scrollY},viewport:{w:innerWidth,h:innerHeight},
+    result:Boolean(document.querySelector('#park-result')),
+    resultScore:document.querySelector('.world-result-score strong')?.textContent,
     matchPhase:document.querySelector('#park-match-grid')?.dataset.matchPhase,
     score:document.querySelector('#park-points')?.textContent,
     hint:ids.map(id=>{
