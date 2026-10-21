@@ -6,6 +6,11 @@ const node=(tag,text,parent,props={})=>{const element=document.createElement(tag
  for(const [k,v] of Object.entries(props))element.setAttribute(k,v);parent.append(element);return element};
 export async function mountCloudAccountPanel(root,account,{requestReload=()=>location.reload()}={}){
  if(!root)return()=>{};
+ if(!document.querySelector('link[data-cloud-account]')){
+  const stylesheet=document.createElement('link');stylesheet.rel='stylesheet';
+  stylesheet.href='./assets/cloud-account.css?v=20261021-1';stylesheet.dataset.cloudAccount='';
+  document.head.append(stylesheet);
+ }
  let alive=true;
  clear(root);
  node('h2','账号与125关云存档',root);
