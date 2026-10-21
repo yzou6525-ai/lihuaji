@@ -17,7 +17,8 @@ export function createCloudApi(config,{request=fetch}={}){
   const u=url+endpoint+(query||'');
   const headers={apikey:anonKey,...extraHeaders};
   if(token)headers.Authorization='Bearer '+token;
-  else headers.Authorization='Bearer '+anonKey;
+  // Modern sb_publishable_ keys are API keys, not JWT bearer tokens.
+  // Only user JWTs belong in the Authorization header.
   if(body!==undefined)headers['Content-Type']='application/json';
   let response;
   try{response=await request(u,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store'})}
