@@ -34,9 +34,9 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
  if(!document.querySelector('link[data-motif-park-brand]')){
   const brand=document.createElement('link');brand.rel='stylesheet';brand.href='./assets/motif-park-brand.css?v=20261021-b2';brand.dataset.motifParkBrand='';document.head.append(brand);
  }
- let disposed=false,disposeMemory=null,sprites=normalizePlayable(patterns),basic=[],save=readSave(),selectedMode='',level=1,opts={region:'',style:'',keyword:''},state=null,interval=null,activeImage=null;
+ let disposed=false,disposeMemory=null,sprites=normalizePlayable(patterns),basic=[],save=readSave(),selectedMode='',level=1,opts={region:'',style:'',keyword:''},state=null,interval=null,activeImage=null,fullscreenCleanup=null;
  const active=()=>!disposed&&isCurrent();
- const clear=()=>{clearInterval(interval);interval=null;state=null;if(disposeMemory){disposeMemory();disposeMemory=null}};
+ const clear=()=>{if(fullscreenCleanup){fullscreenCleanup();fullscreenCleanup=null}clearInterval(interval);interval=null;state=null;if(disposeMemory){disposeMemory();disposeMemory=null}};
  const q=selector=>$(root,selector);
  const qa=selector=>all(root,selector);
  const click=(selector,callback)=>{qa(selector).forEach(el=>el.addEventListener('click',event=>callback(el,event)))};
@@ -46,6 +46,23 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
  function home(){
   clear();selectedMode='';
   root.innerHTML=worldMarkup({cleared:summary(),score:Math.max(0,...Object.values(save.results).flatMap(x=>Object.values(x).map(y=>y.score||0))),blossoms:gardenRewardTotal(save)});
+  // Optional native fullscreen: hides the surrounding website chrome without faking a game screen.
+  const immersive=q('#world-immersive-toggle'),shell=q('#motif-game-park');
+  if(immersive&&shell){
+   const supported=!!(document.fullscreenEnabled&&shell.requestFullscreen);
+   immersive.hidden=!supported;
+   if(supported){
+    const sync=()=>{if(!immersive.isConnected)return;const isFull=document.fullscreenElement===shell;
+     immersive.textContent=isFull?'退出全屏':'⛶ 全屏绣境';immersive.setAttribute('aria-pressed',String(isFull))};
+    immersive.onclick=async()=>{try{
+     if(document.fullscreenElement===shell)await document.exitFullscreen();
+     else await shell.requestFullscreen();
+    }catch(err){const msg=q('#world-pan-status');if(msg)msg.textContent='当前浏览器无法进入全屏，仍可拖动地图探索'}};
+    document.addEventListener('fullscreenchange',sync);
+    fullscreenCleanup=()=>document.removeEventListener('fullscreenchange',sync);
+    sync();
+   }
+  }
   click('[data-park-open]',el=>{
    selectedMode=el.dataset.parkOpen;level=unlockedParkLevel(save,selectedMode);
    selection();
