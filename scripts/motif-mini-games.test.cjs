@@ -126,3 +126,17 @@ test('Match3 staged animation produces exactly the same board, reward and cascad
  assert.equal(bad.valid,false);
  assert.deepEqual(bad.frames,[]);
 });
+
+test('15 actual workshop stages require increasing materials and variety',async()=>{
+ const {studioLevelGoal,canFinishComposition,paintTargets}=await engine;
+ const first=studioLevelGoal(1),middle=studioLevelGoal(8),last=studioLevelGoal(15);
+ assert.deepEqual(first,{minItems:3,minKinds:2});
+ assert(middle.minItems>first.minItems&&middle.minKinds>=first.minKinds);
+ assert.deepEqual(last,{minItems:6,minKinds:3});
+ const draft=Array.from({length:6},(_,i)=>({id:['cloud','lotus','leaf'][i%3]}));
+ assert(canFinishComposition(draft,...Object.values(last)));
+ assert(!canFinishComposition(draft.slice(0,5),last.minItems,last.minKinds));
+ assert(!canFinishComposition(draft.map(x=>({...x,id:'cloud'})),last.minItems,last.minKinds));
+ assert.notDeepEqual(paintTargets(6,0),paintTargets(6,1),'Color challenges rotate their real swatch targets per stage');
+ assert.throws(()=>studioLevelGoal(16),/invalid/);
+});
