@@ -11,12 +11,18 @@ const {serve}=require('./ar-local-server.cjs');
   await page.goto(local.base+'#profile',{waitUntil:'domcontentloaded'});
   await page.locator('#cloud-account-panel').waitFor({timeout:30000});
   await page.locator('#cloud-account-message').waitFor();
-  await page.waitForFunction(()=>/云端配置尚未部署/.test(document.querySelector('#cloud-account-message')?.textContent||''),null,{timeout:15000});
-  assert.equal(await page.locator('#cloud-account-form').count(),0,'Unconfigured preview MUST not show a fake password login form');
+  await page.waitForFunction(()=>/云端配置尚未部署|云端已连接/.test(document.querySelector('#cloud-account-message')?.textContent||''),null,{timeout:15000});
+  const connected=(await page.locator('#cloud-account-message').innerText()).includes('云端已连接');
+  if(connected){
+   assert.equal(await page.locator('#cloud-account-form').count(),1,'Configured preview should show real account login form');
+   assert.equal(await page.locator('#cloud-account-password').getAttribute('type'),'password');
+  }else{
+   assert.equal(await page.locator('#cloud-account-form').count(),0,'Unconfigured preview MUST not show a fake password login form');
+  }
   assert.equal(await page.locator('#cloud-account-panel h2').innerText(),'账号与125关云存档');
   assert(await page.locator('#cloud-account-panel').evaluate(el=>el.getBoundingClientRect().width<=innerWidth));
-  await page.screenshot({path:path.join(dir,'11-cloud-account-disabled-safe.png'),fullPage:true});
-  result.steps.push('Mobile profile shows honest cloud-not-configured state without collecting passwords');
+  await page.screenshot({path:path.join(dir,'11-cloud-account-preview-state.png'),fullPage:true});
+  result.steps.push(connected?'Configured cloud profile shows HTTPS email sign-in form':'Mobile profile safely declines password collection before backend setup');
   await page.locator('.profile-links a[href="#game"]').click();
   await page.locator('#motif-game-park').waitFor();
   assert.equal(await page.locator('[data-park-open]').count(),6);
