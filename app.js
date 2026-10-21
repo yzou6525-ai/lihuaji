@@ -8,7 +8,7 @@ import {createCloudAccountController} from './assets/cloud-account-controller.js
 const cloudAccount=createCloudAccountController();
 let cloudSyncTimer=0;
 window.addEventListener('lihuaji:save-changed',()=>{
- if(!cloudAccount.current)return;
+ if(!cloudAccount.current||cloudAccount.paused)return;
  clearTimeout(cloudSyncTimer);
  cloudSyncTimer=setTimeout(()=>{cloudAccount.syncNow().catch(error=>console.warn('云端暂时无法同步，保留本机数据：',error.message))},900);
 });
