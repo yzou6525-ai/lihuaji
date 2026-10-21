@@ -104,13 +104,19 @@ try{
 
  const dragTiles=await page.locator('.park-match-tile.park-hint').evaluateAll(nodes=>nodes.map(el=>Number(el.dataset.matchTile)));
  assert.equal(dragTiles.length,2,'Need a legitimate swap pair for real touch/pointer interaction');
+ await page.locator('[data-match-tile="'+dragTiles[0]+'"]').scrollIntoViewIfNeeded();
+ await page.waitForTimeout(120); // full-page screenshot may have scrolled the board out of view
  const [startBounds,endBounds]=await Promise.all(dragTiles.map(i=>page.locator('[data-match-tile="'+i+'"]').boundingBox()));
  assert(startBounds&&endBounds);
  await page.mouse.move(startBounds.x+startBounds.width/2,startBounds.y+startBounds.height/2);
  await page.mouse.down();
  await page.mouse.move(endBounds.x+endBounds.width/2,endBounds.y+endBounds.height/2,{steps:7});
  await page.mouse.up();
- await page.waitForFunction(()=>Boolean(document.querySelector('#park-result'))||Number(document.querySelector('#park-points')?.textContent)>0);
+ const moved=await page.waitForFunction(()=>Boolean(document.querySelector('#park-result'))||Number(document.querySelector('#park-points')?.textContent)>0,null,{timeout:8000}).then(()=>true).catch(()=>false);
+ if(!moved){const debug=await page.evaluate(()=>({score:document.querySelector('#park-points')?.textContent,
+  remaining:document.querySelector('#park-detail')?.textContent,viewport:{h:innerHeight,w:innerWidth},
+  board:document.querySelector('#park-match-grid')?.getBoundingClientRect().toJSON()}));
+  throw new Error('Pointer swipe did not apply: '+JSON.stringify({startBounds,endBounds,debug}));}
  if(await page.locator('#park-playing').count()){
   const remaining=await page.locator('#park-detail').innerText();
   assert(/剩余\s*23\s*步/.test(remaining),'One real swipe should use exactly one step (24 → 23)');
