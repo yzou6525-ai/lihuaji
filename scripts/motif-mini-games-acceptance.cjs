@@ -32,7 +32,9 @@ try{
  });
  assert.equal(brandTokens.paper,'#F8F6EF');assert.equal(brandTokens.celadon,'#C8D6C9');
  assert.equal(brandTokens.ink,'#3F5A4F');assert.equal(brandTokens.cinnabar,'#C95A4A');
- assert(brandTokens.cardShadow!=='none','Landmarks need grounded interactive depth without cartoon beveled cards');
+ assert.equal(brandTokens.cardShadow,'none','New scene entrance must be a sculptural illustration, not a rectangular web card');
+ const venueDepth=await page.locator('.world-landmark-building').first().evaluate(el=>getComputedStyle(el).filter);
+ assert(venueDepth!=='none','Separate illustrated garden sculpture needs perceptible visual depth');
  for(const name of ['match3','link','jigsaw','color','studio','memory'])assert.equal(await page.locator('[data-park-open="'+name+'"]').count(),1);
  await page.screenshot({path:path.join(dir,'01-six-games-hub.png'),fullPage:true});
  steps.push('Six real game cards lead into the original memory map and five distinct games');
