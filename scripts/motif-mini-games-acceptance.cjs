@@ -10,6 +10,18 @@ try{
  await page.goto(local.base+'#game',{waitUntil:'domcontentloaded'});
  await page.locator('#motif-game-park').waitFor();
  assert.equal(await page.locator('[data-park-open]').count(),6);
+ await page.waitForFunction(()=>Boolean(document.querySelector('link[data-motif-park-brand]')?.sheet));
+ assert.equal(await page.locator('.park-cover').count(),6,'Every game cover has a real motif folio');
+ assert.equal(await page.locator('.park-cover-main').count(),6);
+ const art=await page.locator('.park-cover-main').evaluateAll(nodes=>nodes.map(img=>({ok:img.complete&&img.naturalWidth>0,src:img.getAttribute('src')})));
+ assert(art.every(x=>x.ok),'All six cover images must be real accessible local SVGs');
+ const brandTokens=await page.locator('#motif-game-park').evaluate(el=>{
+  const style=getComputedStyle(el);
+  return {paper:style.getPropertyValue('--park-paper').trim(),celadon:style.getPropertyValue('--park-celadon').trim(),ink:style.getPropertyValue('--park-ink').trim(),cinnabar:style.getPropertyValue('--park-cinnabar').trim(),cardShadow:getComputedStyle(el.querySelector('.park-game-card')).boxShadow}
+ });
+ assert.equal(brandTokens.paper,'#F8F6EF');assert.equal(brandTokens.celadon,'#C8D6C9');
+ assert.equal(brandTokens.ink,'#3F5A4F');assert.equal(brandTokens.cinnabar,'#C95A4A');
+ assert.equal(brandTokens.cardShadow,'none','No candy-like beveled covers');
  for(const name of ['match3','link','jigsaw','color','studio','memory'])assert.equal(await page.locator('[data-park-open="'+name+'"]').count(),1);
  await page.screenshot({path:path.join(dir,'01-six-games-hub.png'),fullPage:true});
  steps.push('Six real game cards lead into the original memory map and five distinct games');
@@ -26,6 +38,12 @@ try{
  await enter('match3');
  await page.locator('.park-match-tile').first().waitFor();
  assert.equal(await page.locator('.park-match-tile').count(),36);
+ assert.equal(await page.locator('.park-guide-reference .park-guide-swatches img').count(),6);
+ assert.equal(await page.locator('.park-piece-mark').count(),36);
+ assert((await page.locator('.park-game-guide').innerText()).includes('先'));
+ await page.locator('#park-match-hint').click();
+ assert.equal(await page.locator('.park-match-tile.park-hint').count(),2,'A legitimate legal move is marked');
+ await page.screenshot({path:path.join(dir,'04-match3-ivory-game-board.png'),fullPage:true});
  for(let turn=0;turn<21&&!await page.locator('#park-result').count();turn++){
   const move=await page.locator('.park-match-tile').evaluateAll(nodes=>{
    const tiles=nodes.map(n=>n.querySelector('img').getAttribute('src')),ids=[...new Set(tiles)],board=tiles.map(x=>ids.indexOf(x)),w=6;
@@ -43,6 +61,11 @@ try{
  await page.locator('#park-hub').click();
  await enter('link');
  assert.equal(await page.locator('.park-link-tile').count(),36);
+ assert.equal(await page.locator('.park-guide-swatches img').count(),8);
+ assert((await page.locator('.park-game-guide').innerText()).includes('最多'));
+ await page.locator('#park-link-hint').click();
+ assert.equal(await page.locator('.park-link-tile.park-hint').count(),2);
+ await page.screenshot({path:path.join(dir,'05-linkup-ivory-game-board.png'),fullPage:true});
  for(let i=0;i<36;i+=2){
   await page.locator('[data-link-tile="'+i+'"]').click();
   await page.locator('[data-link-tile="'+(i+1)+'"]').click();
