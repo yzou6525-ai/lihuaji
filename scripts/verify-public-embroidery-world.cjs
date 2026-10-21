@@ -1,0 +1,176 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+// Live GitHub Pages acceptance against the actual deployed site
+const dir=path.resolve(__dirname,'../docs/game-park/public-world-stage1');fs.mkdirSync(dir,{recursive:true});
+(async()=>{let browser;const steps=[],errors=[];
+try{
+ const local={base:'https://yzou6525-ai.github.io/lihuaji/?world-stage1-live'};
+ browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+ const page=await browser.newPage({viewport:{width:1360,height:900},acceptDownloads:true});
+ page.setDefaultTimeout(50000);page.on('pageerror',e=>errors.push(e.stack||e.message));
+ await page.goto(local.base+'#game',{waitUntil:'domcontentloaded'});
+ await page.locator('#motif-game-park').waitFor();
+ assert.equal(await page.locator('[data-park-open]').count(),6);
+ await page.waitForFunction(()=>Boolean(document.querySelector('link[data-motif-park-brand]')?.sheet));
+ assert.equal(await page.locator('.world-landmark').count(),6,'Six venues must be embedded in one scenic map');
+ assert.equal(await page.locator('.park-game-card').count(),0,'Do not revert to six rectangular web cards');
+ await page.locator('.world-landscape').waitFor();
+ await page.waitForFunction(()=>{const img=document.querySelector('.world-landscape');return img?.complete&&img.naturalWidth>0});
+ await page.waitForFunction(()=>Boolean(document.querySelector('link[data-world-scene]')?.sheet));
+ assert(await page.locator('.world-canvas').evaluate(node=>node.getBoundingClientRect().height>=500));
+ assert(await page.locator('.world-silk-thread').count()===1);
+ assert(await page.locator('.world-viewport').evaluate(el=>el.scrollWidth>=el.clientWidth));
+ const scene=await page.locator('.world-landscape').evaluate(el=>({width:el.naturalWidth,height:el.naturalHeight}));
+ assert(scene.width>0&&scene.height>0,'Illustrated world image must actually load');
+ await page.screenshot({path:path.join(dir,'00-embroidered-world-panorama.png'),fullPage:true});
+ const brandTokens=await page.locator('#motif-game-park').evaluate(el=>{
+  const style=getComputedStyle(el);
+  return {paper:style.getPropertyValue('--park-paper').trim(),celadon:style.getPropertyValue('--park-celadon').trim(),ink:style.getPropertyValue('--park-ink').trim(),cinnabar:style.getPropertyValue('--park-cinnabar').trim(),cardShadow:getComputedStyle(el.querySelector('.world-landmark')).boxShadow}
+ });
+ assert.equal(brandTokens.paper,'#F8F6EF');assert.equal(brandTokens.celadon,'#C8D6C9');
+ assert.equal(brandTokens.ink,'#3F5A4F');assert.equal(brandTokens.cinnabar,'#C95A4A');
+ assert(brandTokens.cardShadow!=='none','Landmarks need grounded interactive depth without cartoon beveled cards');
+ for(const name of ['match3','link','jigsaw','color','studio','memory'])assert.equal(await page.locator('[data-park-open="'+name+'"]').count(),1);
+ await page.screenshot({path:path.join(dir,'01-six-games-hub.png'),fullPage:true});
+ steps.push('Six real game cards lead into the original memory map and five distinct games');
+ async function enter(mode){
+  if(!await page.locator('#motif-game-park').count()){const hub=page.locator('#park-hub');if(await hub.count())await hub.click();else await page.locator('#park-back').click()}
+  await page.locator('[data-park-open="'+mode+'"]').click();
+  await page.locator('#park-game-selection').waitFor();
+  assert.equal(await page.locator('[data-park-level="1"]').count(),1);
+  assert(await page.locator('#park-start').isEnabled(),mode+' has sufficient authentic gallery materials');
+  await page.locator('#park-start').click();
+  await page.locator('#park-playing').waitFor({timeout:65000});
+  assert.equal(await page.locator('#park-playing').getAttribute('data-park-mode'),mode);
+ }
+ await page.locator('[data-park-open="match3"]').click();
+ await page.locator('#park-game-selection').waitFor();
+ await page.waitForFunction(()=>Boolean(document.querySelector('link[data-world-scene]')?.sheet));
+ assert.equal(await page.locator('.world-stage-node').count(),20,'First garden has real scrolling stage nodes');
+ assert.equal(await page.locator('.park-level-grid').count(),0,'No button matrix in the primary game');
+ const focus=await page.locator('.world-garden-viewport').evaluate(el=>{
+  const node=el.querySelector('.world-stage-node.chosen'),a=node.getBoundingClientRect(),b=el.getBoundingClientRect();
+  return {visible:a.top>=b.top-15&&a.bottom<=b.bottom+15,scrollTop:el.scrollTop,mapHeight:el.scrollHeight,viewportHeight:el.clientHeight}
+ });
+ assert(focus.visible,'New users must actually see the current challenge inside garden map');
+ assert(focus.mapHeight>focus.viewportHeight*1.5);
+ await page.screenshot({path:path.join(dir,'01-embroidered-garden-first-stage.png'),fullPage:true});
+ assert(await page.locator('#park-start').isEnabled());
+ await page.locator('#park-start').click();
+ await page.locator('#park-playing').waitFor({timeout:65000});
+ assert.equal(await page.locator('#park-playing').getAttribute('data-park-mode'),'match3');
+ assert.equal(await page.locator('.world-match-battle').count(),1,'Real match battle must live in scenic chapter');
+ assert.equal(await page.locator('#world-match-mission').count(),1);
+ assert.equal(await page.locator('.world-match-track').count(),1);
+ await page.locator('.park-match-tile').first().waitFor();
+ assert.equal(await page.locator('.park-match-tile').count(),36);
+ assert.equal(await page.locator('.park-guide-reference .park-guide-swatches img').count(),6);
+ assert.equal(await page.locator('.park-piece-mark').count(),36);
+ assert((await page.locator('.park-game-guide').innerText()).includes('先'));
+ await page.locator('#park-match-hint').click();
+ assert.equal(await page.locator('.park-match-tile.park-hint').count(),2,'A legitimate legal move is marked');
+ await page.screenshot({path:path.join(dir,'04-match3-ivory-game-board.png'),fullPage:true});
+ for(let turn=0;turn<21&&!await page.locator('#park-result').count();turn++){
+  const move=await page.locator('.park-match-tile').evaluateAll(nodes=>{
+   const tiles=nodes.map(n=>n.querySelector('img').getAttribute('src')),ids=[...new Set(tiles)],board=tiles.map(x=>ids.indexOf(x)),w=6;
+   const matched=arr=>{for(let i=0;i<36;i++){let r=Math.floor(i/w),c=i%w;if(c<4&&arr[i]===arr[i+1]&&arr[i]===arr[i+2])return true;if(r<4&&arr[i]===arr[i+6]&&arr[i]===arr[i+12])return true}return false};
+   for(let i=0;i<36;i++)for(const j of [i+1,i+6]){if(j>=36||Math.abs(Math.floor(j/6)-Math.floor(i/6))+Math.abs(j%6-i%6)!==1||board[i]===board[j])continue;let swapped=board.slice();[swapped[i],swapped[j]]=[swapped[j],swapped[i]];if(matched(swapped))return[i,j]}return null;
+  });
+  assert(move,'Match3 playfield should have a legal move');
+  await page.locator('[data-match-tile="'+move[0]+'"]').click();
+  await page.locator('[data-match-tile="'+move[1]+'"]').click();
+ }
+ await page.locator('#park-result').waitFor();
+ assert((await page.locator('#park-result').innerText()).includes('闯关成功'));
+ assert((await page.locator('#park-result').innerText()).includes('本关奖励 +'));
+ steps.push('Match-three: actual legal adjacent swaps, cascades and winning point target');
+ await page.screenshot({path:path.join(dir,'02-match3-result.png'),fullPage:true});
+ await page.locator('#park-hub').click();
+ await enter('link');
+ assert.equal(await page.locator('.park-link-tile').count(),36);
+ assert.equal(await page.locator('.park-guide-swatches img').count(),8);
+ assert((await page.locator('.park-game-guide').innerText()).includes('最多'));
+ await page.locator('#park-link-hint').click();
+ assert.equal(await page.locator('.park-link-tile.park-hint').count(),2);
+ await page.screenshot({path:path.join(dir,'05-linkup-ivory-game-board.png'),fullPage:true});
+ for(let i=0;i<36;i+=2){
+  await page.locator('[data-link-tile="'+i+'"]').click();
+  await page.locator('[data-link-tile="'+(i+1)+'"]').click();
+ }
+ await page.locator('#park-result').waitFor();
+ assert((await page.locator('#park-result').innerText()).includes('闯关成功'));
+ steps.push('Linkup: clear all 18 real tile pairs under two-turn path constraint');
+ await page.locator('#park-hub').click();
+ await enter('jigsaw');
+ assert.equal(await page.locator('[data-jigsaw-slot]').count(),9);
+ for(let i=0;i<9;i++){
+  if(await page.locator('#park-result').count())break;
+  const pos=await page.locator('[data-jigsaw-slot]').evaluateAll(nodes=>nodes.map(n=>n.style.backgroundPosition));
+  const pieces=pos.map(s=>{let [xs,ys]=s.split(' ');return Math.round(parseFloat(xs)/50)+Math.round(parseFloat(ys)/50)*3});
+  if(pieces[i]===i)continue;
+  const j=pieces.indexOf(i);
+  assert(j>=0);await page.locator('[data-jigsaw-slot="'+i+'"]').click();await page.locator('[data-jigsaw-slot="'+j+'"]').click();
+ }
+ await page.locator('#park-result').waitFor();
+ assert((await page.locator('#park-result').innerText()).includes('闯关成功'));
+ steps.push('Jigsaw: swap shuffled artwork tiles into correct locations to complete real motif image');
+ await page.locator('#park-hub').click();
+ await page.locator('[data-park-open="color"]').click();
+ await page.locator('#park-game-selection').waitFor();
+ await page.waitForFunction(()=>!document.querySelector('#park-start')?.disabled,{timeout:65000});
+ await page.locator('#park-start').click();
+ await page.locator('#park-playing').waitFor({timeout:65000});
+ await page.locator('#park-color-canvas svg > text').first().waitFor();
+ const colors=await page.locator('#park-color-canvas svg > text').allTextContents();
+ assert(colors.length>=2);
+ for(let i=0;i<colors.length;i++){
+  await page.locator('[data-color-choice="'+(Number(colors[i])-1)+'"]').click();
+  await page.locator('[data-paint-part="'+i+'"]').evaluate(el=>el.dispatchEvent(new MouseEvent('click',{bubbles:true})));
+ }
+ await page.locator('#park-result').waitFor();
+ assert((await page.locator('#park-result').innerText()).includes('闯关成功'));
+ steps.push('Color studio: original standalone SVG regions, numeric palette choices and complete real coloring round');
+ await page.locator('#park-hub').click();
+ await page.locator('[data-park-open="studio"]').click();
+ await page.locator('#park-game-selection').waitFor();
+ await page.waitForFunction(()=>!document.querySelector('#park-start')?.disabled,{timeout:65000});
+ await page.locator('#park-start').click();
+ await page.locator('#park-playing').waitFor();
+ assert((await page.locator('[data-studio-add]').count())>=3);
+ for(let i=0;i<3;i++)await page.locator('[data-studio-add="'+i+'"]').click();
+ assert.equal(await page.locator('[data-studio-item]').count(),3);
+ await page.locator('#park-studio-rotate').click();
+ const download=page.waitForEvent('download');
+ await page.locator('#park-studio-download').click();
+ const downloaded=await download;assert(downloaded.suggestedFilename().endsWith('.png'));
+ await page.locator('#park-studio-finish').click();
+ await page.locator('#park-result').waitFor();
+ assert((await page.locator('#park-result').innerText()).includes('闯关成功'));
+ steps.push('Composition studio: add, rotate, arrange, export actual PNG and complete an original composition');
+ await page.locator('#park-hub').click();
+ const save=await page.evaluate(()=>JSON.parse(localStorage.getItem('lihuaji.motif-park.v1')));
+ for(const mode of ['match3','link','jigsaw','color','studio'])assert(save.results[mode]?.[1]?.stars>0,'Saved win for '+mode);
+ await page.reload({waitUntil:'domcontentloaded'});await page.locator('#motif-game-park').waitFor();
+ await page.locator('[data-park-open="match3"]').click();
+ await page.locator('[data-park-level="2"]').waitFor();assert(await page.locator('[data-park-level="2"]').isEnabled());
+ assert.equal(await page.locator('.world-stage-node').count(),20,'All existing twenty Match3 stages remain accessible within the scenic garden');
+ assert.equal(await page.locator('.park-level-grid').count(),0,'Match3 must have a winding garden instead of rectangular level matrix');
+ await page.screenshot({path:path.join(dir,'06-embroidered-garden-stages.png'),fullPage:true});
+ await page.locator('#park-back').click();
+ await page.locator('[data-park-open="memory"]').click();await page.locator('#motif-game-home').waitFor();
+ assert.equal(await page.locator('.mg-route-node').count(),40);
+ await page.locator('#park-memory-return').click();
+ await page.setViewportSize({width:390,height:844});
+ const mobileWorld=await page.locator('.world-viewport').evaluate(el=>{
+  const before=el.scrollLeft;el.scrollLeft=200;return {before,after:el.scrollLeft,range:el.scrollWidth-el.clientWidth}
+ });
+ assert(mobileWorld.range>150,'Mobile users must be able to pan through a wider game world');
+ assert(mobileWorld.after>mobileWorld.before,'Mobile game panorama must actually scroll sideways');
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+ await page.screenshot({path:path.join(dir,'03-mobile-six-games.png'),fullPage:true});
+ assert.deepEqual(errors,[]);
+ steps.push('Scores stored separately from original 40 memory levels, next mini-game level unlocks, and 390px mobile is overflow-free');
+ const report={ok:true,steps,errors};fs.writeFileSync(path.join(dir,'report.json'),JSON.stringify(report,null,2));
+ console.log('PUBLIC_WORLD_STAGE1_PASSED',JSON.stringify(report));
+}catch(e){console.error('PUBLIC_WORLD_STAGE1_FAILED',e.stack);fs.writeFileSync(path.join(dir,'failure.json'),JSON.stringify({error:e.stack,steps,errors},null,2));process.exitCode=1}
+finally{await browser?.close();void 0}
+})();
