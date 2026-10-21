@@ -477,6 +477,67 @@ try{
  await page.setViewportSize({width:390,height:844});
 
  steps.push('Advanced difficulty genuinely escalates to 7x7 and 8x8, mobile layout stays usable');
+
+ // Earned points -> persisted purchase -> actual in-game effect -> one-time use.
+ // This uses the SAME actual completed levels played earlier in this run.
+ await page.locator('#park-back').click();
+ await page.locator('#park-game-selection').waitFor();
+ await page.locator('#park-back').click();
+ await page.locator('#motif-game-park').waitFor();
+ assert.equal(await page.locator('#park-shop-open').count(),1,'Real points store must be reachable from the 6-region game world');
+ await page.locator('#park-shop-open').click();
+ await page.locator('#park-functional-shop').waitFor();
+ const balanceStart=Number(await page.locator('#park-shop-balance').textContent());
+ assert(balanceStart>=65,'Only actually earned stars pay for consumable items');
+ await page.locator('[data-shop-buy="extra-moves"]').click();
+ assert.equal(Number(await page.locator('#park-shop-balance').textContent()),balanceStart-35,'Purchase deducts exactly the posted 35 points');
+ assert.equal(await page.locator('[data-shop-count="extra-moves"]').textContent(),'1','Bought item must enter inventory');
+ await page.screenshot({path:path.join(dir,'10-real-earned-points-shop.png'),fullPage:true});
+ await page.reload({waitUntil:'domcontentloaded'});
+ await page.locator('#motif-game-park').waitFor();
+ await page.locator('#park-shop-open').click();
+ assert.equal(await page.locator('[data-shop-count="extra-moves"]').textContent(),'1','Inventory survives actual browser reload');
+ assert.equal(Number(await page.locator('#park-shop-balance').textContent()),balanceStart-35,'Reload must not refund spent points');
+ await page.locator('#park-shop-back').click();
+ await page.locator('[data-park-open="match3"]').click();
+ await page.locator('#park-game-selection').waitFor();
+ await page.locator('#park-start').click();
+ await page.locator('#park-match-extra-moves').waitFor({timeout:65000});
+ assert.equal(await page.locator('#park-match-extra-moves').isEnabled(),true);
+ const beforeBonusMoves=Number((await page.locator('#park-detail').textContent()).match(/剩余\s*(\d+)\s*步/)[1]);
+ await page.locator('#park-match-extra-moves').click();
+ const afterBonusMoves=Number((await page.locator('#park-detail').textContent()).match(/剩余\s*(\d+)\s*步/)[1]);
+ assert.equal(afterBonusMoves-beforeBonusMoves,5,'Using a bought item changes actual playable turn count by 5');
+ assert.equal(await page.locator('#park-match-extra-moves').isEnabled(),false,'The same item cannot be consumed twice');
+ const usedMoves=await page.evaluate(()=>JSON.parse(localStorage.getItem('lihuaji.motif-store.v1')));
+ assert.equal(usedMoves.events.filter(e=>e.item==='extra-moves'&&e.kind==='use').length,1);
+ await page.locator('#park-back').click();
+ await page.locator('#park-back').click();
+ await page.locator('#park-shop-open').click();
+ await page.locator('[data-shop-buy="extra-time"]').click();
+ assert.equal(await page.locator('[data-shop-count="extra-time"]').textContent(),'1','Linkup item must enter the exact matching inventory');
+ const afterTwoBuys=Number(await page.locator('#park-shop-balance').textContent());
+ assert.equal(afterTwoBuys,balanceStart-65,'Each different purchase must deduct its own real posted price');
+ await page.locator('#park-shop-back').click();
+ await page.locator('[data-park-open="link"]').click();
+ await page.locator('#park-game-selection').waitFor();
+ await page.locator('#park-start').click();
+ await page.locator('#park-link-extra-time').waitFor({timeout:65000});
+ const secondsBefore=Number(await page.locator('#park-link-time').textContent());
+ await page.locator('#park-link-extra-time').click();
+ const secondsAfter=Number(await page.locator('#park-link-time').textContent());
+ assert(secondsAfter-secondsBefore>=29&&secondsAfter-secondsBefore<=30,
+  'Bought extra time must increase the actual timer by 30 seconds: '+secondsBefore+' to '+secondsAfter);
+ assert.equal(await page.locator('#park-link-extra-time').isEnabled(),false);
+ await page.locator('#park-back').click();
+ await page.locator('#park-back').click();
+ await page.locator('#park-shop-open').click();
+ assert.equal(await page.locator('[data-shop-count="extra-time"]').textContent(),'0');
+ assert.equal(await page.locator('[data-shop-count="extra-moves"]').textContent(),'0');
+ assert.equal(Number(await page.locator('#park-shop-balance').textContent()),afterTwoBuys,
+  'Actual item usage cannot create fake refunds');
+ steps.push('True economy: five-mode star earnings, distinct 35/30 point purchases, reload persistence, five extra real moves, thirty real seconds, one-use stock and no refunds');
+
  assert.deepEqual(errors,[]);
  assert.deepEqual(assetFailures,[],'Essential first-party game images, scripts and CSS must never return HTTP errors');
  steps.push('Scores stored separately from original 40 memory levels, next mini-game level unlocks, and 390px mobile is overflow-free');
