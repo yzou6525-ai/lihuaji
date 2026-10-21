@@ -1,6 +1,6 @@
 import {REGION_GROUPS,STYLE_GROUPS,canonicalRegion} from './library-filter-model.js';
 import {normalizePlayable,filterPlayable} from './motif-game-engine.js';
-import {PARK_MODES,PARK_SAVE_KEY,PAINTS,pickDifferent,newParkSave,normalizeParkSave,unlockedParkLevel,saveParkWin,findThree,hasMatch3Move,createMatch3,swapThreeStages,createLinkBoard,linkPath,createJigsaw,swapPuzzle,puzzleSolved,paintTargets,paintComplete,canFinishComposition} from './motif-minigames-engine.js';
+import {PARK_MODES,PARK_SAVE_KEY,PAINTS,pickDifferent,newParkSave,normalizeParkSave,unlockedParkLevel,saveParkWin,findThree,hasMatch3Move,createMatch3,swapThreeStages,createLinkBoard,linkPath,createJigsaw,swapPuzzle,puzzleSolved,paintTargets,paintComplete,studioLevelGoal,canFinishComposition} from './motif-minigames-engine.js';
 import {mountMotifJourney} from './motif-game-page.js?v=20261021-arcade-map2';
 import {worldMarkup,gardenMarkup,missionProgress} from './embroidered-world-ui.js?v=wayfinding-20261021';
 import {PARK_STORE_KEY,STORE_ITEMS,newParkStore,normalizeParkStore,earnedParkPoints,parkPointBalance,parkInventory,purchaseParkItem,consumeParkItem} from './motif-park-economy.js?v=20261021-functional';
@@ -582,9 +582,9 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
   const res=await fetch(row.gameImage),xml=await res.text();if(!active()||!q('#park-loading'))return;
   if(!res.ok||/<script|<foreignObject|\\bon\\w+\\s*=|<image/i.test(xml))throw Error('纹样矢量图校验失败');
   const parsed=new DOMParser().parseFromString(xml,'image/svg+xml');
-  const source=parsed.querySelector('svg'),nodes=[...parsed.querySelectorAll('path,circle,ellipse,polygon,rect')].slice(0,18);
+  const source=parsed.querySelector('svg'),nodes=[...parsed.querySelectorAll('path,circle,ellipse,polygon,rect')].slice(0,Math.min(18,4+level));
   if(!source||nodes.length<2)throw Error('这件纹样暂不适合分区填色，请换一张');
-  const targets=paintTargets(nodes.length);state={row,targets,answers:Array(nodes.length).fill(-1),selectedColor:0,mistakes:0};
+  const targets=paintTargets(nodes.length,level-1);state={row,targets,answers:Array(nodes.length).fill(-1),selectedColor:0,mistakes:0};
   playShell('color','<div class="park-color-layout"><div class="park-color-work"><h3>请将编号对应的颜色填入线描纹样</h3><div id="park-color-canvas" class="park-color-canvas"></div></div><aside><div class="park-color-preview"><img src="'+esc(row.gameImage)+'" alt="'+esc(row.title)+'"><span>原始简化线描 · '+esc(row.title)+'</span></div><div class="park-palette" id="park-color-palette"></div><p class="park-color-hint">选中颜色，再点击图中相应编号的区域。底稿为现代教学SVG重绘，并非馆藏原图。</p></aside></div>','给图案不同部位填上对应色彩，完成属于你的绣纹配色。');
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
   svg.setAttribute('viewBox',source.getAttribute('viewBox')||'0 0 200 200');svg.setAttribute('role','img');svg.setAttribute('aria-label',row.title+' 可点击填色纹样');
@@ -616,8 +616,9 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
  }
  function renderStudio(rows){
   state={rows,items:[],selected:-1};
+  const goal=studioLevelGoal(level);
   const thumb=row=>'<img src="'+esc(row.gameImage)+'" alt="">';
-  playShell('studio','<div class="park-studio-layout"><aside class="park-studio-tools"><h3>绣纹素材盒</h3><p>点击添加到绣样中</p><div class="park-studio-catalog">'+rows.map((row,i)=>'<button type="button" data-studio-add="'+i+'" title="'+esc(row.title)+'">'+thumb(row)+'<span>'+esc(row.title)+'</span></button>').join('')+'</div><p class="park-color-hint">素材仅来自独立SVG教学重绘；组合为现代原创设计。</p></aside><div class="park-studio-work"><div class="park-studio-stage" id="park-studio-stage" aria-label="可编辑绣纹创作画布"></div><div class="park-studio-controls"><button id="park-studio-rotate">↻ 旋转30°</button><button id="park-studio-grow">＋ 放大</button><button id="park-studio-shrink">－ 缩小</button><button id="park-studio-remove">移除</button></div><div class="park-studio-actions"><button class="park-main-action" id="park-studio-finish">✿ 完成绣样</button><button id="park-studio-download">下载PNG作品</button></div></div></div>','点击添加纹样，拖动摆放；组合至少3个元素且包含2种不同纹样才能完成。');
+  playShell('studio','<div class="park-studio-layout"><aside class="park-studio-tools"><h3>绣纹素材盒</h3><p>第'+level+'关 · 至少'+goal.minItems+'件，包含'+goal.minKinds+'种不同纹样</p><div class="park-studio-catalog">'+rows.map((row,i)=>'<button type="button" data-studio-add="'+i+'" title="'+esc(row.title)+'">'+thumb(row)+'<span>'+esc(row.title)+'</span></button>').join('')+'</div><p class="park-color-hint">素材仅来自独立SVG教学重绘；组合为现代原创设计。</p></aside><div class="park-studio-work"><div class="park-studio-stage" id="park-studio-stage" aria-label="可编辑绣纹创作画布"></div><div class="park-studio-controls"><button id="park-studio-rotate">↻ 旋转30°</button><button id="park-studio-grow">＋ 放大</button><button id="park-studio-shrink">－ 缩小</button><button id="park-studio-remove">移除</button></div><div class="park-studio-actions"><button class="park-main-action" id="park-studio-finish">✿ 完成绣样</button><button id="park-studio-download">下载PNG作品</button></div></div></div>','点击添加纹样，拖动摆放；组合至少3个元素且包含2种不同纹样才能完成。');
   const stage=q('#park-studio-stage');
   function refresh(){
    const s=state;if(!s)return;
@@ -647,7 +648,7 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
   function modify(fn){if(state.selected<0){note('请先选中画布中的一枚纹样');return}fn(state.items[state.selected]);refresh()}
   q('#park-studio-download').onclick=()=>void exportComposition();
   q('#park-studio-finish').onclick=()=>{
-   if(!canFinishComposition(state.items)){note('请先摆放至少3件纹样，且使用2种以上不同元素。');return}
+   if(!canFinishComposition(state.items,goal.minItems,goal.minKinds)){note('本关至少需要'+goal.minItems+'件纹样、'+goal.minKinds+'种不同元素。');return}
    const variety=new Set(state.items.map(x=>x.id)).size,score=state.items.length*120+variety*90;
    end(true,score,'你完成了属于自己的现代创意绣样！',variety>=3&&state.items.length>=5?3:variety>=2&&state.items.length>=4?2:1);
   };
