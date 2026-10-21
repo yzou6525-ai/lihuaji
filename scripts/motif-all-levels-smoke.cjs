@@ -56,7 +56,8 @@ fs.mkdirSync(out,{recursive:true});
     }else if(mode==='color'){
      cells=await page.locator('[data-paint-part]').count();
      assert(cells>=2,'Coloring must create real painted regions at '+level);
-     assert.equal(await page.locator('[data-color-choice]').count(),6);
+     await page.locator('[data-color-choice]').first().waitFor({timeout:10000});
+     assert.equal(await page.locator('[data-color-choice]').count(),6,'Color palette must finish its requested animation frame');
     }else if(mode==='studio'){
      cells=await page.locator('[data-studio-add]').count();
      assert(cells>=3,'Workshop needs independently clickable motifs '+level);
