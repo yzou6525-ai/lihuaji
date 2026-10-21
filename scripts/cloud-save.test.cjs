@@ -14,7 +14,7 @@ class LocalMap{
  clear(){this.db.clear()}
 }
 const uid=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
-const success=(status,value)=>({ok:status>=200&&status<300,status,text:async()=>value==null?'':JSON.stringify(value)});
+const success=(status,value)=>({ok:status>=200&&status<300,status,text:async()=>value==null?'':JSON.stringify(value),json:async()=>value});
 function fakeCloud(){
  const creds=new Map([['first@example.com',{id:uid(1),password:'password123'}],['second@example.com',{id:uid(2),password:'password456'}]]);
  const tokens=new Map(),saves=new Map();
