@@ -9,6 +9,11 @@ export const WORLD_SITES=[
  {id:'studio',name:'百工绣坊',game:'小小纹样设计师',note:'绣样创作',x:60,y:77,num:5},
  {id:'memory',name:'梨林秘境',game:'云绣记忆之旅',note:'绣纹记忆',x:86,y:79,num:6}
 ];
+// Each scene marker uses a separately rendered, already-licensed teaching motif.
+const WORLD_MOTIFS=Object.freeze({
+ match3:'basic-cn-lotus-bloom',link:'basic-sy-eightstar',jigsaw:'basic-np-lotus-stem',
+ color:'basic-fr-flower',studio:'basic-in-scroll-vine',memory:'basic-kr-single-crane'
+});
 const safe=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mapPath='M266 552 C312 509 375 444 480 372 S630 212 742 247 S911 350 1092 392 S1028 556 853 604 S1010 685 1204 635';
 const stagePoints=[
@@ -19,14 +24,14 @@ const stagePoints=[
 ];
 export function worldMarkup({cleared=0,score=0,blossoms=0}={}){
  const stops=WORLD_SITES.map((site,i)=>`<button type="button" class="world-landmark world-site-${site.id}${i===0?' world-landmark-featured':''}" data-park-open="${site.id}" style="--x:${site.x}%;--y:${site.y}%;" aria-label="进入${site.name}，${site.game}">
-  <span class="world-landmark-number">${site.num}</span><span class="world-landmark-title">${site.name}</span>
+  <span class="world-landmark-number">${site.num}</span><span class="world-landmark-motif" aria-hidden="true"><img src="./assets/basic-elements/${WORLD_MOTIFS[site.id]}.svg" alt="" loading="lazy"></span><span class="world-landmark-title">${site.name}</span>
   <small>${site.note}</small><span class="world-landmark-enter">进入绣境 ↗</span>
  </button>`).join('');
  return `<section class="motif-park world-shell" id="motif-game-park" aria-label="梨花季六大游戏世界">
   <header class="world-navbar"><div class="world-navbar-brand"><span class="world-brand-seal">梨</span><strong>梨花季 · 绣境奇遇</strong><small>一针一线，绣见东方美</small></div>
    <div class="world-navbar-status"><span>✿ 六大绣境</span><span>已通关 <b>${cleared}</b> 关</span><span>最佳战绩 <b>${score}</b></span><span>绣点 <b>${blossoms}</b></span></div>
   </header>
-  <div class="world-viewport" tabindex="0" aria-label="可横向探索的六大绣境地图">
+  <div class="world-map-frame"><div class="world-viewport" tabindex="0" aria-label="可横向探索的六大绣境地图">
    <div class="world-canvas">
     <img class="world-landscape" src="./assets/embroidery-world-map.svg" alt="由梨花、绣坊、染坊、山水、桥梁构成的东方刺绣世界"/>
     <svg class="world-silk-road" viewBox="0 0 1400 800" preserveAspectRatio="none" aria-hidden="true"><path d="${mapPath}" class="world-silk-shadow"/><path d="${mapPath}" class="world-silk-thread"/></svg>
@@ -35,6 +40,8 @@ export function worldMarkup({cleared=0,score=0,blossoms=0}={}){
     <div class="world-corner-stamp">梨白苔绿 · 绢白馆藏<span>一步一境 · 一绣一世界</span></div>
    </div>
   </div>
+  <div class="world-pan-controls" role="group" aria-label="探索地图方向"><button type="button" class="world-pan-button" data-world-pan="-1" aria-label="向左探索地图">‹</button><button type="button" class="world-pan-button" data-world-pan="1" aria-label="向右探索地图">›</button></div>
+  <div class="world-pan-status" id="world-pan-status" role="status" aria-live="off">拖动地图 · 探索六大绣境</div></div>
   <div class="world-bottom-bar"><span>✥ 六处绣境皆可进入 · 跟随绣线探索</span><span>用鼠标或手指左右拖动地图 <b>⇆</b></span></div>
   <p class="world-screen-note">世界地图为可交互的原创分层矢量场景；完整的传统馆藏与AI重绘素材以原图库说明为准。</p>
  </section>`;
