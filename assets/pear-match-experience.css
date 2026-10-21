@@ -239,3 +239,179 @@
  .world-match-experience .park-game-guide .park-guide-swatches>span{max-height:56px!important}
  .world-match-experience .park-game-guide .park-guide-swatches img{max-height:44px!important;max-width:44px!important}
 }
+
+
+/* Art pass 03: wide-screen GAME SURFACE. Keep the real DOM board and gameplay states,
+   but use a near-16:9 scene composition, rather than a tall informational webpage. */
+@media (min-width:1140px){
+ .motif-park.world-match-battle{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:auto auto auto;
+  gap:6px 14px;
+  align-items:start;
+  padding:10px 20px 15px!important;
+  min-height:0!important;
+  overflow:visible;
+ }
+ .world-match-battle .park-play-heading{
+  grid-column:1;grid-row:1;display:flex;
+  align-items:center;gap:13px;margin:0!important;min-height:49px
+ }
+ .world-match-battle .park-play-heading .park-heading{
+  display:flex;align-items:center;gap:10px;margin:0!important
+ }
+ .world-match-battle .park-play-heading .park-heading>span{display:none}
+ .world-match-battle .park-play-heading .park-heading h2{
+  font-size:23px!important;white-space:nowrap;margin:0
+ }
+ .world-match-battle .park-play-heading .park-heading p{
+  margin:0;max-width:365px;font-size:10px;line-height:1.35
+ }
+ .world-match-battle .park-scoreboard{
+  grid-column:2;grid-row:1;display:flex;justify-content:end;
+  margin:0!important;padding:0!important;gap:8px;
+  align-self:center;flex-wrap:nowrap!important
+ }
+ .world-match-battle .park-scoreboard>div{
+  white-space:nowrap;padding:6px 11px;font-size:11px;
+  box-shadow:0 3px 6px #53624724
+ }
+ .world-match-battle .park-scoreboard b{font-size:15px}
+ .world-match-battle .world-match-experience{
+  grid-column:1/-1;grid-row:2;display:grid;
+  grid-template-columns:minmax(190px,250px) minmax(440px,530px) minmax(195px,250px);
+  grid-template-areas:'story board mission' 'guide guide guide';
+  justify-content:space-between;
+  align-items:start;
+  gap:10px 12px;
+ }
+ .world-match-battle .world-match-stage{
+  padding:31px 26px 29px!important;
+  width:100%;max-width:530px;min-width:0
+ }
+ .world-match-battle .world-match-stage #park-match-grid{
+  margin:4px auto!important;padding:6px!important;gap:4px!important
+ }
+ .world-match-battle .world-match-stage .park-board-overline{
+  margin:0 7px 2px;font-size:10px
+ }
+ .world-match-battle .world-match-stage .park-board-help{
+  margin:6px 4px 0;flex-wrap:nowrap;gap:8px
+ }
+ .world-match-battle .world-match-stage .park-board-help button{
+  padding:5px 9px!important;font-size:11px
+ }
+ .world-match-battle .world-match-stage .park-board-help span{
+  font-size:10px;line-height:1.4
+ }
+ .world-match-battle .world-match-story{
+  border-left:none;padding:17px 15px 12px;align-self:start;
+  background:linear-gradient(90deg,#fbf7e8ee,#fbf7e8b1 78%,transparent);
+ }
+ .world-match-battle .world-match-story h3{font-size:31px;margin:3px 0}
+ .world-match-battle .world-match-story h4{font-size:17px;margin-bottom:7px}
+ .world-match-battle .world-match-story p{font-size:12px;line-height:1.65}
+ .world-match-battle .world-match-story .world-match-story-art{
+  width:83%;max-width:182px;max-height:170px;margin:3px auto -3px
+ }
+ .world-match-battle .world-match-story .world-match-seal{
+  margin-top:2px;font-size:10px
+ }
+ .world-match-battle .world-match-task{
+  width:100%;padding:20px 11px 13px;
+  border-radius:12px 12px 6px 6px
+ }
+ .world-match-battle .world-match-task .world-match-task-chapter{font-size:11px}
+ .world-match-battle .world-match-task h3{font-size:18px;margin:0 0 7px}
+ .world-match-battle .world-match-task #world-match-mission{padding:8px 0}
+ .world-match-battle .world-match-task .world-match-scoring{margin:4px 0}
+ .world-match-battle .world-match-task .world-match-scoring b{font-size:17px}
+ .world-match-battle .world-match-task .world-match-star-decor{
+  margin-top:7px;font-size:17px
+ }
+ .world-match-battle .world-match-task .world-match-goal-foot{
+  margin-top:5px;font-size:10px;line-height:1.4
+ }
+ /* One integrated instrument strip: instructions and motif legend, not two giant page panels. */
+ .world-match-battle .world-match-experience .park-game-guide{
+  grid-area:guide;display:grid!important;
+  grid-template-columns:115px minmax(0,1fr) minmax(350px,460px);
+  grid-template-rows:auto;
+  align-items:center;gap:8px 12px;
+  min-height:85px;max-height:104px;
+  margin:0!important;padding:8px 13px!important;
+  border:1px solid #d2b995!important;
+  background:linear-gradient(100deg,#fbf7ecef,#f4ebdbef)!important;
+  overflow:hidden;
+ }
+ .world-match-battle .world-match-experience .park-guide-kicker{
+  grid-column:1;grid-row:1;border:0;padding:0;
+  font-size:10px;line-height:1.5;letter-spacing:.035em
+ }
+ .world-match-battle .world-match-experience .park-game-guide>ol{
+  grid-column:2;grid-row:1;display:flex!important;
+  justify-content:space-around;gap:5px;
+  padding:0;margin:0;border:0;flex-wrap:nowrap!important
+ }
+ .world-match-battle .world-match-experience .park-game-guide>ol li{
+  display:flex;align-items:center;gap:4px;white-space:nowrap;
+  margin:0;font-size:10px;line-height:1.3
+ }
+ .world-match-battle .world-match-experience .park-game-guide>ol li b{
+  font-size:11px;margin-right:0
+ }
+ .world-match-battle .world-match-experience .park-guide-reference{
+  grid-column:3;grid-row:1;display:flex;align-items:center;gap:9px;
+  border:0;border-left:1px solid #d6c4a6;padding:0 0 0 12px;
+  margin:0!important;min-width:0
+ }
+ .world-match-battle .world-match-experience .park-guide-reference>strong{
+  font-size:11px!important;line-height:1.4;
+  white-space:nowrap;margin:0
+ }
+ .world-match-battle .world-match-experience .park-guide-swatches{
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  flex:1;min-width:0;gap:5px!important
+ }
+ .world-match-battle .world-match-experience .park-guide-swatches>span{
+  height:54px!important;max-height:54px!important;width:54px!important;
+  max-width:100%!important;
+ }
+ .world-match-battle .world-match-experience .park-guide-swatches img{
+  max-width:40px!important;max-height:40px!important
+ }
+ .world-match-battle .world-match-experience .park-game-guide>p{
+  position:absolute;width:1px;height:1px;overflow:hidden;
+  clip-path:inset(50%);white-space:nowrap
+ }
+ .world-match-battle #park-feedback{
+  grid-column:1/-1;grid-row:3;margin:1px 0 0;
+  padding:5px 12px;font-size:11px;max-height:44px
+ }
+}
+/* Tablets get a more compact two-column scene without reducing the playable tokens. */
+@media (min-width:781px) and (max-width:1139px){
+ .world-match-battle .world-match-experience{
+  grid-template-columns:minmax(200px,1fr) minmax(430px,1.7fr);
+  grid-template-areas:'story board' 'mission board' 'guide guide';
+  gap:12px;
+ }
+ .world-match-battle .world-match-stage{max-width:610px;justify-self:center}
+ .world-match-battle .world-match-story{padding:10px 14px}
+ .world-match-battle .world-match-story .world-match-story-art{display:none}
+ .world-match-battle .world-match-task{padding:14px 12px}
+ .world-match-battle .world-match-experience .park-game-guide{padding:9px 13px!important}
+}
+/* On phones, the board is still the principal interaction surface.
+   Keep the guide compact, and do not turn the game into an unplayable scaled panorama. */
+@media (max-width:780px){
+ .world-match-battle .world-match-story{padding:7px 12px}
+ .world-match-battle .world-match-story h3{font-size:22px;line-height:1.1}
+ .world-match-battle .world-match-story .world-match-chapter{font-size:10px}
+ .world-match-battle .world-match-story h4{margin:0;font-size:13px}
+ .world-match-battle .world-match-stage{padding:27px 24px 30px!important}
+ .world-match-battle .world-match-experience .park-game-guide{padding:10px 12px!important}
+ .world-match-battle .world-match-experience .park-game-guide>ol li{font-size:11px}
+ .world-match-battle .world-match-experience .park-game-guide>p{font-size:10px;margin:5px 0 0}
+}
