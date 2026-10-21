@@ -26,6 +26,7 @@ function readSave(){try{return normalizeParkSave(JSON.parse(localStorage.getItem
 function saveProgress(save){try{localStorage.setItem(PARK_SAVE_KEY,JSON.stringify(save))}catch{}}
 function readStore(){try{return normalizeParkStore(JSON.parse(localStorage.getItem(PARK_STORE_KEY)||'null'))}catch{return newParkStore()}}
 function saveStore(store){try{localStorage.setItem(PARK_STORE_KEY,JSON.stringify(store))}catch{}}
+function readMemorySave(){try{return JSON.parse(localStorage.getItem('lihuaji.motif-journey.v2')||'null')}catch{return null}}
 const asyncImage=url=>new Promise(resolve=>{const image=new Image();const t=setTimeout(()=>resolve(false),7000);image.onload=()=>{clearTimeout(t);resolve(image.naturalWidth>0)};image.onerror=()=>{clearTimeout(t);resolve(false)};image.src=url});
 const title=(text,sub)=>'<div class="park-heading"><span>PEAR BLOSSOM · PATTERN GAME WORLD</span><h2>'+esc(text)+'</h2><p>'+esc(sub)+'</p></div>';
 function selectorOptions(items){return items.map(x=>'<option value="'+esc(x.value)+'">'+esc(x.label)+'</option>').join('')}
@@ -48,10 +49,10 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
  const click=(selector,callback)=>{qa(selector).forEach(el=>el.addEventListener('click',event=>callback(el,event)))};
  const header=(name,desc)=>'<div class="park-play-heading"><button type="button" class="park-back" id="park-back">← 返回游戏大厅</button>'+title(name,desc)+'</div>';
  const note=text=>{const node=q('#park-feedback');if(node){node.textContent=text;node.hidden=!text}};
- const summary=()=>Object.values(save.results).reduce((sum,levels)=>sum+Object.keys(levels).length,0);
+ const summary=()=>Object.values(save.results).reduce((sum,levels)=>sum+Object.keys(levels).length,0)+Object.keys(readMemorySave()?.levels||{}).length;
  function home(){
   clear();selectedMode='';
-  root.innerHTML=worldMarkup({cleared:summary(),score:Math.max(0,...Object.values(save.results).flatMap(x=>Object.values(x).map(y=>y.score||0))),blossoms:parkPointBalance(save,store)});
+  root.innerHTML=worldMarkup({cleared:summary(),score:Math.max(0,...Object.values(save.results).flatMap(x=>Object.values(x).map(y=>y.score||0))),blossoms:parkPointBalance(save,store,readMemorySave())});
   q('#park-shop-open').onclick=shop;
   // Optional native fullscreen: hides the surrounding website chrome without faking a game screen.
   const immersive=q('#world-immersive-toggle'),shell=q('#motif-game-park');
@@ -111,12 +112,12 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
  // The shop is intentionally local to the user's browser; it is not online currency.
  function shop(){
   clear();
-  const money=parkPointBalance(save,store);
+  const memory=readMemorySave(),money=parkPointBalance(save,store,memory);
   root.innerHTML='<section class="motif-park park-selection park-functional-shop" id="park-functional-shop">'+
    '<div class="park-play-heading"><button type="button" class="park-back" id="park-shop-back">← 返回六大绣境</button>'+
    title('绣点道具商店','真实通关赚取 · 兑换即扣点 · 游戏中才会消耗')+'</div>'+
    '<div class="park-shop-ledger"><strong>可用绣点 <b id="park-shop-balance">'+money+'</b></strong>'+
-   '<small>累计通关获得 '+earnedParkPoints(save)+' 点 · 仅存于当前浏览器，非可充值货币</small></div>'+
+   '<small>累计六款游戏通关获得 '+earnedParkPoints(save,memory)+' 点 · 仅存于当前浏览器，非可充值货币</small></div>'+
    '<div class="park-shop-catalog">'+STORE_ITEMS.map(item=>'<article class="park-shop-product">'+
     '<h3>'+esc(item.label)+'</h3><p>'+esc(item.description)+'</p>'+
     '<span>适用：'+(item.mode==='match3'?'梨花绣田':'云水连廊')+' · 持有 <b data-shop-count="'+item.id+'">'+parkInventory(store,item.id)+'</b></span>'+
@@ -127,7 +128,7 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
   q('#park-shop-back').onclick=home;
   click('[data-shop-buy]',el=>{
    try{
-    const next=purchaseParkItem(store,save,el.dataset.shopBuy);
+    const next=purchaseParkItem(store,save,el.dataset.shopBuy,readMemorySave());
     saveStore(next);store=next;
     const item=STORE_ITEMS.find(x=>x.id===el.dataset.shopBuy);
     shop();
@@ -267,13 +268,13 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
   let unlocked=unlockedParkLevel(save,mode),rewardGained=0;
   if(won){
    const next=saveParkWin(save,mode,level,Math.max(0,Math.round(score)),stars);
-   rewardGained=earnedParkPoints(next)-earnedParkPoints(save);
+   rewardGained=earnedParkPoints(next,readMemorySave())-earnedParkPoints(save,readMemorySave());
    save=next;saveProgress(save);unlocked=unlockedParkLevel(save,mode);
   }
   const displayedStars=mode==='match3'&&won?'<span class="world-result-star-set" aria-label="获得 '+stars+' 颗星">'+Array.from({length:3},(_,i)=>'<span class="world-result-star '+(i<stars?'is-earned':'is-unearned')+'" aria-hidden="true" style="--star-index:'+i+'">'+(i<stars?'★':'☆')+'</span>').join('')+'</span>':(won?'★'.repeat(stars)+'☆'.repeat(3-stars):'☆☆☆');
   const matchStageArt=mode==='match3'?'<div class="world-result-side-art" aria-hidden="true"><img src="./assets/world-venue-match3.svg" alt=""></div>':'';
   const matchLedger=mode==='match3'?'<aside class="world-result-ledger" aria-label="真实关卡结果"><h3>绣境战绩</h3><dl><div><dt>目标分数</dt><dd>'+(420+level*70)+'</dd></div><div><dt>实际得分</dt><dd>'+Math.round(score)+'</dd></div><div><dt>星级评定</dt><dd>'+stars+' / 3</dd></div><div><dt>本次绣点</dt><dd>+'+rewardGained+'</dd></div></dl>'+(won&&score>previousBest?'<strong class="world-result-record">✿ 本关最佳成绩</strong>':'')+'</aside>':'';
-  root.innerHTML='<section class="motif-park park-result'+(mode==='match3'?' world-result':'')+'" id="park-result">'+title(won?'闯关成功！':'再试一次吧',mode==='match3'?(won?'梨花绣田的绣线又点亮一段 · '+message:'在梨花绣田再试一次 · '+message):message)+matchStageArt+'<div class="park-win-symbol">'+(won?'✿':'✧')+'</div><div class="park-result-stars">'+displayedStars+'</div><div class="world-result-score"><span>第 '+String(level).padStart(2,'0')+' 关</span><strong>'+Math.round(score)+'</strong><span>本关得分</span></div>'+(won?'<div class="world-earned-reward" role="status"><span class="world-reward-petal" aria-hidden="true">✿</span><strong>绣点 +'+rewardGained+'</strong><small>本关奖励 · 可用 '+parkPointBalance(save,store)+' 绣点</small></div>':'')+matchLedger+'<div class="park-result-actions"><button id="park-retry" class="park-main-action">↻ 再玩一次</button>'+(won&&level<unlocked?'<button id="park-next" class="park-main-action">'+(mode==='match3'?'点亮下一关 →':'下一关 →')+'</button>':'')+'<button id="park-map">返回选关</button><button id="park-hub">全部游戏</button></div><p class="park-disclosure">成绩已保存在本机浏览器，玩法共用纹样库但独立记录关卡。</p></section>';
+  root.innerHTML='<section class="motif-park park-result'+(mode==='match3'?' world-result':'')+'" id="park-result">'+title(won?'闯关成功！':'再试一次吧',mode==='match3'?(won?'梨花绣田的绣线又点亮一段 · '+message:'在梨花绣田再试一次 · '+message):message)+matchStageArt+'<div class="park-win-symbol">'+(won?'✿':'✧')+'</div><div class="park-result-stars">'+displayedStars+'</div><div class="world-result-score"><span>第 '+String(level).padStart(2,'0')+' 关</span><strong>'+Math.round(score)+'</strong><span>本关得分</span></div>'+(won?'<div class="world-earned-reward" role="status"><span class="world-reward-petal" aria-hidden="true">✿</span><strong>绣点 +'+rewardGained+'</strong><small>本关奖励 · 可用 '+parkPointBalance(save,store,readMemorySave())+' 绣点</small></div>':'')+matchLedger+'<div class="park-result-actions"><button id="park-retry" class="park-main-action">↻ 再玩一次</button>'+(won&&level<unlocked?'<button id="park-next" class="park-main-action">'+(mode==='match3'?'点亮下一关 →':'下一关 →')+'</button>':'')+'<button id="park-map">返回选关</button><button id="park-hub">全部游戏</button></div><p class="park-disclosure">成绩已保存在本机浏览器，玩法共用纹样库但独立记录关卡。</p></section>';
   q('#park-retry').onclick=()=>void startGame();q('#park-map').onclick=selection;q('#park-hub').onclick=home;
   if(q('#park-next'))q('#park-next').onclick=()=>{level++;if(mode==='match3')garden();else void startGame()};
  }
