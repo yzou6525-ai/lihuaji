@@ -32,7 +32,7 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
  if(!document.querySelector('link[data-world-scene]')){const scene=document.createElement('link');scene.rel='stylesheet';scene.href='./assets/embroidered-world.css?v=wayfinding-20261021';scene.dataset.worldScene='';document.head.append(scene)}
  if(!document.querySelector('link[data-pear-garden-stage]')){const art=document.createElement('link');art.rel='stylesheet';art.href='./assets/pear-garden-stage.css?v=scene2-font-20261021';art.dataset.pearGardenStage='';art.addEventListener('load',()=>{requestAnimationFrame(()=>{if(active()&&selectedMode==='match3'&&q('#park-game-selection'))focusGardenNode()})},{once:true});document.head.append(art)}
  if(!document.querySelector('link[data-pear-match-scene]')){
-  const scene=document.createElement('link');scene.rel='stylesheet';scene.href='./assets/pear-match-experience.css?v=20261021-stage16x9';scene.dataset.pearMatchScene='';document.head.append(scene);
+  const scene=document.createElement('link');scene.rel='stylesheet';scene.href='./assets/pear-match-experience.css?v=20261021-silk-motifs';scene.dataset.pearMatchScene='';document.head.append(scene);
  }
  if(!document.querySelector('link[data-motif-park-brand]')){
   const brand=document.createElement('link');brand.rel='stylesheet';brand.href='./assets/motif-park-brand.css?v=20261021-b2';brand.dataset.motifParkBrand='';document.head.append(brand);
@@ -188,6 +188,15 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
   if(chosen.length<count)throw Error('这组筛选的纹样图片无法全部加载，请换个地区或题材。');
   return chosen;
  }
+ // Use embroidery-specific derivatives only in Match3; all original catalog assets stay untouched.
+ // Preload independent textile art, and fall back to verified study SVG if any art fails to load.
+ async function prepareMatchSprites(rows){
+  return Promise.all(rows.map(async row=>{
+   if(!row.isBasicElement||!/^\.\/assets\/basic-elements\/basic-[a-z0-9-]+\.svg$/.test(row.gameImage))return row;
+   const threadImage=row.gameImage.replace('/basic-elements/','/game-stitched-motifs/');
+   return await asyncImage(threadImage)?{...row,gameImage:threadImage}:row;
+  }));
+ }
  async function startGame(){
   clear();const m=PARK_MODES.find(x=>x.id===selectedMode);
   const list=choices(),needed=m.id==='match3'?6:m.id==='link'?8:m.id==='jigsaw'?1:m.id==='color'?1:3;
@@ -196,7 +205,11 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
   try{
    const chosen=await chooseLoaded(list,needed);
    if(!chosen||!active()||!q('#park-loading'))return;
-   if(m.id==='match3')renderMatch(chosen);
+   if(m.id==='match3'){
+    const silkRows=await prepareMatchSprites(chosen);
+    if(!active()||!q('#park-loading'))return;
+    renderMatch(silkRows);
+   }
    if(m.id==='link')renderLink(chosen);
    if(m.id==='jigsaw')renderJigsaw(chosen[0]);
    if(m.id==='color')await renderColor(chosen[0]);
