@@ -200,3 +200,27 @@ test('Offline expired or unverifiable session does not leak the previous owner s
  await reloadCtrl.init();
  assert.equal(snapshotFromStorage(storage).park.results.match3[1].stars,2,'Authenticated user recovers their saved account');
 });
+
+
+test('Two tabs sharing localStorage must not mix users or upload another account save',async()=>{
+ installBrowserGlobals();const backend=fakeCloud(),{createCloudAccountController}=await cloud;
+ const {snapshotFromStorage,GAME_SAVE_KEYS}=await saveModel,{saveParkWin}=await rules;
+ const storage=new LocalMap(),sessionA=new LocalMap(),sessionB=new LocalMap(),options={storage,request:backend.request,refreshPage:()=>{}};
+ const tabA=createCloudAccountController({...options,session:sessionA});
+ const tabB=createCloudAccountController({...options,session:sessionB});
+ await tabA.signIn('first@example.com','password123');
+ storage.setItem(GAME_SAVE_KEYS.park,JSON.stringify(saveParkWin(snapshotFromStorage(storage).park,'match3',1,350,2)));
+ await tabA.syncNow();
+ await tabB.signIn('second@example.com','password456');
+ assert.equal(tabB.current.id,uid(2));
+ assert.equal(snapshotFromStorage(storage).park.results.match3?.[1],undefined);
+ await assert.rejects(()=>tabA.syncNow(),/已经切换账号/);
+ await assert.rejects(()=>tabA.removeRemoteSave(),/已经切换账号/);
+ await tabA.signOut({localOnly:true});
+ assert.equal(storage.getItem('lihuaji.cloud.active-owner.v1'),uid(2),'Stale tab logout must not reset the active account');
+ assert.equal(tabB.current.id,uid(2));
+ storage.setItem(GAME_SAVE_KEYS.park,JSON.stringify(saveParkWin(snapshotFromStorage(storage).park,'link',1,456,3)));
+ await tabB.syncNow();
+ assert.equal(backend.saves.get(uid(2)).data.park.results.link[1].stars,3);
+ assert.equal(backend.saves.get(uid(1)).data.park.results.link?.[1],undefined,'Player two data cannot be copied into player one save');
+});
