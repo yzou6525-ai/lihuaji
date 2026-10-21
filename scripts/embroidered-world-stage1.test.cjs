@@ -192,3 +192,15 @@ test('Mobile Match3 is compact without sacrificing accessible instructions or na
  assert(style.includes("body:has(#park-playing[data-park-mode=\"match3\"]) #site-header"),'Hide only battle-site chrome on phones');
  assert(style.includes(".world-match-mobile-how summary"),'Phone instructions are still operable on demand');
 });
+
+test('Carved walnut and silk weave are independently layered safe visual assets',()=>{
+ const frame=fs.readFileSync(path.resolve(__dirname,'../assets/pear-match-carved-frame.svg'),'utf8');
+ const silk=fs.readFileSync(path.resolve(__dirname,'../assets/pear-match-silk-weave.svg'),'utf8');
+ const style=fs.readFileSync(path.resolve(__dirname,'../assets/pear-match-experience.css'),'utf8');
+ assert(frame.includes('id="walnutFibers"'),'Actual carved-frame art must contain separate woodgrain underlay');
+ assert(silk.includes('width="192" height="192"')&&silk.includes('patternUnits="userSpaceOnUse"'),
+  'Silk textile must be a scalable genuine warp-weft pattern');
+ assert(!/<script|<image|<foreignObject/i.test(silk),'Silk material must be safe SVG with no remote resources');
+ assert(style.includes("url('./pear-match-silk-weave.svg')"));
+ assert(style.includes('.park-match-tile::after'),'Tile embossing must be purely decorative');
+});
