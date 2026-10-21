@@ -14,6 +14,10 @@ try{
  assert.equal(await page.locator('.world-landmark').count(),6,'Six venues must be embedded in one scenic map');
  assert.equal(await page.locator('.park-game-card').count(),0,'Do not revert to six rectangular web cards');
  await page.locator('.world-landscape').waitFor();
+ assert.equal(await page.locator('.world-venue-illustration').count(),6,'Six separate 2.5D venue assets retain their live game buttons');
+ await page.waitForFunction(()=>[...document.querySelectorAll('.world-venue-illustration')].every(img=>img.complete&&img.naturalWidth>0));
+ const clickableVenues=await page.locator('.world-landmark').evaluateAll(nodes=>nodes.every(el=>!!el.dataset.parkOpen && getComputedStyle(el).pointerEvents!=='none'));
+ assert(clickableVenues,'Architecture and plaque must remain genuine clickable entrances');
  await page.waitForFunction(()=>{const img=document.querySelector('.world-landscape');return img?.complete&&img.naturalWidth>0});
  await page.waitForFunction(()=>Boolean(document.querySelector('link[data-world-scene]')?.sheet));
  assert(await page.locator('.world-canvas').evaluate(node=>node.getBoundingClientRect().height>=500));
