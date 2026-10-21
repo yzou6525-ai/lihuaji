@@ -240,7 +240,7 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
  function motifGuide(rows,kind){
   const how=kind==='match3'?['先点选一枚纹样','再点击相邻图案交换位置','连成三枚相同纹样即消除']:
    ['先选中一枚纹样','再找另一枚相同图案','连线最多转两次弯，即可消除'];
-  return '<aside class="park-game-guide"><span class="park-guide-kicker">玩法说明 / HOW TO PLAY</span><ol>'+how.map((x,i)=>'<li><b>'+String(i+1).padStart(2,'0')+'</b> '+x+'</li>').join('')+'</ol><div class="park-guide-reference"><strong>本局纹样图鉴</strong><div class="park-guide-swatches">'+rows.map((r,i)=>'<span title="'+esc(r.title)+'"><img src="'+esc(r.gameImage)+'" alt="'+esc(r.title)+'"><small>'+String(i+1).padStart(2,'0')+'</small></span>').join('')+'</div></div><p>相同编号代表同一种纹样。所有图像均来自本地图录的独立元素。</p></aside>';
+  return '<aside class="park-game-guide">'+(kind==='match3'?'<details class="world-match-mobile-how"><summary>查看交换与消除规则</summary><p>先点选一枚纹样，再选相邻的一枚交换；也可直接滑动。横竖连成三枚同纹即可消除。</p></details>':'')+'<span class="park-guide-kicker">玩法说明 / HOW TO PLAY</span><ol>'+how.map((x,i)=>'<li><b>'+String(i+1).padStart(2,'0')+'</b> '+x+'</li>').join('')+'</ol><div class="park-guide-reference"><strong>本局纹样图鉴</strong><div class="park-guide-swatches">'+rows.map((r,i)=>'<span title="'+esc(r.title)+'"><img src="'+esc(r.gameImage)+'" alt="'+esc(r.title)+'"><small>'+String(i+1).padStart(2,'0')+'</small></span>').join('')+'</div></div><p>相同编号代表同一种纹样。所有图像均来自本地图录的独立元素。</p></aside>';
  }
  function renderMatch(rows){
   const width=level<=3?6:level<=7?7:8,types=rows.length,goal=420+level*70,turns=Math.max(17,24-Math.floor(level/3));
