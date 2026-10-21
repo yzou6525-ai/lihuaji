@@ -230,9 +230,10 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
    if(mode==='match3')rewardGained=gardenRewardGain(save,next,level);
    save=next;saveProgress(save);unlocked=unlockedParkLevel(save,mode);
   }
+  const displayedStars=mode==='match3'&&won?'<span class="world-result-star-set" aria-label="获得 '+stars+' 颗星">'+Array.from({length:3},(_,i)=>'<span class="world-result-star '+(i<stars?'is-earned':'is-unearned')+'" aria-hidden="true" style="--star-index:'+i+'">'+(i<stars?'★':'☆')+'</span>').join('')+'</span>':(won?'★'.repeat(stars)+'☆'.repeat(3-stars):'☆☆☆');
   const matchStageArt=mode==='match3'?'<div class="world-result-side-art" aria-hidden="true"><img src="./assets/world-venue-match3.svg" alt=""></div>':'';
   const matchLedger=mode==='match3'?'<aside class="world-result-ledger" aria-label="真实关卡结果"><h3>绣境战绩</h3><dl><div><dt>目标分数</dt><dd>'+(420+level*70)+'</dd></div><div><dt>实际得分</dt><dd>'+Math.round(score)+'</dd></div><div><dt>星级评定</dt><dd>'+stars+' / 3</dd></div><div><dt>本次绣点</dt><dd>+'+rewardGained+'</dd></div></dl>'+(won&&score>previousBest?'<strong class="world-result-record">✿ 本关最佳成绩</strong>':'')+'</aside>':'';
-  root.innerHTML='<section class="motif-park park-result'+(mode==='match3'?' world-result':'')+'" id="park-result">'+title(won?'闯关成功！':'再试一次吧',mode==='match3'?(won?'梨花绣田的绣线又点亮一段 · '+message:'在梨花绣田再试一次 · '+message):message)+matchStageArt+'<div class="park-win-symbol">'+(won?'✿':'✧')+'</div><div class="park-result-stars">'+(won?'★'.repeat(stars)+'☆'.repeat(3-stars):'☆☆☆')+'</div><div class="world-result-score"><span>第 '+String(level).padStart(2,'0')+' 关</span><strong>'+Math.round(score)+'</strong><span>本关得分</span></div>'+(won&&mode==='match3'?'<div class="world-earned-reward" role="status"><span class="world-reward-petal" aria-hidden="true">✿</span><strong>绣点 +'+rewardGained+'</strong><small>本关奖励 · 累计 '+gardenRewardTotal(save)+' 绣点</small></div>':'')+matchLedger+'<div class="park-result-actions"><button id="park-retry" class="park-main-action">↻ 再玩一次</button>'+(won&&level<unlocked?'<button id="park-next" class="park-main-action">'+(mode==='match3'?'点亮下一关 →':'下一关 →')+'</button>':'')+'<button id="park-map">返回选关</button><button id="park-hub">全部游戏</button></div><p class="park-disclosure">成绩已保存在本机浏览器，玩法共用纹样库但独立记录关卡。</p></section>';
+  root.innerHTML='<section class="motif-park park-result'+(mode==='match3'?' world-result':'')+'" id="park-result">'+title(won?'闯关成功！':'再试一次吧',mode==='match3'?(won?'梨花绣田的绣线又点亮一段 · '+message:'在梨花绣田再试一次 · '+message):message)+matchStageArt+'<div class="park-win-symbol">'+(won?'✿':'✧')+'</div><div class="park-result-stars">'+displayedStars+'</div><div class="world-result-score"><span>第 '+String(level).padStart(2,'0')+' 关</span><strong>'+Math.round(score)+'</strong><span>本关得分</span></div>'+(won&&mode==='match3'?'<div class="world-earned-reward" role="status"><span class="world-reward-petal" aria-hidden="true">✿</span><strong>绣点 +'+rewardGained+'</strong><small>本关奖励 · 累计 '+gardenRewardTotal(save)+' 绣点</small></div>':'')+matchLedger+'<div class="park-result-actions"><button id="park-retry" class="park-main-action">↻ 再玩一次</button>'+(won&&level<unlocked?'<button id="park-next" class="park-main-action">'+(mode==='match3'?'点亮下一关 →':'下一关 →')+'</button>':'')+'<button id="park-map">返回选关</button><button id="park-hub">全部游戏</button></div><p class="park-disclosure">成绩已保存在本机浏览器，玩法共用纹样库但独立记录关卡。</p></section>';
   q('#park-retry').onclick=()=>void startGame();q('#park-map').onclick=selection;q('#park-hub').onclick=home;
   if(q('#park-next'))q('#park-next').onclick=()=>{level++;if(mode==='match3')garden();else void startGame()};
  }
@@ -243,7 +244,7 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
  }
  function renderMatch(rows){
   const width=level<=3?6:level<=7?7:8,types=rows.length,goal=420+level*70,turns=Math.max(17,24-Math.floor(level/3));
-  state={board:createMatch3({width,types}),chosen:-1,moves:turns,score:0,goal,rows,lastEffect:null,phase:'idle',phaseIndices:[],swapFrom:null,animating:false};
+  state={board:createMatch3({width,types}),chosen:-1,moves:turns,score:0,goal,rows,lastEffect:null,phase:'idle',phaseIndices:[],phaseChain:0,matchSource:null,swapFrom:null,animating:false};
   const chapter='<aside class="world-match-story" aria-label="梨花绣田场景简介">'+
    '<span class="world-match-chapter">第一章 · 春绣启程</span><h3>梨花绣田</h3><h4>纹样消消乐</h4>'+
    '<p>以锦为田，以纹为花。沿梨花绣线，将相同纹样串成一幅春日锦绣。</p>'+
@@ -254,7 +255,7 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
    '<div class="park-board-overline"><span>绣纹棋盘 · MATCH THREE</span><span>轻触或滑动交换</span></div>'+
    '<div class="park-match-grid" id="park-match-grid" aria-label="消消乐可交互纹样棋盘" style="--garden-grid-size:'+width+'"></div>'+
    '<div class="world-match-effect" id="world-match-effect" aria-live="polite" aria-atomic="true"></div>'+
-   '<div class="park-board-help"><button type="button" id="park-match-hint">丝线提示</button>'+
+   '<div class="park-board-help"><button type="button" id="park-match-hint">丝线提示</button><span class="world-match-combo" id="world-match-combo" aria-hidden="true" hidden></span>'+
    '<span id="park-hint-text">横竖三枚同纹 · 绣线相连即可消除</span></div></div>';
   const mission='<aside class="world-match-task" aria-label="真实关卡目标">'+
    '<span class="world-match-task-chapter">梨花绣田 · 第'+level+'关</span><h3>本关任务</h3>'+
@@ -283,14 +284,15 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
    if(!reduceMotion()){
     for(const frame of out.frames){
      if(!stillHere())return false;
-     s.board=frame.board;s.phase=frame.phase;s.phaseIndices=frame.indices;
+     if(frame.phase==='match')s.matchSource=frame.board.slice();
+     s.board=frame.board;s.phase=frame.phase;s.phaseIndices=frame.indices;s.phaseChain=frame.chain;
      s.swapFrom=frame.phase==='swap'?[a,b]:null;
      draw();
      await wait(({swap:125,match:140,clear:105,fall:170,reshuffle:200})[frame.phase]||100);
     }
    }
    if(!stillHere())return false;
-   s.board=out.board;s.phase='idle';s.phaseIndices=[];s.swapFrom=null;
+   s.board=out.board;s.phase='idle';s.phaseIndices=[];s.phaseChain=0;s.matchSource=null;s.swapFrom=null;
    s.animating=false;s.moves--;
    s.score+=out.removed*36+Math.max(0,out.chains-1)*110;
    s.lastEffect={removed:out.removed,chains:out.chains};
@@ -302,6 +304,36 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
    if(s.moves<=0){end(false,s.score,'步数耗尽，试试制造更多连锁反应。',0);return true}
    note('绣线消除了 '+out.removed+' 格 · 连锁 '+out.chains+' 次！');
    return true;
+  }
+  // Trace silk only along genuinely matching neighboring motifs. Artwork cannot
+  // modify score or block tile input; reduced-motion users skip these effects.
+  function stitchTrails(grid,s){
+   if(reduceMotion()||!['match','clear'].includes(s.phase)||!s.phaseIndices.length)return;
+   const values=s.phase==='match'?s.board:s.matchSource;
+   if(!values)return;
+   const nodes=[...grid.children].slice(0,width*width);
+   const bounds=grid.getBoundingClientRect();
+   const centers=nodes.map(node=>{
+    const r=node.getBoundingClientRect();
+    return [(r.left+r.width/2-bounds.left).toFixed(1),(r.top+r.height/2-bounds.top).toFixed(1)];
+   });
+   const hits=new Set(s.phaseIndices);
+   let lines='';
+   for(const i of hits)for(const j of [i+1,i+width]){
+    if(j>=values.length||!hits.has(j)||values[i]!==values[j]||(j===i+1&&i%width===width-1))continue;
+    lines+='<path d="M'+centers[i][0]+' '+centers[i][1]+' L'+centers[j][0]+' '+centers[j][1]+'"/>';
+   }
+   const accents=[...hits].map(i=>{
+    const [x,y]=centers[i];
+    return '<g transform="translate('+x+' '+y+')"><circle r="4.3"/><path d="M0 -10V-6 M0 6V10 M-10 0H-6 M6 0H10"/></g>';
+   }).join('');
+   const layer=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   layer.classList.add('world-match-thread-trails');
+   layer.setAttribute('viewBox','0 0 '+bounds.width+' '+bounds.height);
+   layer.setAttribute('preserveAspectRatio','none');
+   layer.setAttribute('aria-hidden','true');
+   layer.innerHTML='<g class="world-match-thread-stitch">'+lines+'</g><g class="world-match-thread-petals">'+accents+'</g>';
+   grid.append(layer);
   }
   function draw(){
    if(!state)return;
@@ -325,6 +357,12 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
     return '<button type="button" class="park-match-tile motif-variant-'+v+' '+(s.chosen===i?'picked':'')+motion+'" data-match-tile="'+i+'"'+swapStyle+
       (s.animating?' disabled aria-disabled="true"':'')+' aria-label="第'+(i+1)+'格，'+esc(s.rows[v].title)+'" title="'+esc(s.rows[v].title)+'"><span class="park-piece-paper"><img src="'+esc(s.rows[v].gameImage)+'" alt=""></span><small class="park-piece-mark">'+String(v+1).padStart(2,'0')+'</small></button>';
    }).join('');
+   stitchTrails(grid,s);
+   const combo=q('#world-match-combo');
+   if(combo){
+    combo.hidden=!(s.phase==='match'&&s.phaseChain>1);
+    combo.textContent=combo.hidden?'':'连锁绣线 ×'+s.phaseChain;
+   }
    if(s.lastEffect){
     const effect=q('#world-match-effect');
     if(effect){
