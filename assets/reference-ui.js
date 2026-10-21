@@ -1,6 +1,6 @@
 // Reference visual system for 梨花季·绣境奇遇.
 // Every number is read from actual game state. No screenshot-as-interface.
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&gt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function mountReferenceHeader(root,{points=0,cleared=0,onHome=()=>{},onShop=()=>{},onDuel=()=>{}}={}){
  const old=root.querySelector('.ref-global-header');old?.remove();
  const header=document.createElement('header');
