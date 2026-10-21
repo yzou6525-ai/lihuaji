@@ -13,6 +13,11 @@ on:
       - 'scripts/motif-mini-games*'
       - 'scripts/motif-all-levels-smoke.cjs'
       - 'assets/motif-park-economy.js'
+      - 'assets/cloud-*.js'
+      - 'assets/cloud-account.css'
+      - 'scripts/cloud-*.cjs'
+      - 'content/cloud-config.json'
+      - 'supabase/migrations/*.sql'
       - 'scripts/motif-park-economy.test.cjs'
       - 'package.json'
       - '.github/workflows/motif-mini-games-acceptance.yml'
@@ -26,6 +31,11 @@ on:
       - 'scripts/motif-mini-games*'
       - 'scripts/motif-all-levels-smoke.cjs'
       - 'assets/motif-park-economy.js'
+      - 'assets/cloud-*.js'
+      - 'assets/cloud-account.css'
+      - 'scripts/cloud-*.cjs'
+      - 'content/cloud-config.json'
+      - 'supabase/migrations/*.sql'
       - 'scripts/motif-park-economy.test.cjs'
       - 'package.json'
   workflow_dispatch:
@@ -51,6 +61,8 @@ jobs:
         run: node scripts/motif-mini-games-acceptance.cjs
       - name: Open all 125 individual levels and validate real control hit targets
         run: node scripts/motif-all-levels-smoke.cjs
+      - name: Browser acceptance for safe account profile without backend
+        run: node scripts/cloud-account-browser.cjs
       - name: Upload game park and mobile screenshots
         if: always()
         uses: actions/upload-artifact@v4
