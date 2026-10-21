@@ -155,3 +155,48 @@ test('Offline cloud writes never overwrite a guest or destroy a pending original
  await ctrl.syncNow();
  assert.equal(backend.saves.get(uid(1)).data.park.results.match3[1].stars,1);
 });
+
+test('Deleting a cloud save creates a durable upload hold until the user explicitly restores it',async()=>{
+ installBrowserGlobals();const backend=fakeCloud(),{createCloudAccountController}=await cloud;
+ const {GAME_SAVE_KEYS,snapshotFromStorage}=await saveModel,{saveParkWin}=await rules;
+ const storage=new LocalMap(),session=new LocalMap(),options={storage,session,request:backend.request,refreshPage:()=>{}};
+ const ctrl=createCloudAccountController(options);
+ await ctrl.signIn('first@example.com','password123');
+ storage.setItem(GAME_SAVE_KEYS.park,JSON.stringify(saveParkWin(snapshotFromStorage(storage).park,'match3',1,510,2)));
+ await ctrl.syncNow();
+ assert.equal(backend.saves.get(uid(1)).data.park.results.match3[1].stars,2);
+ await ctrl.removeRemoteSave();
+ assert.equal(backend.saves.has(uid(1)),false,'User-requested deletion must actually delete remote record');
+ assert.equal(ctrl.paused,true,'Deletion must persist a stop-upload flag');
+ await assert.rejects(()=>ctrl.syncNow(),/暂停/);
+ assert.equal(backend.saves.has(uid(1)),false,'A later auto sync cannot re-create deleted data');
+ assert.equal(snapshotFromStorage(storage).park.results.match3[1].stars,2,'Local backup is preserved');
+ await ctrl.signOut();
+ await ctrl.signIn('first@example.com','password123');
+ assert.equal(ctrl.paused,true,'Deleted marker survives login and page restart');
+ assert.equal(backend.saves.has(uid(1)),false,'Login may not silently recreate deleted cloud save');
+ await ctrl.resumeRemoteSave();
+ assert.equal(ctrl.paused,false);
+ assert.equal(backend.saves.get(uid(1)).data.park.results.match3[1].stars,2,
+  'Explicit resumption, not login, restores deleted cloud data');
+});
+test('Offline expired or unverifiable session does not leak the previous owner save into guest mode',async()=>{
+ installBrowserGlobals();const backend=fakeCloud(),{createCloudAccountController}=await cloud;
+ const {GAME_SAVE_KEYS,snapshotFromStorage}=await saveModel,{saveParkWin}=await rules;
+ const storage=new LocalMap(),session=new LocalMap(),options={storage,session,request:backend.request,refreshPage:()=>{}};
+ const ctrl=createCloudAccountController(options);
+ await ctrl.signIn('first@example.com','password123');
+ storage.setItem(GAME_SAVE_KEYS.park,JSON.stringify(saveParkWin(snapshotFromStorage(storage).park,'match3',1,400,2)));
+ await ctrl.syncNow();
+ const reloadCtrl=createCloudAccountController(options);
+ backend.setOnline(false);
+ const result=await reloadCtrl.init();
+ assert.equal(result.offline,true);
+ assert.equal(snapshotFromStorage(storage).park.results.match3?.[1],undefined,'Guest must not see cached player progress while identity is unverified');
+ assert.equal(storage.getItem('lihuaji.cloud.active-owner.v1'),null);
+ const backup=JSON.parse(storage.getItem('lihuaji.cloud.backup.'+uid(1)));
+ assert.equal(backup.park.results.match3[1].stars,2,'Account data must be safely backed up for later recovery');
+ backend.setOnline(true);
+ await reloadCtrl.init();
+ assert.equal(snapshotFromStorage(storage).park.results.match3[1].stars,2,'Authenticated user recovers their saved account');
+});
