@@ -99,14 +99,23 @@ try{
  const motifTileMetrics=await page.locator('.world-match-experience .park-guide-swatches span').evaluateAll(items=>items.map(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height})));
  assert.equal(motifTileMetrics.length,6);
  assert(motifTileMetrics.every(x=>x.width<110&&x.height<110),'Pattern atlas icons must remain game-token size, never expanded into posters');
- const battleSceneHeight=await page.locator('.world-match-battle').evaluate(el=>el.getBoundingClientRect().height);
- assert(battleSceneHeight<1300,'Desktop first act must remain a bounded game scene, not an endlessly scrolling website');
+ const battleMetrics=await page.locator('.world-match-battle').evaluate(el=>{
+  const a=el.getBoundingClientRect(),guide=el.querySelector('.park-game-guide').getBoundingClientRect();
+  const grid=el.querySelector('#park-match-grid').getBoundingClientRect();
+  const tile=el.querySelector('.park-match-tile').getBoundingClientRect();
+  return {width:a.width,height:a.height,guideHeight:guide.height,boardWidth:grid.width,tileWidth:tile.width}
+ });
+ assert(battleMetrics.height<=900,'Desktop battle must fit a game-stage-height scene, not a scrolling document: '+JSON.stringify(battleMetrics));
+ assert(battleMetrics.guideHeight<=120,'Game guide must be a compact instrument strip: '+JSON.stringify(battleMetrics));
+ assert(battleMetrics.tileWidth>=48,'Widescreen motif tokens must remain readable and clickable');
+ assert(battleMetrics.width/battleMetrics.height>=1.43,'Scene must have a landscape composition: '+JSON.stringify(battleMetrics));
  assert.equal(await page.locator('.park-piece-mark').count(),36);
  assert((await page.locator('.park-game-guide').innerText()).includes('先'));
  await page.locator('#park-match-hint').click();
  assert.equal(await page.locator('.park-match-tile.park-hint').count(),2,'A legitimate legal move is marked');
  await page.screenshot({path:path.join(dir,'04-match3-ivory-game-board.png'),fullPage:true});
  await page.locator('.world-match-battle').screenshot({path:path.join(dir,'04a-match3-compact-scene.png')});
+ await page.screenshot({path:path.join(dir,'04b-match3-desktop-game-viewport.png'),fullPage:false});
 
  const dragTiles=await page.locator('.park-match-tile.park-hint').evaluateAll(nodes=>nodes.map(el=>Number(el.dataset.matchTile)));
  assert.equal(dragTiles.length,2,'Need a legitimate swap pair for real touch/pointer interaction');
