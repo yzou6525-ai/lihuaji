@@ -477,3 +477,61 @@
  .world-match-battle .world-match-garden-depth{opacity:.16}
  .world-match-battle .world-match-garden-foreground{display:none}
 }
+
+/* Act I gameplay animation: each stage comes from pure match-three resolver frames.
+   No animation renders a fake outcome. Pointer events lock only while real gravity resolves. */
+.world-match-stage #park-match-grid[data-match-phase="swap"] .world-match-swapping{
+ z-index:7;
+ animation:worldMatchExchange .125s ease-in-out both;
+}
+.world-match-stage #park-match-grid[data-match-phase="match"] .world-match-vanish{
+ z-index:7;box-shadow:0 0 0 2px #caa361,0 0 14px #e6ca82!important;
+ animation:worldMatchFlare .14s ease-in both;
+}
+.world-match-stage #park-match-grid[data-match-phase="clear"] .park-match-gap{
+ display:block;min-width:0;min-height:0;border-radius:6px;
+ background:radial-gradient(circle,#faf3d97a 4%,#e9d8bf3b 62%,transparent 85%);
+ outline:1px dotted #dbc9a86c;
+ animation:worldMatchEmpty .105s ease-out both
+}
+.world-match-stage #park-match-grid[data-match-phase="fall"] .park-match-tile{
+ animation:worldMatchGravity .17s cubic-bezier(.19,.91,.39,1.1) both;
+ animation-delay:calc(var(--fall-row,0) * 6ms);
+}
+.world-match-stage #park-match-grid[data-match-phase="reshuffle"] .park-match-tile{
+ animation:worldMatchShuffle .2s ease-out both;
+}
+.world-match-stage #park-match-grid[aria-busy="true"]{
+ cursor:progress;
+}
+.world-match-stage #park-match-grid[aria-busy="true"] .park-match-tile{
+ cursor:progress;
+}
+.world-match-stage .park-match-tile:disabled{opacity:1}
+.world-match-stage .park-board-help button:disabled{opacity:.62;cursor:wait}
+@keyframes worldMatchExchange{
+ from{transform:translate(var(--start-x,0%),var(--start-y,0%)) scale(.93);filter:brightness(1.15)}
+ to{transform:translate(0,0) scale(1);filter:brightness(1)}
+}
+@keyframes worldMatchFlare{
+ 0%{opacity:1;transform:scale(1);filter:brightness(1)}
+ 45%{opacity:1;transform:scale(1.14);filter:brightness(1.35)}
+ 100%{opacity:.16;transform:scale(.42);filter:brightness(1.35)}
+}
+@keyframes worldMatchEmpty{
+ from{opacity:.25;transform:scale(.3)}to{opacity:1;transform:scale(1)}
+}
+@keyframes worldMatchGravity{
+ from{opacity:.6;transform:translateY(-38%) scale(.95)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes worldMatchShuffle{
+ from{opacity:.4;transform:scale(.82) rotate(-4deg)}
+ to{opacity:1;transform:scale(1) rotate(0)}
+}
+@media(prefers-reduced-motion:reduce){
+ .world-match-stage #park-match-grid .park-match-tile,
+ .world-match-stage #park-match-grid .park-match-gap{
+  animation:none!important;transition:none!important;
+ }
+}
