@@ -138,17 +138,6 @@ try{
  assert(battleMetrics.tileWidth>=48,'Widescreen motif tokens must remain readable and clickable');
  assert(battleMetrics.width/battleMetrics.height>=1.43,'Scene must have a landscape composition: '+JSON.stringify(battleMetrics));
  assert.equal(await page.locator('.park-piece-mark').count(),36);
- // Native keyboard access must survive tile rerenders after selection.
- await page.locator('[data-match-tile="0"]').focus();
- await page.keyboard.press('Enter');
- assert.equal(await page.locator('.park-match-tile.picked').count(),1,'Keyboard Enter must select one actual motif');
- assert.equal(await page.evaluate(()=>document.activeElement?.dataset.matchTile),'0','Repainting the selection must not lose keyboard focus');
- await page.keyboard.press('ArrowRight');
- assert.equal(await page.evaluate(()=>document.activeElement?.dataset.matchTile),'1','Right arrow must focus the adjacent motif');
- await page.keyboard.press('Escape');
- assert.equal(await page.locator('.park-match-tile.picked').count(),0,'Escape must clear an unfinished swap');
- assert.equal(await page.evaluate(()=>document.activeElement?.dataset.matchTile),'1','Canceling selection must preserve keyboard focus');
- steps.push('Keyboard: Enter selects a true tile, arrow keys navigate, Escape cancels and focus survives DOM repaint');
  assert((await page.locator('.park-game-guide').innerText()).includes('先'));
  await page.locator('#park-match-hint').click();
  await page.evaluate(()=>{
@@ -209,6 +198,37 @@ try{
  const boardIdle=await page.locator('#park-match-grid').getAttribute('aria-busy');
  assert.equal(boardIdle,'false','Board must unlock after all actual gravity stages');
  steps.push('Match-three: mouse swipe visibly swaps, clears, refills, returns to idle and uses exactly one step');
+
+ // Native keyboard access must survive tile rerenders after selection.
+ await page.locator('[data-match-tile="0"]').focus();
+ await page.keyboard.press('Enter');
+ assert.equal(await page.locator('.park-match-tile.picked').count(),1,'Keyboard Enter must select one actual motif');
+ assert.equal(await page.evaluate(()=>document.activeElement?.dataset.matchTile),'0','Repainting the selection must not lose keyboard focus');
+ await page.keyboard.press('ArrowRight');
+ assert.equal(await page.evaluate(()=>document.activeElement?.dataset.matchTile),'1','Right arrow must focus the adjacent motif');
+ await page.keyboard.press('Escape');
+ assert.equal(await page.locator('.park-match-tile.picked').count(),0,'Escape must clear an unfinished swap');
+ assert.equal(await page.evaluate(()=>document.activeElement?.dataset.matchTile),'1','Canceling selection must preserve keyboard focus');
+ steps.push('Keyboard: Enter selects a true tile, arrow keys navigate, Escape cancels and focus survives DOM repaint');
+
+ // Verify changing control methods does not break native mouse dragging.
+ await page.locator('#park-match-hint').click();
+ const keyboardThenMouse=await page.locator('.park-match-tile.park-hint').evaluateAll(nodes=>nodes.map(el=>Number(el.dataset.matchTile)));
+ assert.equal(keyboardThenMouse.length,2);
+ await page.locator('[data-match-tile="'+keyboardThenMouse[0]+'"]').scrollIntoViewIfNeeded();
+ const nextRects=await Promise.all(keyboardThenMouse.map(id=>page.locator('[data-match-tile="'+id+'"]').boundingBox()));
+ const pointsBeforeHybrid=Number(await page.locator('#park-points').innerText());
+ assert(nextRects.every(Boolean));
+ await page.mouse.move(nextRects[0].x+nextRects[0].width/2,nextRects[0].y+nextRects[0].height/2);
+ await page.mouse.down();
+ await page.mouse.move(nextRects[1].x+nextRects[1].width/2,nextRects[1].y+nextRects[1].height/2,{steps:7});
+ await page.mouse.up();
+ const hybridPassed=await page.waitForFunction(oldScore=>Number(document.querySelector('#park-points')?.textContent)>oldScore&&
+  (document.querySelector('#park-match-grid')?.dataset.matchPhase==='idle'||document.querySelector('#park-result')),
+  pointsBeforeHybrid,{timeout:12000}).then(()=>true).catch(()=>false);
+ assert(hybridPassed,'A keyboard Enter/Escape sequence must not prevent the next physical mouse drag');
+ steps.push('Mixed controls: real mouse drag still scores after keyboard Enter/Arrow/Escape sequence');
+
 
  for(let turn=0;turn<21&&!await page.locator('#park-result').count();turn++){
   await page.waitForFunction(()=>document.querySelector('#park-result')||document.querySelector('#park-match-grid')?.dataset.matchPhase==='idle',null,{timeout:12000});
