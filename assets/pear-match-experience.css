@@ -2,7 +2,7 @@
    Scoped, interactive Suzhou embroidery game scene — not a static screenshot.
    The carved frame is a standalone SVG and NEVER captures tile input. */
 .motif-park.world-match-battle{--match-wood:#74533c;--match-linen:#f7f0e2;--match-gold:#c6aa78;--match-ink:#3f5a4f;
- width:min(97vw,1480px);max-width:none;margin:0 auto 24px;position:relative;isolation:isolate;
+ width:min(97vw,1480px);max-width:none;margin:0 auto 24px;position:relative;left:50%;transform:translateX(-50%);isolation:isolate;
  padding:18px 24px 30px!important;background:
  linear-gradient(95deg,#f8f6ef7a,#f8f6ef20 44%,#f8f6ef99),
  url('./pear-garden-scene.svg') center 37%/cover no-repeat!important;
@@ -152,4 +152,68 @@
  .world-match-stage .park-match-grid.world-resolved .park-match-tile,
  .world-match-stage .park-match-grid.world-no-match,
  .world-match-effect,.world-match-stage .park-match-tile.park-hint{animation:none!important}
+}
+
+/* Real-result epilogue. All values are emitted from actual saved scores and star grades. */
+.motif-park.world-result{position:relative;left:50%;transform:translateX(-50%);width:min(97vw,1350px);
+ max-width:none;min-height:660px;overflow:hidden;isolation:isolate;padding:46px 24px 42px!important;
+ background:linear-gradient(100deg,#f8f5ed50,#fff9eb7b 50%,#f8f3e8c5),
+ url('./pear-garden-scene.svg') center 60%/cover no-repeat!important;
+ border:1px solid #ceb995!important;border-radius:0!important;box-shadow:0 17px 35px #4d534333!important}
+.motif-park.world-result:before{position:absolute;left:26%;right:26%;top:5%;bottom:22%;height:auto!important;width:auto!important;
+ content:'';z-index:-1;background:linear-gradient(130deg,#fffdf4f9,#f8f0dfed)!important;
+ border:7px double #c2a682!important;box-shadow:0 10px 22px #6d584547!important;
+ border-radius:19px 19px 6px 6px}
+.world-result .park-heading{position:relative;z-index:3;max-width:440px;margin:0 auto 5px!important;
+ text-align:center}
+.world-result .park-heading h2{font:normal clamp(28px,3.4vw,51px)/1.3 var(--serif)!important;color:#49372c!important;
+ letter-spacing:.13em}
+.world-result .park-heading p{font-size:12px!important;color:#7f6955!important;line-height:1.8}
+.world-result .park-win-symbol{position:relative;z-index:3;font-size:31px!important;margin:7px auto!important;
+ width:54px;height:54px;display:grid;place-items:center;color:#c69d61!important;
+ background:#faf3df;border:2px solid #d6b780;border-radius:50%;box-shadow:0 3px 8px #554c3633}
+.world-result .park-result-stars{position:relative;z-index:3;font-size:clamp(35px,4.2vw,61px)!important;
+ letter-spacing:.08em;text-shadow:0 3px 2px #fff6df,0 0 8px #ffd99754}
+.world-result .world-result-score,.world-result .world-earned-reward{position:relative;z-index:3}
+.world-result .world-result-score strong{color:#a95642!important;font-size:clamp(44px,5vw,71px)!important}
+.world-result .world-earned-reward{border-radius:8px!important;min-width:210px;box-shadow:0 2px 10px #74694d22}
+.world-result .world-result-side-art{position:absolute;left:1%;bottom:14%;width:27%;z-index:1;pointer-events:none}
+.world-result .world-result-side-art img{display:block;width:100%;filter:drop-shadow(0 10px 8px #40504155)}
+.world-result .world-result-ledger{position:absolute;right:2%;top:25%;width:22%;z-index:2;min-width:215px;
+ border:2px solid #b59b74;border-radius:9px;padding:20px 13px;background:linear-gradient(#fdf8ebf9,#eee1cdf7);
+ box-shadow:0 7px 19px #3f4b393f,inset 0 0 0 3px #fff8e9}
+.world-result .world-result-ledger h3{font:normal 23px/1.4 var(--serif);color:#554632;text-align:center;
+ letter-spacing:.09em;margin:0 0 12px}
+.world-result .world-result-ledger dl{margin:0;padding:0;display:grid;gap:8px}
+.world-result .world-result-ledger dl>div{display:flex;align-items:center;justify-content:space-between;
+ gap:9px;padding:8px 2px;border-bottom:1px solid #d5c3aa}
+.world-result .world-result-ledger dt{font-size:12px;color:#706758}
+.world-result .world-result-ledger dd{margin:0;font:normal 17px Georgia,serif;color:#a95741;white-space:nowrap}
+.world-result .world-result-record{display:block;text-align:center;font:normal 13px/1.7 var(--serif);
+ padding:10px;color:#a05442}
+.world-result .park-result-actions{position:relative;z-index:4;gap:12px;
+ padding:0 18px;justify-content:center;margin-top:23px!important}
+.world-result .park-result-actions button{border:1px solid #a58b68!important;background:#f8efdeed!important;
+ border-radius:9px!important;color:#5b4d3f!important;box-shadow:0 3px 7px #3b544130!important;
+ font:normal 15px var(--serif)!important;min-height:51px}
+.world-result .park-result-actions button#park-next{background:linear-gradient(#c87d5d,#a64b3d)!important;
+ color:#fffaf3!important;border:2px solid #e7c59d!important;min-width:170px;font-size:20px!important}
+.world-result .park-disclosure{position:relative;z-index:4;font-size:11px;color:#7e7467}
+@media(max-width:980px){
+ .world-result .world-result-side-art{width:20%;bottom:19%}
+ .world-result .world-result-ledger{right:2%;min-width:190px;width:25%;top:31%}
+ .motif-park.world-result:before{left:19%;right:22%}
+}
+@media(max-width:720px){
+ .motif-park.world-result{width:100%;left:auto;transform:none;padding:20px 11px 30px!important}
+ .motif-park.world-result:before{left:3%;right:3%;top:2%;bottom:8%}
+ .world-result .world-result-side-art{display:none}
+ .world-result .world-result-ledger{position:relative;right:auto;top:auto;min-width:0;
+ width:min(100%,340px);margin:16px auto 0;padding:10px 15px}
+ .world-result .world-result-ledger dl{grid-template-columns:1fr 1fr;gap:5px 12px}
+ .world-result .world-result-ledger dl>div{padding:6px 1px}
+ .world-result .world-result-ledger h3{font-size:19px}
+ .world-result .world-result-ledger dd{font-size:13px}
+ .world-result .park-result-actions{padding:0 5px}
+ .world-result .park-result-actions button{font-size:13px!important;min-height:44px}
 }
