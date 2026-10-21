@@ -91,6 +91,8 @@ try{
  assert.equal(await page.locator('.world-match-wood-frame').count(),1,'Carved embroidery board frame is a separate scene layer');
  const frameLoaded=await page.locator('.world-match-wood-frame').evaluate(img=>img.complete&&img.naturalWidth>0);
  assert(frameLoaded,'The woodwork SVG must actually render in Chrome');
+ assert.equal(await page.locator('#park-match-grid').getAttribute('data-match-phase'),'idle');
+ assert.equal(await page.locator('#park-match-grid').getAttribute('aria-busy'),'false');
  assert.equal(await page.locator('.world-match-garden-depth img').count(),1,'Workshop architecture must be an independent SVG layer');
  assert.equal(await page.locator('.world-match-garden-foreground img').count(),1,'Pear blossom foreground must be an independent SVG layer');
  await page.waitForFunction(()=>[...document.querySelectorAll('.world-match-garden-depth img,.world-match-garden-foreground img')].every(img=>img.complete&&img.naturalWidth===1440&&img.naturalHeight===860));
@@ -130,6 +132,16 @@ try{
  assert.equal(await page.locator('.park-piece-mark').count(),36);
  assert((await page.locator('.park-game-guide').innerText()).includes('先'));
  await page.locator('#park-match-hint').click();
+ await page.evaluate(()=>{
+  window.__matchStagesObserved=[];
+  const board=document.querySelector('#park-match-grid');
+  const observer=new MutationObserver(()=>{
+   const phase=board.dataset.matchPhase;
+   if(phase && window.__matchStagesObserved.at(-1)!==phase)window.__matchStagesObserved.push(phase);
+  });
+  observer.observe(board,{attributes:true,attributeFilter:['data-match-phase']});
+  window.__matchStageObserver=observer;
+ });
  assert.equal(await page.locator('.park-match-tile.park-hint').count(),2,'A legitimate legal move is marked');
  await page.screenshot({path:path.join(dir,'04-match3-ivory-game-board.png'),fullPage:true});
  await page.locator('.world-match-battle').screenshot({path:path.join(dir,'04a-match3-compact-scene.png')});
@@ -156,9 +168,15 @@ try{
  }
  const afterSwipeSelection=await page.locator('.park-match-tile.picked').count();
  console.log('MATCH_GESTURE_STATE',JSON.stringify({afterSwipeSelection,score:await page.locator('#park-points').count()?await page.locator('#park-points').textContent():null}));
- steps.push('Match-three: native pointer drag exchanges a legitimate adjacent pair and consumes exactly one step');
+ await page.waitForFunction(()=>document.querySelector('#park-match-grid')?.dataset.matchPhase==='idle'||document.querySelector('#park-result'),null,{timeout:12000});
+ const observed=await page.evaluate(()=>window.__matchStagesObserved||[]);
+ for(const phase of ['swap','match','clear','fall','idle'])assert(observed.includes(phase),'Real match animation phase was not displayed: '+phase+'; saw '+observed.join(','));
+ const boardIdle=await page.locator('#park-match-grid').getAttribute('aria-busy');
+ assert.equal(boardIdle,'false','Board must unlock after all actual gravity stages');
+ steps.push('Match-three: mouse swipe visibly swaps, clears, refills, returns to idle and uses exactly one step');
 
  for(let turn=0;turn<21&&!await page.locator('#park-result').count();turn++){
+  await page.waitForFunction(()=>document.querySelector('#park-result')||document.querySelector('#park-match-grid')?.dataset.matchPhase==='idle',null,{timeout:12000});
   const move=await page.locator('.park-match-tile').evaluateAll(nodes=>{
    const tiles=nodes.map(n=>n.querySelector('img').getAttribute('src')),ids=[...new Set(tiles)],board=tiles.map(x=>ids.indexOf(x)),w=6;
    const matched=arr=>{for(let i=0;i<36;i++){let r=Math.floor(i/w),c=i%w;if(c<4&&arr[i]===arr[i+1]&&arr[i]===arr[i+2])return true;if(r<4&&arr[i]===arr[i+6]&&arr[i]===arr[i+12])return true}return false};
@@ -167,6 +185,7 @@ try{
   assert(move,'Match3 playfield should have a legal move');
   await page.locator('[data-match-tile="'+move[0]+'"]').click();
   await page.locator('[data-match-tile="'+move[1]+'"]').click();
+  await page.waitForFunction(()=>document.querySelector('#park-result')||document.querySelector('#park-match-grid')?.dataset.matchPhase==='idle',null,{timeout:12000});
  }
  if(!await page.locator('#park-result').count()){
   const why=await page.evaluate(()=>({score:document.querySelector('#park-points')?.textContent,
