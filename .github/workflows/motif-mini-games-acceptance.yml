@@ -63,6 +63,8 @@ jobs:
         run: node scripts/motif-all-levels-smoke.cjs
       - name: Browser acceptance for safe account profile without backend
         run: node scripts/cloud-account-browser.cjs
+      - name: Two Chrome profiles authenticate and recover shared cloud save via mock Supabase
+        run: node scripts/cloud-two-browser-acceptance.cjs
       - name: Upload game park and mobile screenshots
         if: always()
         uses: actions/upload-artifact@v4
