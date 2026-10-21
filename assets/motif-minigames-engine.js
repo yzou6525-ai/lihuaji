@@ -151,6 +151,12 @@ export function swapPuzzle(slots,a,b){
  const updated=slots.slice();[updated[a],updated[b]]=[updated[b],updated[a]];return updated;
 }
 export function puzzleSolved(slots){return slots.every((v,i)=>v===i)}
-export function paintTargets(count){return Array.from({length:count},(_,i)=>i%PAINTS.length)}
+export function paintTargets(count,shift=0){return Array.from({length:count},(_,i)=>(i+shift)%PAINTS.length)}
 export function paintComplete(answers,target){return answers.length===target.length&&answers.every((n,i)=>n===target[i])}
-export function canFinishComposition(items){return items.length>=3&&new Set(items.map(i=>i.id)).size>=2}
+export function studioLevelGoal(level){
+ if(!Number.isInteger(level)||level<1||level>15)throw Error('invalid studio level');
+ return {minItems:Math.min(6,3+Math.floor((level-1)/4)),minKinds:Math.min(3,2+Math.floor((level-1)/6))};
+}
+export function canFinishComposition(items,minItems=3,minKinds=2){
+ return items.length>=minItems&&new Set(items.map(i=>i.id)).size>=minKinds;
+}
