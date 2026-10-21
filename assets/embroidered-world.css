@@ -152,3 +152,34 @@
 @media(prefers-reduced-motion:reduce){.world-shell *,.world-garden-screen *,.world-match-battle *{transition:none!important;animation:none!important}}
 
 .world-earned-reward{display:block;margin:12px auto 2px!important;padding:9px 18px;background:#F7F0DE;border:1px solid #D8C8A2;color:#3F5A4F;font-size:15px;letter-spacing:.02em}
+
+/* Art pass 01: interactive scene markers and camera-style exploration controls.
+   Ornamental SVG motifs remain independent from the landscape image and buttons. */
+.world-map-frame{position:relative;isolation:isolate}
+.world-landmark{width:clamp(132px,11.5vw,173px);padding:12px 12px 10px!important;gap:2px!important;
+ border:2px solid #bca383!important;border-radius:19px 19px 8px 8px!important;
+ background:linear-gradient(156deg,#fffdf4f2 0%,#f8f2e4eb 68%,#e3dac5ed 100%)!important;
+ box-shadow:0 9px 22px #354c3740,0 0 0 2px #faf5e7 inset,0 0 0 4px #b89a7040 inset!important}
+.world-landmark::before{top:-10px;width:15px;height:15px;background:radial-gradient(circle,#fff7df 0 40%,#c6a778 42% 61%,#f9f0de 63%);border:2px solid #917752}
+.world-landmark::after{height:25px;background:linear-gradient(#c3a778,#fff9e9);width:2px}
+.world-landmark-motif{display:grid;place-items:center;width:37px;height:32px;margin-bottom:2px;
+ background:radial-gradient(ellipse,#fffdf1 6%,#efe6cf8c 65%,transparent 75%);pointer-events:none}
+.world-landmark-motif img{display:block;max-width:34px;max-height:30px;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1px 1px #876f5555)}
+.world-landmark-number{left:-14px;top:-18px;width:35px;height:35px;border-radius:50%;transform:none;
+ border:2px solid #fff5df;background:linear-gradient(145deg,#a78c63,#6b5949);box-shadow:0 0 0 2px #ad8c60,0 3px 8px #38504055}
+.world-landmark-title{line-height:1.18}
+.world-landmark:hover,.world-landmark:focus-visible{transform:translate(-50%,-90%) scale(1.055);filter:brightness(1.04)}
+.world-landmark:focus-visible{outline:3px solid #C95A4A;outline-offset:4px}
+.world-pan-controls{position:absolute;z-index:18;left:10px;right:10px;top:48%;display:flex;justify-content:space-between;pointer-events:none}
+.world-pan-button{pointer-events:auto;display:grid;place-items:center;width:47px;height:59px;padding:0!important;
+ background:linear-gradient(155deg,#fffdf1e8,#e6decae8)!important;border:1px solid #b79d77!important;
+ border-radius:21px 8px 8px 21px!important;color:#456254!important;font:normal 32px/1 Georgia,serif!important;
+ box-shadow:0 5px 18px #2b473855,0 1px 0 #fffbea inset!important;cursor:pointer}
+.world-pan-button[data-world-pan="1"]{border-radius:8px 21px 21px 8px!important}
+.world-pan-button:hover:not(:disabled),.world-pan-button:focus-visible{background:#fffaf0!important;outline:2px solid #C95A4A;outline-offset:2px}
+.world-pan-button:disabled{opacity:.32;cursor:default}
+.world-pan-status{position:absolute;z-index:18;bottom:12px;left:50%;transform:translateX(-50%);
+ padding:6px 16px;color:#3F5A4F;background:#fbf8ede8;border:1px solid #c9bda5;border-radius:20px;
+ font:normal 12px/1.5 'Songti SC','SimSun',serif;white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px #354a3630}
+@media(max-width:650px){.world-landmark{width:137px}.world-landmark-title{font-size:19px}.world-pan-button{width:35px;height:52px;font-size:28px!important}.world-pan-status{font-size:10px;padding:5px 12px}}
+@media(prefers-reduced-motion:reduce){.world-pan-button,.world-landmark{transition:none!important}}
