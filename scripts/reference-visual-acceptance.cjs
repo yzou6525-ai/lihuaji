@@ -61,9 +61,13 @@ const {serve}=require('./ar-local-server.cjs');
   }
   await page.locator('[data-park-open="memory"]').click();
   await page.locator('#motif-game-home').waitFor({timeout:20000});
-  await capture('05-memory-adventure');
-  // Memory is a nested, real game; preserve its independent 40-stage navigation.
-  assert.equal(await page.locator('[data-game-level]').count()>0,true);
+  // The map has forty real buttons, not painted placeholders.
+  assert.equal(await page.locator('[data-game-level]').count(),40);
+  await capture('05-memory-level-map');
+  await page.locator('#motif-game-start').click();
+  await page.locator('#motif-game-board [data-game-card]').first().waitFor({timeout:20000});
+  assert.equal(await page.locator('#motif-game-board [data-game-card]').count()>0,true);
+  await capture('05-memory-real-board');
   await page.locator('#park-memory-return').click();
   assert.deepEqual(report.errors,[],'No front-end JavaScript errors across screenshot screens');
   report.ok=true;
