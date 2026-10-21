@@ -48,3 +48,15 @@ test('Original six-location illustrations and world style files are part of app 
  assert(styles.includes('#C95A4A'));
  assert(host.includes("import {worldMarkup,gardenMarkup,missionProgress}"));
 });
+
+test('Flower points are idempotently earned from saved best stars, never farmed by retries',async()=>{
+ const {rewardForStars,gardenRewardGain,gardenRewardTotal}=await templates;
+ const {newParkSave,saveParkWin}=await engine;
+ const initial=newParkSave(),first=saveParkWin(initial,'match3',1,500,1),best=saveParkWin(first,'match3',1,800,3),retry=saveParkWin(best,'match3',1,100,1);
+ assert.equal(rewardForStars(0),0);
+ assert.equal(rewardForStars(3),50);
+ assert.equal(gardenRewardGain(initial,first,1),30);
+ assert.equal(gardenRewardGain(first,best,1),20);
+ assert.equal(gardenRewardGain(best,retry,1),0);
+ assert.equal(gardenRewardTotal(retry),50);
+});
