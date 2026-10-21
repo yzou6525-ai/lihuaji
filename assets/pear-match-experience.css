@@ -428,3 +428,22 @@
   scroll-margin-bottom:18px;
  }
 }
+
+/* Art pass 04: silk applique / thread relief. Original line-drawing shapes are
+   unchanged in the source library; only the Match3 art derivatives get these details. */
+.world-match-stage .park-match-tile .park-piece-paper{position:relative;isolation:isolate}
+.world-match-stage .park-match-tile .park-piece-paper:before{
+ content:'';position:absolute;inset:3px;z-index:-1;pointer-events:none;
+ background:repeating-linear-gradient(98deg,#eee0c634 0 1px,#fffdf828 1px 3px,#d9c6a21e 3px 4px);
+ border-radius:3px;opacity:.8
+}
+.world-match-stage .park-match-tile img{
+ position:relative;z-index:1;
+ filter:drop-shadow(0 1px .7px #644c415d) contrast(1.07);
+}
+.world-match-stage .park-match-tile.picked img{
+ filter:drop-shadow(0 1px 2px #7a5237a0) brightness(1.04) contrast(1.1)
+}
+.world-match-experience .park-guide-reference img{
+ filter:drop-shadow(0 .5px .7px #816c4f66)!important
+}
