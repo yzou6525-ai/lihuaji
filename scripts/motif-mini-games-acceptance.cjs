@@ -85,6 +85,12 @@ try{
  await page.locator('#park-playing').waitFor({timeout:65000});
  assert.equal(await page.locator('#park-playing').getAttribute('data-park-mode'),'match3');
  assert.equal(await page.locator('.world-match-battle').count(),1,'Real match battle must live in scenic chapter');
+ await page.waitForFunction(()=>Boolean(document.querySelector('link[data-pear-match-scene]')?.sheet));
+ assert.equal(await page.locator('.world-match-story').count(),1,'Match-three has an independent chapter scene');
+ assert.equal(await page.locator('.world-match-task').count(),1,'Real mission board is part of the game scene');
+ assert.equal(await page.locator('.world-match-wood-frame').count(),1,'Carved embroidery board frame is a separate scene layer');
+ const frameLoaded=await page.locator('.world-match-wood-frame').evaluate(img=>img.complete&&img.naturalWidth>0);
+ assert(frameLoaded,'The woodwork SVG must actually render in Chrome');
  assert.equal(await page.locator('#world-match-mission').count(),1);
  assert.equal(await page.locator('.world-match-track').count(),1);
  await page.locator('.park-match-tile').first().waitFor();
@@ -95,6 +101,22 @@ try{
  await page.locator('#park-match-hint').click();
  assert.equal(await page.locator('.park-match-tile.park-hint').count(),2,'A legitimate legal move is marked');
  await page.screenshot({path:path.join(dir,'04-match3-ivory-game-board.png'),fullPage:true});
+
+ const dragTiles=await page.locator('.park-match-tile.park-hint').evaluateAll(nodes=>nodes.map(el=>Number(el.dataset.matchTile)));
+ assert.equal(dragTiles.length,2,'Need a legitimate swap pair for real touch/pointer interaction');
+ const [startBounds,endBounds]=await Promise.all(dragTiles.map(i=>page.locator('[data-match-tile="'+i+'"]').boundingBox()));
+ assert(startBounds&&endBounds);
+ await page.mouse.move(startBounds.x+startBounds.width/2,startBounds.y+startBounds.height/2);
+ await page.mouse.down();
+ await page.mouse.move(endBounds.x+endBounds.width/2,endBounds.y+endBounds.height/2,{steps:7});
+ await page.mouse.up();
+ await page.waitForFunction(()=>Boolean(document.querySelector('#park-result'))||Number(document.querySelector('#park-points')?.textContent)>0);
+ if(await page.locator('#park-playing').count()){
+  const remaining=await page.locator('#park-detail').innerText();
+  assert(remaining.includes('22'),'One real swipe should use exactly one step at stage one, not two');
+ }
+ steps.push('Match-three: native pointer drag exchanges a legitimate adjacent pair and consumes exactly one step');
+
  for(let turn=0;turn<21&&!await page.locator('#park-result').count();turn++){
   const move=await page.locator('.park-match-tile').evaluateAll(nodes=>{
    const tiles=nodes.map(n=>n.querySelector('img').getAttribute('src')),ids=[...new Set(tiles)],board=tiles.map(x=>ids.indexOf(x)),w=6;
@@ -108,6 +130,9 @@ try{
  await page.locator('#park-result').waitFor();
  assert((await page.locator('#park-result').innerText()).includes('闯关成功'));
  assert((await page.locator('#park-result').innerText()).includes('绣点 +'),'Victory must disclose the actual earned points');
+ assert.equal(await page.locator('.world-result-ledger').count(),1,'Real victory totals are presented on a separate embroidery ledger');
+ const victoryLedger=await page.locator('.world-result-ledger').innerText();
+ assert(victoryLedger.includes('实际得分')&&victoryLedger.includes('星级评定')&&victoryLedger.includes('本次绣点'));
  steps.push('Match-three: actual legal adjacent swaps, cascades and winning point target');
  await page.screenshot({path:path.join(dir,'02-match3-result.png'),fullPage:true});
  await page.locator('#park-next').click();
