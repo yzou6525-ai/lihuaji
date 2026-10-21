@@ -295,7 +295,7 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
    '<div class="park-board-overline"><span>绣纹棋盘 · MATCH THREE</span><span>轻触或滑动交换</span></div>'+
    '<div class="park-match-grid" id="park-match-grid" aria-label="消消乐可交互纹样棋盘" style="--garden-grid-size:'+width+'"></div>'+
    '<div class="world-match-effect" id="world-match-effect" aria-live="polite" aria-atomic="true"></div>'+
-   '<div class="park-board-help"><button type="button" id="park-match-hint">丝线提示</button><span class="world-match-combo" id="world-match-combo" aria-hidden="true" hidden></span>'+
+   '<div class="park-board-help"><button type="button" id="park-match-hint">丝线提示</button><button type="button" id="park-match-extra-moves" aria-label="消耗五针续步道具增加五步">五针续步 ×'+parkInventory(store,'extra-moves')+'</button><span class="world-match-combo" id="world-match-combo" aria-hidden="true" hidden></span>'+
    '<span id="park-hint-text">横竖三枚同纹 · 绣线相连即可消除</span></div></div>';
   const mission='<aside class="world-match-task" aria-label="真实关卡目标">'+
    '<span class="world-match-task-chapter">梨花绣田 · 第'+level+'关</span><h3>本关任务</h3>'+
@@ -415,6 +415,14 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
     s.lastEffect=null;
    }
    q('#park-match-hint').disabled=s.animating;
+   const extra=q('#park-match-extra-moves');
+   extra.disabled=s.animating||parkInventory(store,'extra-moves')===0;
+   extra.textContent='五针续步 ×'+parkInventory(store,'extra-moves');
+   extra.onclick=()=>{
+    if(s.animating||!spendItem('extra-moves'))return;
+    s.moves+=5;draw();
+    note('已使用五针续步，真实剩余步数增加5步。');
+   };
    q('#park-match-hint').onclick=()=>{
     if(s.animating)return;
     let best=null;const w=width;
@@ -496,11 +504,20 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
  function renderLink(rows){
   const width=6,board=createLinkBoard(width,8),timer=Math.max(125,230-level*4);
   state={board,selected:-1,pairs:0,score:0,seconds:timer,rows,width};
-  playShell('link','<div class="park-game-layout"><div class="park-game-center"><div class="park-board-overline"><span>寻线棋盘 / CONNECT TWO</span><span>找相同 → 连成一线</span></div><div class="park-link-board"><div class="park-link-grid" id="park-link-grid"></div></div><div class="park-board-help"><button type="button" id="park-link-hint">提示一对</button><span id="park-link-tip">请点选两枚相同图案，正确配对会显示连线路径</span></div></div>'+motifGuide(rows,'link')+'</div>','选两枚相同纹样，只要连接线不超过两次转弯就能消除。');
+  playShell('link','<div class="park-game-layout"><div class="park-game-center"><div class="park-board-overline"><span>寻线棋盘 / CONNECT TWO</span><span>找相同 → 连成一线</span></div><div class="park-link-board"><div class="park-link-grid" id="park-link-grid"></div></div><div class="park-board-help"><button type="button" id="park-link-hint">提示一对</button><button type="button" id="park-link-extra-time" aria-label="消耗留香续时道具增加30秒">留香续时 ×'+parkInventory(store,'extra-time')+'</button><span id="park-link-tip">请点选两枚相同图案，正确配对会显示连线路径</span></div></div>'+motifGuide(rows,'link')+'</div>','选两枚相同纹样，只要连接线不超过两次转弯就能消除。');
   function draw(){
    if(!state)return;const s=state;
    q('#park-points').textContent=s.score;q('#park-detail').innerHTML='已消 <b>'+s.pairs+'/18</b> 对 · 剩余 <b id="park-link-time">'+s.seconds+'</b> 秒';
    q('#park-link-grid').innerHTML=s.board.map((v,i)=>v===null?'<span class="park-link-empty" aria-hidden="true"></span>':'<button type="button" class="park-link-tile motif-variant-'+v+' '+(s.selected===i?'picked':'')+'" data-link-tile="'+i+'" title="'+esc(s.rows[v].title)+'" aria-label="第'+(i+1)+'格，'+esc(s.rows[v].title)+'"><span class="park-piece-paper"><img src="'+esc(s.rows[v].gameImage)+'" alt=""></span><small class="park-piece-mark">'+String(v+1).padStart(2,'0')+'</small></button>').join('');
+   const booster=q('#park-link-extra-time');
+   booster.disabled=parkInventory(store,'extra-time')===0;
+   booster.textContent='留香续时 ×'+parkInventory(store,'extra-time');
+   booster.onclick=()=>{
+    if(!spendItem('extra-time'))return;
+    s.seconds+=30;
+    draw();
+    note('已使用留香续时，真实倒计时增加30秒。');
+   };
    q('#park-link-hint').onclick=()=>{
     let best=null;
     outer:for(let i=0;i<s.board.length;i++)for(let j=i+1;j<s.board.length;j++){
