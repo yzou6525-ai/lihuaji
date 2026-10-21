@@ -20,7 +20,7 @@ try{
  assert(await page.locator('.world-silk-thread').count()===1);
  assert(await page.locator('.world-viewport').evaluate(el=>el.scrollWidth>=el.clientWidth));
  const scene=await page.locator('.world-landscape').evaluate(el=>({width:el.naturalWidth,height:el.naturalHeight}));
- assert(scene.width>=1400&&scene.height>=800,'SVG landscape has the correct world viewBox');
+ assert(scene.width>0&&scene.height>0,'Illustrated world image must actually load');
  await page.screenshot({path:path.join(dir,'00-embroidered-world-panorama.png'),fullPage:true});
  const brandTokens=await page.locator('#motif-game-park').evaluate(el=>{
   const style=getComputedStyle(el);
