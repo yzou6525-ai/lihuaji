@@ -125,7 +125,7 @@ test('Match-three battle uses real separate carving art, independent UI controls
  assert(file.includes("if(s.score>=s.goal)"),'Keep score-based actual completion');
  assert(css.includes('touch-action:none'),'Tile touch gestures must be operable on phones');
  assert(css.includes('@media(max-width:420px)'),'8×8 match tiles must fit narrow phones');
- assert(file.includes("rewardGained=earnedParkPoints(next)-earnedParkPoints(save)"),'Use only real best-star deltas across genuine game modes');
+ assert(file.includes("rewardGained=earnedParkPoints(next,readMemorySave())-earnedParkPoints(save,readMemorySave())"),'Use only actual saved-star deltas across all five modes and original 40-stage memory');
  assert(file.includes("world-result-ledger"),'Victory requires honest goals and score');
 });
 
