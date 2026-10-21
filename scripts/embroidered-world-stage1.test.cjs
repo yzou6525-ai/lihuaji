@@ -60,7 +60,8 @@ test('Original six-location illustrations and world style files are part of app 
  assert(world.includes('roof'));
  assert(styles.includes('#F8F6EF'));
  assert(styles.includes('#C95A4A'));
- assert(host.includes("import {worldMarkup,gardenMarkup,missionProgress,gardenRewardTotal,gardenRewardGain}"));
+ assert(host.includes("import {worldMarkup,gardenMarkup,missionProgress}"),'World scene templates must remain separate');
+ assert(host.includes("import {PARK_STORE_KEY,STORE_ITEMS"),'Actual points ledger is implemented in a pure module');
 });
 
 test('Flower points are idempotently earned from saved best stars, never farmed by retries',async()=>{
@@ -124,7 +125,7 @@ test('Match-three battle uses real separate carving art, independent UI controls
  assert(file.includes("if(s.score>=s.goal)"),'Keep score-based actual completion');
  assert(css.includes('touch-action:none'),'Tile touch gestures must be operable on phones');
  assert(css.includes('@media(max-width:420px)'),'8×8 match tiles must fit narrow phones');
- assert(file.includes("rewardGained=gardenRewardGain"),'Use only real point differences');
+ assert(file.includes("rewardGained=earnedParkPoints(next)-earnedParkPoints(save)"),'Use only real best-star deltas across genuine game modes');
  assert(file.includes("world-result-ledger"),'Victory requires honest goals and score');
 });
 
