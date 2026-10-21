@@ -45,13 +45,12 @@ for(const f of ['app.js','face.js','index.html'])if(/trycloudflare\.com|127\.0\.
 if(!fs.existsSync('_site'))fs.mkdirSync('_site');
 for(const f of ['index.html','app.js','style.css','pages.css','face.html','face.js','design-guide.html','.nojekyll','404.html'])fs.copyFileSync(f,path.join('_site',f));
 for(const f of ['content','assets'])fs.cpSync(f,path.join('_site',f),{recursive:true});
-const cloudUrl=String(process.env.SUPABASE_URL||'').replace(/\\/$/,'');
+const cloudUrl=String(process.env.SUPABASE_URL||'').replace(/\/$/,'');
 const cloudAnonKey=String(process.env.SUPABASE_ANON_KEY||'');
 if(cloudUrl||cloudAnonKey){
- if(!/^https:\\/\\/[a-z0-9-]+\\.supabase\\.co$/i.test(cloudUrl)||cloudAnonKey.length<30)
+ if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(cloudUrl)||cloudAnonKey.length<30)
   throw Error('Cloud preview requires both a valid SUPABASE_URL and public SUPABASE_ANON_KEY');
  fs.writeFileSync(path.join('_site','content','cloud-config.json'),
-  JSON.stringify({url:cloudUrl,anonKey:cloudAnonKey})+'\\n');
+  JSON.stringify({url:cloudUrl,anonKey:cloudAnonKey})+'\n');
 }
-
 console.log(`Validated ${patterns.length} patterns, ${products.length} showcase items; assembled static site.`);
