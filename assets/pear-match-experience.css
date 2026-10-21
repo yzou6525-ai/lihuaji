@@ -535,3 +535,83 @@
   animation:none!important;transition:none!important;
  }
 }
+
+
+/* Silk-floss game feedback — physically follows real matched motif centers.
+   Overlay is separate, decorative, pointer-transparent and never alters the rules. */
+.world-match-stage #park-match-grid .world-match-thread-trails{
+ position:absolute;inset:0;width:100%;height:100%;z-index:8;
+ display:block;overflow:visible;pointer-events:none;user-select:none;
+ filter:drop-shadow(0 0 2px #f5e6ad);
+}
+.world-match-stage .world-match-thread-stitch path{
+ fill:none;stroke:#eac991;stroke-width:3.6;stroke-linecap:round;
+ stroke-dasharray:5 6;stroke-dashoffset:24;
+ paint-order:stroke;animation:worldMatchSilkThread .25s ease-out forwards;
+}
+.world-match-stage .world-match-thread-stitch path:nth-child(2n){
+ stroke:#8eb09b;stroke-width:3.2;animation-delay:45ms;
+}
+.world-match-stage .world-match-thread-petals{
+ fill:#faf0ce;stroke:#d7af7b;stroke-width:1.8;
+}
+.world-match-stage .world-match-thread-petals g{
+ transform-box:fill-box;transform-origin:center;
+ animation:worldMatchPetalGlint .23s ease-out both;
+}
+.world-match-stage .world-match-thread-petals g:nth-child(2n){
+ animation-delay:35ms;
+}
+.world-match-stage .world-match-combo{
+ display:inline-flex;align-items:center;justify-content:center;
+ border-radius:15px;padding:3px 8px!important;
+ border:1px solid #c3aa79;background:#fff1d8ed;
+ color:#915d42;font:normal 12px/1.35 var(--serif);
+ white-space:nowrap;box-shadow:0 1px 5px #856f4c44;
+ animation:worldMatchComboReveal .18s ease-out both;
+}
+.world-match-stage .world-match-combo[hidden]{display:none!important}
+@keyframes worldMatchSilkThread{
+ 0%{stroke-dashoffset:24;opacity:.3}100%{stroke-dashoffset:0;opacity:1}
+}
+@keyframes worldMatchPetalGlint{
+ from{opacity:0;transform:scale(.45) rotate(-18deg)}
+ to{opacity:.97;transform:scale(1) rotate(0)}
+}
+@keyframes worldMatchComboReveal{
+ from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}
+}
+/* Stars are earned from the existing real 1–3-star verdict, never simulated awards. */
+.world-result .world-result-star-set{
+ display:inline-flex;gap:clamp(2px,1vw,12px);justify-content:center;
+ align-items:center;white-space:nowrap;
+}
+.world-result .world-result-star{
+ display:inline-block;color:#c29a61;transform-origin:50% 65%;
+}
+.world-result .world-result-star.is-earned{
+ color:#d3a45e;text-shadow:0 1px 1px #fff8e1,0 0 12px #ffdf9b80;
+ animation:worldEarnedStarStitch .46s cubic-bezier(.19,1.3,.45,1) backwards;
+ animation-delay:calc(var(--star-index,0) * 170ms);
+}
+.world-result .world-result-star.is-unearned{
+ color:#a99c84;opacity:.64;
+}
+.world-result .world-earned-reward{
+ animation:worldRewardEnter .44s ease-out .46s both;
+}
+@keyframes worldEarnedStarStitch{
+ from{opacity:.22;transform:scale(.43) rotate(-18deg);filter:brightness(1.25)}
+ 70%{opacity:1;transform:scale(1.19) rotate(6deg)}
+ to{opacity:1;transform:scale(1) rotate(0);filter:brightness(1)}
+}
+@keyframes worldRewardEnter{
+ from{opacity:.42;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+ .world-match-stage .world-match-thread-stitch path,
+ .world-match-stage .world-match-thread-petals g,
+ .world-match-stage .world-match-combo,
+ .world-result .world-result-star.is-earned,
+ .world-result .world-earned-reward{animation:none!important;transition:none!important}
+}
