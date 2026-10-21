@@ -242,3 +242,10 @@
  .world-shell .world-navbar-brand strong{font-size:20px}
 }
 @media(prefers-reduced-motion:reduce){.world-shell .world-landmark-building{transition:none!important}}
+
+/* Site's decorative serif font has a small glyph subset in Linux browser acceptance.
+   Prefer complete local CJK faces on scene signage; retain traditional serif fallbacks. */
+.world-shell .world-landmark-title,.world-shell .world-intro h1,
+.world-shell .world-navbar-brand strong,.world-shell .world-pan-status{
+ font-family:'Noto Serif CJK SC','Source Han Serif SC','Songti SC','SimSun','Microsoft YaHei','Noto Sans CJK SC',serif
+}
