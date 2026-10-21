@@ -455,6 +455,26 @@ try{
  assert(/剩余\s*20\s*步/.test(afterTouchMoves),'A genuine phone swipe must consume exactly one additional step');
  await page.screenshot({path:path.join(dir,'08-mobile-real-touch-swipe.png'),fullPage:true});
  steps.push('390px mobile: Chrome-emulated real touch drag scores, animates and uses precisely one step');
+ // Small phones have less room than the 390px acceptance baseline. Keep the
+ // complete 8x8 real board playable at 320/360 without page-wide horizontal scroll.
+ for(const width of [320,360]){
+  await page.setViewportSize({width,height:700});
+  const compact=await page.locator('#park-match-grid').evaluate(el=>({
+   columns:getComputedStyle(el).gridTemplateColumns.split(' ').length,
+   minTile:Math.min(...[...el.querySelectorAll('.park-match-tile')].map(n=>n.getBoundingClientRect().width)),
+   documentWidth:document.documentElement.scrollWidth,
+   viewportWidth:innerWidth,
+   boardVisible:el.getBoundingClientRect().height>0,
+   backVisible:!!document.querySelector('#park-back')?.getBoundingClientRect().height
+  }));
+  assert.equal(compact.columns,8,'Small phone '+width+'px must retain eight actual columns');
+  assert(compact.minTile>=24,'Touch tokens become unusably narrow on '+width+'px: '+JSON.stringify(compact));
+  assert(compact.documentWidth<=compact.viewportWidth+2,'Page overflows at '+width+'px: '+JSON.stringify(compact));
+  assert(compact.boardVisible&&compact.backVisible,'Game back button and real board must remain available: '+width+'px');
+  if(width===320)await page.screenshot({path:path.join(dir,'09-compact-320px-match3.png'),fullPage:false});
+ }
+ steps.push('Small phones: 320px and 360px preserve 8x8 grid, tactile cells, back navigation and zero horizontal overflow');
+ await page.setViewportSize({width:390,height:844});
 
  steps.push('Advanced difficulty genuinely escalates to 7x7 and 8x8, mobile layout stays usable');
  assert.deepEqual(errors,[]);
