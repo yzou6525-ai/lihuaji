@@ -24,6 +24,7 @@ test('The approved game-world interaction uses six real landmarks, not six gener
   assert(raw.includes('aria-label='));
  }
  assert(view.includes('world-foreground-decor.svg'));
+ assert(view.includes('id="world-immersive-toggle"'),'True scene fullscreen is available when browsers permit it');
  assert(view.includes('aria-label="向右探索地图"'));
 });
 test('Match-three garden is a scenic route containing all 20 original progress levels',async()=>{
