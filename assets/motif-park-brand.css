@@ -312,3 +312,10 @@ body[data-page="game"] #main{max-width:1190px}
   margin-left:0!important;flex:0 1 auto;min-width:0
  }
 }
+
+
+/* Interactive store access stays above the absolute-positioned panoramic scene.
+   Never use an artificial click in tests to bypass a real obstructed control. */
+.world-shell .world-navbar{position:relative;z-index:30;isolation:isolate}
+.world-shell .world-navbar-status,.world-shell .world-shop-entry{position:relative;z-index:2}
+.world-shell .world-map-frame{position:relative;z-index:1}
