@@ -17,7 +17,7 @@ const {serve}=require('./ar-local-server.cjs');
   assert(await page.locator('#cloud-account-panel').evaluate(el=>el.getBoundingClientRect().width<=innerWidth));
   await page.screenshot({path:path.join(dir,'11-cloud-account-disabled-safe.png'),fullPage:true});
   result.steps.push('Mobile profile shows honest cloud-not-configured state without collecting passwords');
-  await page.locator('a[href="#game"]').first().click();
+  await page.locator('.profile-links a[href="#game"]').click();
   await page.locator('#motif-game-park').waitFor();
   assert.equal(await page.locator('[data-park-open]').count(),6);
   result.steps.push('Even without a backend, game retains all six playable entries and local saves');
