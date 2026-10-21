@@ -63,3 +63,27 @@ test('all 20 linkup stages have a clearable complete 18-pair game board',async()
   assert(board.every(item=>item===null));
  }
 });
+
+test('original 40-stage memory records share the 125-stage spendable wallet without replacing existing saves',async()=>{
+ const {emptySave,LEVELS,recordWin,sanitizeSave}=await import('../assets/motif-game-engine.js');
+ const {newParkSave}=await game;
+ const {earnedMemoryPoints,earnedParkPoints,parkPointBalance,purchaseParkItem,newParkStore,parkInventory}=await economy;
+ const initial=emptySave();
+ const one=recordWin(initial,LEVELS[0],{stars:3,score:991,elapsedSeconds:21,moves:3});
+ assert.equal(earnedMemoryPoints(initial),0);
+ assert.equal(earnedMemoryPoints(one),50);
+ assert.equal(earnedParkPoints(newParkSave(),one),50);
+ const afterPurchase=purchaseParkItem(newParkStore(),newParkSave(),'extra-time',one);
+ assert.equal(parkPointBalance(newParkSave(),afterPurchase,one),20);
+ assert.equal(parkInventory(afterPurchase,'extra-time'),1);
+ const repeat=recordWin(one,LEVELS[0],{stars:3,score:999,elapsedSeconds:18,moves:3});
+ assert.equal(earnedMemoryPoints(repeat),50,'Replay score cannot mint the same stars twice');
+ const upgraded=recordWin(recordWin(initial,LEVELS[0],{stars:1,score:500,elapsedSeconds:60,moves:6}),LEVELS[0],{stars:3,score:980,elapsedSeconds:18,moves:3});
+ assert.equal(earnedMemoryPoints(upgraded),50,'Improved grade only adds best-star difference');
+ let all=emptySave();
+ for(const level of LEVELS)all=recordWin(all,level,{stars:3,score:1000,elapsedSeconds:10,moves:level.pairs});
+ assert.equal(Object.keys(sanitizeSave(all).levels).length,40);
+ assert.equal(earnedMemoryPoints(all),2000,'40 original stages award at most 2000 best-grade points');
+ assert.equal(earnedParkPoints(newParkSave(),all),2000);
+ assert.equal(earnedParkPoints(newParkSave(),{levels:{1:{stars:30,score:990}}}),50,'Corrupted stars must be sanitized and capped');
+});
