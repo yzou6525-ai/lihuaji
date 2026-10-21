@@ -121,6 +121,8 @@ try{
   const remaining=await page.locator('#park-detail').innerText();
   assert(/剩余\s*23\s*步/.test(remaining),'One real swipe should use exactly one step (24 → 23)');
  }
+ const afterSwipeSelection=await page.locator('.park-match-tile.picked').count();
+ console.log('MATCH_GESTURE_STATE',JSON.stringify({afterSwipeSelection,score:await page.locator('#park-points').count()?await page.locator('#park-points').textContent():null}));
  steps.push('Match-three: native pointer drag exchanges a legitimate adjacent pair and consumes exactly one step');
 
  for(let turn=0;turn<21&&!await page.locator('#park-result').count();turn++){
@@ -132,6 +134,12 @@ try{
   assert(move,'Match3 playfield should have a legal move');
   await page.locator('[data-match-tile="'+move[0]+'"]').click();
   await page.locator('[data-match-tile="'+move[1]+'"]').click();
+ }
+ if(!await page.locator('#park-result').count()){
+  const why=await page.evaluate(()=>({score:document.querySelector('#park-points')?.textContent,
+    detail:document.querySelector('#park-detail')?.textContent,selected:document.querySelectorAll('.park-match-tile.picked').length,
+    feedback:document.querySelector('#park-feedback')?.textContent,visibleTiles:document.querySelectorAll('.park-match-tile').length}));
+  throw new Error('Match3 did not reach victory within test moves: '+JSON.stringify(why));
  }
  await page.locator('#park-result').waitFor();
  assert((await page.locator('#park-result').innerText()).includes('闯关成功'));
