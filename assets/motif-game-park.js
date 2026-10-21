@@ -251,7 +251,7 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
   playShell('match3','<div class="world-match-experience">'+chapter+board+mission+motifGuide(rows,'match3')+'</div>',
    '先选一枚纹样，再选相邻的一枚交换。可在手机棋盘上滑动相邻纹样，三枚同纹即可消除。');
 
-  let swipeOrigin=null;
+  let swipeOrigin=null,swallowGestureClick=false;
   function attemptSwap(a,b){
    const s=state;if(!s)return false;
    s.chosen=-1;
@@ -310,8 +310,15 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
   }
   draw();
   const grid=q('#park-match-grid');
+  // A drag may generate one follow-on click. Ignore ONLY that click, never later rapid clicks.
+  // New real pointerdown clears this flag, and keyboard clicks (detail=0) are unaffected.
+  grid.addEventListener('click',event=>{
+   if(swallowGestureClick&&event.detail>0){event.preventDefault();event.stopImmediatePropagation()}
+   swallowGestureClick=false;
+  },true);
   // The tiles may be redrawn after every turn; gesture handling remains on this stable parent.
   grid.addEventListener('pointerdown',event=>{
+   swallowGestureClick=false;
    const tile=event.target.closest('[data-match-tile]');
    if(!tile || event.button!==0 || !state)return;
    swipeOrigin={id:event.pointerId,from:Number(tile.dataset.matchTile),x:event.clientX,y:event.clientY};
@@ -325,7 +332,8 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
    if(Math.max(Math.abs(dx),Math.abs(dy))<18)return; // A short tap stays a normal button click.
    const offset=Math.abs(dx)>=Math.abs(dy)?(dx>0?1:-1):(dy>0?width:-width);
    const target=origin.from+offset;
-   // Pointer capture delivers the drag-end click to the stable grid, not a live tile.
+   // Swallow only this drag's synthesized click, without throttling future selections.
+   swallowGestureClick=true;
    event.preventDefault();
    if(target<0||target>=width*width||Math.abs(Math.floor(origin.from/width)-Math.floor(target/width))+Math.abs(origin.from%width-target%width)!==1){
     note('请沿行或列向相邻纹样滑动。');
