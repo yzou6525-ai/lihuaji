@@ -250,3 +250,45 @@ body[data-page="game"] #main{max-width:1190px}
 @media(prefers-reduced-motion:reduce){
  .motif-park *,.motif-park .motif-game *{transition:none!important;animation:none!important}
 }
+
+
+/* Functional embroidery points store — scoped to the game world and real rules. */
+.world-navbar .world-shop-entry{
+ border:1px solid #b9a072;min-height:33px;padding:5px 12px;
+ background:linear-gradient(135deg,#fcf7e9,#e5dec9);
+ color:#5c503d;border-radius:18px;white-space:nowrap;
+ font:normal 12px/1.4 "Songti SC","SimSun",serif;
+}
+.world-navbar .world-shop-entry:hover,.world-navbar .world-shop-entry:focus-visible{
+ box-shadow:0 0 0 2px #b8a17655;
+}
+.park-functional-shop{padding:24px!important;background:linear-gradient(160deg,#f9f6ed,#e8ede3)!important;
+ border:1px solid #d5c9b5!important;border-radius:16px!important;min-height:460px}
+.park-functional-shop .park-play-heading{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.park-functional-shop .park-shop-ledger{padding:16px 20px;margin:17px 0;display:flex;align-items:center;
+ justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid #d8c6a4;
+ background:#fffaf0d9;border-radius:10px}
+.park-shop-ledger strong{font:normal 18px/1.5 "Songti SC","SimSun",serif;color:#5b5742}
+.park-shop-ledger b{font:bold 29px Georgia,serif;color:#985b39}
+.park-shop-ledger small,.park-shop-disclosure{color:#797365;line-height:1.6;font-size:12px}
+.park-shop-catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.park-shop-product{background:#fbf7ed;box-shadow:0 7px 20px #384b4020;
+ border:1px solid #cbb790;border-radius:11px;padding:22px 19px;
+ display:flex;flex-direction:column;gap:11px}
+.park-shop-product h3{font:normal 23px/1.35 "Songti SC","SimSun",serif;color:#526e5b;margin:0}
+.park-shop-product p{font-size:13px;line-height:1.8;margin:0;color:#5c584e;flex:1}
+.park-shop-product>span{color:#706555;font-size:12px}
+.park-shop-product button{align-self:start;min-height:42px;border:1px solid #a98f6d;
+ background:linear-gradient(#f2e6d1,#e4cfad);color:#574b3c;padding:8px 19px;
+ border-radius:7px;font-size:14px}
+.park-shop-product button:disabled{opacity:.46;cursor:not-allowed}
+.park-shop-status{padding:10px 14px;border-left:3px solid #92a58b;background:#f6f0e3;
+ color:#57604a;font-size:13px;line-height:1.8}
+.park-shop-disclosure{margin:12px 0 0}
+#park-match-extra-moves,#park-link-extra-time{white-space:nowrap}
+@media(max-width:650px){
+ .park-functional-shop{padding:11px!important}
+ .park-shop-catalog{grid-template-columns:1fr}
+ .park-shop-product{padding:15px}
+ .world-navbar .world-shop-entry{font-size:11px}
+}
