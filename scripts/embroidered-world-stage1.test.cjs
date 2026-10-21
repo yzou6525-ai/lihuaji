@@ -170,3 +170,15 @@ test('Twenty-two original teaching studies have separate, non-destructive embroi
   assert(original.includes('<svg'),'Original asset is retained in the catalog: '+item.id);
  }
 });
+
+test('Thread trails and awarded stars remain purely decorative and derived from true game state',()=>{
+ const game=fs.readFileSync(path.resolve(__dirname,'../assets/motif-game-park.js'),'utf8');
+ const art=fs.readFileSync(path.resolve(__dirname,'../assets/pear-match-experience.css'),'utf8');
+ assert(game.includes('function stitchTrails(grid,s)'));
+ assert(game.includes("values[i]!==values[j]"),'Thread lines must only connect identical actual tiles');
+ assert(game.includes("s.phase==='match'?s.board:s.matchSource"),'Clearing frame must use the true previous matching board');
+ assert(game.includes('if(reduceMotion()'),'Optional decorations must be skipped in reduced-motion mode');
+ assert(art.includes('.world-match-thread-trails')&&art.includes('pointer-events:none'));
+ assert(game.includes("i<stars?'is-earned':'is-unearned'"),'Stars must reflect existing verdict, not decorative score');
+ assert(art.includes('prefers-reduced-motion:reduce'),'Optional motion must be removable');
+});
