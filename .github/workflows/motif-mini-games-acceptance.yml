@@ -13,6 +13,10 @@ on:
       - 'scripts/motif-mini-games*'
       - 'scripts/motif-all-levels-smoke.cjs'
       - 'assets/motif-park-economy.js'
+      - 'assets/reference-*.js'
+      - 'assets/reference-*.css'
+      - 'assets/friend-duel-ui.js'
+      - 'scripts/reference-visual-acceptance.cjs'
       - 'assets/cloud-*.js'
       - 'assets/cloud-account.css'
       - 'scripts/cloud-*.cjs'
@@ -31,6 +35,10 @@ on:
       - 'scripts/motif-mini-games*'
       - 'scripts/motif-all-levels-smoke.cjs'
       - 'assets/motif-park-economy.js'
+      - 'assets/reference-*.js'
+      - 'assets/reference-*.css'
+      - 'assets/friend-duel-ui.js'
+      - 'scripts/reference-visual-acceptance.cjs'
       - 'assets/cloud-*.js'
       - 'assets/cloud-account.css'
       - 'scripts/cloud-*.cjs'
@@ -65,6 +73,8 @@ jobs:
         run: node scripts/cloud-account-browser.cjs
       - name: Two Chrome profiles authenticate and recover shared cloud save via mock Supabase
         run: node scripts/cloud-two-browser-acceptance.cjs
+      - name: Verify approved visual-reference layouts are real interactive game screens
+        run: node scripts/reference-visual-acceptance.cjs
       - name: Upload game park and mobile screenshots
         if: always()
         uses: actions/upload-artifact@v4
