@@ -20,6 +20,9 @@ try{
   await page.locator('#world-immersive-toggle').click();
   await page.waitForFunction(()=>document.fullscreenElement?.id==='motif-game-park');
   await page.waitForFunction(()=>document.querySelector('#world-immersive-toggle')?.getAttribute('aria-pressed')==='true');
+  await page.waitForFunction(()=>[...document.querySelectorAll('.world-venue-illustration')].every(img=>img.complete&&img.naturalWidth>0));
+ await page.locator('.world-viewport').screenshot({path:path.join(dir,'00a-art-layered-viewport.png')});
+  await page.screenshot({path:path.join(dir,'00b-immersive-world.png'),fullPage:false});
   await page.locator('#world-immersive-toggle').click();
   await page.waitForFunction(()=>document.fullscreenElement===null);
   await page.waitForFunction(()=>document.querySelector('#world-immersive-toggle')?.getAttribute('aria-pressed')==='false');
