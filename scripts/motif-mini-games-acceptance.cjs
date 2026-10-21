@@ -317,6 +317,19 @@ try{
  const mobileTileWidth=await page.locator('[data-match-tile]').first().evaluate(el=>el.getBoundingClientRect().width);
  assert(mobileTileWidth>=28,'Advanced 8x8 phone board must keep individual tappable tiles');
  await page.screenshot({path:path.join(dir,'07-advanced-8x8-mobile.png'),fullPage:true});
+ // Accessibility: reduced-motion users still get the exact same real match resolution.
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.locator('#park-match-hint').click();
+ const phoneHint=await page.locator('.park-match-tile.park-hint').evaluateAll(nodes=>nodes.map(n=>Number(n.dataset.matchTile)));
+ assert.equal(phoneHint.length,2,'A real 8x8 move must be available on mobile');
+ await page.locator('[data-match-tile="'+phoneHint[0]+'"]').click();
+ await page.locator('[data-match-tile="'+phoneHint[1]+'"]').click();
+ await page.waitForFunction(()=>Number(document.querySelector('#park-points')?.textContent)>0&&document.querySelector('#park-match-grid')?.dataset.matchPhase==='idle',null,{timeout:12000});
+ const phoneRemaining=await page.locator('#park-detail').innerText();
+ assert(/剩余\s*21\s*步/.test(phoneRemaining),'Reduced-motion 8x8 game should apply exactly one real move');
+ assert.equal(await page.locator('#park-match-grid').getAttribute('aria-busy'),'false');
+ steps.push('390px mobile: reduced-motion accessibility still swaps, clears and refills a real 8x8 board');
+
  steps.push('Advanced difficulty genuinely escalates to 7x7 and 8x8, mobile layout stays usable');
  assert.deepEqual(errors,[]);
  steps.push('Scores stored separately from original 40 memory levels, next mini-game level unlocks, and 390px mobile is overflow-free');
