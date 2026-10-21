@@ -234,7 +234,20 @@ try{
  const hybridPassed=await page.waitForFunction(oldScore=>Number(document.querySelector('#park-points')?.textContent)>oldScore&&
   (document.querySelector('#park-match-grid')?.dataset.matchPhase==='idle'||document.querySelector('#park-result')),
   pointsBeforeHybrid,{timeout:12000}).then(()=>true).catch(()=>false);
- assert(hybridPassed,'A keyboard Enter/Escape sequence must not prevent the next physical mouse drag');
+ if(!hybridPassed){
+   const hitState=await page.evaluate(ids=>({
+    scroll:{x:scrollX,y:scrollY},viewport:{w:innerWidth,h:innerHeight},
+    matchPhase:document.querySelector('#park-match-grid')?.dataset.matchPhase,
+    score:document.querySelector('#park-points')?.textContent,
+    hint:ids.map(id=>{
+     const el=document.querySelector('[data-match-tile="'+id+'"]'),r=el?.getBoundingClientRect();
+     const hit=r&&document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+     return {id,bounds:r?.toJSON(),hit:hit?.outerHTML?.slice(0,180),class:el?.className}
+    })
+   }),keyboardThenMouse);
+   console.error('MATCH_HYBRID_HIT_DEBUG',JSON.stringify(hitState));
+  }
+  assert(hybridPassed,'A keyboard Enter/Escape sequence must not prevent the next physical mouse drag');
  steps.push('Mixed controls: real mouse drag still scores after keyboard Enter/Arrow/Escape sequence');
 
 
