@@ -447,3 +447,33 @@
 .world-match-experience .park-guide-reference img{
  filter:drop-shadow(0 .5px .7px #816c4f66)!important
 }
+
+/* Art pass 05 — separate workshop, silk canopy, landscape and interactive UI layers.
+   Decorations are independently replaceable assets, never the source of interaction. */
+.world-match-battle .world-match-garden-depth,
+.world-match-battle .world-match-garden-foreground{
+ position:absolute;inset:0;display:block;overflow:hidden;pointer-events:none;user-select:none
+}
+.world-match-battle .world-match-garden-depth{z-index:0;opacity:.86}
+.world-match-battle .world-match-garden-foreground{z-index:4;opacity:.82}
+.world-match-battle .world-match-garden-depth img,
+.world-match-battle .world-match-garden-foreground img{
+ display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none
+}
+.world-match-battle .park-scoreboard,
+.world-match-battle .park-play-heading,
+.world-match-battle .world-match-experience,
+.world-match-battle .park-feedback{position:relative;z-index:5}
+.world-match-battle .world-match-garden-depth img{filter:saturate(.9) contrast(.98)}
+.world-match-battle .world-match-garden-foreground img{filter:saturate(.83)}
+/* Keep all operation targets above decorative layers, including keyboard focus. */
+.world-match-battle .park-match-tile,
+.world-match-battle #park-match-hint{position:relative;z-index:6}
+@media(max-width:1139px){
+ .world-match-battle .world-match-garden-depth{opacity:.44}
+ .world-match-battle .world-match-garden-foreground{opacity:.39}
+}
+@media(max-width:780px){
+ .world-match-battle .world-match-garden-depth{opacity:.16}
+ .world-match-battle .world-match-garden-foreground{display:none}
+}
