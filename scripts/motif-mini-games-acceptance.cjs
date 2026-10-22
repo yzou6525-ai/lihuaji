@@ -204,6 +204,13 @@ try{
  assert(!silkMetrics.blocked,'Floss trail SVG must never intercept a tile press');
  steps.push('Visual silk feedback: real match indices produce ≥2 stitch lines, ≥3 flower glints, with no input overlay');
  for(const phase of ['swap','match','clear','fall','idle'])assert(observed.includes(phase),'Real match animation phase was not displayed: '+phase+'; saw '+observed.join(','));
+ // A legal random first move can cascade straight into a victory. Start a
+ // fresh real round for subsequent keyboard checks rather than querying a
+ // board that correctly disappeared into the result screen.
+ if(await page.locator('#park-result').count()){
+  await page.locator('#park-retry').click();
+  await page.locator('#park-match-grid').waitFor();
+ }
  const boardIdle=await page.locator('#park-match-grid').getAttribute('aria-busy');
  assert.equal(boardIdle,'false','Board must unlock after all actual gravity stages');
  steps.push('Match-three: mouse swipe visibly swaps, clears, refills, returns to idle and uses exactly one step');
