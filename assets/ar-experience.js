@@ -1,4 +1,4 @@
-import * as THREE from './vendor/three/build/three.module.js';
+import * as THREE from './vendor/three/build/three.module.min.js';
 import {LayeredPattern} from './ar/LayeredPattern.js';
 import {CraftOverlay} from './ar/CraftOverlay.js';
 import {TrackingState} from './ar/TrackingState.js';
