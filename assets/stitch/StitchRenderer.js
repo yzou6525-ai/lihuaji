@@ -1,4 +1,4 @@
-import * as THREE from '../vendor/three/build/three.module.js';
+import * as THREE from '../vendor/three/build/three.module.min.js';
 import {StitchSurface} from './StitchSurface.js';
 
 const MIN_ZOOM=.8,MAX_ZOOM=5,clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
