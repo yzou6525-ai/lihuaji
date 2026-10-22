@@ -7,7 +7,7 @@ test('The approved game-world interaction uses six real landmarks, not six gener
  assert.deepEqual(WORLD_SITES.map(x=>x.id),['match3','link','jigsaw','color','studio','memory']);
  const view=worldMarkup({cleared:4,score:920});
  assert.equal((view.match(/data-park-open="/g)||[]).length,6);
- assert(view.includes('embroidery-world-map.svg'));
+ assert(view.includes('reference-art/home/landscape.webp'));
  assert(view.includes('梨花绣田'));
  assert(view.includes('东方染坊'));
  assert(view.includes('可横向探索'));
@@ -18,10 +18,8 @@ test('The approved game-world interaction uses six real landmarks, not six gener
  assert.equal((view.match(/class="world-landmark-building"/g)||[]).length,6,'All six venues have independent building illustrations');
  assert.equal((view.match(/class="world-landmark-sign"/g)||[]).length,6,'Landmark text and gameplay target remain independently controllable');
  for(const id of ['match3','link','jigsaw','color','studio','memory']){
-  assert(view.includes('world-venue-'+id+'.svg'));
-  const raw=fs.readFileSync(path.resolve(__dirname,'../assets/world-venue-'+id+'.svg'),'utf8');
-  assert(raw.includes('viewBox="0 0 400 310"'));
-  assert(raw.includes('aria-label='));
+  assert(view.includes('reference-art/home/'+id+'.webp'));
+  assert(fs.statSync(path.resolve(__dirname,'../assets/reference-art/home/'+id+'.webp')).size>1000,'Scenic entrance crop exists');
  }
  assert(view.includes('world-foreground-decor.svg'));
  assert(view.includes('id="world-immersive-toggle"'),'True scene fullscreen is available when browsers permit it');

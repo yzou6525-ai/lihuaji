@@ -13,6 +13,9 @@ on:
       - 'scripts/motif-mini-games*'
       - 'scripts/motif-all-levels-smoke.cjs'
       - 'assets/motif-park-economy.js'
+      - 'assets/world-home.css'
+      - 'assets/reference-art/home/**'
+      - 'scripts/world-home-acceptance.cjs'
       - 'assets/reference-*.js'
       - 'assets/reference-*.css'
       - 'assets/friend-duel-ui.js'
@@ -75,6 +78,8 @@ jobs:
         run: node scripts/cloud-two-browser-acceptance.cjs
       - name: Verify approved visual-reference layouts are real interactive game screens
         run: node scripts/reference-visual-acceptance.cjs
+      - name: Verify six scenic home entrances on desktop and mobile
+        run: node scripts/world-home-acceptance.cjs
       - name: Upload game park and mobile screenshots
         if: always()
         uses: actions/upload-artifact@v4
