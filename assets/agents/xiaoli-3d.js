@@ -1,7 +1,7 @@
 import * as THREE from '../vendor/three/build/three.module.js';
 
 export function createXiaoli3D(container, options = {}) {
-  const { modelPath = new URL('../models/xiaoli_split.glb', import.meta.url).href, reducedMotion = false } = options;
+  const { modelPath = new URL('../models/xiaoli.glb', import.meta.url).href, reducedMotion = false } = options;
 
   const scene = new THREE.Scene();
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -71,9 +71,9 @@ export function createXiaoli3D(container, options = {}) {
     const box2 = new THREE.Box3().setFromObject(gltfScene);
     const center2 = new THREE.Vector3();
     box2.getCenter(center2);
-    gltfScene.position.x -= center.x;
-    gltfScene.position.z -= center.z;
-    gltfScene.position.y -= box.min.y;
+    gltfScene.position.x -= center2.x;
+    gltfScene.position.z -= center2.z;
+    gltfScene.position.y -= box2.min.y;
   }
 
   function addFallbackModel() {
