@@ -2,3 +2,4 @@ _site/
 node_modules/
 *.log
 .DS_Store
+_serve.mjs

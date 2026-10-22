@@ -99,6 +99,15 @@ export function createXiaoli3D(container, options = {}) {
     }
 
     const loader = new GLTFLoader();
+
+    // 尝试加载 meshopt 解码器，支持压缩的 GLB
+    try {
+      const meshoptMod = await import('../vendor/three/examples/jsm/libs/meshopt_decoder.module.js');
+      loader.setMeshoptDecoder(meshoptMod.MeshoptDecoder);
+    } catch {
+      // meshopt 不存在，GLB 若无压缩则仍可加载
+    }
+
     loader.load(
       modelPath,
       (gltf) => {

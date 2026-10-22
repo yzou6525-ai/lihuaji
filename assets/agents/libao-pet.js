@@ -218,9 +218,16 @@ function createScene() {
 function tryLoadGLTF() {
   // 动态导入 GLTFLoader，避免静态路径问题
   import('../vendor/three/examples/jsm/loaders/GLTFLoader.js')
-    .then((module) => {
+    .then(async (module) => {
       const { GLTFLoader } = module;
       const loader = new GLTFLoader();
+      // 尝试加载 meshopt 解码器，支持压缩的 GLB
+      try {
+        const meshoptMod = await import('../vendor/three/examples/jsm/libs/meshopt_decoder.module.js');
+        loader.setMeshoptDecoder(meshoptMod.MeshoptDecoder);
+      } catch {
+        // meshopt 不存在则跳过
+      }
       const url = new URL('../models/libao.glb', import.meta.url).href;
       loader.load(
         url,
