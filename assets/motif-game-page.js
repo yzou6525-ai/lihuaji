@@ -1,3 +1,4 @@
+import {chapterMap,bindChapterPages} from './chapter-scenes.js';
 import {REGION_GROUPS,STYLE_GROUPS,canonicalRegion,matchesMotifStyle} from './library-filter-model.js';
 import {GAME_SAVE_KEY,CHAPTERS,LEVELS,FREE_PAIR_CHOICES,freeSettings,shuffleRows,makeDeck,normalizePlayable,filterPlayable,emptySave,sanitizeSave,recordWin,gradeRound} from './motif-game-engine.js';
 import {renderVerticalJourney,currentMission} from './motif-arcade-map.js?v=20261021-arcade-map2';
@@ -9,7 +10,7 @@ const DEFAULT_FREE={region:'',style:'element',keyword:'',pairs:3};
 function readSave(){try{return sanitizeSave(JSON.parse(localStorage.getItem(GAME_SAVE_KEY)||'null'))}catch{return emptySave()}}
 function saveProgress(save){try{localStorage.setItem(GAME_SAVE_KEY,JSON.stringify(save));window.dispatchEvent(new Event('lihuaji:save-changed'))}catch{}}
 function loadImage(src,timeout=9000){return new Promise(resolve=>{const image=new Image();let done=false;const finish=ok=>{if(done)return;done=true;clearTimeout(t);image.onload=null;image.onerror=null;resolve(ok)};const t=setTimeout(()=>finish(false),timeout);image.onload=()=>finish(image.naturalWidth>0);image.onerror=()=>finish(false);image.src=src;if(image.complete)finish(image.naturalWidth>0)})}
-export function mountMotifJourney(root,{patterns=[],loadBasic=async()=>[],loadMuseum=async()=>[],verifyMuseum=async()=>({ok:false}),onLegacyScore=()=>{},isCurrent=()=>true}={}){
+export function mountMotifJourney(root,{patterns=[],loadBasic=async()=>[],loadMuseum=async()=>[],verifyMuseum=async()=>({ok:false}),onLegacyScore=()=>{},isCurrent=()=>true,chapterMapView=false}={}){
  const link=document.createElement('link');if(!document.querySelector('link[data-motif-game]')){link.rel='stylesheet';link.href='./assets/motif-game.css?v=20261021';link.dataset.motifGame='';document.head.append(link)}
  if(!document.querySelector('link[data-motif-arcade]')){const arcade=document.createElement('link');arcade.rel='stylesheet';arcade.href='./assets/motif-arcade.css?v=20261021-stage-hit-target';arcade.dataset.motifArcade='';arcade.addEventListener('load',()=>{requestAnimationFrame(()=>{if(live()&&mode==='journey')scrollCurrentNode()})},{once:true});document.head.append(arcade)}
  let disposed=false,save=readSave(),nativeRows=normalizePlayable(patterns),museumRows=[],museumLoading=false,basicReady=Promise.resolve(),mode='journey',selectedLevel=Math.min(save.unlocked,40),free={...DEFAULT_FREE},round=null,interval=0,delay=0,secondsLeft=0,lastTick=0,selectedTheme='';
@@ -53,7 +54,7 @@ export function mountMotifJourney(root,{patterns=[],loadBasic=async()=>[],loadMu
  const starsDisplay=n=>'★'.repeat(n)+'☆'.repeat(3-n);
  function lobby(){
   if(!live())return;clearRound();
-  root.innerHTML=`<section class="motif-game mg-arcade-home" id="motif-game-home">
+  root.innerHTML=`<section class="motif-game mg-arcade-home ${chapterMapView?'chapter-memory':''}" id="motif-game-home">
     <div class="mg-arcade-hero">
       <div class="mg-arcade-titlebox">
         <div class="mg-arcade-topline"><span class="mg-arcade-kite" aria-hidden="true">✿</span><span>PEAR BLOSSOM · MEMORY ADVENTURE</span></div>
@@ -93,6 +94,7 @@ export function mountMotifJourney(root,{patterns=[],loadBasic=async()=>[],loadMu
        ${currentMission(stage,save,esc)}
       </aside>
     </section>`;
+   if(chapterMapView){panel.innerHTML=chapterMap({mode:'memory',total:40,unlocked:save.unlocked,selected:selectedLevel,results:save.levels,memory:true});bindChapterPages(panel)}
    qa('[data-game-level]').forEach(btn=>btn.onclick=()=>{
      const target=Number(btn.dataset.gameLevel);if(target>save.unlocked)return;
      selectedLevel=target;setupPanel();

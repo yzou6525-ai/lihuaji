@@ -1,7 +1,8 @@
+import {chapterMap,bindChapterPages} from './chapter-scenes.js';
 import {REGION_GROUPS,STYLE_GROUPS,canonicalRegion} from './library-filter-model.js';
 import {normalizePlayable,filterPlayable} from './motif-game-engine.js';
 import {PARK_MODES,PARK_SAVE_KEY,PAINTS,pickDifferent,newParkSave,normalizeParkSave,unlockedParkLevel,saveParkWin,findThree,hasMatch3Move,createMatch3,swapThreeStages,createLinkBoard,linkPath,createJigsaw,swapPuzzle,puzzleSolved,paintTargets,paintComplete,studioLevelGoal,canFinishComposition} from './motif-minigames-engine.js';
-import {mountMotifJourney} from './motif-game-page.js?v=20261021-unified-wallet';
+import {mountMotifJourney} from './motif-game-page.js?v=20261022-chapter-scenes';
 import {worldMarkup,gardenMarkup,missionProgress} from './embroidered-world-ui.js?v=home-20261022';
 import {PARK_STORE_KEY,STORE_ITEMS,newParkStore,normalizeParkStore,earnedParkPoints,parkPointBalance,parkInventory,purchaseParkItem,consumeParkItem} from './motif-park-economy.js?v=20261021-unified-reward';
 import {applyReferenceArt} from './reference-art-ui.js';
@@ -238,7 +239,8 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
   const styles=[{value:'',label:'全部纹样风格'},...STYLE_GROUPS.flatMap(g=>g.styles.map(x=>({value:x.value,label:x.label})))];
   const regions=[{value:'',label:'全部文化地区'},...REGION_GROUPS.flatMap(g=>g.regions.map(x=>({value:x,label:x})))];
   const selector='<div class="park-filters"><label>文化地区<select id="park-region">'+selectorOptions(regions)+'</select></label><label>纹样风格<select id="park-style">'+selectorOptions(styles)+'</select></label><label>搜索题材或名称<input type="search" id="park-query" placeholder="莲花、鱼纹、云纹…" value="'+esc(opts.keyword)+'"></label></div>';
-  root.innerHTML='<section class="motif-park park-selection" id="park-game-selection">'+header(m.name,m.subtitle)+'<div class="park-select-hero"><span class="park-big-icon">'+esc(m.symbol)+'</span><div><strong>'+esc(m.name)+'</strong><p>选一关，再从已收录纹样中挑选题材，开始全新游戏。</p></div></div><div class="park-level-heading">闯关地图 <small>已解锁至第'+unlocked+'关</small></div><div class="park-level-grid">'+Array.from({length:m.levels},(_,i)=>{const n=i+1,done=save.results[m.id]?.[n];return '<button type="button" data-park-level="'+n+'" '+(n>unlocked?'disabled':'')+' class="park-level-node '+(n===level?'chosen':'')+'"><b>'+(n>unlocked?'✦':n)+'</b><small>'+(done?'★'.repeat(done.stars):n>unlocked?'未解锁':'GO')+'</small></button>'}).join('')+'</div>'+selector+'<div class="park-start-tray"><div><strong>第 <span id="park-selected-level">'+level+'</span> 关</strong><p id="park-count-info">正在读取图库…</p></div><button type="button" class="park-main-action" id="park-start">▶ 开始挑战</button></div><p class="park-feedback" id="park-feedback" role="status" hidden></p></section>';
+  root.innerHTML='<section class="motif-park park-selection chapter-selection" id="park-game-selection"><button type="button" id="park-back" class="chapter-back">← 返回地图</button>'+chapterMap({mode:m.id,total:m.levels,unlocked,selected:level,results:save.results[m.id]||{}})+'<details class="chapter-filters"><summary>自选纹样</summary>'+selector+'</details><p class="park-feedback" id="park-feedback" role="status" hidden></p></section>';
+  bindChapterPages(root);
   showReferenceHeader();q('#park-region').value=opts.region;
   q('#park-style').value=opts.style;
   q('#park-query').value=opts.keyword;
@@ -257,7 +259,7 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
  function startMemory(){
   clear();root.innerHTML='<section class="motif-park"><div class="park-memory-nav"><button type="button" id="park-memory-return">← 回到游戏乐园</button><span>经典40关 · 云绣记忆之旅</span></div><div id="park-memory-inner"></div></section>';
   showReferenceHeader();q('#park-memory-return').onclick=home;
-  disposeMemory=mountMotifJourney(q('#park-memory-inner'),{patterns,loadBasic,loadMuseum,verifyMuseum,onLegacyScore,isCurrent:active});
+  disposeMemory=mountMotifJourney(q('#park-memory-inner'),{patterns,loadBasic,loadMuseum,verifyMuseum,onLegacyScore,isCurrent:active,chapterMapView:true});
  }
  async function chooseLoaded(items,count){
   const chosen=[];for(const row of pickDifferent(items,items.length)){
