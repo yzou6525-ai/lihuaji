@@ -82,7 +82,7 @@ export function mountMotifJourney(root,{patterns=[],loadBasic=async()=>[],loadMu
   const panel=q('#motif-game-setup');if(!panel)return;
   if(mode==='journey'){
    const stage=LEVELS[selectedLevel-1]||LEVELS[0];
-   panel.innerHTML=`<section class="mg-arcade-arena" aria-label="祥云配对挑战闯关地图">
+   panel.innerHTML=`<section class="mg-arcade-arena" aria-label="绣镜奇遇闯关地图">
       <div class="mg-map-column">
        <div class="mg-map-title"><div><span>ADVENTURE MAP · 山水闯关</span><h2>沿着绣路，一关一关向上</h2></div><div class="mg-map-direction">⇧ 向上探索</div></div>
        <div class="mg-map-scroll" role="region" aria-label="40关纵向挑战地图，可以滚动浏览" tabindex="0">
