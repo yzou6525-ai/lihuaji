@@ -1,4 +1,4 @@
-import * as THREE from '../vendor/three/build/three.module.js';
+import * as THREE from '../vendor/three/build/three.module.min.js';
 
 function pointGeometry(aspect, seed, count, rx, ry, palette) {
   const positions = [];
