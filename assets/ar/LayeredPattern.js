@@ -1,4 +1,4 @@
-import * as THREE from '../vendor/three/build/three.module.js';
+import * as THREE from '../vendor/three/build/three.module.min.js';
 import {animate,easeOutBack,easeInOutCubic} from './Tween.js';
 import {OrnamentEffects} from './OrnamentEffects.js';
 
