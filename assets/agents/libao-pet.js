@@ -221,14 +221,8 @@ function tryLoadGLTF() {
     .then(async (module) => {
       const { GLTFLoader } = module;
       const loader = new GLTFLoader();
-      // 尝试加载 meshopt 解码器，支持压缩的 GLB
-      try {
-        const meshoptMod = await import('../vendor/three/examples/jsm/libs/meshopt_decoder.module.js');
-        loader.setMeshoptDecoder(meshoptMod.MeshoptDecoder);
-      } catch {
-        // meshopt 不存在则跳过
-      }
-      const url = new URL('../models/libao.glb', import.meta.url).href;
+      // 加载独立的梨宝 GLB（拆分自合并模型）
+      const url = new URL('../models/libao_split.glb', import.meta.url).href;
       loader.load(
         url,
         (gltf) => {
@@ -238,17 +232,18 @@ function tryLoadGLTF() {
             disposeObject(_STATE.mesh);
           }
           const model = gltf.scene;
-          // 大致归一化尺寸
+
+          // 归一化尺寸 + 居中
           const box = new THREE.Box3().setFromObject(model);
           const size = new THREE.Vector3();
           box.getSize(size);
           const maxDim = Math.max(size.x, size.y, size.z) || 1;
           const scale = 1.0 / maxDim;
           model.scale.setScalar(scale);
-          // 居中
           const center = new THREE.Vector3();
           box.getCenter(center);
           model.position.sub(center.clone().multiplyScalar(scale));
+
           _STATE.scene.add(model);
           _STATE.mesh = model;
         },
