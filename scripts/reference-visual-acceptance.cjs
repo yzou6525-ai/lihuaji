@@ -15,8 +15,15 @@ const {serve}=require('./ar-local-server.cjs');
   const page=await browser.newPage({viewport:{width:1672,height:941},deviceScaleFactor:1});
   page.on('pageerror',error=>report.errors.push(error.message));
   const capture=async(name)=>{
+   await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.querySelectorAll('[data-reference-scene]')].map(el=>{const url=getComputedStyle(el).backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];return !url?Promise.resolve():new Promise((resolve,reject)=>{const img=new Image();img.onload=resolve;img.onerror=()=>reject(Error('Missing scene '+url));img.src=url})}))});
    await page.screenshot({path:path.join(dest,'ref-'+name+'.png'),fullPage:false,animations:'disabled'});
    report.screens.push(name);
+   if(name!=='00-interactive-world'&&name!=='05-memory-level-map'){
+    await page.setViewportSize({width:390,height:844});
+    await page.screenshot({path:path.join(dest,'ref-mobile-'+name+'.png'),fullPage:true,animations:'disabled'});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Mobile overflow: '+name);
+    await page.setViewportSize({width:1672,height:941});
+   }
   };
   await page.goto(local.base+'#game',{waitUntil:'domcontentloaded'});
   await page.locator('#world-duel-open').waitFor({timeout:25000});
@@ -46,7 +53,16 @@ const {serve}=require('./ar-local-server.cjs');
   await page.locator('#park-start').click();
   await page.locator('#park-match-grid .park-match-tile').first().waitFor({timeout:20000});
   await capture('10-match-three');
-  await page.locator('#park-back').click();
+  for(let turn=0;turn<24&&await page.locator('#park-match-hint').count();turn++){
+   await page.locator('#park-match-hint').click();
+   const pair=await page.locator('.park-hint').evaluateAll(nodes=>nodes.map(n=>n.dataset.matchTile));
+   assert.equal(pair.length,2);
+   for(const i of pair)await page.locator('[data-match-tile="'+i+'"]').click();
+   await page.waitForFunction(()=>!!document.querySelector('#park-result')||document.querySelector('#park-match-grid')?.dataset.matchPhase==='idle');
+  }
+  await page.locator('#park-result').waitFor();
+  await capture('03-real-level-result');
+  await page.locator('#park-map').click();
   await page.locator('#park-back').click();
   for(const [id,name] of [['link','09-link-up'],['jigsaw','08-jigsaw'],['color','07-coloring'],['studio','06-pattern-designer']]){
    await page.locator('[data-park-open="'+id+'"]').click();

@@ -81,12 +81,13 @@ try{
  await page.waitForFunction(()=>Boolean(document.querySelector('link[data-world-scene]')?.sheet));
  assert.equal(await page.locator('.world-stage-node').count(),20,'First garden has real scrolling stage nodes');
  assert.equal(await page.locator('.park-level-grid').count(),0,'No button matrix in the primary game');
- const focus=await page.locator('.world-garden-viewport').evaluate(el=>{
+ const focus=await page.locator('.world-garden-screen').evaluate(el=>{
   const node=el.querySelector('.world-stage-node.chosen'),a=node.getBoundingClientRect(),b=el.getBoundingClientRect();
   return {visible:a.top>=b.top-15&&a.bottom<=b.bottom+15,scrollTop:el.scrollTop,mapHeight:el.scrollHeight,viewportHeight:el.clientHeight}
  });
  assert(focus.visible,'New users must actually see the current challenge inside garden map');
- assert(focus.mapHeight>focus.viewportHeight*1.5);
+ assert.equal(await page.locator('[data-chapter-page]').count(),2,'Both ten-stage chapter pages are accessible');
+ assert.equal(await page.locator('.world-stage-node:visible').count(),10,'Reference frame shows ten real stage controls at a time');
  await page.screenshot({path:path.join(dir,'01-embroidered-garden-first-stage.png'),fullPage:true});
  assert(await page.locator('#park-start').isEnabled());
  await page.locator('#park-start').click();

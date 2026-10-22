@@ -33,6 +33,7 @@ fs.mkdirSync(out,{recursive:true});
    await page.locator('[data-park-open="'+mode+'"]').click();
    await page.locator('#park-game-selection').waitFor();
    for(let level=1;level<=last;level++){
+    if(mode==='match3')await page.locator('[data-chapter-page="'+Math.floor((level-1)/10)+'"]').click();
     const button=page.locator('[data-park-level="'+level+'"]');
     await button.click();
     await page.waitForFunction(()=>{const n=document.querySelector('#park-start');return n&&!n.disabled});

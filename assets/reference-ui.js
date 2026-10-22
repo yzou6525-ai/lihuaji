@@ -14,7 +14,7 @@ export function mountReferenceHeader(root,{points=0,cleared=0,onHome=()=>{},onSh
   '<span class="ref-pill" title="六大游戏模式">◈ <span>6/6</span></span>'+
   '<span class="ref-pill" title="累计完成关卡">❀ <span>'+cleared+'</span></span>'+
   '<button type="button" class="ref-pill ref-duel" id="ref-duel" aria-label="好友对战">对战</button>'+
-  '<a class="ref-avatar" href="#profile" aria-label="个人账号和云存档"><span aria-hidden="true">绣</span><small>梨花小绣士<em>我的账号</em></small></a>'+
+  '<a class="ref-avatar" href="#profile" aria-label="个人账号和云存档"><span aria-hidden="true"><img src="./assets/reference-art/avatar.webp" alt=""></span><small>梨花小绣士<em>我的账号</em></small></a>'+
   '<a class="ref-settings" href="#profile" aria-label="账号设置">⚙</a></nav>';
  root.prepend(header);
  header.querySelector('#ref-shop').addEventListener('click',onShop);

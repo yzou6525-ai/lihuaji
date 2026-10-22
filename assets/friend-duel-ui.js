@@ -46,7 +46,7 @@ export function mountFriendDuel(root,{onBack=()=>{}}={}){
   root.innerHTML='<button class="ref-duel-back" id="ref-duel-back">← 返回绣境地图</button>'+
    '<div class="ref-duel-story"><span>❖ 同绣切磋</span><h1>好友对战</h1><h2>邀友同绣 · 一较高下</h2><p>与好友一起体验绣境中的趣味挑战，比拼技艺，收获专属奖励。</p></div>'+
    '<article class="ref-duel-self ref-duel-card"><div class="ref-duel-ribbon">我方</div><div class="ref-duel-portrait">绣</div>'+
-   '<h3>'+esc(player.email||'梨花小绣士')+'</h3><p>已登录玩家 · 真实联网对战</p>'+
+   '<h3>'+esc(player.email||'梨花小绣士')+'</h3><p>'+(player.id?'已登录 · 真实联网对战':'尚未登录 · 登录后邀请好友')+'</p>'+
    '<strong>本局得分 '+(room?.yourself.score||0)+'</strong></article>'+
    '<article class="ref-duel-center ref-duel-card"><div class="ref-duel-ribbon">对战关卡</div>'+
    '<div class="ref-duel-board">'+(room?.yourself.board||[0,2,4,1,5,3,3,1,0,4,2,5,0,3,2,5,4,1,1,4,5,2,0,3,3,0,1,2,5,4,5,2,4,0,1,3]).map((n,i)=>
