@@ -1,0 +1,198 @@
+/* ==========================================================================
+   梨花季 · 3D 角色样式表
+   视觉体系：绢白馆藏（奶油白 #F8F6EF / 苏绣青绿 #738C7A / 浅竹绿 #BDD0C0 / 梨白 #F0E2CD）
+   字体：Noto Serif SC 风格衬线字体
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   第一部分：知识库页面的 3D 小梨顾问
+   .xiaoli-3d-container 由 embroidery-encyclopedia.js 注入到右侧 aside
+   -------------------------------------------------------------------------- */
+
+.xiaoli-3d-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+  overflow: hidden;
+}
+
+.embroider-persona .xiaoli-3d-container {
+  /* 完全填充绣娘头像框 */
+  width: 100%;
+  height: 100%;
+}
+
+.xiaoli-3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.xiaoli-3d-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #738c7a;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+
+
+/* --------------------------------------------------------------------------
+   第二部分：悬浮灵宠梨宝
+   -------------------------------------------------------------------------- */
+
+.libao-pet {
+  position: fixed;
+  right: 24px;
+  bottom: 88px;            /* 默认在 bottom-nav 之上 */
+  width: 140px;
+  height: 140px;
+  z-index: 9998;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.libao-pet-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(189, 208, 192, 0.15) 0%, transparent 70%);
+  pointer-events: none;    /* canvas 不拦截事件，让容器接收 */
+}
+
+/* 点击后的弹出卡片 */
+.libao-pet-bubble {
+  position: absolute;
+  right: calc(100% + 16px);
+  top: 50%;
+  transform: translateY(-50%) scale(0.9);
+  width: 240px;
+  background: #faf8f1;
+  border: 1px solid #e8e1ce;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(115, 140, 122, 0.15);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.libao-pet.is-expanded .libao-pet-bubble {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+  pointer-events: auto;
+}
+
+.libao-pet-bubble::after {
+  content: '';
+  position: absolute;
+  right: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 8px solid transparent;
+  border-left-color: #e8e1ce;
+}
+
+.libao-pet-bubble h4 {
+  margin: 0 0 8px 0;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: #2e3934;
+  letter-spacing: 0.05em;
+}
+
+.libao-pet-bubble p {
+  margin: 0 0 12px 0;
+  font-size: 0.82rem;
+  color: #5c6a62;
+  line-height: 1.5;
+}
+
+.libao-pet-bubble .libao-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.libao-pet-bubble .libao-nav-list a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  color: #5c6a62;
+  background: #fff;
+  border: 1px solid #e8e1ce;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.libao-pet-bubble .libao-nav-list a:hover {
+  background: #f0ead8;
+  border-color: #bdd0c0;
+  color: #2e3934;
+}
+
+.libao-pet-bubble .libao-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  border: none;
+  background: transparent;
+  color: #8a9690;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+
+/* --------------------------------------------------------------------------
+   第三部分：移动端适配 & prefers-reduced-motion
+   -------------------------------------------------------------------------- */
+
+/* 小屏适配 */
+@media (max-width: 768px) {
+  .libao-pet {
+    width: 90px;
+    height: 90px;
+    right: 12px;
+    bottom: 72px;
+  }
+  .libao-pet-bubble {
+    right: auto;
+    left: calc(100% + 12px);
+    top: 0;
+    transform: scale(0.9);
+    width: 200px;
+  }
+  .libao-pet.is-expanded .libao-pet-bubble {
+    transform: scale(1);
+  }
+  .libao-pet-bubble::after {
+    right: auto;
+    left: -8px;
+    border-left-color: transparent;
+    border-right-color: #e8e1ce;
+  }
+  .xiaoli-3d-container {
+    max-height: 240px;
+  }
+}
+
+/* 减少动画偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .libao-pet,
+  .libao-pet-canvas,
+  .libao-pet-bubble {
+    transition: none !important;
+  }
+}

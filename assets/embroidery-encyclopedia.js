@@ -62,7 +62,7 @@ export async function mountEmbroideryEncyclopedia(root,{initialQuery='',official
  <label class="encyclopedia-find-label" for="knowledge-search">搜索馆藏、绣种、人物与针法</label><input id="knowledge-search" type="search" placeholder="苏绣历史、四大名绣、湘绣、沈寿、套针…" autocomplete="off">
  <p class="encyclopedia-library-help" id="encyclopedia-library-help" role="status"></p>
  <div id="knowledge-list" class="grid encyclopedia-list" aria-live="polite"></div></div>
- <aside class="embroider-assistant" aria-label="智能绣娘问答"><div class="embroider-assistant-top"><span class="encyclopedia-eyebrow">02 / EMBROIDERY GUIDE</span><h2>问问绣娘</h2><div class="embroider-persona" data-speaking="false">${persona}</div><p id="embroider-mode">文献资料问答 · 非大模型模式</p><small>我是《梨花季》设计的数字文化讲解形象，不代表真实苏绣传承人。所有回答应以资料出处为依据。</small></div>
+ <aside class="embroider-assistant" aria-label="智能绣娘问答"><div class="embroider-assistant-top"><span class="encyclopedia-eyebrow">02 / EMBROIDERY GUIDE</span><h2>问问绣娘</h2><div class="embroider-persona" data-speaking="false"><div class="xiaoli-3d-container" aria-label="3D 小梨顾问"></div><noscript>${persona}</noscript></div><p id="embroider-mode">文献资料问答 · 非大模型模式</p><small>我是《梨花季》设计的数字文化讲解形象，不代表真实苏绣传承人。所有回答应以资料出处为依据。</small></div>
  <div class="embroider-conversation" id="embroider-conversation" role="log" aria-live="polite"></div>
  <div class="embroider-suggestions"><button data-embroider-suggest="苏绣起源于哪个朝代？">苏绣起源</button><button data-embroider-suggest="苏绣和湘绣有什么区别？">四大名绣区别</button><button data-embroider-suggest="散套针怎么理解？">散套针</button></div>
  <form id="embroider-form"><label class="sr-only" for="embroider-question">向绣娘输入问题</label><textarea id="embroider-question" rows="2" maxlength="320" placeholder="例如：沈寿对苏绣的发展有什么影响？" required></textarea><div class="embroider-compose-actions"><button type="button" id="embroider-mic" title="语音输入">🎙 语音输入</button><button type="button" id="embroider-speak" title="朗读上一条答复">♫ 朗读</button><button type="button" id="embroider-stop" title="停止语音">■ 停止</button><button type="submit" id="embroider-submit">发送提问 ↗</button></div></form>
@@ -105,6 +105,18 @@ export async function mountEmbroideryEncyclopedia(root,{initialQuery='',official
  search.addEventListener('input',()=>{searchRevision++;recalc()});recalc();
  const disposeMetImages=mountMetImagePreview(list,archive.records);
  appendMessage(chat,'evidence','你好，我是《梨花季》的数字绣娘。你可以问我苏绣历史、四大名绣、人物与针法。我会标出检索到的原始资料；目前后端未启用时，使用有出处的资料归纳，不冒充实时大模型。');
+ let disposeXiaoli3D=null;
+ const xiaoliContainer=root.querySelector('.xiaoli-3d-container');
+ const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!document.querySelector('link[data-agent-css]')){const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./agents/agents.css',import.meta.url).href;link.dataset.agentCss='';document.head.append(link);}
+ if(xiaoliContainer&&window.WebGLRenderingContext){
+  import('./agents/xiaoli-3d.js').then(mod=>{
+   if(!alive||!isCurrent())return;
+   disposeXiaoli3D=mod.createXiaoli3D(xiaoliContainer,{reducedMotion});
+  }).catch(err=>{console.warn('[embroider] 3D 小梨初始化失败：',err.message);});
+ }else if(xiaoliContainer){
+  console.warn('[embroider] WebGL 不可用，3D 小梨未启用');
+ }
  const lastAnswer={text:''};
  const submit=async prompt=>{
   if(!alive||!isCurrent()||!archive)return;
@@ -171,5 +183,5 @@ export async function mountEmbroideryEncyclopedia(root,{initialQuery='',official
  catch{}
  if(endpoint)root.querySelector('#embroider-mode').textContent='云端 AI 文献问答 · 需来源核查';
  // Mounting study integrations happens in app.js; this module owns the read/chat UI.
- return ()=>{alive=false;abort?.abort();disposeMetImages?.();stopVoice();root.replaceChildren();};
+ return ()=>{alive=false;abort?.abort();disposeMetImages?.();stopVoice();disposeXiaoli3D?.();root.replaceChildren();};
 }
