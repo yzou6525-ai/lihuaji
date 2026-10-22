@@ -16,7 +16,7 @@ window.addEventListener('online',()=>{
  if(cloudAccount.current)cloudAccount.syncNow().catch(()=>{});
 });
 const $=(s,r=document)=>r.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const asset=p=>'./assets/'+p, main=$('#main');let site,patterns,products,cleanups=[],cleanup=()=>{for(const fn of cleanups)try{fn()}catch{};cleanups=[]},epoch=0,fetchSignal=null;let worldLibraryRows=[],basicElementRows=[],libraryItems=[];const worldImageCache=new Map();let worldMotifVerifier=null,worldCmaVerifier=null,worldAicVerifier=null;const catalogData=new Map(),catalogLoads=new Map(),storeKey='lihuaji.pages.progress.v1';let progress={days:[],best:0};try{progress={...progress,...JSON.parse(localStorage.getItem(storeKey)||'{}')}}catch{}
+const asset=p=>'./assets/'+p, main=$('#main');let site,patterns,products,cleanups=[],cleanup=()=>{for(const fn of cleanups){try{fn()}catch{}};cleanups=[]},epoch=0,fetchSignal=null;let worldLibraryRows=[],basicElementRows=[],libraryItems=[];const worldImageCache=new Map();let worldMotifVerifier=null,worldCmaVerifier=null,worldAicVerifier=null;const catalogData=new Map(),catalogLoads=new Map(),storeKey='lihuaji.pages.progress.v1';let progress={days:[],best:0};try{progress={...progress,...JSON.parse(localStorage.getItem(storeKey)||'{}')}}catch{}
 function loadCatalog(name){if(catalogData.has(name))return Promise.resolve(catalogData.get(name));let pending=catalogLoads.get(name);if(!pending){const opts={signal:fetchSignal};pending=fetch(`./content/${name}.json?v=perf-v10`,opts).then(r=>{if(!r.ok)throw Error('目录加载失败，请刷新重试');return r.json()}).then(data=>{catalogData.set(name,data);if(name==='site')site=data;if(name==='patterns')patterns=data;if(name==='products')products=data;return data}).catch(error=>{catalogLoads.delete(name);if(error?.name==='AbortError')throw error;throw error});catalogLoads.set(name,pending)}return pending}
 function save(){try{localStorage.setItem(storeKey,JSON.stringify(progress))}catch{toast('浏览器未允许本地保存，本次仍可继续体验。')}}
 function toast(text){const t=$('#toast');if(!t)return;t.textContent=text;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),4500)}
@@ -325,7 +325,7 @@ async function searchPage(query=''){
  bindPatterns();
 }
 async function route(){
- cleanup();epoch++;menu(false);if($('#modal').open)$('#modal').close();try{fetchSignal?.abort()}catch{}const ac=new AbortController();fetchSignal=ac.signal;cleanups.push(()=>try{ac.abort()}catch{});
+ cleanup();epoch++;menu(false);if($('#modal').open)$('#modal').close();try{fetchSignal?.abort()}catch{}const ac=new AbortController();fetchSignal=ac.signal;cleanups.push(()=>{try{ac.abort()}catch{}});
  let [page,id]=location.hash.replace(/^#/,'').split('/');page=page||'home';try{page=decodeURIComponent(page)}catch{}if(id!=null)try{id=decodeURIComponent(id)}catch{}
  if(page==='mall')page='gallery';if(page==='ai')page='create';if(page==='avatar'||page==='encyclopedia')page='guide';
  if(!names[page]&&page!=='product')page='about';
