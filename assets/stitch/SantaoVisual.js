@@ -1,4 +1,4 @@
-import * as THREE from '../vendor/three/build/three.module.js';
+import * as THREE from '../vendor/three/build/three.module.min.js';
 import {sampleNeedle,quadraticPoint,REPRESENTATIVE_ORDERS} from './SantaoTimeline.js';
 
 // Presentation only: never changes, regenerates or writes the 56 stored stitches.
