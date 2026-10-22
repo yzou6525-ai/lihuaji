@@ -24,28 +24,28 @@ const stagePoints=[
 ];
 export function worldMarkup({cleared=0,score=0,blossoms=0}={}){
  const stops=WORLD_SITES.map((site,i)=>`<button type="button" class="world-landmark world-site-${site.id}${i===0?' world-landmark-featured':''}" data-park-open="${site.id}" style="--x:${site.x}%;--y:${site.y}%;" aria-label="进入${site.name}，${site.game}">
-  <span class="world-landmark-building" aria-hidden="true"><img class="world-venue-illustration" src="./assets/world-venue-${site.id}.svg" alt="" decoding="async"></span>
+  <span class="world-landmark-building" aria-hidden="true"><img class="world-venue-illustration" src="./assets/reference-art/home/${site.id}.webp" alt="" decoding="async"></span>
   <span class="world-landmark-sign"><span class="world-landmark-number">${site.num}</span><span class="world-landmark-motif" aria-hidden="true"><img src="./assets/basic-elements/${WORLD_MOTIFS[site.id]}.svg" alt="" loading="lazy"></span><span class="world-landmark-title">${site.name}</span>
   <small>${site.note}</small><span class="world-landmark-enter">进入绣境 ↗</span></span>
  </button>`).join('');
  return `<section class="motif-park world-shell" id="motif-game-park" aria-label="梨花季六大游戏世界">
   <header class="world-navbar"><div class="world-navbar-brand"><span class="world-brand-seal">梨</span><strong>梨花季 · 绣境奇遇</strong><small>一针一线，绣见东方美</small></div>
-   <div class="world-navbar-status"><span>✿ 六大绣境</span><span>已通关 <b>${cleared}</b> 关</span><span>最佳战绩 <b>${score}</b></span><span>可用绣点 <b>${blossoms}</b></span><button type="button" id="park-shop-open" class="world-shop-entry" aria-label="打开真正可兑换与使用道具的绣点商店">绣点商店 · 兑换道具</button><button type="button" id="world-duel-open" class="world-shop-entry" aria-label="打开好友实时对战房间">好友对战 · 创建房间</button><button type="button" id="world-immersive-toggle" class="world-immersive-toggle" aria-pressed="false">⛶ 全屏绣境</button></div>
+   <div class="world-navbar-status"><span>✿ 绣境总览</span><span>已通关 <b>${cleared}</b> 关</span><span>最佳战绩 <b>${score}</b></span><span>可用绣点 <b>${blossoms}</b></span><button type="button" id="park-shop-open" class="world-shop-entry" aria-label="打开真正可兑换与使用道具的绣点商店">绣点商店</button><button type="button" id="world-duel-open" class="world-shop-entry" aria-label="打开好友实时对战房间">好友对战</button><button type="button" id="world-immersive-toggle" class="world-immersive-toggle" aria-pressed="false">⛶ 全屏绣境</button></div>
   </header>
   <div class="world-map-frame"><div class="world-viewport" tabindex="0" aria-label="可横向探索的六大绣境地图">
    <div class="world-canvas">
-    <img class="world-landscape" src="./assets/embroidery-world-map.svg" alt="由梨花、绣坊、染坊、山水、桥梁构成的东方刺绣世界"/>
+    <img class="world-landscape" src="./assets/reference-art/home/landscape.webp" alt="由梨花、绣坊、染坊、山水、桥梁构成的东方刺绣世界"/>
     <img class="world-foreground-props" src="./assets/world-foreground-decor.svg" alt="" aria-hidden="true" decoding="async"/>
     <svg class="world-silk-road" viewBox="0 0 1400 800" preserveAspectRatio="none" aria-hidden="true"><path d="${mapPath}" class="world-silk-shadow"/><path d="${mapPath}" class="world-silk-thread"/></svg>
-    <div class="world-intro"><span>CHAPTER 01 / EXPLORATION</span><h1>第一章 · 春绣启程</h1><p>循梨花而行，赴一场东方绣艺奇遇。</p></div>
+    <div class="world-intro"><span>梨花入梦 · 一境一绣</span><h1>循花入绣境</h1><p>六处东方绣境，等你亲手点亮。</p></div>
     ${stops}
-    <div class="world-corner-stamp">梨白苔绿 · 绢白馆藏<span>一步一境 · 一绣一世界</span></div>
+    <div class="world-corner-stamp">春绣启程<span>梨花如雪 · 绣意长青</span></div>
    </div>
   </div>
   <div class="world-pan-controls" role="group" aria-label="探索地图方向"><button type="button" class="world-pan-button" data-world-pan="-1" aria-label="向左探索地图">‹</button><button type="button" class="world-pan-button" data-world-pan="1" aria-label="向右探索地图">›</button></div>
   <div class="world-pan-status" id="world-pan-status" role="status" aria-live="off">拖动地图 · 探索六大绣境</div></div>
   <div class="world-bottom-bar"><span>✥ 六处绣境皆可进入 · 跟随绣线探索</span><span>用鼠标或手指左右拖动地图 <b>⇆</b></span></div>
-  <p class="world-screen-note">世界地图为可交互的原创分层矢量场景；完整的传统馆藏与AI重绘素材以原图库说明为准。</p>
+  <p class="world-screen-note">场景取自用户提供的界面参考图；六处入口均连接真实玩法，成绩沿用原有存档。</p>
  </section>`;
 }
 export function gardenMarkup({save,level,available,styleOptions='',regionOptions='',keyword='',region='',style='',matches=0}){

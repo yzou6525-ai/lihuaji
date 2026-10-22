@@ -2,7 +2,7 @@ import {REGION_GROUPS,STYLE_GROUPS,canonicalRegion} from './library-filter-model
 import {normalizePlayable,filterPlayable} from './motif-game-engine.js';
 import {PARK_MODES,PARK_SAVE_KEY,PAINTS,pickDifferent,newParkSave,normalizeParkSave,unlockedParkLevel,saveParkWin,findThree,hasMatch3Move,createMatch3,swapThreeStages,createLinkBoard,linkPath,createJigsaw,swapPuzzle,puzzleSolved,paintTargets,paintComplete,studioLevelGoal,canFinishComposition} from './motif-minigames-engine.js';
 import {mountMotifJourney} from './motif-game-page.js?v=20261021-unified-wallet';
-import {worldMarkup,gardenMarkup,missionProgress} from './embroidered-world-ui.js?v=wayfinding-20261021';
+import {worldMarkup,gardenMarkup,missionProgress} from './embroidered-world-ui.js?v=home-20261022';
 import {PARK_STORE_KEY,STORE_ITEMS,newParkStore,normalizeParkStore,earnedParkPoints,parkPointBalance,parkInventory,purchaseParkItem,consumeParkItem} from './motif-park-economy.js?v=20261021-unified-reward';
 import {applyReferenceArt} from './reference-art-ui.js';
 import {mountReferenceHeader} from './reference-ui.js?v=20261022-art-reference';
@@ -48,6 +48,7 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
   style.href='./assets/reference-visuals.css?v=20261022-materials';
   style.dataset.referenceVisual='';document.head.append(style);
  }
+ if(!document.querySelector('link[data-world-home]')){const style=document.createElement('link');style.rel='stylesheet';style.href='./assets/world-home.css?v=20261022';style.dataset.worldHome='';document.head.append(style)}
  let disposed=false,disposeMemory=null,sprites=normalizePlayable(patterns),basic=[],save=readSave(),store=readStore(),selectedMode='',level=1,opts={region:'',style:'',keyword:''},state=null,interval=null,activeImage=null,fullscreenCleanup=null;
  const active=()=>!disposed&&isCurrent();
  const clear=()=>{if(fullscreenCleanup){fullscreenCleanup();fullscreenCleanup=null}clearInterval(interval);interval=null;state=null;if(disposeMemory){disposeMemory();disposeMemory=null}};
@@ -121,6 +122,8 @@ export function mountMotifGamePark(root,{patterns=[],loadBasic=async()=>[],loadM
    });
    view.addEventListener('scroll',updatePan,{passive:true});
    requestAnimationFrame(updatePan);
+   const resize=new ResizeObserver(updatePan);resize.observe(view);resize.observe(view.firstElementChild);
+   const previousCleanup=fullscreenCleanup;fullscreenCleanup=()=>{previousCleanup?.();resize.disconnect()};
    let pointer=null;
    view.addEventListener('pointerdown',e=>{
     if(e.target.closest('button'))return;
