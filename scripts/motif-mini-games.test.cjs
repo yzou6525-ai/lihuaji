@@ -86,3 +86,57 @@ test('Saves are per game, sequentially unlock real levels, never affect original
  const weaker=saveParkWin(next,'match3',1,120,1);assert.equal(weaker.results.match3[1].score,700);
  assert.equal(unlockedParkLevel({version:1,results:{link:{20:{score:999999,stars:3}}}},'link'),1);
 });
+
+test('Match3 staged animation produces exactly the same board, reward and cascades as original rules',async()=>{
+ const {createMatch3,findThree,adjacent,swapThree,swapThreeStages,hasMatch3Move}=await engine;
+ function seeded(seed){let value=seed;return()=>{value=value*16807%2147483647;return value/2147483647}}
+ for(const width of [6,7,8]){
+  for(let round=1;round<=15;round++){
+   const board=createMatch3({width,types:6,random:seeded(width*100+round)});
+   let chosen=null;
+   for(let a=0;a<board.length&&!chosen;a++)for(let b=0;b<board.length&&!chosen;b++)if(adjacent(a,b,width)&&board[a]!==board[b]){
+    const swapped=board.slice();[swapped[a],swapped[b]]=[swapped[b],swapped[a]];
+    if(findThree(swapped,width).length)chosen=[a,b];
+   }
+   assert(chosen,'A real move must exist');
+   const randSeed=width*1000+round;
+   const staged=swapThreeStages(board,...chosen,width,6,seeded(randSeed));
+   const plain=swapThree(board,...chosen,width,6,seeded(randSeed));
+   const {frames,...score}=staged;
+   assert.deepEqual(score,plain,'Animation must never alter the deterministic original rules or result');
+   assert.equal(frames[0].phase,'swap');
+   assert.equal(frames.filter(f=>f.phase==='match').length,staged.chains);
+   assert.equal(frames.filter(f=>f.phase==='clear').length,staged.chains);
+   assert.equal(frames.filter(f=>f.phase==='fall').length,staged.chains);
+   frames.forEach(frame=>{
+    assert.equal(frame.board.length,width*width);
+    assert(frame.board.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<6)));
+   });
+   for(let i=0;i<frames.length;i++)if(frames[i].phase==='match'){
+    const after=frames[i+1];
+    assert.equal(after.phase,'clear');
+    assert(frames[i].indices.every(idx=>after.board[idx]===null),'Only actual matching tiles vanish');
+   }
+   const last=frames.at(-1);
+   assert.deepEqual(last.board,staged.board,'Rendered last frame and saved next board must be identical');
+   assert(hasMatch3Move(staged.board,width),'Animated matches cannot strand the player');
+  }
+ }
+ const bad=swapThreeStages([0,1,2,3,4,5,0,1,2],0,8,3,6,seeded(1));
+ assert.equal(bad.valid,false);
+ assert.deepEqual(bad.frames,[]);
+});
+
+test('15 actual workshop stages require increasing materials and variety',async()=>{
+ const {studioLevelGoal,canFinishComposition,paintTargets}=await engine;
+ const first=studioLevelGoal(1),middle=studioLevelGoal(8),last=studioLevelGoal(15);
+ assert.deepEqual(first,{minItems:3,minKinds:2});
+ assert(middle.minItems>first.minItems&&middle.minKinds>=first.minKinds);
+ assert.deepEqual(last,{minItems:6,minKinds:3});
+ const draft=Array.from({length:6},(_,i)=>({id:['cloud','lotus','leaf'][i%3]}));
+ assert(canFinishComposition(draft,...Object.values(last)));
+ assert(!canFinishComposition(draft.slice(0,5),last.minItems,last.minKinds));
+ assert(!canFinishComposition(draft.map(x=>({...x,id:'cloud'})),last.minItems,last.minKinds));
+ assert.notDeepEqual(paintTargets(6,0),paintTargets(6,1),'Color challenges rotate their real swatch targets per stage');
+ assert.throws(()=>studioLevelGoal(16),/invalid/);
+});

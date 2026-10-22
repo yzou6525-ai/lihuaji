@@ -1,16 +1,17 @@
 import {REGION_GROUPS,STYLE_GROUPS,canonicalRegion,matchesMotifStyle} from './library-filter-model.js';
 import {GAME_SAVE_KEY,CHAPTERS,LEVELS,FREE_PAIR_CHOICES,freeSettings,shuffleRows,makeDeck,normalizePlayable,filterPlayable,emptySave,sanitizeSave,recordWin,gradeRound} from './motif-game-engine.js';
 import {renderVerticalJourney,currentMission} from './motif-arcade-map.js?v=20261021-arcade-map2';
+import {earnedMemoryPoints} from './motif-park-economy.js?v=20261021-unified-reward';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtTime=seconds=>{const n=Math.max(0,Math.ceil(seconds));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')};
 const capName=name=>String(name||'').slice(0,42);
 const DEFAULT_FREE={region:'',style:'element',keyword:'',pairs:3};
 function readSave(){try{return sanitizeSave(JSON.parse(localStorage.getItem(GAME_SAVE_KEY)||'null'))}catch{return emptySave()}}
-function saveProgress(save){try{localStorage.setItem(GAME_SAVE_KEY,JSON.stringify(save))}catch{}}
+function saveProgress(save){try{localStorage.setItem(GAME_SAVE_KEY,JSON.stringify(save));window.dispatchEvent(new Event('lihuaji:save-changed'))}catch{}}
 function loadImage(src,timeout=9000){return new Promise(resolve=>{const image=new Image();let done=false;const finish=ok=>{if(done)return;done=true;clearTimeout(t);image.onload=null;image.onerror=null;resolve(ok)};const t=setTimeout(()=>finish(false),timeout);image.onload=()=>finish(image.naturalWidth>0);image.onerror=()=>finish(false);image.src=src;if(image.complete)finish(image.naturalWidth>0)})}
 export function mountMotifJourney(root,{patterns=[],loadBasic=async()=>[],loadMuseum=async()=>[],verifyMuseum=async()=>({ok:false}),onLegacyScore=()=>{},isCurrent=()=>true}={}){
  const link=document.createElement('link');if(!document.querySelector('link[data-motif-game]')){link.rel='stylesheet';link.href='./assets/motif-game.css?v=20261021';link.dataset.motifGame='';document.head.append(link)}
- if(!document.querySelector('link[data-motif-arcade]')){const arcade=document.createElement('link');arcade.rel='stylesheet';arcade.href='./assets/motif-arcade.css?v=20261021-arcade-map2';arcade.dataset.motifArcade='';arcade.addEventListener('load',()=>{requestAnimationFrame(()=>{if(live()&&mode==='journey')scrollCurrentNode()})},{once:true});document.head.append(arcade)}
+ if(!document.querySelector('link[data-motif-arcade]')){const arcade=document.createElement('link');arcade.rel='stylesheet';arcade.href='./assets/motif-arcade.css?v=20261021-stage-hit-target';arcade.dataset.motifArcade='';arcade.addEventListener('load',()=>{requestAnimationFrame(()=>{if(live()&&mode==='journey')scrollCurrentNode()})},{once:true});document.head.append(arcade)}
  let disposed=false,save=readSave(),nativeRows=normalizePlayable(patterns),museumRows=[],museumLoading=false,basicReady=Promise.resolve(),mode='journey',selectedLevel=Math.min(save.unlocked,40),free={...DEFAULT_FREE},round=null,interval=0,delay=0,secondsLeft=0,lastTick=0,selectedTheme='';
  const live=()=>!disposed&&isCurrent();
  const q=s=>root.querySelector(s);
@@ -262,17 +263,21 @@ export function mountMotifJourney(root,{patterns=[],loadBasic=async()=>[],loadMu
  function finish(won){
   const r=round;if(!r)return;tickStop();delayStop();r.phase='finished';const elapsedSeconds=Math.max(0,Math.round(r.level.timeSeconds-r.remaining));
   const result=won?gradeRound(r.level,{moves:r.moves,misses:r.misses,remaining:r.remaining}):null;
+  let earnedThisRound=0;
   if(won){
+   const previous=save;
    save=recordWin(save,r.level,{...result,moves:r.moves,elapsedSeconds});
+   earnedThisRound=earnedMemoryPoints(save)-earnedMemoryPoints(previous);
    saveProgress(save);onLegacyScore(result.score);
   }
   root.innerHTML=`<section class="motif-game mg-result mg-arcade-result" id="motif-game-result"><span class="mg-eyebrow">PEAR BLOSSOM · ${won?'CHALLENGE COMPLETE':'TIME UP'}</span><h1>${won?'一针一纹，挑战成功':'时间到了，再试一次'}</h1>
    <div class="mg-result-crown" aria-hidden="true">✦　✿　✦</div><div class="mg-result-stars" aria-label="${won?result.stars+'星':'未通关'}">${won?starsDisplay(result.stars):'☆☆☆'}</div>
    <p>${won?'你已经记住这组纹样的位置。':'练习不影响已取得的关卡成绩。'}</p>
+   ${won&&r.level.number?'<p class="mg-unlock" id="motif-memory-earned-points" role="status">本关获得绣点 +'+earnedThisRound+' · 记忆关卡累计 '+earnedMemoryPoints(save)+' · 前往六大绣境商店兑换道具</p>':''}
    <div class="mg-result-numbers"><div><span>战绩分</span><strong>${won?result.score:0}</strong></div><div><span>完成配对</span><strong>${r.matched.size/2}/${r.level.pairs}</strong></div><div><span>翻牌次数</span><strong>${r.moves}</strong></div><div><span>耗时</span><strong>${fmtTime(elapsedSeconds)}</strong></div></div>
    ${won&&r.level.number&&r.level.number<40?'<p class="mg-unlock">第'+(r.level.number+1)+'关 '+(save.unlocked>=r.level.number+1?'已解锁':'待解锁')+'</p>':''}
    <div class="mg-result-actions"><button type="button" id="motif-game-retry">↻ 再试一次</button>${won&&r.level.number&&r.level.number<40?'<button type="button" id="motif-game-next" class="primary mg-next-level">▶ 下一关 →</button>':''}<button type="button" id="motif-game-back">⇦ 返回闯关地图</button></div>
-   <p class="mg-note">本阶段为单机记忆闯关，战绩保存在浏览器本机；积分、道具、好友分享后续开发。</p>
+   <p class="mg-note">通关绣点已接入六大绣境统一道具商店，奖励按历史最佳星级差额计算。当前仍为本机存档；账号云同步、好友联网对战尚未上线。</p>
   </section>`;
   q('#motif-game-retry').onclick=()=>{mode=r.level.number?'journey':'free';if(r.level.number)selectedLevel=r.level.number;void start()};
   q('#motif-game-back').onclick=()=>lobby();

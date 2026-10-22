@@ -75,26 +75,41 @@ export function createMatch3({width=6,types=6,random=Math.random}={}){
  for(let attempt=0;attempt<120;attempt++){let board=make();if(hasMatch3Move(board,width))return board}
  throw Error('unable to create solvable board');
 }
-export function resolveThree(board,w,types,random=Math.random){
- let next=board.slice(),removed=0,chains=0;
+// Return deterministic, inspectable phases for real swaps, erasures, gravity and chains.
+// No timeouts or DOM here: this is shared by the visual animation and the existing game rules.
+function resolveThreePhases(board,w,types,random){
+ let next=board.slice(),removed=0,chains=0,frames=[];
  for(;chains<30;){
-  const matches=findThree(next,w);if(!matches.length)break;
-  removed+=matches.length;chains++;for(const i of matches)next[i]=null;
+  const indices=findThree(next,w);if(!indices.length)break;
+  chains++;removed+=indices.length;
+  frames.push({phase:'match',board:next.slice(),indices,chain:chains});
+  for(const n of indices)next[n]=null;
+  frames.push({phase:'clear',board:next.slice(),indices,chain:chains});
   for(let col=0;col<w;col++){
-   const existing=[];for(let row=w-1;row>=0;row--){let v=next[row*w+col];if(v!==null)existing.push(v)}
+   const existing=[];for(let row=w-1;row>=0;row--){const value=next[row*w+col];if(value!==null)existing.push(value)}
    for(let row=w-1,k=0;row>=0;row--,k++)next[row*w+col]=k<existing.length?existing[k]:Math.floor(random()*types);
   }
+  frames.push({phase:'fall',board:next.slice(),indices,chain:chains});
  }
- return {board:next,removed,chains};
+ return {board:next,removed,chains,frames};
+}
+export function resolveThree(board,w,types,random=Math.random){
+ const {frames,...outcome}=resolveThreePhases(board,w,types,random);
+ return outcome;
+}
+export function swapThreeStages(board,a,b,width=6,types=6,random=Math.random){
+ if(!adjacent(a,b,width)||board[a]===board[b])return{valid:false,board,removed:0,chains:0,frames:[]};
+ const swapped=board.slice();[swapped[a],swapped[b]]=[swapped[b],swapped[a]];
+ if(!findThree(swapped,width).length)return{valid:false,board,removed:0,chains:0,frames:[]};
+ const outcome=resolveThreePhases(swapped,width,types,random);
+ const next=hasMatch3Move(outcome.board,width)?outcome.board:createMatch3({width,types,random});
+ const frames=[{phase:'swap',board:swapped,indices:[a,b],chain:0},...outcome.frames];
+ if(next!==outcome.board)frames.push({phase:'reshuffle',board:next.slice(),indices:[],chain:outcome.chains});
+ return {valid:true,board:next,removed:outcome.removed,chains:outcome.chains,frames};
 }
 export function swapThree(board,a,b,width=6,types=6,random=Math.random){
- if(!adjacent(a,b,width)||board[a]===board[b])return{valid:false,board,removed:0,chains:0};
- const swapped=board.slice();[swapped[a],swapped[b]]=[swapped[b],swapped[a]];
- if(!findThree(swapped,width).length)return{valid:false,board,removed:0,chains:0};
- const outcome=resolveThree(swapped,width,types,random);
- // A board can become deadlocked; rebuild instead of leaving an unwinnable UI.
- const next=hasMatch3Move(outcome.board,width)?outcome.board:createMatch3({width,types,random});
- return {valid:true,...outcome,board:next};
+ const {frames,...outcome}=swapThreeStages(board,a,b,width,types,random);
+ return outcome;
 }
 export function createLinkBoard(width=6,types=8,random=Math.random){
  if(width%2!==0||width<2||width>10||types<2)throw Error('invalid connect board');
@@ -136,6 +151,12 @@ export function swapPuzzle(slots,a,b){
  const updated=slots.slice();[updated[a],updated[b]]=[updated[b],updated[a]];return updated;
 }
 export function puzzleSolved(slots){return slots.every((v,i)=>v===i)}
-export function paintTargets(count){return Array.from({length:count},(_,i)=>i%PAINTS.length)}
+export function paintTargets(count,shift=0){return Array.from({length:count},(_,i)=>(i+shift)%PAINTS.length)}
 export function paintComplete(answers,target){return answers.length===target.length&&answers.every((n,i)=>n===target[i])}
-export function canFinishComposition(items){return items.length>=3&&new Set(items.map(i=>i.id)).size>=2}
+export function studioLevelGoal(level){
+ if(!Number.isInteger(level)||level<1||level>15)throw Error('invalid studio level');
+ return {minItems:Math.min(6,3+Math.floor((level-1)/4)),minKinds:Math.min(3,2+Math.floor((level-1)/6))};
+}
+export function canFinishComposition(items,minItems=3,minKinds=2){
+ return items.length>=minItems&&new Set(items.map(i=>i.id)).size>=minKinds;
+}

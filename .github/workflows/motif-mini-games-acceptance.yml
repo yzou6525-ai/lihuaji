@@ -11,6 +11,18 @@ on:
       - 'assets/motif-game-park.js'
       - 'assets/motif-game-park.css'
       - 'scripts/motif-mini-games*'
+      - 'scripts/motif-all-levels-smoke.cjs'
+      - 'assets/motif-park-economy.js'
+      - 'assets/reference-*.js'
+      - 'assets/reference-*.css'
+      - 'assets/friend-duel-ui.js'
+      - 'scripts/reference-visual-acceptance.cjs'
+      - 'assets/cloud-*.js'
+      - 'assets/cloud-account.css'
+      - 'scripts/cloud-*.cjs'
+      - 'content/cloud-config.json'
+      - 'supabase/migrations/*.sql'
+      - 'scripts/motif-park-economy.test.cjs'
       - 'package.json'
       - '.github/workflows/motif-mini-games-acceptance.yml'
   push:
@@ -21,6 +33,18 @@ on:
       - 'assets/motif-game-park.js'
       - 'assets/motif-game-park.css'
       - 'scripts/motif-mini-games*'
+      - 'scripts/motif-all-levels-smoke.cjs'
+      - 'assets/motif-park-economy.js'
+      - 'assets/reference-*.js'
+      - 'assets/reference-*.css'
+      - 'assets/friend-duel-ui.js'
+      - 'scripts/reference-visual-acceptance.cjs'
+      - 'assets/cloud-*.js'
+      - 'assets/cloud-account.css'
+      - 'scripts/cloud-*.cjs'
+      - 'content/cloud-config.json'
+      - 'supabase/migrations/*.sql'
+      - 'scripts/motif-park-economy.test.cjs'
       - 'package.json'
   workflow_dispatch:
 permissions:
@@ -34,6 +58,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install CJK fonts for accurate Chinese screenshot acceptance
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
       - run: npm install --no-save playwright@1.56.1
       - name: Validate all old modules and independent game rules
         run: |
@@ -41,6 +67,14 @@ jobs:
           npm run build
       - name: Play and win each of five new games in Chrome
         run: node scripts/motif-mini-games-acceptance.cjs
+      - name: Open all 125 individual levels and validate real control hit targets
+        run: node scripts/motif-all-levels-smoke.cjs
+      - name: Browser acceptance for safe account profile without backend
+        run: node scripts/cloud-account-browser.cjs
+      - name: Two Chrome profiles authenticate and recover shared cloud save via mock Supabase
+        run: node scripts/cloud-two-browser-acceptance.cjs
+      - name: Verify approved visual-reference layouts are real interactive game screens
+        run: node scripts/reference-visual-acceptance.cjs
       - name: Upload game park and mobile screenshots
         if: always()
         uses: actions/upload-artifact@v4

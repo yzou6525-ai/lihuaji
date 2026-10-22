@@ -4,6 +4,17 @@ import {icon,primaryNav,routeIcons,activeSection} from './assets/ui.js';
 import {homeMarkup,stitchArchive,palette as brandPalette} from './assets/exhibition.js?v=library-visibility-20261020';
 import {REGION_GROUPS,STYLE_GROUPS,canonicalRegion,filteredMotifs,matchesMotifStyle} from './assets/library-filter-model.js?v=20261021';
 import {getStorySession,recordAction,exportSession} from './assets/story-session.js';
+import {createCloudAccountController} from './assets/cloud-account-controller.js?v=cloud-20261021-1';
+const cloudAccount=createCloudAccountController();
+let cloudSyncTimer=0;
+window.addEventListener('lihuaji:save-changed',()=>{
+ if(!cloudAccount.current||cloudAccount.paused)return;
+ clearTimeout(cloudSyncTimer);
+ cloudSyncTimer=setTimeout(()=>{cloudAccount.syncNow().catch(error=>console.warn('云端暂时无法同步，保留本机数据：',error.message))},900);
+});
+window.addEventListener('online',()=>{
+ if(cloudAccount.current)cloudAccount.syncNow().catch(()=>{});
+});
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const asset=p=>'./assets/'+p, main=$('#main');let site,patterns,products,cleanup=()=>{},epoch=0;let worldLibraryRows=[],basicElementRows=[],libraryItems=[];const worldImageCache=new Map();let worldMotifVerifier=null,worldCmaVerifier=null,worldAicVerifier=null;const catalogData=new Map(),catalogLoads=new Map(),storeKey='lihuaji.pages.progress.v1';let progress={days:[],best:0};try{progress={...progress,...JSON.parse(localStorage.getItem(storeKey)||'{}')}}catch{}
 function loadCatalog(name){if(catalogData.has(name))return Promise.resolve(catalogData.get(name));let pending=catalogLoads.get(name);if(!pending){pending=fetch(`./content/${name}.json?v=perf-v10`).then(r=>{if(!r.ok)throw Error('目录加载失败，请刷新重试');return r.json()}).then(data=>{catalogData.set(name,data);if(name==='site')site=data;if(name==='patterns')patterns=data;if(name==='products')products=data;return data}).catch(error=>{catalogLoads.delete(name);throw error});catalogLoads.set(name,pending)}return pending}
@@ -171,7 +182,7 @@ async function create(id){const storySession=id==='story'?getStorySession():null
 function shuffle(rows){const a=[...rows];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 async function game(){
  const gameEpoch=epoch;
- const {mountMotifGamePark}=await import('./assets/motif-game-park.js?v=20261021-world-stage1');
+ const {mountMotifGamePark}=await import('./assets/motif-game-park.js?v=20261021-unified-wallet-drag');
  if(gameEpoch!==epoch)return;
  let archivePromise=null;
  const getArchive=()=>{
@@ -263,7 +274,14 @@ async function guide(query=''){
  cleanup=()=>{dispose?.();learningController.dispose();labController?.();digitalController?.();videoController?.();};
  if(['learn-tao','learn-gun','mooc-suxiu'].includes(query))requestAnimationFrame(()=>document.querySelector('#encyclopedia-learning')?.scrollIntoView({block:'start'}));
 }
-function profile(){main.innerHTML=title('我的 · 慢绣日常','不赶时间，只积攒手上的熟练。练习记录仅保存在当前浏览器，不跨设备同步。')+`<div class="metrics"><div class="metric-box"><span class="metric">${progress.days.length}</span><p>练习天数</p></div><div class="metric-box"><span class="metric">${progress.best}</span><p>配对最高分</p></div></div><div class="card"><h2>365天慢绣计划</h2><p>按自己的节奏，练习直线针、套针与滚针。</p><a class="btn primary" href="#ar">开始练习</a><p>${progress.days.slice(-14).map(esc).join('、')||'尚无练习记录'}</p><button id="export-progress">导出本机学习记录</button></div><div class="profile-links"><a class="card" href="#game">${icon('game')} 纹样配对 ${icon('arrow')}</a><a class="card" href="#palette">${icon('palette')} 东方色谱 ${icon('arrow')}</a><a class="card" href="#collaborate">${icon('users')} 协作修改 ${icon('arrow')}</a></div>`;$('#export-progress').onclick=()=>download('梨花季学习记录.json',JSON.stringify(progress,null,2),'application/json')}
+function profile(){const profileEpoch=epoch;main.innerHTML=title('我的 · 慢绣日常','游戏的125关、绣点与道具可在登录后进行云端同步；访客数据仍只留在本机。')+'<section class="card cloud-account-panel" id="cloud-account-panel" aria-label="账号和云端存档"></section>'+`<div class="metrics"><div class="metric-box"><span class="metric">${progress.days.length}</span><p>练习天数</p></div><div class="metric-box"><span class="metric">${progress.best}</span><p>配对最高分</p></div></div><div class="card"><h2>365天慢绣计划</h2><p>按自己的节奏，练习直线针、套针与滚针。</p><a class="btn primary" href="#ar">开始练习</a><p>${progress.days.slice(-14).map(esc).join('、')||'尚无练习记录'}</p><button id="export-progress">导出本机学习记录</button></div><div class="profile-links"><a class="card" href="#game">${icon('game')} 纹样配对 ${icon('arrow')}</a><a class="card" href="#palette">${icon('palette')} 东方色谱 ${icon('arrow')}</a><a class="card" href="#collaborate">${icon('users')} 协作修改 ${icon('arrow')}</a></div>`;$('#export-progress').onclick=()=>download('梨花季学习记录.json',JSON.stringify(progress,null,2),'application/json');
+ void import('./assets/cloud-account-ui.js?v=cloud-20261021-1').then(async({mountCloudAccountPanel})=>{
+  if(profileEpoch!==epoch)return;
+  const target=$('#cloud-account-panel');
+  const dispose=await mountCloudAccountPanel(target,cloudAccount);
+  if(profileEpoch===epoch)cleanup=dispose;else dispose?.();
+ }).catch(error=>console.warn('账号面板暂时不可用：',error.message));
+}
 function collaborate(){main.innerHTML=title('一起修改梨花季','通过公开GitHub仓库协作，提交到main分支后自动更新网站。')+`<article class="card docs-text"><h2>给朋友开放修改权限</h2><p>仓库所有者打开下方“管理合作者”，选择 Add people，输入朋友的GitHub用户名，发送邀请。朋友接受后即可编辑仓库文件。</p><div class="row"><a class="btn primary" href="${site.repository}" target="_blank" rel="noopener">打开公开仓库</a><a class="btn" href="${site.repository}/settings/access" target="_blank" rel="noopener">管理合作者（仅所有者）</a></div><h2>从哪里改内容</h2><ul><li>content/site.json：网站标题、介绍和提示。</li><li>content/patterns.json：纹样标题、地区、来源和许可。</li><li>content/products.json：文创图册与款式介绍。</li><li>app.js、style.css、pages.css：页面布局、交互与样式。</li></ul><a class="btn" href="${site.repository}/edit/main/content/site.json" target="_blank" rel="noopener">编辑首页文字</a><h2>怎样重新发布</h2><p>编辑后点击 Commit changes，提交到 main；如果创建了分支，则由所有者合并 Pull Request 到 main。仓库会自动运行 Publish GitHub Pages。等待 Actions 显示绿色成功，再刷新网站。也可在 Actions → Publish GitHub Pages → Run workflow 手动重新发布。</p><a class="btn" href="${site.repository}/actions" target="_blank" rel="noopener">查看发布进度</a><p>不需要服务器、信用卡或自购域名。公开仓库里的文件所有人都能看，请勿上传密码、客户照片或订单。</p></article>`}
 function about(){main.innerHTML=title('功能与隐私说明','这是独立托管的静态文化展示与协作版，不是原后端平台的商业运营替代品。')+`<article class="card docs-text"><h2>无需作者电脑开机</h2><p>所有页面、目录和浏览器运行资源由GitHub Pages提供，不调用原电脑、临时隧道或本地端口。只要仓库与Pages服务保持可用，作者关机不影响网站托管。</p><h2>本版可以做什么</h2><p>${patterns.length}份纹样筛选与出处查询、75件文创图册、照片快速转工艺稿与启发式评估、SVG和针路下载、文创照片搭配、已有眼罩贴图的FaceMesh、3D针路和图像识别教学、图片配对和本机学习记录。</p><h2>本版不运行什么</h2><p>真实注册登录、会员账号、商城下单、支付、订单、定制生产、绣娘接单、上传社区、管理后台、服务器AI大模型推理与模拟链存证均未启用。没有虚构登录、支付、确权或AI成功结果。GitHub Pages不提供这些后端服务；此站也不导向商业交易。</p><h2>照片与设备权限</h2><p>照片和相机帧在浏览器内存处理，不提交服务器；保存按钮仅下载文件。离开试搭或AR页会停止相机。学习日期与游戏最高分存储在本浏览器，可用浏览器设置清除。网站托管方仍会接收正常网页访问请求。</p><h2>绢白馆藏视觉说明</h2><p>首页梨花绣框、工艺特写、丝线与园林图为AI生成的品牌概念视觉，不是馆藏实拍、商品实拍或针法研究证据。${patterns.length}份纹样与原有文创实拍保持原始资料来源；本次UI改造没有接通服务器AIGC、交易或登录服务。</p><h2>素材与许可</h2><p>纹样保留原始出处、作者和许可；展示图已缩小压缩，原始来源链接仍可查看。商品实拍为项目已导入文创资料。学习素材不保证可商用。第三方运行库保留各自许可，内容不因公开仓库自动变为自由授权。</p><h2>稳定地址的边界</h2><p>地址不随作者关机失效；但GitHub服务、账户状态、仓库删除和访问者网络会影响可用性，不能承诺永远在线或所有地区网络均可达。</p></article>`}
 
@@ -323,4 +341,4 @@ async function route(){
  }catch(e){main.innerHTML=title('页面暂时未能打开',e.message)+'<a class="btn" href="#home">回到首页</a>'}
 }
 window.addEventListener('pageshow',e=>{if(e.persisted&&site)route();});
-try{await loadCatalog('site');$('#mode-banner').textContent=site.notice;window.addEventListener('hashchange',route);await route()}catch(e){main.innerHTML=title('内容未能加载',e.message)+'<button id="reload">重新加载</button>';$('#reload').onclick=()=>location.reload()}
+try{await cloudAccount.init();await loadCatalog('site');$('#mode-banner').textContent=site.notice;window.addEventListener('hashchange',route);await route()}catch(e){main.innerHTML=title('内容未能加载',e.message)+'<button id="reload">重新加载</button>';$('#reload').onclick=()=>location.reload()}
