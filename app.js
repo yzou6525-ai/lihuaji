@@ -4,6 +4,7 @@ import {icon,primaryNav,routeIcons,activeSection} from './assets/ui.js';
 import {homeMarkup,stitchArchive,palette as brandPalette} from './assets/exhibition.js?v=library-visibility-20261020';
 import {REGION_GROUPS,STYLE_GROUPS,canonicalRegion,filteredMotifs,matchesMotifStyle} from './assets/library-filter-model.js?v=20261021';
 import {getStorySession,recordAction,exportSession} from './assets/story-session.js';
+import './assets/agents/libao-pet.js';
 import {createCloudAccountController} from './assets/cloud-account-controller.js?v=cloud-20261021-1';
 const cloudAccount=createCloudAccountController();
 let cloudSyncTimer=0;

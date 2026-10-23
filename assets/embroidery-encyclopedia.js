@@ -43,11 +43,21 @@ function appendMessage(chat,role,text,citations=[],records=[],archive=null){
  }
  chat.append(article);chat.scrollTop=chat.scrollHeight;return article;
 }
-export async function mountEmbroideryEncyclopedia(root,{initialQuery='',officialRenderer,practiceRenderer,isCurrent=()=>true,onOpenAR=()=>{location.hash='#ar'}}={}){
+ export async function mountEmbroideryEncyclopedia(root,{initialQuery='',officialRenderer,practiceRenderer,isCurrent=()=>true,onOpenAR=()=>{location.hash='#ar'}}={}){
  let alive=true,abort=null,listening=null,speaking=false,archive=null,endpoint='',searchRevision=0,conversation=[];
+ let xiaoliApi=null;  // { dispose, setState } 3D 小梨 API
+ let phoneMode=false;  // 电话式连续对话模式
+ let silenceTimer=0;   // 检测停顿后自动提交
  if(!document.querySelector('link[data-encyclopedia-css]')){const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./embroidery-encyclopedia.css',import.meta.url).href;link.dataset.encyclopediaCss='';document.head.append(link);}
  const status=message=>{const el=root.querySelector('#embroider-state');if(el)el.textContent=message;};
- const stopVoice=()=>{try{speechSynthesis.cancel();}catch{}try{listening?.abort();}catch{}root.querySelector('.embroider-persona')?.setAttribute('data-speaking','false');speaking=false};
+ const stopVoice=()=>{
+  try{speechSynthesis.cancel();}catch{}
+  try{listening?.abort();}catch{}
+  root.querySelector('.embroider-persona')?.setAttribute('data-speaking','false');
+  speaking=false;
+  if(xiaoliApi){xiaoliApi.setState('idle');}
+  clearTimeout(silenceTimer);
+ };
  root.innerHTML=`<div class="encyclopedia-root">
  <header class="encyclopedia-hero"><div><span class="encyclopedia-eyebrow">LIHUAJI / EMBROIDERY CULTURE ARCHIVE</span><h1>刺绣文化百科 <small>· 苏绣专藏</small></h1><p>从苏州绣艺到四大名绣，再走向世界刺绣文明。读有出处的文化档案，向绣娘提问；进入 AR 绣境，看针线与纹样在空间中展开。</p><div class="encyclopedia-hero-tags"><span>苏绣重点深研</span><span>原始文献可追溯</span><span>文字与语音互动</span></div></div><a class="encyclopedia-ar-link" href="#ar">进入 AR 绣境 ↗</a></header>
  <section class="encyclopedia-featured" aria-label="刺绣重点典藏入口">
@@ -62,10 +72,10 @@ export async function mountEmbroideryEncyclopedia(root,{initialQuery='',official
  <label class="encyclopedia-find-label" for="knowledge-search">搜索馆藏、绣种、人物与针法</label><input id="knowledge-search" type="search" placeholder="苏绣历史、四大名绣、湘绣、沈寿、套针…" autocomplete="off">
  <p class="encyclopedia-library-help" id="encyclopedia-library-help" role="status"></p>
  <div id="knowledge-list" class="grid encyclopedia-list" aria-live="polite"></div></div>
- <aside class="embroider-assistant" aria-label="智能绣娘问答"><div class="embroider-assistant-top"><span class="encyclopedia-eyebrow">02 / EMBROIDERY GUIDE</span><h2>问问绣娘</h2><div class="embroider-persona" data-speaking="false">${persona}</div><p id="embroider-mode">文献资料问答 · 非大模型模式</p><small>我是《梨花季》设计的数字文化讲解形象，不代表真实苏绣传承人。所有回答应以资料出处为依据。</small></div>
+ <aside class="embroider-assistant" aria-label="智能绣娘问答"><div class="embroider-assistant-top"><span class="encyclopedia-eyebrow">02 / EMBROIDERY GUIDE</span><h2>问问绣娘</h2><div class="embroider-persona" data-speaking="false"><div class="xiaoli-3d-container" aria-label="3D 小梨顾问"></div><noscript>${persona}</noscript></div><p id="embroider-mode">文献资料问答 · 非大模型模式</p><small>我是《梨花季》设计的数字文化讲解形象，不代表真实苏绣传承人。所有回答应以资料出处为依据。</small></div>
  <div class="embroider-conversation" id="embroider-conversation" role="log" aria-live="polite"></div>
  <div class="embroider-suggestions"><button data-embroider-suggest="苏绣起源于哪个朝代？">苏绣起源</button><button data-embroider-suggest="苏绣和湘绣有什么区别？">四大名绣区别</button><button data-embroider-suggest="散套针怎么理解？">散套针</button></div>
- <form id="embroider-form"><label class="sr-only" for="embroider-question">向绣娘输入问题</label><textarea id="embroider-question" rows="2" maxlength="320" placeholder="例如：沈寿对苏绣的发展有什么影响？" required></textarea><div class="embroider-compose-actions"><button type="button" id="embroider-mic" title="语音输入">🎙 语音输入</button><button type="button" id="embroider-speak" title="朗读上一条答复">♫ 朗读</button><button type="button" id="embroider-stop" title="停止语音">■ 停止</button><button type="submit" id="embroider-submit">发送提问 ↗</button></div></form>
+ <form id="embroider-form"><label class="sr-only" for="embroider-question">向绣娘输入问题</label><textarea id="embroider-question" rows="2" maxlength="320" placeholder="例如：沈寿对苏绣的发展有什么影响？" required></textarea><div class="embroider-compose-actions"><button type="button" id="embroider-phone" title="电话式连续对话：无需手操作，说一句答一句">📞 电话对话</button><button type="button" id="embroider-mic" title="语音输入">🎙 语音输入</button><button type="button" id="embroider-speak" title="朗读上一条答复">♫ 朗读</button><button type="button" id="embroider-stop" title="停止语音">■ 停止</button><button type="submit" id="embroider-submit">发送提问 ↗</button></div></form>
  <p class="embroider-privacy" id="embroider-state" role="status">文字问答不需要麦克风。语音识别如由浏览器服务处理，可能把音频发送到浏览器提供商，使用前请确认授权。</p>
  </aside></section>
  <section class="encyclopedia-learning" id="encyclopedia-learning"><div class="encyclopedia-sectionhead"><div><span>03 / STUDY & PRACTICE</span><h2>针法课堂与学习路径</h2><p>官方课程、练习步骤、数字拆针都在知识库学习区。AR 主页面只负责立体观察和动态空间显影。</p></div></div><section id="learning-path" aria-label="针法学习路径"></section><section id="stitch-lab" class="card" aria-label="数字针迹实验室"></section><details id="encyclopedia-basic-lessons"><summary>展开基础练习与入门知识</summary><div class="grid" id="encyclopedia-practice"></div></details><section id="official-videos" aria-label="官方苏绣课程与工艺影像"></section><section id="digital-tools" aria-label="数字刺绣工具拓展"></section></section>
@@ -105,6 +115,19 @@ export async function mountEmbroideryEncyclopedia(root,{initialQuery='',official
  search.addEventListener('input',()=>{searchRevision++;recalc()});recalc();
  const disposeMetImages=mountMetImagePreview(list,archive.records);
  appendMessage(chat,'evidence','你好，我是《梨花季》的数字绣娘。你可以问我苏绣历史、四大名绣、人物与针法。我会标出检索到的原始资料；目前后端未启用时，使用有出处的资料归纳，不冒充实时大模型。');
+ let disposeXiaoli3D=null;
+ const xiaoliContainer=root.querySelector('.xiaoli-3d-container');
+ const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!document.querySelector('link[data-agent-css]')){const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./agents/agents.css',import.meta.url).href;link.dataset.agentCss='';document.head.append(link);}
+ if(xiaoliContainer&&window.WebGLRenderingContext){
+  import('./agents/xiaoli-3d.js').then(mod=>{
+   if(!alive||!isCurrent())return;
+   xiaoliApi=mod.createXiaoli3D(xiaoliContainer,{reducedMotion});
+   disposeXiaoli3D=xiaoliApi.dispose;
+  }).catch(err=>{console.warn('[embroider] 3D 小梨初始化失败：',err.message);});
+ }else if(xiaoliContainer){
+  console.warn('[embroider] WebGL 不可用，3D 小梨未启用');
+ }
  const lastAnswer={text:''};
  const submit=async prompt=>{
   if(!alive||!isCurrent()||!archive)return;
@@ -140,6 +163,8 @@ export async function mountEmbroideryEncyclopedia(root,{initialQuery='',official
    if(conversation.length>10)conversation=conversation.slice(-10);
    if(!endpoint)status(reply.contextUsed?'已结合上一问的主题检索 · 请核对引用资料。':'资料检索归纳 · 非大模型生成；已显示来源。');
    else if(mode==='ai')status('模型文献问答已返回，请以引用的原始出处为准。');
+   // 电话模式：自动朗读
+   if(phoneMode&&alive){setTimeout(talk,400);}
   }finally{
    if(alive&&abort===request)button.disabled=false;
   }
@@ -149,27 +174,168 @@ export async function mountEmbroideryEncyclopedia(root,{initialQuery='',official
  const talk=()=>{
   if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){status('当前浏览器未提供语音朗读功能。');return;}
   if(!lastAnswer.text){status('请先向绣娘提问，再播放回答。');return;}
-  stopVoice();const u=new SpeechSynthesisUtterance(lastAnswer.text.replace(/https?:\/\/\S+/g,''));u.lang='zh-CN';u.rate=.92;u.pitch=1.02;
+  stopVoice();
+  if(xiaoliApi){xiaoliApi.setState('speaking');}
+  const u=new SpeechSynthesisUtterance(lastAnswer.text.replace(/https?:\/\/\S+/g,''));u.lang='zh-CN';u.rate=.92;u.pitch=1.02;
   const voices=speechSynthesis.getVoices(),cn=voices.find(v=>/zh(-CN|-Hans)/i.test(v.lang));if(cn)u.voice=cn;
   u.onstart=()=>{if(alive){speaking=true;root.querySelector('.embroider-persona')?.setAttribute('data-speaking','true');status('正在朗读回答…');}};
-  u.onend=u.onerror=()=>{speaking=false;root.querySelector('.embroider-persona')?.setAttribute('data-speaking','false');};
+  u.onend=u.onerror=()=>{
+   speaking=false;
+   root.querySelector('.embroider-persona')?.setAttribute('data-speaking','false');
+   if(xiaoliApi){xiaoliApi.setState('idle');}
+   // 电话模式：TTS 完后自动重新监听
+   if(phoneMode&&alive){startContinuousListen();}
+  };
   speechSynthesis.speak(u);
  };
  root.querySelector('#embroider-speak').onclick=talk;
  root.querySelector('#embroider-stop').onclick=()=>{stopVoice();status('已停止语音。')};
  const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!Rec){root.querySelector('#embroider-mic').disabled=true;root.querySelector('#embroider-mic').title='此浏览器不支持语音识别，可用文字提问';}
- else root.querySelector('#embroider-mic').onclick=()=>{
-  if(listening){try{listening.abort()}catch{}listening=null;return;}
-  const recog=new Rec();listening=recog;recog.lang='zh-CN';recog.interimResults=false;recog.maxAlternatives=1;
-  recog.onresult=e=>{if(!alive)return;root.querySelector('#embroider-question').value=(e.results?.[0]?.[0]?.transcript||'').slice(0,320);status('识别完成。请确认文字正确，再点发送。');};
-  recog.onerror=e=>status('语音识别失败：'+e.error+'。可以改用文字提问。');
-  recog.onend=()=>{if(listening===recog)listening=null;};
+ const micBtn=root.querySelector('#embroider-mic');
+ if(!Rec){micBtn.disabled=true;micBtn.title='此浏览器不支持语音识别，可用文字提问';}
+
+ // 电话式连续对话：持续监听 → 停顿自动提交 → 回答后自动朗读 → 再监听
+ function startContinuousListen(){
+  if(!Rec||!alive||!isCurrent())return;
+  if(speaking||listening)return;
+  if(xiaoliApi){xiaoliApi.setState('listening');}
+  const recog=new Rec();
+  recog.lang='zh-CN';
+  recog.continuous=true;
+  recog.interimResults=true;
+  recog.maxAlternatives=1;
+  listening=recog;
+  let finalText='';
+
+  // 停顿检测：每次有 interim 就重置计时器，2s 没新内容算说完
+  function resetSilence(){
+   clearTimeout(silenceTimer);
+   silenceTimer=setTimeout(()=>{
+    if(!finalText.trim()){
+     // 没听清，继续等
+     try{recog.stop();}catch{}
+     setTimeout(()=>{if(phoneMode&&alive)startContinuousListen();},400);
+     return;
+    }
+    // 用户说完了 → 提交
+    try{recog.stop();}catch{}
+    listening=null;
+    submit(finalText.trim());
+    // 电话模式结束后等 submit → TTS 朗读 → talk.onend 里会再 startContinuousListen
+   },1800);
+  }
+  resetSilence();
+
+  recog.onresult=e=>{
+   let interim='';
+   for(let i=e.resultIndex;i<e.results.length;i++){
+    const r=e.results[i];
+    if(r.isFinal)finalText+=r[0].transcript;
+    else interim+=r[0].transcript;
+   }
+   const display=finalText+interim;
+   root.querySelector('#embroider-question').value=display;
+   status('正在聆听… 说完后我会自动回答');
+   resetSilence();
+  };
+  recog.onerror=e=>{
+   clearTimeout(silenceTimer);
+   if(e.error==='no-speech'){
+    status('没听清，继续聆听中…');
+    // 继续监听
+    if(phoneMode&&alive){
+     listening=null;
+     setTimeout(()=>{if(phoneMode&&alive)startContinuousListen();},600);
+    }
+   }else{
+    status('语音识别出错：'+e.error);
+    listening=null;
+    if(xiaoliApi){xiaoliApi.setState('idle');}
+   }
+  };
+  recog.onend=()=>{
+   clearTimeout(silenceTimer);
+   listening=null;
+   // 如果不是我们主动停止，且电话模式还在 → 重开
+   if(phoneMode&&alive&&!speaking){
+    setTimeout(()=>{if(phoneMode&&alive)startContinuousListen();},500);
+   }
+  };
+  try{
+   recog.start();
+   status('📞 电话模式开启，说吧…');
+  }catch{
+   listening=null;
+   phoneMode=false;
+   status('麦克风无法启动，请检查浏览器权限。');
+   if(xiaoliApi){xiaoliApi.setState('idle');}
+  }
+ }
+
+ function stopContinuousListen(){
+  phoneMode=false;
+  clearTimeout(silenceTimer);
+  try{listening?.abort();}catch{}
+  listening=null;
+  if(xiaoliApi){xiaoliApi.setState('idle');}
+  status('📞 电话模式已关闭');
+  const phoneBtn=root.querySelector('#embroider-phone');
+  if(phoneBtn){phoneBtn.textContent='📞 电话对话';phoneBtn.classList.remove('is-active');}
+ }
+
+ micBtn.onclick=()=>{
+  if(listening){
+   try{listening.abort()}catch{}
+   listening=null;
+   if(xiaoliApi){xiaoliApi.setState('idle');}
+   status('语音已停止');
+   return;
+  }
+  if(xiaoliApi){xiaoliApi.setState('listening');}
+  const recog=new Rec();
+  listening=recog;recog.lang='zh-CN';recog.interimResults=false;recog.maxAlternatives=1;
+  recog.onresult=e=>{
+   if(!alive)return;
+   const transcript=(e.results?.[0]?.[0]?.transcript||'').slice(0,320);
+   root.querySelector('#embroider-question').value=transcript;
+   status('识别完成。请确认文字正确，再点发送。');
+   if(xiaoliApi){xiaoliApi.setState('idle');}
+   listening=null;
+  };
+  recog.onerror=e=>{
+   status('语音识别失败：'+e.error+'。可以改用文字提问。');
+   listening=null;
+   if(xiaoliApi){xiaoliApi.setState('idle');}
+  };
+  recog.onend=()=>{
+   if(listening===recog){
+    listening=null;
+    if(xiaoliApi){xiaoliApi.setState('idle');}
+   }
+  };
   try{recog.start();status('正在聆听中文问题；可能由浏览器语音服务处理，确认后再发送。');}catch{listening=null;status('麦克风无法启动，请在浏览器权限设置中检查。');}
  };
  try{const response=await fetch('./content/embroidery-assistant-config.json',{cache:'no-store'});if(response.ok){const cfg=await response.json();if(validAI(cfg.endpoint))endpoint=cfg.endpoint;}}
  catch{}
  if(endpoint)root.querySelector('#embroider-mode').textContent='云端 AI 文献问答 · 需来源核查';
+ // 📞 电话对话按钮
+ const phoneBtn=root.querySelector('#embroider-phone');
+ if(phoneBtn){
+  if(!Rec){phoneBtn.disabled=true;phoneBtn.title='此浏览器不支持语音识别';}
+  phoneBtn.onclick=()=>{
+   if(phoneMode){
+    stopContinuousListen();
+    phoneBtn.classList.remove('is-active');
+    phoneBtn.textContent='📞 电话对话';
+   }else{
+    if(!Rec){status('此浏览器不支持语音识别');return;}
+    phoneMode=true;
+    phoneBtn.classList.add('is-active');
+    phoneBtn.textContent='📞 结束对话';
+    startContinuousListen();
+   }
+  };
+ }
  // Mounting study integrations happens in app.js; this module owns the read/chat UI.
- return ()=>{alive=false;abort?.abort();disposeMetImages?.();stopVoice();root.replaceChildren();};
+ return ()=>{alive=false;abort?.abort();disposeMetImages?.();stopVoice();disposeXiaoli3D?.();root.replaceChildren();};
 }
