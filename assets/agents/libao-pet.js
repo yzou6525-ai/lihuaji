@@ -15,6 +15,9 @@ import { askLibao, WELCOME_MSG, speechRecognitionAvailable, createSpeechRecogniz
 // ---------------------------------------------------------------------------
 // 模块级闭包状态，防止全局污染，支持重复挂载检测
 // ---------------------------------------------------------------------------
+const STORAGE_KEY = 'lihuaji-libao-chat-history';
+const IDLE_MS = 15000;
+
 const _STATE = {
   mounted: false,
   container: null,
@@ -44,6 +47,13 @@ const _STATE = {
   welcomeShown: false,
   recognizing: false,
   recognizer: null,
+
+  // 新增
+  idleTimer: 0,
+  unreadCount: 0,
+  typingEl: null,       // 当前正在显示的打字指示器 DOM
+  dotEl: null,          // 未读红点 DOM
+  petRect: null,        // container 位置（供红点用）
 };
 
 // 默认导航项
@@ -135,10 +145,21 @@ function buildBubbleContent() {
   header.className = 'libao-chat-header';
   header.innerHTML = `
     <div class="libao-chat-title">🍐 梨宝 · 梨花季灵宠</div>
-    <button class="libao-chat-close" aria-label="关闭" title="关闭">✕</button>
+    <div class="libao-chat-header-actions">
+      <button class="libao-chat-clear" title="清空对话" aria-label="清空对话">🧹</button>
+      <button class="libao-chat-close" aria-label="关闭" title="关闭">✕</button>
+    </div>
   `;
   const closeBtn = header.querySelector('.libao-chat-close');
   closeBtn.addEventListener('click', (e) => { e.stopPropagation(); closeBubble(); });
+  const clearBtn = header.querySelector('.libao-chat-clear');
+  clearBtn.addEventListener('click', () => {
+    clearHistory();
+    renderHistory();
+    // 重新显示欢迎语
+    appendLibaoMsg(WELCOME_MSG);
+    _STATE.welcomeShown = true;
+  });
   bubble.appendChild(header);
 
   // === 消息流 ===
@@ -163,6 +184,8 @@ function buildBubbleContent() {
       input.value = '';
     }
   });
+  input.addEventListener('input', resetIdle);
+  input.addEventListener('focus', resetIdle);
 
   // 语音按钮
   const micBtn = document.createElement('button');
@@ -200,9 +223,11 @@ function buildBubbleContent() {
   _STATE.chatMessagesEl = messages;
   _STATE.chatInputEl = input;
 
-  // 如果有历史，渲染历史；否则首次欢迎
+  // 从 localStorage 恢复历史；否则首次欢迎
+  _STATE.chatHistory = loadHistory();
   if (_STATE.chatHistory.length > 0) {
     renderHistory();
+    _STATE.welcomeShown = true;
   } else {
     appendLibaoMsg(WELCOME_MSG);
     _STATE.welcomeShown = true;
@@ -224,16 +249,29 @@ function appendUserMsg(text) {
   if (!t) return;
   _STATE.chatHistory.push({ role: 'user', text: t });
   appendMsgBubble('user', t);
-  // 梨宝思考一下，给用户感觉
+  saveHistory();
+  resetIdle();
+  // 打字指示器
+  appendTypingIndicator();
+  const delay = 500 + Math.random() * 600;
   setTimeout(() => {
+    removeTypingIndicator();
     const result = askLibao(t);
     _STATE.chatHistory.push({ role: 'libao', text: result.answer });
-    appendMsgBubble('libao', result.answer);
-  }, 300 + Math.random() * 400);
+    saveHistory();
+    // 面板开着就直接显示；关着就显示红点
+    if (_STATE.state === 'expanded') {
+      appendMsgBubble('libao', result.answer);
+    } else {
+      showUnreadDot(1);
+    }
+    resetIdle();
+  }, delay);
 }
 
 function appendLibaoMsg(html) {
   _STATE.chatHistory.push({ role: 'libao', text: html });
+  saveHistory();
   appendMsgBubble('libao', html);
 }
 
@@ -257,6 +295,17 @@ function appendMsgBubble(role, content, doScroll = true) {
       }
     });
   });
+  // 建议词条点击 → 自动发送
+  bubble.querySelectorAll('.libao-welcome-suggest').forEach((el) => {
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', () => {
+      const text = (el.textContent || '').trim();
+      if (text) {
+        handleUserSend(text);
+        _STATE.chatInputEl && _STATE.chatInputEl.focus();
+      }
+    });
+  });
   wrap.appendChild(bubble);
   el.appendChild(wrap);
   if (doScroll) scrollChatToBottom();
@@ -265,6 +314,98 @@ function appendMsgBubble(role, content, doScroll = true) {
 function scrollChatToBottom() {
   const el = _STATE.chatMessagesEl;
   if (el) el.scrollTop = el.scrollHeight;
+}
+
+// ---------------------------------------------------------------------------
+// localStorage 持久化
+// ---------------------------------------------------------------------------
+function loadHistory() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch { return []; }
+}
+
+function saveHistory() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(_STATE.chatHistory.slice(-50)));
+  } catch {}
+}
+
+function clearHistory() {
+  _STATE.chatHistory = [];
+  try { localStorage.removeItem(STORAGE_KEY); } catch {}
+}
+
+// ---------------------------------------------------------------------------
+// 闲置检测：15 秒无交互自动收起面板
+// ---------------------------------------------------------------------------
+function resetIdle() {
+  clearTimeout(_STATE.idleTimer);
+  if (_STATE.state === 'expanded') {
+    _STATE.idleTimer = setTimeout(() => {
+      // 空闲收起，但不清除对话历史
+      closeBubble();
+    }, IDLE_MS);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 未读红点
+// ---------------------------------------------------------------------------
+function ensureUnreadDot() {
+  if (!_STATE.container) return;
+  if (!_STATE.dotEl) {
+    const dot = document.createElement('div');
+    dot.className = 'libao-pet-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    _STATE.container.appendChild(dot);
+    _STATE.dotEl = dot;
+  }
+}
+
+function showUnreadDot(count = 1) {
+  ensureUnreadDot();
+  _STATE.unreadCount += count;
+  if (_STATE.dotEl) {
+    _STATE.dotEl.textContent = _STATE.unreadCount > 9 ? '9+' : String(_STATE.unreadCount);
+    _STATE.dotEl.classList.add('is-visible');
+  }
+}
+
+function clearUnreadDot() {
+  _STATE.unreadCount = 0;
+  if (_STATE.dotEl) {
+    _STATE.dotEl.classList.remove('is-visible');
+    _STATE.dotEl.textContent = '';
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 打字动画（三个跳动圆点）
+// ---------------------------------------------------------------------------
+function appendTypingIndicator() {
+  const el = _STATE.chatMessagesEl;
+  if (!el) return null;
+  const wrap = document.createElement('div');
+  wrap.className = 'libao-chat-msg libao-chat-msg-libao';
+  wrap.setAttribute('data-typing', '1');
+  const bubble = document.createElement('div');
+  bubble.className = 'libao-chat-bubble-libao libao-typing';
+  bubble.innerHTML = `<span></span><span></span><span></span>`;
+  wrap.appendChild(bubble);
+  el.appendChild(wrap);
+  scrollChatToBottom();
+  _STATE.typingEl = wrap;
+  return wrap;
+}
+
+function removeTypingIndicator() {
+  if (_STATE.typingEl && _STATE.typingEl.parentNode) {
+    _STATE.typingEl.parentNode.removeChild(_STATE.typingEl);
+  }
+  _STATE.typingEl = null;
 }
 
 function handleUserSend(val) {
@@ -335,10 +476,12 @@ function openBubble() {
   _STATE.bubble.classList.add('is-expanded');
   _STATE.state = 'expanded';
   _STATE.targetScale = 1.0;
+  clearUnreadDot();
   // 首次打开自动聚焦输入框
   requestAnimationFrame(() => {
     _STATE.chatInputEl && _STATE.chatInputEl.focus();
   });
+  resetIdle();
 }
 
 function closeBubble() {
@@ -348,6 +491,7 @@ function closeBubble() {
   _STATE.state = 'idle';
   _STATE.targetScale = 1.0;
   stopVoice();
+  clearTimeout(_STATE.idleTimer);
 }
 
 // ---------------------------------------------------------------------------
