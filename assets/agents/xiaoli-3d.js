@@ -140,6 +140,7 @@ export function createXiaoli3D(container, options = {}) {
           applyShadowFlags(gltfScene);
           centerAndScale(gltfScene);
           modelGroup.add(gltfScene);
+          container.dataset.modelLoaded = 'true';
         }
         if (reducedMotion) renderer.render(scene, camera);
       },

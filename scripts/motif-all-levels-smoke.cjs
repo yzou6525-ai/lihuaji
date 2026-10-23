@@ -34,6 +34,7 @@ fs.mkdirSync(out,{recursive:true});
    await page.locator('#park-game-selection').waitFor();
    for(let level=1;level<=last;level++){
     if(mode==='match3')await page.locator('[data-chapter-page="'+Math.floor((level-1)/10)+'"]').click();
+    if(mode!=='match3')await page.locator('[data-scene-page="'+Math.floor((level-1)/(mode==='link'?9:6))+'"]').click();
     const button=page.locator('[data-park-level="'+level+'"]');
     await button.click();
     await page.waitForFunction(()=>{const n=document.querySelector('#park-start');return n&&!n.disabled});
@@ -82,9 +83,10 @@ fs.mkdirSync(out,{recursive:true});
   await page.reload({waitUntil:'domcontentloaded'});
   await page.locator('#motif-game-park').waitFor();
   await page.locator('[data-park-open="memory"]').click();
-  await page.locator('.mg-route-node').first().waitFor({timeout:65000});
+  await page.locator('.mg-route-node.selected').waitFor({timeout:65000});
   assert.equal(await page.locator('.mg-route-node').count(),40);
   for(let level=1;level<=40;level++){
+   await page.locator('[data-scene-page="'+Math.floor((level-1)/6)+'"]').click();
    await page.locator('[data-game-level="'+level+'"]').click();
    await page.locator('#motif-game-start').click();
    await page.locator('#motif-game-playing').waitFor({timeout:65000});

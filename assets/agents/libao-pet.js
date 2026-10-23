@@ -82,7 +82,7 @@ function computeContainerSize() {
 function computeBottomOffset() {
   // 确保不遮挡 #bottom-nav
   const nav = document.getElementById('bottom-nav');
-  if (nav) {
+  if (nav && nav.getClientRects().length && getComputedStyle(nav).visibility !== 'hidden') {
     const rect = nav.getBoundingClientRect();
     return Math.max(12, window.innerHeight - rect.top + 8);
   }
@@ -409,8 +409,8 @@ function applyPosition() {
   if (!container) return;
   const saved = loadPosition();
   if (saved) {
-    container.style.right = saved.right + 'px';
-    container.style.bottom = saved.bottom + 'px';
+    container.style.right = Math.max(8, Math.min(saved.right, innerWidth - computeContainerSize() - 8)) + 'px';
+    container.style.bottom = Math.max(computeBottomOffset(), Math.min(saved.bottom, innerHeight - computeContainerSize() - 8)) + 'px';
     _STATE.savedRight = saved.right;
     _STATE.savedBottom = saved.bottom;
   } else {
@@ -913,8 +913,12 @@ function tryLoadGLTF() {
           const center = new THREE.Vector3();
           box.getCenter(center);
           model.position.sub(center.clone().multiplyScalar(scale));
-          _STATE.scene.add(model);
-          _STATE.mesh = model;
+          const group = new THREE.Group();
+          group.add(model);
+          _STATE.scene.add(group);
+          _STATE.mesh = group;
+          _STATE.container.dataset.modelLoaded = 'true';
+          renderOnce();
         },
         undefined,
         (err) => {
