@@ -147,9 +147,15 @@ function buildBubbleContent() {
   header.innerHTML = `
     <div class="libao-chat-title">🍐 梨宝 · 梨花季灵宠</div>
     <div class="libao-chat-header-actions">
+      <button class="libao-chat-export" title="导出对话" aria-label="导出对话">📤</button>
       <button class="libao-chat-clear" title="清空对话" aria-label="清空对话">🧹</button>
       <button class="libao-chat-min" aria-label="最小化" title="最小化">—</button>
       <button class="libao-chat-close" aria-label="关闭" title="关闭">✕</button>
+    </div>
+    <div class="libao-chat-export-menu" hidden>
+      <button class="libao-chat-export-item" data-format="clipboard">📋 复制到剪贴板</button>
+      <button class="libao-chat-export-item" data-format="markdown">📄 下载 Markdown</button>
+      <button class="libao-chat-export-item" data-format="json">💾 下载 JSON</button>
     </div>
   `;
   const closeBtn = header.querySelector('.libao-chat-close');
@@ -163,6 +169,30 @@ function buildBubbleContent() {
     // 重新显示欢迎语（带 suggest 标签）
     appendLibaoMsg(WELCOME_MSG, true);
     _STATE.welcomeShown = true;
+  });
+  // 导出菜单
+  const exportBtn = header.querySelector('.libao-chat-export');
+  const exportMenu = header.querySelector('.libao-chat-export-menu');
+  exportBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = exportMenu.hidden;
+    // 关闭其他（点击外部自动关由 document handler 负责）
+    if (open) {
+      exportMenu.hidden = false;
+      requestAnimationFrame(() => exportMenu.classList.add('is-open'));
+    } else {
+      exportMenu.hidden = true;
+      exportMenu.classList.remove('is-open');
+    }
+  });
+  exportMenu.addEventListener('click', (e) => e.stopPropagation());
+  exportMenu.querySelectorAll('.libao-chat-export-item').forEach((item) => {
+    item.addEventListener('click', () => {
+      const fmt = item.dataset.format;
+      doExport(fmt);
+      exportMenu.hidden = true;
+      exportMenu.classList.remove('is-open');
+    });
   });
   bubble.appendChild(header);
 
@@ -692,6 +722,118 @@ function minimizeBubble() {
 }
 
 // ---------------------------------------------------------------------------
+// 对话导出 / 分享
+// ---------------------------------------------------------------------------
+function doExport(format) {
+  const history = _STATE.chatHistory;
+  if (!history || history.length === 0) {
+    showToast('还没有对话内容呢～');
+    return;
+  }
+
+  const timestamp = new Date().toLocaleString('zh-CN', {
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit',
+  });
+
+  if (format === 'clipboard') {
+    const text = history
+      .map((m) => `${m.role === 'user' ? '👤 你' : '🍐 梨宝'}：${stripHtml(m.text)}`)
+      .join('\n\n');
+    const full = `🍐 梨宝对话记录\n⏰ ${timestamp}\n\n${text}\n`;
+    copyToClipboard(full).then(() => showToast('已复制到剪贴板 ✅')).catch(() => showToast('复制失败 😢'));
+    return;
+  }
+
+  if (format === 'markdown') {
+    const mdLines = [`# 🍐 梨宝对话记录`, ``, `*导出时间：${timestamp}*`, ``];
+    for (const m of history) {
+      const label = m.role === 'user' ? '👤 **你**' : '🍐 **梨宝**';
+      const body = stripHtml(m.text).trim();
+      mdLines.push(`${label}  \n${body}`);
+      mdLines.push('');
+    }
+    downloadBlob(mdLines.join('\n'), 'text/markdown;charset=utf-8', `梨宝对话_${safeFilename()}.md`);
+    showToast('已下载 Markdown 📄');
+    return;
+  }
+
+  if (format === 'json') {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      source: '梨花季·译绣',
+      messages: history.map((m) => ({ role: m.role, text: stripHtml(m.text) })),
+    };
+    downloadBlob(JSON.stringify(payload, null, 2), 'application/json;charset=utf-8', `梨宝对话_${safeFilename()}.json`);
+    showToast('已下载 JSON 💾');
+    return;
+  }
+}
+
+function stripHtml(html) {
+  const div = document.createElement('div');
+  div.innerHTML = html;
+  return div.textContent || '';
+}
+
+function safeFilename() {
+  const d = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}`;
+}
+
+function downloadBlob(text, type, filename) {
+  try {
+    const blob = new Blob([text], { type });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch (e) {
+    showToast('下载失败 😢');
+  }
+}
+
+async function copyToClipboard(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    await navigator.clipboard.writeText(text);
+  } else {
+    // fallback（老浏览器）
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 轻量 Toast（操作反馈，自动消失）
+// ---------------------------------------------------------------------------
+let _toastTimer = 0;
+function showToast(msg) {
+  let toast = document.querySelector('.libao-toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.className = 'libao-toast';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = msg;
+  toast.classList.add('is-visible');
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(() => {
+    toast.classList.remove('is-visible');
+  }, 1800);
+}
+
+// ---------------------------------------------------------------------------
 // Three.js 场景
 // ---------------------------------------------------------------------------
 function createScene() {
@@ -891,6 +1033,12 @@ function bindInteractions() {
 
   // 点击外部关闭
   _STATE._onPointerDownGlobal = (e) => {
+    // 顺便关闭导出菜单
+    const menu = _STATE.bubble?.querySelector('.libao-chat-export-menu.is-open');
+    if (menu && !menu.contains(e.target) && !_STATE.bubble?.querySelector('.libao-chat-export')?.contains(e.target)) {
+      menu.hidden = true;
+      menu.classList.remove('is-open');
+    }
     if (_STATE.state !== 'expanded') return;
     if (!isPointerInsidePet(e.target)) {
       closeBubble();
