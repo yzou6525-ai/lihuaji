@@ -183,7 +183,6 @@ function createScene() {
   });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setClearColor(0x000000, 0);
-  renderer.localClippingEnabled = true;
 
   const scene = new THREE.Scene();
 
@@ -229,8 +228,7 @@ function tryLoadGLTF() {
       } catch {
         // meshopt 不存在则跳过
       }
-      // 加载合并体 xiaoli.glb，运行时用 clipping plane 切出梨宝部分（下半部）
-      const url = new URL('../models/xiaoli.glb', import.meta.url).href;
+      const url = new URL('../models/libao.glb', import.meta.url).href;
       loader.load(
         url,
         (gltf) => {
@@ -240,37 +238,16 @@ function tryLoadGLTF() {
             disposeObject(_STATE.mesh);
           }
           const model = gltf.scene;
-
-          // 先拿原始 bbox 用来算 clipping plane
-          const origBox = new THREE.Box3().setFromObject(model);
-          const origSize = new THREE.Vector3();
-          origBox.getSize(origSize);
-          const origMinY = origBox.min.y;
-          const origMaxY = origBox.max.y;
-
-          // 归一化尺寸 + 居中
-          const maxDim = Math.max(origSize.x, origSize.y, origSize.z) || 1;
+          // 大致归一化尺寸 + 居中
+          const box = new THREE.Box3().setFromObject(model);
+          const size = new THREE.Vector3();
+          box.getSize(size);
+          const maxDim = Math.max(size.x, size.y, size.z) || 1;
           const scale = 1.0 / maxDim;
           model.scale.setScalar(scale);
           const center = new THREE.Vector3();
-          origBox.getCenter(center);
+          box.getCenter(center);
           model.position.sub(center.clone().multiplyScalar(scale));
-
-          // 切出梨宝 = 保留切面以下（原始切面 Y = 0.05，位于 [-0.49, +0.49] 相对位置 0.551）
-          const cutFrac = (0.05 - origMinY) / (origMaxY - origMinY);
-          const newBox = new THREE.Box3().setFromObject(model);
-          const newSize = new THREE.Vector3();
-          newBox.getSize(newSize);
-          const finalCutY = newBox.min.y + cutFrac * newSize.y;
-          // normal 指向下方 → 保留 y < finalCutY 的部分
-          const plane = new THREE.Plane(new THREE.Vector3(0, -1, 0).normalize(), finalCutY);
-          model.traverse((node) => {
-            if (node.isMesh && node.material) {
-              node.material = node.material.clone();
-              node.material.clippingPlanes = [plane];
-            }
-          });
-
           _STATE.scene.add(model);
           _STATE.mesh = model;
         },
