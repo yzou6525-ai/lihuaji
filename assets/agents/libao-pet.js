@@ -10,6 +10,7 @@
  */
 
 import * as THREE from '../vendor/three/build/three.module.js';
+import { askLibao, WELCOME_MSG, speechRecognitionAvailable, createSpeechRecognizer } from './libao-knowledge.js';
 
 // ---------------------------------------------------------------------------
 // 模块级闭包状态，防止全局污染，支持重复挂载检测
@@ -23,21 +24,26 @@ const _STATE = {
   renderer: null,
   scene: null,
   camera: null,
-  mesh: null,       // 当前显示的模型（球体或 GLB）
-  targetScale: 1,   // lerp 目标
+  mesh: null,
+  targetScale: 1,
 
   rafId: 0,
-  state: 'idle',    // idle | hover | expanded
+  state: 'idle',
 
   reducedMotion: false,
   isMobile: false,
 
-  // 事件引用，方便卸载
   _onMatchMediaChange: null,
   _onPointerDownGlobal: null,
   _onKeyEsc: null,
   _onResize: null,
   _onResizeObserver: null,
+
+  // 聊天面板状态
+  chatHistory: [],   // [{role:'user'|'libao', text}]
+  welcomeShown: false,
+  recognizing: false,
+  recognizer: null,
 };
 
 // 默认导航项
@@ -113,59 +119,235 @@ function applyContainerStyle() {
   _STATE.container.style.bottom = computeBottomOffset() + 'px';
 }
 
-function buildBubbleContent(navLinks) {
+// ---------------------------------------------------------------------------
+// 聊天面板 UI 构建
+// ---------------------------------------------------------------------------
+function buildBubbleContent() {
   const bubble = _STATE.bubble;
   if (!bubble) return;
   bubble.innerHTML = '';
 
+  // 容器类名切换，配合 CSS 动画
+  bubble.classList.add('libao-chat-bubble');
+
+  // === Header ===
   const header = document.createElement('div');
-  header.className = 'libao-pet-bubble-header';
+  header.className = 'libao-chat-header';
   header.innerHTML = `
-    <div class="libao-pet-bubble-title">梨宝 · 梨花季灵宠</div>
-    <button class="libao-pet-bubble-close" aria-label="关闭" title="关闭">✕</button>
+    <div class="libao-chat-title">🍐 梨宝 · 梨花季灵宠</div>
+    <button class="libao-chat-close" aria-label="关闭" title="关闭">✕</button>
   `;
+  const closeBtn = header.querySelector('.libao-chat-close');
+  closeBtn.addEventListener('click', (e) => { e.stopPropagation(); closeBubble(); });
+  bubble.appendChild(header);
 
-  const body = document.createElement('div');
-  body.className = 'libao-pet-bubble-body';
-  body.textContent = '嗨～欢迎回到梨花季！去看看你喜欢的？';
+  // === 消息流 ===
+  const messages = document.createElement('div');
+  messages.className = 'libao-chat-messages';
+  messages.id = 'libao-chat-messages';
+  bubble.appendChild(messages);
 
-  const nav = document.createElement('nav');
-  nav.className = 'libao-pet-bubble-nav';
+  // === 输入区 ===
+  const inputWrap = document.createElement('div');
+  inputWrap.className = 'libao-chat-input-wrap';
 
-  const links = navLinks && navLinks.length ? navLinks : DEFAULT_NAV_LINKS;
-  for (const item of links) {
-    const a = document.createElement('a');
-    a.className = 'libao-pet-bubble-link';
-    a.href = item.href;
-    a.innerHTML = `<span class="libao-pet-bubble-icon">${item.icon || ''}</span><span>${item.label}</span>`;
-    a.addEventListener('click', () => closeBubble());
-    nav.appendChild(a);
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.className = 'libao-chat-input';
+  input.placeholder = '问问梨宝…（回车发送）';
+  input.setAttribute('aria-label', '输入问题');
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleUserSend(input.value);
+      input.value = '';
+    }
+  });
+
+  // 语音按钮
+  const micBtn = document.createElement('button');
+  micBtn.className = 'libao-chat-mic';
+  micBtn.type = 'button';
+  micBtn.title = '语音输入';
+  micBtn.setAttribute('aria-label', '语音输入');
+  const micAvailable = speechRecognitionAvailable();
+  if (micAvailable) {
+    micBtn.innerHTML = '🎤';
+    micBtn.addEventListener('click', () => toggleVoice(micBtn, input));
+  } else {
+    micBtn.innerHTML = '🔇';
+    micBtn.title = '当前浏览器不支持语音输入';
+    micBtn.disabled = true;
   }
 
-  bubble.appendChild(header);
-  bubble.appendChild(body);
-  bubble.appendChild(nav);
-
-  // 关闭按钮
-  const closeBtn = header.querySelector('.libao-pet-bubble-close');
-  closeBtn && closeBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    closeBubble();
+  // 发送按钮
+  const sendBtn = document.createElement('button');
+  sendBtn.className = 'libao-chat-send';
+  sendBtn.type = 'button';
+  sendBtn.textContent = '发送';
+  sendBtn.addEventListener('click', () => {
+    handleUserSend(input.value);
+    input.value = '';
+    input.focus();
   });
+
+  inputWrap.appendChild(input);
+  inputWrap.appendChild(micBtn);
+  inputWrap.appendChild(sendBtn);
+  bubble.appendChild(inputWrap);
+
+  // 保存引用
+  _STATE.chatMessagesEl = messages;
+  _STATE.chatInputEl = input;
+
+  // 如果有历史，渲染历史；否则首次欢迎
+  if (_STATE.chatHistory.length > 0) {
+    renderHistory();
+  } else {
+    appendLibaoMsg(WELCOME_MSG);
+    _STATE.welcomeShown = true;
+  }
 }
 
+function renderHistory() {
+  const el = _STATE.chatMessagesEl;
+  if (!el) return;
+  el.innerHTML = '';
+  for (const m of _STATE.chatHistory) {
+    appendMsgBubble(m.role, m.text, false);
+  }
+  scrollChatToBottom();
+}
+
+function appendUserMsg(text) {
+  const t = (text || '').trim();
+  if (!t) return;
+  _STATE.chatHistory.push({ role: 'user', text: t });
+  appendMsgBubble('user', t);
+  // 梨宝思考一下，给用户感觉
+  setTimeout(() => {
+    const result = askLibao(t);
+    _STATE.chatHistory.push({ role: 'libao', text: result.answer });
+    appendMsgBubble('libao', result.answer);
+  }, 300 + Math.random() * 400);
+}
+
+function appendLibaoMsg(html) {
+  _STATE.chatHistory.push({ role: 'libao', text: html });
+  appendMsgBubble('libao', html);
+}
+
+function appendMsgBubble(role, content, doScroll = true) {
+  const el = _STATE.chatMessagesEl;
+  if (!el) return;
+  const wrap = document.createElement('div');
+  wrap.className = 'libao-chat-msg libao-chat-msg-' + role;
+  const bubble = document.createElement('div');
+  bubble.className = 'libao-chat-bubble-' + role;
+  if (role === 'libao') bubble.innerHTML = content;
+  else bubble.textContent = content;
+  // 绑定站内链接 → 关闭后跳转
+  bubble.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const href = a.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        e.preventDefault();
+        closeBubble();
+        setTimeout(() => { location.hash = href.slice(1); }, 200);
+      }
+    });
+  });
+  wrap.appendChild(bubble);
+  el.appendChild(wrap);
+  if (doScroll) scrollChatToBottom();
+}
+
+function scrollChatToBottom() {
+  const el = _STATE.chatMessagesEl;
+  if (el) el.scrollTop = el.scrollHeight;
+}
+
+function handleUserSend(val) {
+  appendUserMsg(val);
+}
+
+// ---------------------------------------------------------------------------
+// 语音识别
+// ---------------------------------------------------------------------------
+function toggleVoice(micBtn, inputEl) {
+  if (_STATE.recognizing) {
+    stopVoice();
+    micBtn.classList.remove('recording');
+    micBtn.innerHTML = '🎤';
+    return;
+  }
+  const rec = createSpeechRecognizer({
+    onStart: () => {
+      _STATE.recognizing = true;
+      micBtn.classList.add('recording');
+      micBtn.innerHTML = '⏺️';
+      appendMsgBubble('user', '🎙️ 正在听你说…');
+    },
+    onResult: (text) => {
+      if (text && text.trim()) {
+        inputEl.value = text.trim();
+      }
+    },
+    onEnd: () => {
+      _STATE.recognizing = false;
+      micBtn.classList.remove('recording');
+      micBtn.innerHTML = '🎤';
+      // 如果识别到了内容，自动发送
+      const t = (inputEl.value || '').trim();
+      if (t) {
+        handleUserSend(t);
+        inputEl.value = '';
+      }
+    },
+    onError: (e) => {
+      _STATE.recognizing = false;
+      micBtn.classList.remove('recording');
+      micBtn.innerHTML = '🎤';
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+        appendLibaoMsg('麦克风权限被拒绝了 😢 在浏览器地址栏左边那个锁图标里允许一下就行。');
+      }
+    },
+  });
+  if (!rec) return;
+  _STATE.recognizer = rec;
+  try { rec.start(); } catch { /* already started */ }
+}
+
+function stopVoice() {
+  if (_STATE.recognizer) {
+    try { _STATE.recognizer.stop(); } catch {}
+    _STATE.recognizer = null;
+  }
+  _STATE.recognizing = false;
+}
+
+// ---------------------------------------------------------------------------
+// open / close 面板
+// ---------------------------------------------------------------------------
 function openBubble() {
   if (!_STATE.bubble) return;
   _STATE.bubble.hidden = false;
+  _STATE.bubble.classList.add('is-expanded');
   _STATE.state = 'expanded';
-  _STATE.targetScale = 1.0; // expanded 时模型恢复原始大小
+  _STATE.targetScale = 1.0;
+  // 首次打开自动聚焦输入框
+  requestAnimationFrame(() => {
+    _STATE.chatInputEl && _STATE.chatInputEl.focus();
+  });
 }
 
 function closeBubble() {
   if (!_STATE.bubble) return;
   _STATE.bubble.hidden = true;
+  _STATE.bubble.classList.remove('is-expanded');
   _STATE.state = 'idle';
   _STATE.targetScale = 1.0;
+  stopVoice();
 }
 
 // ---------------------------------------------------------------------------
@@ -471,6 +653,7 @@ export function mountLibaoPet(options) {
   if (typeof document === 'undefined' || typeof window === 'undefined') return;
 
   const navLinks = (options && options.navLinks) || DEFAULT_NAV_LINKS;
+  // navLinks 暂时保留兼容，但聊天面板不再用它
 
   // 1) 动态注入 agents.css
   loadAgentsCss();
@@ -478,7 +661,7 @@ export function mountLibaoPet(options) {
   // 2) 创建 DOM
   createContainer();
   applyContainerStyle();
-  buildBubbleContent(navLinks);
+  buildBubbleContent();
 
   // 3) Three.js 场景
   createScene();
