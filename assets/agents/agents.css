@@ -466,6 +466,17 @@
   }
 }
 
+/* --- 拖拽停靠 --- */
+.libao-pet {
+  transition: right 0.25s ease, bottom 0.25s ease;
+  cursor: grab !important;
+}
+.libao-pet.is-dragging {
+  cursor: grabbing !important;
+  transition: none !important;
+  z-index: 9999;
+  transform: scale(1.05);
+}
 /* 减少动画偏好 */
 @media (prefers-reduced-motion: reduce) {
   .libao-pet,

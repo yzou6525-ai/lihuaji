@@ -16,7 +16,10 @@ import { askLibao, WELCOME_MSG, speechRecognitionAvailable, createSpeechRecogniz
 // 模块级闭包状态，防止全局污染，支持重复挂载检测
 // ---------------------------------------------------------------------------
 const STORAGE_KEY = 'lihuaji-libao-chat-history';
+const POSITION_KEY = 'lihuaji-libao-position';
 const IDLE_MS = 15000;
+const DRAG_THRESHOLD = 5;   // 位移小于 5px 仍算 click
+const EDGE_MARGIN = 12;      // 吸附到边缘时的间距
 
 const _STATE = {
   mounted: false,
@@ -48,12 +51,10 @@ const _STATE = {
   recognizing: false,
   recognizer: null,
 
-  // 新增
-  idleTimer: 0,
-  unreadCount: 0,
-  typingEl: null,       // 当前正在显示的打字指示器 DOM
-  dotEl: null,          // 未读红点 DOM
-  petRect: null,        // container 位置（供红点用）
+  // 拖拽相关
+  dragState: null,   // { startX, startY, startRight, startBottom, moved, pointerId }
+  savedRight: null,
+  savedBottom: null,
 };
 
 // 默认导航项
@@ -147,11 +148,14 @@ function buildBubbleContent() {
     <div class="libao-chat-title">🍐 梨宝 · 梨花季灵宠</div>
     <div class="libao-chat-header-actions">
       <button class="libao-chat-clear" title="清空对话" aria-label="清空对话">🧹</button>
+      <button class="libao-chat-min" aria-label="最小化" title="最小化">—</button>
       <button class="libao-chat-close" aria-label="关闭" title="关闭">✕</button>
     </div>
   `;
   const closeBtn = header.querySelector('.libao-chat-close');
   closeBtn.addEventListener('click', (e) => { e.stopPropagation(); closeBubble(); });
+  const minBtn = header.querySelector('.libao-chat-min');
+  minBtn.addEventListener('click', (e) => { e.stopPropagation(); minimizeBubble(); });
   const clearBtn = header.querySelector('.libao-chat-clear');
   clearBtn.addEventListener('click', () => {
     clearHistory();
@@ -352,6 +356,168 @@ function clearHistory() {
 }
 
 // ---------------------------------------------------------------------------
+// 位置持久化（拖拽后记住用户偏好的停靠位置）
+// ---------------------------------------------------------------------------
+function loadPosition() {
+  try {
+    const raw = localStorage.getItem(POSITION_KEY);
+    if (!raw) return null;
+    const p = JSON.parse(raw);
+    if (typeof p.right === 'number' && typeof p.bottom === 'number') return p;
+    return null;
+  } catch { return null; }
+}
+
+function savePosition(right, bottom) {
+  try {
+    localStorage.setItem(POSITION_KEY, JSON.stringify({ right, bottom }));
+  } catch {}
+}
+
+function applyPosition() {
+  const container = _STATE.container;
+  if (!container) return;
+  const saved = loadPosition();
+  if (saved) {
+    container.style.right = saved.right + 'px';
+    container.style.bottom = saved.bottom + 'px';
+    _STATE.savedRight = saved.right;
+    _STATE.savedBottom = saved.bottom;
+  } else {
+    applyContainerStyle();
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 拖拽停靠：按住梨宝拖到任意位置，自动吸附左/右边缘
+// 仅在面板未展开时激活（展开时期望是点击交互）
+// ---------------------------------------------------------------------------
+function initDrag() {
+  const container = _STATE.container;
+  if (!container) return;
+
+  let moved = false;
+
+  const onPointerDown = (e) => {
+    // 面板展开时不进入拖拽模式
+    if (_STATE.state === 'expanded') return;
+    // 排除 bubble 区域（用户可能在面板上操作）
+    if (_STATE.bubble && _STATE.bubble.contains(e.target)) return;
+    // 排除红点（避免红点按钮也能被拖）
+    if (_STATE.dotEl && _STATE.dotEl.contains(e.target)) return;
+
+    const rect = container.getBoundingClientRect();
+    _STATE.dragState = {
+      startX: e.clientX,
+      startY: e.clientY,
+      startRight: rect.right,  // 视口右侧距离 container 右缘
+      startBottom: window.innerHeight - rect.bottom, // container 底缘距视口底
+      pointerId: e.pointerId,
+    };
+    moved = false;
+    try { container.setPointerCapture?.(e.pointerId); } catch {}
+    // 拖拽时隐藏面板（如果刚好展开的话）
+    if (_STATE.bubble && !_STATE.bubble.hidden) {
+      _STATE.bubble.hidden = true;
+    }
+    e.preventDefault();
+  };
+
+  const onPointerMove = (e) => {
+    const d = _STATE.dragState;
+    if (!d || d.pointerId !== e.pointerId) return;
+
+    const dx = e.clientX - d.startX;
+    const dy = e.clientY - d.startY;
+
+    if (!moved && Math.hypot(dx, dy) > DRAG_THRESHOLD) {
+      moved = true;
+      container.classList.add('is-dragging');
+      // 拖动过程中移除 transform 过渡，防止卡顿
+      container.style.transition = 'none';
+    }
+
+    if (moved) {
+      // 新的 right / bottom 值
+      const newRight = d.startRight - dx;
+      const newBottom = d.startBottom + dy;
+
+      // 限制 bottom 在视口范围内
+      const h = container.offsetHeight;
+      const maxBottom = window.innerHeight - h - EDGE_MARGIN;
+      const clampBottom = Math.max(EDGE_MARGIN, Math.min(newBottom, maxBottom));
+
+      container.style.right = newRight + 'px';
+      container.style.bottom = clampBottom + 'px';
+    }
+    e.preventDefault();
+  };
+
+  const onPointerUp = (e) => {
+    const d = _STATE.dragState;
+    if (!d || d.pointerId !== e.pointerId) {
+      // 如果 pointerId 不匹配（可能是浏览器行为），但仍关闭 dragState
+      if (d && d.pointerId !== e.pointerId) _STATE.dragState = null;
+      return;
+    }
+    _STATE.dragState = null;
+    try { container.releasePointerCapture?.(e.pointerId); } catch {}
+    container.classList.remove('is-dragging');
+    container.style.transition = '';
+
+    if (moved) {
+      // 吸附到最近的边缘（左或右）
+      const rect = container.getBoundingClientRect();
+      const size = container.offsetWidth;
+      const centerX = rect.left + size / 2;
+
+      let finalRight;
+      if (centerX < window.innerWidth / 2) {
+        // 吸附到左边缘
+        finalRight = window.innerWidth - size - EDGE_MARGIN;
+      } else {
+        // 吸附到右边缘
+        finalRight = EDGE_MARGIN;
+      }
+      const finalBottom = parseFloat(container.style.bottom || EDGE_MARGIN);
+
+      container.style.transition = 'right 0.25s ease, bottom 0.25s ease';
+      container.style.right = finalRight + 'px';
+      container.style.bottom = finalBottom + 'px';
+
+      savePosition(finalRight, finalBottom);
+      _STATE.savedRight = finalRight;
+      _STATE.savedBottom = finalBottom;
+
+      // 过渡结束后恢复正常 transition
+      setTimeout(() => {
+        container.style.transition = '';
+      }, 260);
+
+      // 移动后不要触发 click
+      e.stopImmediatePropagation();
+      e.preventDefault();
+    } else {
+      // 没移动 → 算普通点击 → toggleExpand
+      if (_STATE.state === 'expanded') closeBubble();
+      else openBubble();
+    }
+  };
+
+  container.addEventListener('pointerdown', onPointerDown);
+  container.addEventListener('pointermove', onPointerMove);
+  container.addEventListener('pointerup', onPointerUp);
+  container.addEventListener('pointercancel', onPointerUp);
+
+  _STATE._dragCleanup = () => {
+    container.removeEventListener('pointerdown', onPointerDown);
+    container.removeEventListener('pointermove', onPointerMove);
+    container.removeEventListener('pointerup', onPointerUp);
+    container.removeEventListener('pointercancel', onPointerUp);
+  };
+}
+
+// ---------------------------------------------------------------------------
 // 闲置检测：15 秒无交互自动收起面板
 // ---------------------------------------------------------------------------
 function resetIdle() {
@@ -505,6 +671,24 @@ function closeBubble() {
   _STATE.targetScale = 1.0;
   stopVoice();
   clearTimeout(_STATE.idleTimer);
+}
+
+// ---------------------------------------------------------------------------
+// 最小化：收起面板但保留对话上下文，和 closeBubble 行为完全一样
+// 用户再次点梨宝 → 面板重新展开，历史通过 renderHistory() 恢复
+// 和 closeBubble 的区别：closeBubble 表示用户"关掉了"，
+// minimize 表示用户"暂时收起来等会儿再看"——
+// 两者底层动作一致（对话历史存 localStorage），
+// 但 minimize 可以做一个视觉上更小的收缩动画（可选，留作 CSS）
+// ---------------------------------------------------------------------------
+function minimizeBubble() {
+  if (!_STATE.bubble) return;
+  _STATE.bubble.classList.add('is-minimizing');
+  // 动画结束后收起
+  setTimeout(() => {
+    closeBubble();
+    _STATE.bubble?.classList.remove('is-minimizing');
+  }, 200);
 }
 
 // ---------------------------------------------------------------------------
@@ -687,33 +871,23 @@ function bindInteractions() {
 
   const isTouch = window.matchMedia('(pointer: coarse)').matches;
 
-  // hover / expanded 切换
+  // hover / expanded 切换（仅视觉效果，拖拽中不影响）
   const enter = () => {
-    if (_STATE.state === 'expanded') return;
+    if (_STATE.state === 'expanded' || _STATE.dragState) return;
     _STATE.state = 'hover';
     _STATE.targetScale = 1.1;
   };
   const leave = () => {
-    if (_STATE.state === 'expanded') return;
+    if (_STATE.state === 'expanded' || _STATE.dragState) return;
     _STATE.state = 'idle';
     _STATE.targetScale = 1.0;
-  };
-  const toggleExpand = () => {
-    if (_STATE.state === 'expanded') {
-      closeBubble();
-    } else {
-      openBubble();
-    }
   };
 
   container.addEventListener('mouseenter', enter);
   container.addEventListener('mouseleave', leave);
-  container.addEventListener('click', toggleExpand);
 
-  if (isTouch) {
-    container.addEventListener('touchstart', enter, { passive: true });
-    container.addEventListener('touchend', leave, { passive: true });
-  }
+  // 点击/拖拽统一由 initDrag 的 pointer events 处理
+  // （位移 < 5px 算 click → toggleExpand，位移 >= 5px 算 drag → 吸附边缘）
 
   // 点击外部关闭
   _STATE._onPointerDownGlobal = (e) => {
@@ -818,6 +992,7 @@ export function mountLibaoPet(options) {
   // 2) 创建 DOM
   createContainer();
   applyContainerStyle();
+  applyPosition();  // 恢复用户上次拖到的位置（覆盖默认 right/bottom）
   buildBubbleContent();
 
   // 3) Three.js 场景
@@ -830,6 +1005,7 @@ export function mountLibaoPet(options) {
 
   // 4) 交互
   bindInteractions();
+  initDrag();  // 可拖拽停靠（按住梨宝拖到边缘自动吸附）
 
   // 5) 动画循环
   if (!_STATE.reducedMotion) {
@@ -853,6 +1029,8 @@ export function unmountLibaoPet() {
   }
 
   unbindInteractions();
+  _STATE._dragCleanup?.();
+  _STATE._dragCleanup = null;
 
   if (_STATE.mesh) {
     disposeObject(_STATE.mesh);
