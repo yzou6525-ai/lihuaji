@@ -20,13 +20,34 @@ export function createXiaoli3D(container, options = {}) {
   camera.position.set(0, 1.2, 3.5);
   camera.lookAt(0, 0.8, 0);
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.6));
-  const dirLight = new THREE.DirectionalLight(0xfff4e0, 0.8);
+  // 统一灯光：和梨宝调色方案一致
+  const ambient = new THREE.AmbientLight(0xffffff, 1.2);
+  scene.add(ambient);
+  const dirLight = new THREE.DirectionalLight(0xf5f1e3, 1.0);
   dirLight.position.set(2, 4, 3);
   scene.add(dirLight);
+  const fillLight = new THREE.PointLight(0xd8f0e0, 0.6, 0);
+  fillLight.position.set(-1, 1.5, 2);
+  scene.add(fillLight);
 
   const modelGroup = new THREE.Group();
   scene.add(modelGroup);
+
+  // 光圈（聆听/说话时显示的光环）
+  const ringGeo = new THREE.RingGeometry(1.15, 1.22, 64);
+  const ringMat = new THREE.MeshBasicMaterial({
+    color: 0x8EAF9E,
+    transparent: true,
+    opacity: 0.0,
+    side: THREE.DoubleSide,
+  });
+  const ring = new THREE.Mesh(ringGeo, ringMat);
+  ring.position.y = 0.9;
+  ring.rotation.x = -Math.PI / 2;
+  scene.add(ring);
+
+  // 状态机：idle / speaking / listening
+  let state = 'idle';
 
   let rafId = 0;
   let disposed = false;
@@ -138,8 +159,33 @@ export function createXiaoli3D(container, options = {}) {
   function tick() {
     if (disposed) return;
     const time = clock.getElapsedTime();
-    modelGroup.position.y = Math.sin(time * 1.5) * 0.05;
-    modelGroup.rotation.y += 0.002;
+
+    // 根据状态做不同动画
+    if (state === 'idle') {
+      // 呼吸 + 自转
+      modelGroup.position.y = Math.sin(time * 1.5) * 0.05;
+      modelGroup.rotation.y += 0.003;
+      ring.material.opacity = Math.max(0, ring.material.opacity - 0.04);
+    } else if (state === 'speaking') {
+      // 说话：整体轻微脉动缩放 + 光圈亮起来 + 快速自转
+      const pulse = 1 + Math.sin(time * 8) * 0.04;
+      modelGroup.scale.setScalar(pulse);
+      modelGroup.position.y = Math.sin(time * 4) * 0.08;
+      modelGroup.rotation.y += 0.008;
+      ring.material.opacity = Math.min(0.55, ring.material.opacity + 0.05);
+      ring.scale.setScalar(1 + Math.sin(time * 6) * 0.08);
+      ring.rotation.z += 0.04;
+    } else if (state === 'listening') {
+      // 聆听：左右微摆 + 光圈呼吸 + 自转减慢
+      const sway = Math.sin(time * 2.5) * 0.12;
+      modelGroup.rotation.y = sway;
+      modelGroup.position.y = Math.sin(time * 3) * 0.06;
+      modelGroup.scale.setScalar(1 + Math.sin(time * 5) * 0.02);
+      ring.material.opacity = Math.min(0.8, ring.material.opacity + 0.06);
+      ring.scale.setScalar(1 + Math.sin(time * 4 + Math.PI) * 0.12);
+      ring.rotation.z -= 0.06;
+    }
+
     renderer.render(scene, camera);
     rafId = requestAnimationFrame(tick);
   }
@@ -148,6 +194,17 @@ export function createXiaoli3D(container, options = {}) {
     renderer.render(scene, camera);
   } else {
     rafId = requestAnimationFrame(tick);
+  }
+
+  // 公共 API：设置状态
+  function setState(newState) {
+    if (newState === state) return;
+    state = newState;
+    // 说话/聆听时重置自转累积值，让切换更平滑
+    if (newState === 'idle') {
+      modelGroup.scale.setScalar(1);
+    }
+    container?.setAttribute?.('data-xiaoli-state', newState);
   }
 
   function dispose() {
@@ -172,5 +229,5 @@ export function createXiaoli3D(container, options = {}) {
     if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
   }
 
-  return dispose;
+  return { dispose, setState };
 }
