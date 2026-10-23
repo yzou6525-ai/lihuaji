@@ -1,9 +1,9 @@
 {
   "baseCommit": "f290c5e6c110c57013f5ce741f87f8d62d160e35",
   "sha256": {
-    "index.html": "8c86d7c10a61cdcd5ec1a1966a5423396ddc2204928f362fafc6ae36e580d4af",
+    "index.html": "ec278c0652ddb76e6c19710819bd51939d4437570d3bdd0ccb6ef71fc2de2b5c",
     "style.css": "cd8cd6d3c8afa70b286b274beaf1224be18b2bbde7ea17bb89d195031188c250",
-    "pages.css": "01eea19b083861cba7196d6a71d964d6c9d70e90d9a97bfb1d692762876383c2",
+    "pages.css": "646a41c17b76068fe17088c79b1313126ff7a2b11bf06d1bb3c4a4994816f588",
     "assets/ui.js": "322c7387ebbacf38533cafbdb65c571043451d90724a359cdd478c2affebccb6",
     "assets/exhibition.js": "d3af71c76f1632ce1c2b790d30a5b87e774a3d5db08c0dd3ccd02c668fed73e8",
     "assets/knowledge.js": "4667f04f6db961f5439a0bce2624a3af92c527cee2fe6fa0bbc56670768599c2",
@@ -17,7 +17,7 @@
     "assets/ar-experience.html": "2e4b035ab0acdd6f6e85e0032746cf13d362d0d8d1b24c3fe0daf1334a66136c",
     "assets/ar-experience.js": "78baf5f5120ecb402e918fbb0b8e423cdaadf8e3623edfcbb6bfebb9c177489a",
     "assets/ar/CraftOverlay.js": "6c077328b82677f02c15d6fc903b0e12add7ca13b1b137dc9b20e68da5b534b0",
-    "assets/ar/LayeredPattern.js": "8b35123fc513082cc8de94f1e30b177025285b372875b34e58abb8a134dad479",
+    "assets/ar/LayeredPattern.js": "4c33cb3d4149152ffdd0588501df91024a7cd51c8633e021c4a68f5456026827",
     "assets/ar/svg-layers.js": "96203d27732a6494019c9e9502bfd35f22d2998f94db4a3c1669cdf0331face5",
     "assets/ar/TrackingState.js": "ebdb64ad18b52b66d53ac2ad3e41944e705562625d62dfc8dd5f7d54630e420d",
     "assets/ar/Tween.js": "f67fbb2d40076fca57641d10755d0aaad5dad0f9647c21d38310322655802376",
