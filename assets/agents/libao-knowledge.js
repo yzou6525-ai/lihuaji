@@ -108,51 +108,52 @@ export const SITE_GUIDE = [
 ];
 
 // ---------------------------------------------------------------------------
-// 固定问答（匹配不到具体板块时用）
+// 固定问答（Markdown 格式）
 // ---------------------------------------------------------------------------
 const FALLBACK_QA = [
   {
     keywords: ['你是谁', '你好', 'hi', 'hello', '介绍自己', '自我介绍', '功能'],
     answer:
-      '嗨！我是<b>梨宝</b> 🍐，梨花季·译绣的全站灵宠。我可以：<br>' +
-      '• 🧭 <b>告诉你每个板块是干什么的</b><br>' +
-      '• 💬 <b>回答苏绣相关的问题</b><br>' +
-      '• 🎯 <b>帮你跳到想去的页面</b><br>' +
+      '嗨！我是 **梨宝** 🍐，梨花季·译绣的全站灵宠。\n\n' +
+      '我可以：\n' +
+      '- 🧭 告诉你每个板块是干什么的\n' +
+      '- 💬 回答苏绣相关的问题\n' +
+      '- 🎯 帮你跳到想去的页面\n\n' +
       '试试问我："怎么生成绣稿？"、"AR 怎么玩？"、"绣馆有什么？"',
   },
   {
     keywords: ['怎么用', '怎么玩', '怎么开始', '新手', '教程', '入门'],
     answer:
-      '第一次来？推荐这条路线：<br>' +
-      '① <a href="#library">去灵感纹样</a> 看看 600+ 档案里喜欢哪种<br>' +
-      '② <a href="#create">去译绣工坊</a> 上传一张照片，生成专属绣稿<br>' +
-      '③ <a href="#ar">去 AR 绣境</a> 看针法显影，手机上最有意思<br>' +
-      '想玩小游戏？<a href="#game">纹样花园</a> 等你哦 🎮',
+      '第一次来？推荐这条路线：\n\n' +
+      '1. [去灵感纹样](#library) 看看 600+ 档案里喜欢哪种\n' +
+      '2. [去译绣工坊](#create) 上传一张照片，生成专属绣稿\n' +
+      '3. [去 AR 绣境](#ar) 看针法显影，手机上最有意思\n\n' +
+      '想玩小游戏？[纹样花园](#game) 等你哦 🎮',
   },
   {
     keywords: ['小梨', '绣娘', '顾问', '3d'],
     answer:
-      '小梨在<b>苏绣知识库</b>页面右侧的 3D 顾问区哦！<br>' +
-      '她对苏绣知识特别熟，问她针法、流派、历史都可以。<br>' +
-      '点我→点"<b>苏绣知识库</b>"→进去就能看到她啦 🍐',
+      '小梨在 **苏绣知识库** 页面右侧的 3D 顾问区哦！\n\n' +
+      '她对苏绣知识特别熟，问她针法、流派、历史都可以。\n' +
+      '[点我直接去苏绣知识库](#guide)，进去就能看到她啦 🍐',
     route: '#guide',
   },
   {
     keywords: ['梨宝', '你自己', '灵宠', '你'],
     answer:
-      '我呀～我是 🍐 梨宝！梨花季·译绣的全站灵宠 + 引导助手。<br>' +
+      '我呀～我是 🍐 梨宝！梨花季·译绣的全站灵宠 + 引导助手。\n\n' +
       '我知道每个板块怎么用，有问题尽管问我！',
   },
   {
     keywords: ['上传', '图片', '隐私', '安全'],
     answer:
-      '放心！梨花季<b>所有图片都在你本机处理</b>，不上传任何服务器。<br>' +
+      '放心！梨花季 **所有图片都在你本机处理**，不上传任何服务器。\n\n' +
       '你看到的纹样生成、针路计算、分色都是浏览器里跑的，刷新页面就清空。',
   },
   {
     keywords: ['语音', '说话', '麦克风', '听'],
     answer:
-      '点击我气泡里的 🎤 按钮，允许麦克风权限后就能说话啦！<br>' +
+      '点击我气泡里的 🎤 按钮，允许麦克风权限后就能说话啦！\n\n' +
       'Web Speech API 在 Chrome / Edge / Safari 桌面和移动端都支持。',
   },
   {
@@ -167,6 +168,7 @@ const FALLBACK_QA = [
 
 // ---------------------------------------------------------------------------
 // 问答引擎：输入 → { answer, route? }
+// answer 为 Markdown 格式，渲染层统一调用 renderMarkdown
 // ---------------------------------------------------------------------------
 export function askLibao(userText) {
   const text = (userText || '').trim().toLowerCase();
@@ -176,7 +178,7 @@ export function askLibao(userText) {
   for (const g of SITE_GUIDE) {
     if (g.keywords.some((k) => text.includes(k.toLowerCase()))) {
       return {
-        answer: `<b>${g.glyph} ${g.name}</b><br>${g.desc}<br><a href="${g.href}">→ 去 ${g.name}</a>`,
+        answer: `**${g.glyph} ${g.name}**\n\n${g.desc}\n\n[→ 去 ${g.name}](${g.href})`,
         route: g.href,
       };
     }
@@ -192,25 +194,25 @@ export function askLibao(userText) {
   // 3) 兜底：推荐几个常用入口
   return {
     answer:
-      '这个我还不太懂呢 😅 试试问我：<br>' +
-      '• "怎么生成绣稿" → <a href="#create">译绣工坊</a><br>' +
-      '• "AR 怎么玩" → <a href="#ar">AR 绣境</a><br>' +
-      '• "纹样图书馆" → <a href="#library">灵感纹样</a><br>' +
-      '• "绣馆有什么" → <a href="#gallery">梨花绣馆</a>',
+      '这个我还不太懂呢 😅 试试问我：\n\n' +
+      '- "怎么生成绣稿" → [译绣工坊](#create)\n' +
+      '- "AR 怎么玩" → [AR 绣境](#ar)\n' +
+      '- "纹样图书馆" → [灵感纹样](#library)\n' +
+      '- "绣馆有什么" → [梨花绣馆](#gallery)',
     route: null,
   };
 }
 
 // ---------------------------------------------------------------------------
-// 首次欢迎语
+// 首次欢迎语（Markdown 格式，由 renderMarkdown 渲染）
 // ---------------------------------------------------------------------------
 export const WELCOME_MSG =
-  '嗨～我是<b>🍐 梨宝</b>！梨花季·译绣的全站灵宠。<br>' +
-  '我可以：<br>' +
-  '🧭 告诉你每个板块是干啥的<br>' +
-  '💬 回答苏绣相关的问题<br>' +
-  '🎯 帮你跳到想去的地方<br>' +
-  '试试问我：<span class="libao-welcome-suggest">怎么生成绣稿？</span>、<span class="libao-welcome-suggest">AR 怎么玩？</span>、<span class="libao-welcome-suggest">你是谁？</span>';
+  '嗨～我是 **🍐 梨宝**！梨花季·译绣的全站灵宠。\n\n' +
+  '我可以：\n' +
+  '- 🧭 告诉你每个板块是干啥的\n' +
+  '- 💬 回答苏绣相关的问题\n' +
+  '- 🎯 帮你跳到想去的地方\n\n' +
+  '试试问我：';
 
 // ---------------------------------------------------------------------------
 // 语音识别可用性检测
@@ -240,4 +242,80 @@ export function createSpeechRecognizer({ onResult, onError, onStart, onEnd }) {
     onResult && onResult(final || interim);
   };
   return rec;
+}
+
+// ---------------------------------------------------------------------------
+// 轻量 Markdown 渲染器（梨宝回复专用）
+// 支持：**粗体**、*斜体*、-/*/1. 列表、[链接](url)、--- 分割线、换行
+// ---------------------------------------------------------------------------
+export function renderMarkdown(text) {
+  if (!text) return '';
+  let s = String(text);
+
+  // 1) 转义 HTML 特殊字符（保留安全标签后面再反转）
+  const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;' };
+  s = s.replace(/[&<>]/g, (c) => ESC_MAP[c]);
+
+  // 2) 处理链接 [text](url) — 先处理行内链接
+  s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label, href) =>
+    `<a href="${href}">${label}</a>`);
+
+  // 3) 行内样式 **粗体** → <b>；*斜体* → <i>
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<i>$2</i>');
+
+  // 4) 分割线 ---
+  s = s.replace(/^---\s*$/gm, '<hr>');
+
+  // 5) 列表行：- xxx / * xxx / 1. xxx → 收集后包装成 <ul> / <ol>
+  const lines = s.split('\n');
+  const result = [];
+  let listType = null; // 'ul' | 'ol' | null
+  let listItems = [];
+
+  function flushList() {
+    if (!listType) return;
+    result.push(`<${listType}>${listItems.join('')}</${listType}>`);
+    listType = null;
+    listItems = [];
+  }
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const ulMatch = line.match(/^\s*[-*]\s+(.+)/);
+    const olMatch = line.match(/^\s*\d+\.\s+(.+)/);
+
+    if (ulMatch) {
+      if (listType !== 'ul') { flushList(); listType = 'ul'; }
+      listItems.push(`<li>${ulMatch[1]}</li>`);
+    } else if (olMatch) {
+      if (listType !== 'ol') { flushList(); listType = 'ol'; }
+      listItems.push(`<li>${olMatch[1]}</li>`);
+    } else if (line.trim() === '' || line.trim() === '<hr>') {
+      flushList();
+      if (line.trim() === '') result.push('');
+      else result.push('<hr>');
+    } else {
+      flushList();
+      result.push(line);
+    }
+  }
+  flushList();
+
+  // 6) 段落 → <p>
+  let html = result
+    .join('\n')
+    .split(/\n{2,}/)
+    .map((seg) => {
+      seg = seg.trim();
+      if (!seg) return '';
+      if (seg.startsWith('<ul>') || seg.startsWith('<ol>') || seg.startsWith('<hr>')) return seg;
+      // 单行列表后的独立段落
+      if (seg.includes('<ul>') || seg.includes('<ol>')) return seg;
+      return `<p>${seg.replace(/\n/g, '<br>')}</p>`;
+    })
+    .filter(Boolean)
+    .join('');
+
+  return html;
 }

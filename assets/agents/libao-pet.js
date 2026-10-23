@@ -10,7 +10,7 @@
  */
 
 import * as THREE from '../vendor/three/build/three.module.js';
-import { askLibao, WELCOME_MSG, speechRecognitionAvailable, createSpeechRecognizer } from './libao-knowledge.js';
+import { askLibao, WELCOME_MSG, speechRecognitionAvailable, createSpeechRecognizer, renderMarkdown } from './libao-knowledge.js';
 
 // ---------------------------------------------------------------------------
 // 模块级闭包状态，防止全局污染，支持重复挂载检测
@@ -156,8 +156,8 @@ function buildBubbleContent() {
   clearBtn.addEventListener('click', () => {
     clearHistory();
     renderHistory();
-    // 重新显示欢迎语
-    appendLibaoMsg(WELCOME_MSG);
+    // 重新显示欢迎语（带 suggest 标签）
+    appendLibaoMsg(WELCOME_MSG, true);
     _STATE.welcomeShown = true;
   });
   bubble.appendChild(header);
@@ -229,7 +229,7 @@ function buildBubbleContent() {
     renderHistory();
     _STATE.welcomeShown = true;
   } else {
-    appendLibaoMsg(WELCOME_MSG);
+    appendLibaoMsg(WELCOME_MSG, true);
     _STATE.welcomeShown = true;
   }
 }
@@ -269,21 +269,45 @@ function appendUserMsg(text) {
   }, delay);
 }
 
-function appendLibaoMsg(html) {
-  _STATE.chatHistory.push({ role: 'libao', text: html });
+function appendLibaoMsg(markdown, isWelcome = false) {
+  _STATE.chatHistory.push({ role: 'libao', text: markdown });
   saveHistory();
-  appendMsgBubble('libao', html);
+  appendMsgBubble('libao', markdown, true, isWelcome);
 }
 
-function appendMsgBubble(role, content, doScroll = true) {
+function appendMsgBubble(role, content, doScroll = true, isWelcome = false) {
   const el = _STATE.chatMessagesEl;
   if (!el) return;
   const wrap = document.createElement('div');
   wrap.className = 'libao-chat-msg libao-chat-msg-' + role;
   const bubble = document.createElement('div');
   bubble.className = 'libao-chat-bubble-' + role;
-  if (role === 'libao') bubble.innerHTML = content;
-  else bubble.textContent = content;
+  if (role === 'libao') {
+    // Markdown → HTML
+    bubble.innerHTML = renderMarkdown(content);
+    // 欢迎语末尾追加可点击的 suggest 标签
+    if (isWelcome) {
+      const suggestContainer = document.createElement('div');
+      suggestContainer.className = 'libao-welcome-suggest-wrap';
+      [
+        '怎么生成绣稿？',
+        'AR 怎么玩？',
+        '你是谁？',
+      ].forEach((txt) => {
+        const s = document.createElement('span');
+        s.className = 'libao-welcome-suggest';
+        s.textContent = txt;
+        s.addEventListener('click', () => {
+          handleUserSend(txt);
+          _STATE.chatInputEl && _STATE.chatInputEl.focus();
+        });
+        suggestContainer.appendChild(s);
+      });
+      bubble.appendChild(suggestContainer);
+    }
+  } else {
+    bubble.textContent = content;
+  }
   // 绑定站内链接 → 关闭后跳转
   bubble.querySelectorAll('a[href^="#"]').forEach((a) => {
     a.addEventListener('click', (e) => {
@@ -292,17 +316,6 @@ function appendMsgBubble(role, content, doScroll = true) {
         e.preventDefault();
         closeBubble();
         setTimeout(() => { location.hash = href.slice(1); }, 200);
-      }
-    });
-  });
-  // 建议词条点击 → 自动发送
-  bubble.querySelectorAll('.libao-welcome-suggest').forEach((el) => {
-    el.style.cursor = 'pointer';
-    el.addEventListener('click', () => {
-      const text = (el.textContent || '').trim();
-      if (text) {
-        handleUserSend(text);
-        _STATE.chatInputEl && _STATE.chatInputEl.focus();
       }
     });
   });
@@ -515,19 +528,19 @@ function createScene() {
   const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 10);
   camera.position.set(0, 0, 1.8);
 
-  const ambient = new THREE.AmbientLight(0xffffff, 0.8);
+  const ambient = new THREE.AmbientLight(0xffffff, 1.2);
   scene.add(ambient);
 
-  const point = new THREE.PointLight(0xbde5c0, 0.6, 0);
+  const point = new THREE.PointLight(0x9ee5c0, 1.0, 0);
   point.position.set(1, 2, 2);
   scene.add(point);
 
-  // 占位模型：球体
+  // 占位模型：球体（和 CSS 主色一致的鲜竹绿）
   const geometry = new THREE.SphereGeometry(0.5, 32, 32);
   const material = new THREE.MeshStandardMaterial({
-    color: 0xbde5c0,
-    roughness: 0.4,
-    metalness: 0.1,
+    color: 0x8EAF9E,
+    roughness: 0.35,
+    metalness: 0.05,
   });
   const mesh = new THREE.Mesh(geometry, material);
   scene.add(mesh);

@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    梨花季 · 3D 角色样式表
    视觉体系：绢白馆藏（奶油白 #F8F6EF / 苏绣青绿 #738C7A / 浅竹绿 #BDD0C0 / 梨白 #F0E2CD）
    字体：Noto Serif SC 风格衬线字体
@@ -36,7 +36,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #738c7a;
+  color: #8EAF9E;
   font-size: 0.85rem;
   letter-spacing: 0.1em;
 }
@@ -102,8 +102,8 @@
   transform: translateY(-50%) scale(0.9);
   width: 340px;
   max-height: 520px;
-  background: #faf8f1;
-  border: 1px solid #e8e1ce;
+  background: #f5f1e3;
+  border: 1px solid #d8f0e0;
   border-radius: 20px;
   box-shadow: 0 10px 32px rgba(115, 140, 122, 0.2);
   opacity: 0;
@@ -128,7 +128,7 @@
   top: 50%;
   transform: translateY(-50%);
   border: 8px solid transparent;
-  border-left-color: #e8e1ce;
+  border-left-color: #d8f0e0;
 }
 
 /* --- Header --- */
@@ -137,15 +137,15 @@
   align-items: center;
   justify-content: space-between;
   padding: 12px 14px;
-  background: linear-gradient(135deg, #f0ead8 0%, #e8e1ce 100%);
-  border-bottom: 1px solid #e0d9c5;
+  background: linear-gradient(135deg, #f5f1e3 0%, #d8f0e0 100%);
+  border-bottom: 1px solid #cfe5d5;
   flex-shrink: 0;
 }
 
 .libao-chat-title {
   font-size: 0.92rem;
   font-weight: 600;
-  color: #2e3934;
+  color: #3d4d46;
   letter-spacing: 0.04em;
 }
 
@@ -159,7 +159,7 @@
 .libao-chat-close {
   border: none;
   background: transparent;
-  color: #8a9690;
+  color: #94a09a;
   font-size: 0.9rem;
   cursor: pointer;
   padding: 2px 6px;
@@ -173,7 +173,7 @@
 .libao-chat-clear:hover,
 .libao-chat-close:hover {
   background: rgba(115, 140, 122, 0.15);
-  color: #2e3934;
+  color: #3d4d46;
 }
 
 .libao-chat-clear:active,
@@ -194,7 +194,7 @@
 
 .libao-chat-messages::-webkit-scrollbar { width: 6px; }
 .libao-chat-messages::-webkit-scrollbar-track { background: transparent; }
-.libao-chat-messages::-webkit-scrollbar-thumb { background: #d4ccb7; border-radius: 3px; }
+.libao-chat-messages::-webkit-scrollbar-thumb { background: #c5d8c8; border-radius: 3px; }
 
 .libao-chat-msg {
   display: flex;
@@ -217,8 +217,8 @@
 }
 
 .libao-chat-bubble-user {
-  background: #738c7a;
-  color: #f8f6ef;
+  background: #8EAF9E;
+  color: #FAFDF7;
   padding: 8px 12px;
   border-radius: 14px 14px 4px 14px;
   font-size: 0.82rem;
@@ -228,38 +228,38 @@
 
 .libao-chat-bubble-libao {
   background: #fff;
-  color: #2e3934;
+  color: #3d4d46;
   padding: 10px 14px;
   border-radius: 14px 14px 14px 4px;
-  border: 1px solid #e8e1ce;
+  border: 1px solid #d8f0e0;
   font-size: 0.82rem;
   line-height: 1.6;
   word-wrap: break-word;
 }
 
 .libao-chat-bubble-libao b {
-  color: #4a5d52;
+  color: #5E8E77;
   font-weight: 600;
 }
 
 .libao-chat-bubble-libao a {
-  color: #738c7a;
+  color: #8EAF9E;
   text-decoration: none;
   font-weight: 500;
-  border-bottom: 1px dashed #bdd0c0;
+  border-bottom: 1px dashed #cfe5d5;
   transition: color 0.15s, border-color 0.15s;
 }
 
 .libao-chat-bubble-libao a:hover {
-  color: #4a5d52;
-  border-bottom-color: #738c7a;
+  color: #5E8E77;
+  border-bottom-color: #8EAF9E;
 }
 
 .libao-welcome-suggest {
   display: inline-block;
   padding: 1px 8px;
   margin: 2px 3px 2px 0;
-  background: #f0ead8;
+  background: #f5f1e3;
   border-radius: 8px;
   color: #5c6a62;
   font-size: 0.78rem;
@@ -269,9 +269,9 @@
 }
 
 .libao-welcome-suggest:hover {
-  background: #e0d9c5;
-  color: #2e3934;
-  border-color: #d4ccb7;
+  background: #cfe5d5;
+  color: #3d4d46;
+  border-color: #c5d8c8;
 }
 
 .libao-welcome-suggest:active {
@@ -290,7 +290,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #738c7a;
+  background: #8EAF9E;
   animation: libao-typing-dot 1.2s infinite ease-in-out;
 }
 
@@ -321,7 +321,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 0 2px #faf8f1;
+  box-shadow: 0 0 0 2px #f5f1e3;
   opacity: 0;
   transform: scale(0.5);
   transition: opacity 0.2s, transform 0.2s ease;
@@ -348,7 +348,7 @@
   align-items: center;
   gap: 6px;
   padding: 10px 10px 12px;
-  border-top: 1px solid #e8e1ce;
+  border-top: 1px solid #d8f0e0;
   background: #f5f2e8;
   flex-shrink: 0;
 }
@@ -356,19 +356,19 @@
 .libao-chat-input {
   flex: 1;
   min-width: 0;
-  border: 1px solid #d4ccb7;
+  border: 1px solid #c5d8c8;
   border-radius: 12px;
   padding: 8px 12px;
   font-size: 0.82rem;
   background: #fff;
-  color: #2e3934;
+  color: #3d4d46;
   outline: none;
   transition: border-color 0.15s, box-shadow 0.15s;
   font-family: inherit;
 }
 
 .libao-chat-input:focus {
-  border-color: #738c7a;
+  border-color: #8EAF9E;
   box-shadow: 0 0 0 3px rgba(115, 140, 122, 0.12);
 }
 
@@ -391,7 +391,7 @@
 
 .libao-chat-mic {
   background: transparent;
-  color: #738c7a;
+  color: #8EAF9E;
   font-size: 1rem;
   padding: 6px 8px;
 }
@@ -417,14 +417,14 @@
 }
 
 .libao-chat-send {
-  background: #738c7a;
-  color: #f8f6ef;
+  background: #8EAF9E;
+  color: #FAFDF7;
   font-size: 0.82rem;
   font-weight: 500;
 }
 
 .libao-chat-send:hover {
-  background: #4a5d52;
+  background: #5E8E77;
 }
 
 .libao-chat-send:active {
@@ -459,7 +459,7 @@
     right: auto;
     left: -8px;
     border-left-color: transparent;
-    border-right-color: #e8e1ce;
+    border-right-color: #d8f0e0;
   }
   .xiaoli-3d-container {
     max-height: 240px;
