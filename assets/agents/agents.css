@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    梨花季 · 3D 角色样式表
    视觉体系：绢白馆藏（奶油白 #F8F6EF / 苏绣青绿 #738C7A / 浅竹绿 #BDD0C0 / 梨白 #F0E2CD）
    字体：Noto Serif SC 风格衬线字体
@@ -156,7 +156,9 @@
   align-items: center;
 }
 
+.libao-chat-export,
 .libao-chat-clear,
+.libao-chat-min,
 .libao-chat-close {
   border: none;
   background: transparent;
@@ -169,17 +171,85 @@
   line-height: 1;
 }
 
-.libao-chat-clear { font-size: 0.85rem; }
+.libao-chat-export { font-size: 0.9rem; }
+.libao-chat-clear  { font-size: 0.85rem; }
+.libao-chat-min    { font-size: 1rem;    }
 
+.libao-chat-export:hover,
 .libao-chat-clear:hover,
+.libao-chat-min:hover,
 .libao-chat-close:hover {
   background: rgba(115, 140, 122, 0.15);
   color: #3d4d46;
 }
 
+.libao-chat-export:active,
 .libao-chat-clear:active,
+.libao-chat-min:active,
 .libao-chat-close:active {
   transform: scale(0.92);
+}
+
+/* 导出下拉菜单 */
+.libao-chat-export-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 100;
+  background: #ffffff;
+  border: 1px solid #d8f0e0;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  padding: 4px;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity 0.15s, transform 0.15s;
+}
+.libao-chat-export-menu.is-open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.libao-chat-export-item {
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 7px 10px;
+  font-size: 0.85rem;
+  color: #3d4d46;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.libao-chat-export-item:hover {
+  background: rgba(142, 175, 158, 0.15);
+}
+
+/* 轻量 Toast */
+.libao-toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(61, 77, 70, 0.92);
+  color: #f5f1e3;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  z-index: 99999;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+}
+.libao-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 /* --- 消息流 --- */
