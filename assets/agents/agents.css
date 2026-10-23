@@ -563,3 +563,7 @@
 /* The chat stays in the viewport regardless of the draggable pet position. */
 .libao-pet-bubble,.libao-pet-bubble.is-expanded{position:fixed;left:auto;right:20px;top:auto;bottom:100px;transform:none;max-height:calc(100dvh - 120px);width:min(340px,calc(100vw - 24px))}
 @media(max-width:768px){.libao-pet-bubble,.libao-pet-bubble.is-expanded{right:12px;bottom:170px;max-height:calc(100dvh - 190px)}}
+
+/* Keep the knowledge assistant submit control free of the floating pet. */
+body:has(#embroider-submit) .libao-pet{left:12px;right:auto!important}
+

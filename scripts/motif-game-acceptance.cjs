@@ -43,10 +43,10 @@ try{
  assert(initialImages.some(x=>x.src.includes('assets/basic-elements/')),'Instant first start must include a newly added independent SVG');
  assert.equal(await page.locator('.mg-card.face-up').count(),6);
  assert((await page.locator('#motif-game-clock').innerText()).includes('00:'));
- await page.screenshot({path:path.join(dir,'02-memory-preview.png'),fullPage:true});
  await page.locator('#motif-game-skip').click();
  assert.equal(await page.locator('.mg-card.face-up').count(),0);
  assert.equal(await page.locator('#motif-game-phase').innerText(),'正在配对');
+ await page.screenshot({path:path.join(dir,'02-memory-playing.png'),fullPage:true});
  await page.locator('#motif-game-pause').click();
  assert.equal(await page.locator('#motif-game-phase').innerText(),'已暂停');
  const frozen=await page.locator('#motif-game-clock').innerText();await page.waitForTimeout(1100);assert.equal(await page.locator('#motif-game-clock').innerText(),frozen);
