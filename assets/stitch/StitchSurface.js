@@ -1,4 +1,4 @@
-import * as THREE from '../vendor/three/build/three.module.js';
+import * as THREE from '../vendor/three/build/three.module.min.js';
 
 // Shared strand buffers and original silk texture, without a WebGL renderer or clock.
 export class StitchSurface {

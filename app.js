@@ -4,6 +4,7 @@ import {icon,primaryNav,routeIcons,activeSection} from './assets/ui.js';
 import {homeMarkup,stitchArchive,palette as brandPalette} from './assets/exhibition.js?v=library-visibility-20261020';
 import {REGION_GROUPS,STYLE_GROUPS,canonicalRegion,filteredMotifs,matchesMotifStyle} from './assets/library-filter-model.js?v=20261021';
 import {getStorySession,recordAction,exportSession} from './assets/story-session.js';
+import './assets/agents/libao-pet.js';
 import {createCloudAccountController} from './assets/cloud-account-controller.js?v=cloud-20261021-1';
 const cloudAccount=createCloudAccountController();
 let cloudSyncTimer=0;
@@ -15,12 +16,17 @@ window.addEventListener('lihuaji:save-changed',()=>{
 window.addEventListener('online',()=>{
  if(cloudAccount.current)cloudAccount.syncNow().catch(()=>{});
 });
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const asset=p=>'./assets/'+p, main=$('#main');let site,patterns,products,cleanup=()=>{},epoch=0;let worldLibraryRows=[],basicElementRows=[],libraryItems=[];const worldImageCache=new Map();let worldMotifVerifier=null,worldCmaVerifier=null,worldAicVerifier=null;const catalogData=new Map(),catalogLoads=new Map(),storeKey='lihuaji.pages.progress.v1';let progress={days:[],best:0};try{progress={...progress,...JSON.parse(localStorage.getItem(storeKey)||'{}')}}catch{}
-function loadCatalog(name){if(catalogData.has(name))return Promise.resolve(catalogData.get(name));let pending=catalogLoads.get(name);if(!pending){pending=fetch(`./content/${name}.json?v=perf-v10`).then(r=>{if(!r.ok)throw Error('目录加载失败，请刷新重试');return r.json()}).then(data=>{catalogData.set(name,data);if(name==='site')site=data;if(name==='patterns')patterns=data;if(name==='products')products=data;return data}).catch(error=>{catalogLoads.delete(name);throw error});catalogLoads.set(name,pending)}return pending}
+const $=(s,r=document)=>r.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const asset=p=>'./assets/'+p, main=$('#main');let site,patterns,products,cleanups=[],cleanup=()=>{for(const fn of cleanups){try{fn()}catch{}};cleanups=[]},epoch=0,fetchSignal=null;let worldLibraryRows=[],basicElementRows=[],libraryItems=[];const worldImageCache=new Map();let worldMotifVerifier=null,worldCmaVerifier=null,worldAicVerifier=null;const catalogData=new Map(),catalogLoads=new Map(),storeKey='lihuaji.pages.progress.v1';let progress={days:[],best:0};try{progress={...progress,...JSON.parse(localStorage.getItem(storeKey)||'{}')}}catch{}
+function loadCatalog(name){if(catalogData.has(name))return Promise.resolve(catalogData.get(name));let pending=catalogLoads.get(name);if(!pending){const opts={signal:fetchSignal};pending=fetch(`./content/${name}.json?v=perf-v10`,opts).then(r=>{if(!r.ok)throw Error('目录加载失败，请刷新重试');return r.json()}).then(data=>{catalogData.set(name,data);if(name==='site')site=data;if(name==='patterns')patterns=data;if(name==='products')products=data;return data}).catch(error=>{catalogLoads.delete(name);if(error?.name==='AbortError')throw error;throw error});catalogLoads.set(name,pending)}return pending}
 function save(){try{localStorage.setItem(storeKey,JSON.stringify(progress))}catch{toast('浏览器未允许本地保存，本次仍可继续体验。')}}
-function toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),4500)}
-function modal(html){$('#modal-body').innerHTML=html;$('#modal').showModal()};$('#close-modal').innerHTML=icon('close');$('#close-modal').onclick=()=>$('#modal').close();$('#modal').addEventListener('click',e=>{if(e.target===$('#modal')){const r=$('#modal').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#modal').close()}});
+function toast(text){const t=$('#toast');if(!t)return;t.textContent=text;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),4500)}
+function debounce(fn,ms=150){let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms)}}
+const _modal=$('#modal'),_modalBody=$('#modal-body'),_closeModal=$('#close-modal');
+if(_modalBody)_modalBody.innerHTML='';
+if(_closeModal){_closeModal.innerHTML=icon('close');_closeModal.onclick=()=>_modal?.close?.();}
+if(_modal){_modal.addEventListener('click',e=>{if(e.target===_modal){const r=_modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)_modal.close()}});}
+function modal(html){if(!_modalBody||!_modal)return;_modalBody.innerHTML=html;_modal.showModal();}
 function download(name,content,type='text/plain'){const u=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),10000)}
 const title=(a,b='')=>`<div class="page-title"><div><h1>${esc(a)}</h1><p class="sub">${esc(b)}</p></div></div>`;
 function image(p,src,alt){return `<img src="${esc(src)}" alt="${esc(alt)}" width="320" height="320" loading="lazy" decoding="async">`}
@@ -136,7 +142,7 @@ function library(){
   const reset=$('#library-filter-reset');if(reset)reset.disabled=!q&&!libraryState.kind&&!libraryState.region;
   libraryState.page=Math.min(libraryState.page,pageCount());$('#patterns').innerHTML=rows.slice(0,visible()).map(patternCard).join('')||'<p>没有匹配结果，请换个关键词。</p>';bindPatterns();previewCleanup();previewCleanup=fillWorldPreviews($('#patterns'));updatePager();
  };
- for(const [id,key] of [['pattern-search','q'],['pattern-kind','kind'],['pattern-region','region']])$('#'+id).oninput=e=>{libraryState[key]=e.target.value;libraryState.page=1;render()};
+ for(const [id,key] of [['pattern-search','q'],['pattern-kind','kind'],['pattern-region','region']])$('#'+id).oninput=debounce(e=>{libraryState[key]=e.target.value;libraryState.page=1;render()},150);
  $('#library-filter-reset').onclick=()=>{libraryState.q='';libraryState.kind='';libraryState.region='';libraryState.page=1;$('#pattern-search').value='';$('#pattern-region').value='';$('#pattern-kind').value='';render();$('#pattern-search').focus()};
  main.querySelectorAll('[data-library-query]').forEach(button=>button.onclick=()=>{libraryState.q=button.dataset.libraryQuery;libraryState.page=1;$('#pattern-search').value=libraryState.q;render()});
  render();
@@ -168,14 +174,14 @@ function library(){
   render();
  }).catch(error=>{console.warn('全球馆藏数据需要重新核验，原始1088条资料不受影响',error)});
 
- cleanup=()=>{observer?.disconnect();previewCleanup()};
+ cleanups.push(()=>{observer?.disconnect();previewCleanup()});
 }
 
 function gallery(query=''){
  main.innerHTML=title('梨花绣馆','让工艺走进日常。75件文创资料，2418种规格，慢慢看见一针一线的心意。')+`<div class="gallery-heading"><img src="./assets/ivory/garden.webp" alt="梨花园林概念场景"><p>从眼罩、丝巾到身边的小物，探索传统手艺的当代表达。<br><span class="small">图册仅作文化展示与搭配体验，不提供交易。</span></p></div><label>查找文创<input id="product-search" value="${esc(query)}" placeholder="眼罩、丝巾、手链、团扇…"></label><div id="product-categories" class="catalog-tabs" aria-label="文创分类"></div><p id="product-count" role="status"></p><div id="products" class="grid four"></div><div id="product-pagination" class="row"></div>`;
  let category='',observer,limit=12;const groups=[...new Set(products.map(p=>p.preview_group||p.category))];
  const render=()=>{const q=$('#product-search').value.trim().toLowerCase(),list=products.filter(p=>(!category||(p.preview_group||p.category)===category)&&(!q||(p.title+p.category).toLowerCase().includes(q)));const shown=Math.min(limit,list.length);$('#product-count').textContent=`共${list.length}件文创资料 · 已显示${shown}件`;$('#products').innerHTML=list.slice(0,shown).map(productCard).join('')||'<p class="empty">暂未找到这件文创。换个名称，或看看其他分类。</p>';$('#product-categories').innerHTML=['',...groups].map(c=>`<button data-category="${esc(c)}" aria-pressed="${category===c}">${esc(c||'全部')}</button>`).join('');$('#product-categories').querySelectorAll('button').forEach(b=>b.onclick=()=>{category=b.dataset.category;limit=12;render()});$('#product-pagination').innerHTML=list.length>shown?'<button id="product-more">继续加载</button>':'';$('#product-more')?.addEventListener('click',()=>{limit+=12;render()});observer?.disconnect();if(list.length>shown&&'IntersectionObserver'in window){observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){limit+=12;render()}},{rootMargin:'240px'});observer.observe($('#product-pagination'))}};
- $('#product-search').oninput=()=>{limit=12;render()};render();cleanup=()=>observer?.disconnect()
+ $('#product-search').oninput=debounce(()=>{limit=12;render()},150);render();cleanups.push(()=>observer?.disconnect())
 }
 function product(id){const p=products.find(x=>x.id===id);if(!p)throw Error('文创条目不存在');main.innerHTML=title(p.title,'文创资料展示，不提供购买、库存承诺或真实订单。')+`<div class="split"><img class="image-fit" src="${asset(p.image_path)}" alt="${esc(p.title)}"><div class="card"><p>${esc(p.description||'')}</p><label>选择款式<select id="sku">${p.variants.map(s=>`<option value="${esc(s.id)}">${esc(s.label)}</option>`).join('')}</select></label><p id="sku-note"></p><a id="product-tryon" class="btn primary">查看此款搭配</a></div></div>`;const render=()=>{const v=p.variants.find(x=>x.id===$('#sku').value);$('#sku-note').textContent=v.note;$('#product-tryon').href=`#face/${encodeURIComponent(p.id)}~${encodeURIComponent(v.id)}`};$('#sku').onchange=render;render()}
 async function create(id){const storySession=id==='story'?getStorySession():null;const {readImage,generate,designSVG,pathCSV,dataURL}=await import('./assets/engine.js');if(id==='story'&&!storySession?.selected){main.innerHTML=title('先选一套故事纹样')+'<a class="btn primary" href="#story">返回故事译绣</a>';return;}let source=storySession?dataURL(storySession.selected.svg):'./assets/ivory/embroidery.webp',sourceRecord=patterns?.find(x=>x.id===id);if(sourceRecord)source=sourceRecord.image;main.innerHTML=title('译绣 · 把灵感绣出来','从一张照片出发，试着安排线色与针路。图像在本机处理，工艺评估仅供小样参考。')+`<ol class="step-strip"><li><b>01</b> 选择图片</li><li><b>02</b> 调整线色</li><li><b>03</b> 下载绣稿</li></ol><p class="small"><a href="#story">从一段故事生成纹样</a></p><div class="split create-layout"><div class="card"><img id="source-preview" class="image-fit" src="${esc(source)}" alt="当前转稿素材"><label>选择自己有权使用的图片<input id="upload" type="file" accept="image/png,image/jpeg,image/webp"></label><p class="small">照片不上传，不保存到公共仓库。刷新页面会清除当前照片。</p></div><form id="create-form" class="card"><label>作品名称<input name="title" value="${esc(sourceRecord?.title||(storySession?'故事数字工艺参考稿':'花间绣稿'))}" maxlength="60" required></label><label>成品边长（厘米）<input name="size" type="number" value="16" min="5" max="50" required></label><label>参考线距（毫米）<input name="spacing" type="number" value="0.6" min="0.3" max="1.5" step="0.1" required></label><label>颜色数量<select name="colors"><option>4</option><option selected>6</option><option>8</option><option>12</option></select></label><label>针法<select name="stitch"><option>直线针</option><option>套针</option><option>滚针</option></select></label><label class="check"><input type="checkbox" required>我有权使用该图片，并会遵守素材的署名与使用许可。</label><button id="generate" class="primary">生成工艺参考稿</button><p id="create-status" role="status"></p></form></div><div id="result"></div>`;let storySource=!!storySession,loadTask=Promise.resolve();$('#upload').onchange=e=>{const file=e.target.files[0];if(!file)return;loadTask=readImage(file).then(v=>{source=v;sourceRecord=null;storySource=false;$('#source-preview').src=v}).catch(e=>{$('#create-status').textContent=e.message;throw e});loadTask.catch(()=>{})};const runEpoch=epoch;$('#create-form').onsubmit=async e=>{e.preventDefault();$('#generate').disabled=true;$('#create-status').textContent='正在分色与计算针路…';try{await loadTask;await new Promise(r=>setTimeout(r,30));const opt=Object.fromEntries(new FormData(e.target));opt.colors=Number(opt.colors);opt.ignoreBg=false;const d=await generate(source,opt);if(epoch!==runEpoch)return;if(storySource){storySession.finalOutput={type:'数字工艺参考稿',options:opt,score:d.score,metrics:d.metrics,svg:d.svg,csv:pathCSV(d)};recordAction('embroidery',{options:opt,score:d.score,stitches:d.paths.length});}if(sourceRecord){d.archiveSource={title:sourceRecord.title,sourceUrl:sourceRecord.sourceUrl,author:sourceRecord.author,license:sourceRecord.license,licenseUrl:sourceRecord.licenseUrl};d.svg=designSVG(d)}$('#result').innerHTML=`<h2>工艺参考稿</h2><div class="split"><div class="result-svg">${d.svg}</div><div class="card"><h3>参考评分 ${d.score}/100</h3><p>${d.paths.length}段针路 · ${d.colors.length}种数字参考色</p><p>${d.tips.map(esc).join('<br>')}</p><p>该评分不是可生产保证；先试绣小样。没有提交版权登记或上链。</p><div class="row"><button id="save-svg">下载 SVG 绣稿</button><button id="save-csv">下载针路 CSV</button></div></div></div>`;$('#save-svg').onclick=()=>download('梨花季绣稿.svg',d.svg,'image/svg+xml');$('#save-csv').onclick=()=>download('梨花季针路.csv',pathCSV(d),'text/csv');if(storySource){const row=document.createElement('p');row.className='row';row.innerHTML='<a class="btn primary" href="#ar/story">进入我的绣境</a><button id="save-story-session">下载完整创作过程</button><a class="btn" href="#story">返回调整纹样</a>';$('#result').append(row);$('#save-story-session').onclick=async()=>download('lihuaji-aigc-session.json',JSON.stringify(await exportSession(),null,2),'application/json');}$('#create-status').textContent='已完成，结果仅在当前页面内。'}catch(err){if(epoch===runEpoch)$('#create-status').textContent=err.message}finally{if(epoch===runEpoch)$('#generate').disabled=false}}}
@@ -213,10 +219,10 @@ async function game(){
   onLegacyScore:score=>{progress.best=Math.max(progress.best,score);save()},
   isCurrent:()=>gameEpoch===epoch
  });
- if(gameEpoch===epoch)cleanup=dispose;else dispose();
+ if(gameEpoch===epoch)cleanups.push(dispose);else dispose();
 }
-function face(value=''){const [id,sku]=value.split('~');main.innerHTML=title('文创试搭','所有规格可选择；缺独立款式图时显示主图参考。目前只有银杏蓝眼罩有专用自动跟脸贴图。')+`<iframe id="face-frame" class="demo-frame" title="文创照片搭配" allow="camera" src="./face.html?v=ivory-20261005&product=${encodeURIComponent(id||'')}&sku=${encodeURIComponent(sku||'')}"></iframe>`;cleanup=()=>$('#face-frame')?.contentWindow?.postMessage({scope:'lihua-face-host',type:'stop'},location.origin)}
-async function story(){const ticket=epoch;const {mountStory}=await import('./assets/story-page.js');if(ticket!==epoch)return;const dispose=await mountStory(main,{download,navigate,isCurrent:()=>epoch===ticket});if(epoch===ticket)cleanup=dispose;else dispose();}
+function face(value=''){const [id,sku]=value.split('~');main.innerHTML=title('文创试搭','所有规格可选择；缺独立款式图时显示主图参考。目前只有银杏蓝眼罩有专用自动跟脸贴图。')+`<iframe id="face-frame" class="demo-frame" title="文创照片搭配" allow="camera" src="./face.html?v=ivory-20261005&product=${encodeURIComponent(id||'')}&sku=${encodeURIComponent(sku||'')}"></iframe>`;cleanups.push(()=>$('#face-frame')?.contentWindow?.postMessage({scope:'lihua-face-host',type:'stop'},location.origin))}
+async function story(){const ticket=epoch;const {mountStory}=await import('./assets/story-page.js');if(ticket!==epoch)return;const dispose=await mountStory(main,{download,navigate,isCurrent:()=>epoch===ticket});if(epoch===ticket)cleanups.push(dispose);else dispose();}
 async function ar(id=''){
  const arEpoch=epoch;
  // Backward-compatible learning/course links now belong to the encyclopedia.
@@ -233,7 +239,7 @@ async function ar(id=''){
  const send=()=>frame.contentWindow?.postMessage({scope:'lihua-ar-host',type:'consent',value:$('#camera-consent').checked},location.origin);
  const receive=e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow||e.data?.scope!=='lihua-ar')return;if(e.data.type==='ready'){send();sendCustom();}if(e.data.type==='resize'&&Number.isFinite(e.data.height))frame.style.height=Math.min(2200,Math.max(500,Math.ceil(e.data.height)+2))+'px';};
  window.addEventListener('message',receive);$('#camera-consent').onchange=send;frame.onload=send;
- cleanup=()=>{active=false;window.removeEventListener('message',receive);frame.contentWindow?.postMessage({scope:'lihua-ar-host',type:'stop'},location.origin);};
+ cleanups.push(()=>{active=false;window.removeEventListener('message',receive);frame.contentWindow?.postMessage({scope:'lihua-ar-host',type:'stop'},location.origin);});
 }
 function officialKnowledgeCard(k,data,heading='h2'){
  const sourceById=new Map(data.sources.map(s=>[s.id,s])),byId=new Map(data.knowledge.map(x=>[x.id,x]));
@@ -271,7 +277,7 @@ async function guide(query=''){
  videoController=videoModule.mountVideoArchive($('#official-videos'),{openCourse:query==='mooc-suxiu'});
  $('#encyclopedia-practice').innerHTML=lessons.map((l,i)=>`<article class="card"><h3>${esc(l.name)}</h3><p>${esc(l.summary)}</p><ol>${l.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p class="small">${esc(l.tip)}</p><button type="button" data-learn="${i}">记录今日练习</button></article>`).join('');
  main.querySelectorAll('[data-learn]').forEach(b=>b.onclick=()=>{const day=new Date().toLocaleDateString('sv-SE');if(!progress.days.includes(day))progress.days.push(day);save();toast('今日练习已记在此浏览器')});
- cleanup=()=>{dispose?.();learningController.dispose();labController?.();digitalController?.();videoController?.();};
+ cleanups.push(()=>{dispose?.();learningController.dispose();labController?.();digitalController?.();videoController?.();});
  if(['learn-tao','learn-gun','mooc-suxiu'].includes(query))requestAnimationFrame(()=>document.querySelector('#encyclopedia-learning')?.scrollIntoView({block:'start'}));
 }
 function profile(){const profileEpoch=epoch;main.innerHTML=title('我的 · 慢绣日常','游戏的125关、绣点与道具可在登录后进行云端同步；访客数据仍只留在本机。')+'<section class="card cloud-account-panel" id="cloud-account-panel" aria-label="账号和云端存档"></section>'+`<div class="metrics"><div class="metric-box"><span class="metric">${progress.days.length}</span><p>练习天数</p></div><div class="metric-box"><span class="metric">${progress.best}</span><p>配对最高分</p></div></div><div class="card"><h2>365天慢绣计划</h2><p>按自己的节奏，练习直线针、套针与滚针。</p><a class="btn primary" href="#ar">开始练习</a><p>${progress.days.slice(-14).map(esc).join('、')||'尚无练习记录'}</p><button id="export-progress">导出本机学习记录</button></div><div class="profile-links"><a class="card" href="#game">${icon('game')} 纹样配对 ${icon('arrow')}</a><a class="card" href="#palette">${icon('palette')} 东方色谱 ${icon('arrow')}</a><a class="card" href="#collaborate">${icon('users')} 协作修改 ${icon('arrow')}</a></div>`;$('#export-progress').onclick=()=>download('梨花季学习记录.json',JSON.stringify(progress,null,2),'application/json');
@@ -279,7 +285,7 @@ function profile(){const profileEpoch=epoch;main.innerHTML=title('我的 · 慢�
   if(profileEpoch!==epoch)return;
   const target=$('#cloud-account-panel');
   const dispose=await mountCloudAccountPanel(target,cloudAccount);
-  if(profileEpoch===epoch)cleanup=dispose;else dispose?.();
+  if(profileEpoch===epoch)cleanups.push(dispose);else dispose?.();
  }).catch(error=>console.warn('账号面板暂时不可用：',error.message));
 }
 function collaborate(){main.innerHTML=title('一起修改梨花季','通过公开GitHub仓库协作，提交到main分支后自动更新网站。')+`<article class="card docs-text"><h2>给朋友开放修改权限</h2><p>仓库所有者打开下方“管理合作者”，选择 Add people，输入朋友的GitHub用户名，发送邀请。朋友接受后即可编辑仓库文件。</p><div class="row"><a class="btn primary" href="${site.repository}" target="_blank" rel="noopener">打开公开仓库</a><a class="btn" href="${site.repository}/settings/access" target="_blank" rel="noopener">管理合作者（仅所有者）</a></div><h2>从哪里改内容</h2><ul><li>content/site.json：网站标题、介绍和提示。</li><li>content/patterns.json：纹样标题、地区、来源和许可。</li><li>content/products.json：文创图册与款式介绍。</li><li>app.js、style.css、pages.css：页面布局、交互与样式。</li></ul><a class="btn" href="${site.repository}/edit/main/content/site.json" target="_blank" rel="noopener">编辑首页文字</a><h2>怎样重新发布</h2><p>编辑后点击 Commit changes，提交到 main；如果创建了分支，则由所有者合并 Pull Request 到 main。仓库会自动运行 Publish GitHub Pages。等待 Actions 显示绿色成功，再刷新网站。也可在 Actions → Publish GitHub Pages → Run workflow 手动重新发布。</p><a class="btn" href="${site.repository}/actions" target="_blank" rel="noopener">查看发布进度</a><p>不需要服务器、信用卡或自购域名。公开仓库里的文件所有人都能看，请勿上传密码、客户照片或订单。</p></article>`}
@@ -320,8 +326,8 @@ async function searchPage(query=''){
  bindPatterns();
 }
 async function route(){
- cleanup();cleanup=()=>{};epoch++;menu(false);if($('#modal').open)$('#modal').close();
- let [page,id]=location.hash.slice(1).split('/');page=page||'home';
+ cleanup();epoch++;menu(false);if($('#modal').open)$('#modal').close();try{fetchSignal?.abort()}catch{}const ac=new AbortController();fetchSignal=ac.signal;cleanups.push(()=>{try{ac.abort()}catch{}});
+ let [page,id]=location.hash.replace(/^#/,'').split('/');page=page||'home';try{page=decodeURIComponent(page)}catch{}if(id!=null)try{id=decodeURIComponent(id)}catch{}
  if(page==='mall')page='gallery';if(page==='ai')page='create';if(page==='avatar'||page==='encyclopedia')page='guide';
  if(!names[page]&&page!=='product')page='about';
  document.body.dataset.page=page;

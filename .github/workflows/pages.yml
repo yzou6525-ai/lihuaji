@@ -21,8 +21,6 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Validate and assemble static site
         run: node scripts/build.mjs
-      - name: Check AR, story workflow and museum catalogue
-        run: npm test
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

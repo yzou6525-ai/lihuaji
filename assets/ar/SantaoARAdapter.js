@@ -1,4 +1,4 @@
-import * as THREE from '../vendor/three/build/three.module.js';
+import * as THREE from '../vendor/three/build/three.module.min.js';
 import {StitchSurface} from '../stitch/StitchSurface.js';
 import {SantaoVisual} from '../stitch/SantaoVisual.js';
 import {SantaoTimeline} from '../stitch/SantaoTimeline.js';
