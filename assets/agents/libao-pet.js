@@ -9,7 +9,6 @@
  * 约定：纯静态站，无 npm 依赖，ES module 语法。
  */
 
-import * as THREE from '../vendor/three/build/three.module.js';
 import { askLibao, WELCOME_MSG, speechRecognitionAvailable, createSpeechRecognizer, renderMarkdown } from './libao-knowledge.js';
 
 // ---------------------------------------------------------------------------
@@ -113,6 +112,13 @@ function createContainer() {
   bubble.className = 'libao-pet-bubble';
   bubble.hidden = true;
 
+  const portrait = document.createElement('img');
+  portrait.className = 'libao-pet-portrait';
+  portrait.src = new URL('../models/libao-avatar.webp', import.meta.url).href;
+  portrait.alt = '梨宝';
+  portrait.draggable = false;
+  canvas.hidden = true;
+  container.appendChild(portrait);
   container.appendChild(canvas);
   container.appendChild(bubble);
   document.body.appendChild(container);
@@ -195,6 +201,33 @@ function buildBubbleContent() {
     });
   });
   bubble.appendChild(header);
+  const preview = document.createElement('button');
+  preview.type = 'button';
+  preview.className = 'libao-preview-button';
+  preview.textContent = '看 3D 梨宝';
+  preview.addEventListener('click', async () => {
+    preview.disabled = true;
+    preview.textContent = '正在加载梨宝…';
+    const host = _STATE.container;
+    try {
+      const THREE = await import('../vendor/three/build/three.module.js');
+      if (_STATE.container !== host) return;
+      if (!_STATE.renderer) createScene(THREE);
+      await loadPetModel(THREE, host);
+      if (_STATE.container !== host) return;
+      host.querySelector('.libao-pet-portrait').hidden = true;
+      _STATE.canvas.hidden = false;
+      resizeRenderer();
+      renderOnce();
+      if (!_STATE.reducedMotion && !_STATE.rafId) _STATE.rafId = requestAnimationFrame(animate);
+      preview.textContent = '已显示 3D 梨宝';
+    } catch {
+      if (_STATE.container !== host) return;
+      preview.disabled = false;
+      preview.textContent = '重试加载 3D 梨宝';
+    }
+  });
+  bubble.appendChild(preview);
 
   // === 消息流 ===
   const messages = document.createElement('div');
@@ -836,7 +869,7 @@ function showToast(msg) {
 // ---------------------------------------------------------------------------
 // Three.js 场景
 // ---------------------------------------------------------------------------
-function createScene() {
+function createScene(THREE) {
   const container = _STATE.container;
   const canvas = _STATE.canvas;
 
@@ -876,55 +909,25 @@ function createScene() {
   _STATE.camera = camera;
   _STATE.mesh = mesh;
 
-  // 尝试加载 GLB，失败则使用占位球体
-  tryLoadGLTF();
 }
-
-function tryLoadGLTF() {
-  // 动态导入 GLTFLoader，避免静态路径问题
-  import('../vendor/three/examples/jsm/loaders/GLTFLoader.js')
-    .then(async (module) => {
-      const { GLTFLoader } = module;
-      const loader = new GLTFLoader();
-      // 尝试加载 meshopt 解码器，支持压缩的 GLB
-      try {
-        const meshoptMod = await import('../vendor/three/examples/jsm/libs/meshopt_decoder.module.js');
-        loader.setMeshoptDecoder(meshoptMod.MeshoptDecoder);
-      } catch {
-        // meshopt 不存在则跳过
-      }
-      const url = new URL('../models/libao.glb', import.meta.url).href;
-      loader.load(
-        url,
-        (gltf) => {
-          // 移除占位球体
-          if (_STATE.mesh && _STATE.scene) {
-            _STATE.scene.remove(_STATE.mesh);
-            disposeObject(_STATE.mesh);
-          }
-          const model = gltf.scene;
-          // 大致归一化尺寸 + 居中
-          const box = new THREE.Box3().setFromObject(model);
-          const size = new THREE.Vector3();
-          box.getSize(size);
-          const maxDim = Math.max(size.x, size.y, size.z) || 1;
-          const scale = 1.0 / maxDim;
-          model.scale.setScalar(scale);
-          const center = new THREE.Vector3();
-          box.getCenter(center);
-          model.position.sub(center.clone().multiplyScalar(scale));
-          _STATE.scene.add(model);
-          _STATE.mesh = model;
-        },
-        undefined,
-        (err) => {
-          console.warn('[libao-pet] GLB 加载失败，降级为占位球体：', err);
-        },
-      );
-    })
-    .catch((err) => {
-      console.warn('[libao-pet] GLTFLoader 导入失败，降级为占位球体：', err);
-    });
+async function loadPetModel(THREE, host) {
+  const { GLTFLoader } = await import('../vendor/three/examples/jsm/loaders/GLTFLoader.js');
+  const loader = new GLTFLoader();
+  const { MeshoptDecoder } = await import('../vendor/three/examples/jsm/libs/meshopt_decoder.module.js');
+  loader.setMeshoptDecoder(MeshoptDecoder);
+  const { scene: model } = await loader.loadAsync(new URL('../models/libao.glb', import.meta.url).href);
+  if (_STATE.container !== host) { disposeObject(model); return; }
+  const box = new THREE.Box3().setFromObject(model);
+  const size = box.getSize(new THREE.Vector3());
+  const scale = 1 / (Math.max(size.x, size.y, size.z) || 1);
+  model.scale.setScalar(scale);
+  model.position.sub(box.getCenter(new THREE.Vector3()).multiplyScalar(scale));
+  const group = new THREE.Group();
+  group.add(model);
+  _STATE.scene.remove(_STATE.mesh);
+  disposeObject(_STATE.mesh);
+  _STATE.mesh = group;
+  _STATE.scene.add(group);
 }
 
 function disposeObject(obj) {
@@ -1143,24 +1146,9 @@ export function mountLibaoPet(options) {
   applyPosition();  // 恢复用户上次拖到的位置（覆盖默认 right/bottom）
   buildBubbleContent();
 
-  // 3) Three.js 场景
-  createScene();
-  // 延迟一帧让容器先布局
-  requestAnimationFrame(() => {
-    resizeRenderer();
-    renderOnce();
-  });
-
-  // 4) 交互
+  // 文字聊天与拖拽无需创建 WebGL 场景。
   bindInteractions();
   initDrag();  // 可拖拽停靠（按住梨宝拖到边缘自动吸附）
-
-  // 5) 动画循环
-  if (!_STATE.reducedMotion) {
-    _STATE.rafId = requestAnimationFrame(animate);
-  } else {
-    renderOnce();
-  }
 
   _STATE.mounted = true;
 }
